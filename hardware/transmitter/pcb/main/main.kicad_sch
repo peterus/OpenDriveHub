@@ -1,9 +1,761 @@
 (kicad_sch
-	(version 20250316)
-	(generator "kicad-mcp-pro")
+	(version 20260830)
+	(generator "eeschema")
+	(generator_version "10.99")
 	(uuid "96451635-9025-4257-b58e-c68f0fc02308")
 	(paper "A4")
+	(title_block
+		(title "OpenDriveHub Handsender - Main-PCB (Uebersicht)")
+		(date "2026-11-05")
+		(rev "0.1")
+		(company "OpenDriveHub")
+		(comment 1 "Schaltplan V1, Entwurf")
+	)
 	(lib_symbols)
-	(sheet_instances (path "/" (page "1")))
+	(wire
+		(pts
+			(xy 125.73 29.21) (xy 123.19 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b8cbfd8-6771-4227-b8cb-30da6690ff9b")
+	)
+	(wire
+		(pts
+			(xy 176.53 41.91) (xy 201.93 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a9cba55-818d-44eb-a592-7ac76bfd4faf")
+	)
+	(wire
+		(pts
+			(xy 102.87 31.75) (xy 125.73 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bde305c-7a81-4c29-b554-9cf6e1e58a2f")
+	)
+	(wire
+		(pts
+			(xy 176.53 39.37) (xy 201.93 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ad75c7d-b452-40c2-996b-9feba225d8fd")
+	)
+	(wire
+		(pts
+			(xy 176.53 44.45) (xy 201.93 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ee47c75-6435-42e0-8f5d-af31f8a18a5e")
+	)
+	(wire
+		(pts
+			(xy 176.53 52.07) (xy 201.93 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bdd71fd-73e9-484e-b232-ff4272375f9b")
+	)
+	(wire
+		(pts
+			(xy 176.53 29.21) (xy 201.93 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fe9bd3b-3686-45e0-9dec-7445e3e7a8cc")
+	)
+	(wire
+		(pts
+			(xy 102.87 29.21) (xy 102.87 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88eacd91-448b-4f50-9675-1b06df0211fb")
+	)
+	(wire
+		(pts
+			(xy 176.53 46.99) (xy 201.93 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8beec606-e605-4e71-a0d3-9669e795a03a")
+	)
+	(wire
+		(pts
+			(xy 176.53 34.29) (xy 201.93 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8debb980-4960-4fc7-ba88-cb33c3f3049f")
+	)
+	(wire
+		(pts
+			(xy 100.33 29.21) (xy 102.87 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b21e2c97-a14f-462e-b7e7-dc849073fcc0")
+	)
+	(wire
+		(pts
+			(xy 176.53 49.53) (xy 201.93 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcbe64a0-05f0-496a-90e1-3029598f5968")
+	)
+	(wire
+		(pts
+			(xy 176.53 54.61) (xy 201.93 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4e52f82-5302-42da-83cc-913149530209")
+	)
+	(wire
+		(pts
+			(xy 49.53 29.21) (xy 46.99 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d6cf49e5-af5d-47e6-ac0a-1178980bec70")
+	)
+	(wire
+		(pts
+			(xy 176.53 31.75) (xy 201.93 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e236ce1d-09cd-4b2c-9606-5906cc0351c5")
+	)
+	(wire
+		(pts
+			(xy 176.53 36.83) (xy 201.93 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e98fc98f-8248-4986-b5f7-a575a7c7402e")
+	)
+	(label "I2C_IO_SCL"
+		(at 100.33 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0b8747cf-3343-4903-aab8-b970d5114adb")
+	)
+	(label "IO_INT"
+		(at 100.33 118.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "351335ff-3256-4e1a-a43c-00dff93f8e17")
+	)
+	(label "I2C_IO_SDA"
+		(at 100.33 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f0c6d87-5417-480e-b73f-35fe64c1fdb2")
+	)
+	(label "IO_INT"
+		(at 176.53 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "42266b05-67fe-4fc6-938c-652c406e85e6")
+	)
+	(label "VBUS"
+		(at 123.19 29.21 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6f0a506a-3f1d-4cc8-b922-59db3896eb45")
+	)
+	(label "VBUS"
+		(at 46.99 29.21 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "85f1bce4-d00e-4596-8c94-9b6d16716096")
+	)
+	(label "I2C_IO_SCL"
+		(at 176.53 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "95efadf8-be23-496c-acc7-19d5fea754a8")
+	)
+	(label "I2C_IO_SDA"
+		(at 176.53 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd42d186-6abb-48db-be92-3ff06dffe002")
+	)
+	(sheet
+		(at 201.93 26.67)
+		(size 50.8 45.72)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4b083842-8888-47e4-9a9a-09d12d8d4278")
+		(property "Sheetname" "Display_SD_RTC"
+			(at 201.93 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "display_sd_rtc.kicad_sch"
+			(at 201.93 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SPI_SCK" passive
+			(at 201.93 29.21 180)
+			(uuid "d074a652-3131-49cf-933a-a4d215598793")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MOSI" passive
+			(at 201.93 31.75 180)
+			(uuid "87b001e7-0087-4dce-a076-2c17461c9519")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MISO" passive
+			(at 201.93 34.29 180)
+			(uuid "4a58b2cd-f457-4fdc-a0e2-a28e74bb2daf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TFT_CS" passive
+			(at 201.93 36.83 180)
+			(uuid "79bf72aa-d537-447f-9533-351d1eb11952")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SD_CS" passive
+			(at 201.93 39.37 180)
+			(uuid "96b8212d-5527-4d47-9932-ef00c9d38199")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TFT_DC" passive
+			(at 201.93 41.91 180)
+			(uuid "784b0fa3-062d-4f05-9864-5963c23e86fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TFT_RST" passive
+			(at 201.93 44.45 180)
+			(uuid "d193ed12-d2aa-4a7b-8e3c-61bfb44a82e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TFT_BL" passive
+			(at 201.93 46.99 180)
+			(uuid "337159e7-2f2a-458a-a23f-10dec8da9193")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TOUCH_INT" passive
+			(at 201.93 49.53 180)
+			(uuid "1c8cf1ae-c5ff-4de6-a9a0-113c0c7af25b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_LOC_SDA" passive
+			(at 201.93 52.07 180)
+			(uuid "18a9f049-466d-4620-8a7f-112224ec7c04")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_LOC_SCL" passive
+			(at 201.93 54.61 180)
+			(uuid "9b0f8f5b-0e8d-448d-b3ac-927c31d40cb0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "main"
+				(path "/96451635-9025-4257-b58e-c68f0fc02308"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 125.73 26.67)
+		(size 50.8 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "98371b9f-cd02-4671-8cde-f3e9085fb8b3")
+		(property "Sheetname" "MCU"
+			(at 125.73 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 125.73 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VBUS" output
+			(at 125.73 29.21 180)
+			(uuid "aa9b95dd-71d6-4989-be66-4c224a0a835b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VBAT_ADC" passive
+			(at 125.73 31.75 180)
+			(uuid "09c3693f-4bd7-4c22-a0ab-3950d37890b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_SCK" passive
+			(at 176.53 29.21 0)
+			(uuid "b3adba2f-0f1c-47c5-835f-875a00568ddf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI_MOSI" passive
+			(at 176.53 31.75 0)
+			(uuid "f9a8b0b3-723a-4c61-819d-100e8ab67d5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI_MISO" passive
+			(at 176.53 34.29 0)
+			(uuid "10a90338-7321-4b99-81c1-8da73ea6e61c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TFT_CS" passive
+			(at 176.53 36.83 0)
+			(uuid "63baecc2-e505-4285-a530-b2ae992d698e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SD_CS" passive
+			(at 176.53 39.37 0)
+			(uuid "9f6fc8d1-e0fc-4b6f-9e0d-1ba2fd444b75")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TFT_DC" passive
+			(at 176.53 41.91 0)
+			(uuid "a87a1f82-00f2-4eaa-b81e-4885faa80f29")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TFT_RST" passive
+			(at 176.53 44.45 0)
+			(uuid "99d29fb3-ec9b-4297-92bc-cb0391b2800f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TFT_BL" passive
+			(at 176.53 46.99 0)
+			(uuid "ecea0f50-eb3c-4d32-ab09-6476a114d342")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TOUCH_INT" passive
+			(at 176.53 49.53 0)
+			(uuid "66638f38-d3c4-41ed-a915-4d9d2c8a13f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_LOC_SDA" passive
+			(at 176.53 52.07 0)
+			(uuid "527e42e3-1486-4a3b-8668-6dc3b469bdfe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_LOC_SCL" passive
+			(at 176.53 54.61 0)
+			(uuid "c87e67c2-3205-48ad-ab2f-deb8f5531f0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_IO_SDA" passive
+			(at 176.53 57.15 0)
+			(uuid "b7109a7b-3b3f-4c99-aeac-9e317546ea06")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_IO_SCL" passive
+			(at 176.53 59.69 0)
+			(uuid "877b359c-f77d-42b1-b384-f714028aed87")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IO_INT" input
+			(at 176.53 62.23 0)
+			(uuid "7afbeead-44b0-4cef-bdc2-05cf8f3cd2c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "main"
+				(path "/96451635-9025-4257-b58e-c68f0fc02308"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 49.53 26.67)
+		(size 50.8 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9ff3261a-5644-4209-a754-208b240380ba")
+		(property "Sheetname" "Power"
+			(at 49.53 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 49.53 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VBUS" input
+			(at 49.53 29.21 180)
+			(uuid "6b5e8dd9-c0b1-490f-8bb1-39de76ffff64")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VBAT_ADC" output
+			(at 100.33 29.21 0)
+			(uuid "780e4849-ba76-40bf-91e5-e3c15464be16")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "main"
+				(path "/96451635-9025-4257-b58e-c68f0fc02308"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 49.53 110.49)
+		(size 50.8 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b6fd5811-2488-4a7a-8b65-510d611b2655")
+		(property "Sheetname" "Link"
+			(at 49.53 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "link.kicad_sch"
+			(at 49.53 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "I2C_IO_SDA" passive
+			(at 100.33 113.03 0)
+			(uuid "0f2c3fd1-a3b9-4a9f-b835-91a7ccef479c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_IO_SCL" passive
+			(at 100.33 115.57 0)
+			(uuid "af9cf0cc-7b91-4544-8ca8-b2a74040ef8d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IO_INT" passive
+			(at 100.33 118.11 0)
+			(uuid "e993543c-afdb-4621-8fe3-a04df7f96178")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "main"
+				(path "/96451635-9025-4257-b58e-c68f0fc02308"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
 	(embedded_fonts no)
 )

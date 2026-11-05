@@ -1,0 +1,183 @@
+---
+doc: decisions
+status: draft
+user_edited: false
+approved_at:
+---
+# Decisions
+
+<!-- Append-only log. Each entry: date, title, decision, rationale, alternatives, session.
+The agent adds entries with doc_append; the server formats them. -->
+
+## 2026-10-20 — Module entfallen, Bedienelemente direkt auf die Hauptplatine
+Entscheidung: Schalter, Sensoren und Ähnliches werden direkt auf der Hauptplatine bestückt. Die 8 Modul-Sockets samt TCA9548A, PCF8574A und Modul-/INT-Leitungen entfallen.
+Grund: einfacheres System und weniger verschiedene Platinen zu bestellen.
+Verworfen: die modulare Lösung des Handoffs vom 2026-08-08. Die Entscheidung "Dual-I²C-Isolation" aus dem Handoff ist damit überholt.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-20 — LiPo-Laden in Version 1 gestrichen
+Entscheidung: Version 1 enthält keine Lade-Elektronik für den LiPo. Der BQ25798 steht damit zur Streichung an.
+Grund: Reduktion auf das, was die erste Version unbedingt braucht.
+Offen: wie der Sender stattdessen versorgt wird. Siehe Open points in requirements.md.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-20 — Versorgung bleibt 2S-LiPo, ohne Laden auf der Platine
+Entscheidung: Der Sender wird weiter aus einem 2S-LiPo gespeist. Geladen wird der Akku nicht auf der Platine.
+Grund: Zeit und Kosten in V1 sparen.
+Folge: BQ25798 entfällt; der 3,3-V-Buck hängt direkt am Akku (hinter Verpolschutz).
+Verworfen: Charger auf der Platine (Handoff 2026-08-08).
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-20 — Joystick JH-D400X-R4, 2 Stück
+Entscheidung: Zwei Joysticks vom Typ JH-D400X-R4 (Potentiometer, 10 kΩ je Achse, Litzenanschluss). Angebunden über ADC1 des ESP32-S3.
+Rationale: Vorgabe des Nutzers. Das Datenblatt nennt keine Pinbelegung; durchmessen vor dem Verdrahten.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-20 — Zwei Platinen: Main-PCB und IO-PCB über I²C
+Entscheidung: Das Gerät besteht aus Main-PCB und IO-PCB. Die IO-PCB trägt alle Element-Stecker, I²C-Expander und I²C-ADCs und hängt per I²C-Bus (plus 3V3, GND, /INT) an der Main-PCB.
+Rationale: 19 Element-Stecker und rund 35 Signale passen schlecht auf die 80 × 100 mm große Main-PCB. Der I²C-Bus bleibt das Grundgerüst wie vorher, die Chips der alten Module sitzen jetzt gemeinsam auf der IO-PCB.
+Verworfen: eine einzige große Platine; Direktanschluss der Taster an ESP32-GPIO (zu wenige Pins neben SPI und I²S); Modul-System mit Mux.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-20 — Bedienelemente: 3-stellige Schalter, Joystick Z und Taster genutzt
+Entscheidung: Die 6 Schalter werden als 3-stellig geplant (je 2 Eingänge). Z-Achse und Taster der Joysticks werden genutzt. Je Element ein Stecker.
+Folge: 29 digitale und 6 analoge Eingänge, also zwei Expander und zwei ADCs auf der IO-PCB.
+Rationale: Vorgabe des Nutzers; ein 3-stelliger Schalter lässt sich nicht nachträglich auf 2 Eingänge reduzieren, ein 2-stelliger passt auf den 3-stelligen Platz.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-20 — Layout macht CopperChat
+Entscheidung: Platzierung und Routing erledigt CopperChat in einer späteren Session. Der Nutzer layoutet nicht selbst.
+Folge: Die Aussage im alten Handoff (Layout durch den Nutzer in der GUI) gilt nicht mehr. Die Anforderungen müssen für den Layout-Schritt vollständig sein: Platinengröße, Steckerpositionen, Antennenbereich.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — Ein einheitlicher Steckertyp: JST-XH
+Entscheidung: Alle Element-Stecker auf der IO-PCB sind JST-XH (2,5 mm) mit je nach Element 2 bis 5 Polen. Ein Stecker pro Element.
+Rationale: Vorgabe des Nutzers: leicht zu kaufen, crimpbar, polungssicher, ein Typ. XH ist stabiler als PH und steht schon im Brief (Sub-PCB-Stecker). Das Raster ist größer, die IO-PCB wird dadurch breiter.
+Verworfen: JST-PH 2,0 mm (kleiner, aber filigraner zum Crimpen), gemischte Steckertypen. Auf Vorschlag; der Nutzer kann noch widersprechen.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — Audio und Balancer-Anschluss entfallen in V1
+Entscheidung: V1 hat weder Audio (MAX98357A, Lautsprecher) noch einen Balancer-Anschluss. Der Ein/Aus-Schiebeschalter sitzt am Gehäuse, nicht auf der Platine.
+Rationale: Umfang reduzieren. Audio kann später mit einer 5-V- oder 3,3-V-Stufe nachgerüstet werden.
+Folge: Die 5-V-Schiene entfällt ganz. Ohne Balancer-Anschluss gibt es keine Zellenüberwachung; nur die Gesamtspannung wird gemessen.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — Drei Expander wegen LED-Ausgängen der Taster
+Entscheidung (unter Annahme): Die 6 Taster sind die beleuchteten Taster aus dem Brief. Damit braucht die IO-PCB 29 Eingänge plus 6 LED-Ausgänge, also 35 I/O und drei MCP23017 statt zwei.
+Rationale: 32 I/O reichen nicht. Alternative wäre ein separater LED-Treiber; drei Expander sind einfacher.
+Offen: der Nutzer muss bestätigen, dass die Taster LEDs haben.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — Joystick-Anschluss: Stecker pro Achse und für den Taster
+Entscheidung (Vorschlag): Jeder JH-D400X-R4 bekommt 3 × 3-polige XH-Stecker (je Achse) und 1 × 2-poligen für den Taster. Damit hat die IO-PCB 25 Stecker, aber nur die Polzahlen 2 bis 5.
+Rationale: Der Nutzer nannte zwei Stecker oder einen je Achse als Option. Die Aufteilung hält die Steckerzahl pro Typ klein und kommt ohne 9- bis 11-polige Stecker aus.
+Verworfen: ein 11-poliger Stecker.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — MCP23017 und ADS1115 als Chips der IO-PCB
+Entscheidung: 3 × MCP23017 (SOIC-28W) für Eingänge und LED-Ausgänge, 2 × ADS1115 (VSSOP-10) für die Joystick-Achsen.
+Rationale: MCP23017 hat /INT, 16 I/O und Adressen 0x20–0x22; GPA7 und GPB7 sind nur Ausgänge, was zu den 6 LEDs passt. ADS1115 reicht mit etwa 250 Hz je Achse für 100 Hz Update. Beide laufen mit 400 kHz am selben I²C-Bus ohne Mux.
+Offen: ADS1115-Datenblatt wurde nicht geladen, die Werte sind nicht verifiziert.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — Joystick bleibt JH-D400X-R4 (Poti, 3 Achsen)
+Entscheidung: Es bleibt beim analogen Poti-Joystick JH-D400X-R4 mit 3 Achsen und Taster.
+Rationale: Hall-Gimbals (RadioMaster, FrSky, Jumper) liegen grob bei 15–40 € pro Stück (Schätzung, Preise nicht geprüft) und sind dem Nutzer zu teuer. Sie haben außerdem keine Z-Achse und keinen Taster. Thumbsticks (ALPS RKJXV1224005, PS2-Module) haben zu wenig Weg für große Griffe.
+Verworfen: Hall-Gimbals, Thumbsticks.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — USB-C-Stecker direkt auf der Main-PCB, USB-Speisung per Dioden-Oder
+Entscheidung: Auf der Main-PCB sitzt ein einfacher USB-C-Stecker (2.0, nur Programmieren und Debuggen, kein Laden). Das externe Panel-Pigtail aus dem Brief entfällt als Anforderung. VBUS speist den Buck über eine Diode, der Akkupfad ebenfalls über eine Diode (Oder-Verknüpfung).
+Rationale: Wunsch des Nutzers; Programmieren ohne Akku. Die Diode im Akkupfad verhindert Rückspeisung in den Akku, weil der Verpolschutz-P-FET in beide Richtungen leitet.
+Folge: Der EN-Teiler des TPS62933 darf kein 6-V-UVLO setzen, weil VIN bei USB nur etwa 4,5 V hat. Der Akkuschutz läuft über die Firmware (Messung am ADC).
+Offen: Die Position der USB-C-Buchse muss zur Gehäuseöffnung passen; der Brief nennt (80, −Y-Wand). Die Buchse muss dann am Platinenrand dort liegen.
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — Buck TPS62933F, RTC DS3231MZ, USB-C GT-USB-7010ASV, Display-Platzhalter
+Entscheidung: Buck TPS62933FDRLR (FCCM; der Nutzer hat ihn vorrätig), RTC DS3231MZ+ (SO-8), USB-C-Buchse G-Switch GT-USB-7010ASV, für das Display zunächst ein Platzhalter-Header.
+Rationale: Der F-Typ hat gleiche Pinbelegung und Auslegung wie die PFM-Variante, Ruhestrom 125 µA statt 12 µA und festen Takt. Für Ein/Aus und Akkubetrieb in V1 akzeptabel. Der MZ hat ±5 ppm, reicht für einen Sender, und sein KiCad-Symbol existiert. Das Display ist noch nicht gekauft.
+Nachteil: Die USB-C-Buchse gibt es bei LCSC/JLCPCB (C2988369), nicht bei Mouser. Das Datenblatt war nicht ladbar, die Mechanik ist unverifiziert.
+Verworfen: DS3231SN (kein eigenes KiCad-Symbol), PFM-Variante (der Nutzer hat nur den F).
+
+*Session: Session 1 (#1, requirements)*
+
+## 2026-10-22 — Zwei I²C-Busse auf der Main-PCB
+Entscheidung (Nutzer): Ein Bus für die IO-PCB (I2C_IO_SDA/SCL an IO4/IO5, mit IO_INT an IO6, Link-Stecker J501), ein lokaler Bus für Touch (0x38) und RTC (0x68) (I2C_LOC_SDA/SCL an IO15/IO16). Pull-ups 4,7 kΩ je Bus auf der Main-PCB (R401/R402 lokal, R501/R502 Link); /INT 10 kΩ (R503).
+Grund: Ein Kabelfehler zur IO-PCB blockiert Touch und RTC nicht.
+Folge: architecture.md (Pinmap, Open points) nennt noch einen Bus an IO4/IO5; IO15/IO16 sind in der Pinmap bisher "Spare". IO15/IO16 sind auch die 32-kHz-Quarzpins des Moduls, am N16R2 aber frei.
+Offen: Pinmap in architecture.md nachziehen.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-10-22 — Main-Schaltplan: Annahmen bei Platzhalter-Display, Akku-ADC und USB-Pfad
+Entscheidung (Annahmen, vom Nutzer nicht widersprochen, aber nicht freigegeben):
+1. Touch-RST des Display-Headers (J401 Pin 13) teilt sich TFT_RST (IO21), da die Pinmap keinen eigenen Pin hat. Pin 14 des 1x14-Headers ist ein zweiter GND (Platzhalter).
+2. Akku-Pfad: XT30 (J201) -> Schalter-XH (J202) -> AO3401A (Q201, Source zur Last, Gate an GND) -> Netz VBAT_SW -> Schottky SS24 (D201) -> VIN. VBUS -> TVS SMF5.0A (D203) und SS24 (D202) -> VIN. PWR_FLAG an VIN, +3V3, GND, VBAT_RTC.
+3. Akku-Teiler R201 100 kΩ / R202 47 kΩ + 100 nF an VBAT_ADC (IO1): bei 8,4 V sind das 2,69 V. Die ESP32-Notizen nennen für 11 dB Dämpfung nur etwa 2,5 V als sicher (nicht geprüft). Vorschlag: R202 auf 39 kΩ ändern (8,4 V -> 2,36 V). Noch nicht geändert.
+4. Induktivität L201: Footprint Bourns SRP7028A_7.3x6.6mm ist eine Annahme, MPN und Sättigungsstrom (>= 5,8 A empfohlen) sind offen.
+5. USB-C: Schirm direkt an GND, CC1/CC2 je 5,1 kΩ, SBU offen; Pad-Mechanik nicht gegen die Herstellerzeichnung geprüft.
+6. microSD: Footprint DM3AT hat 11 Pads, das Symbol 9 Pins (SHIELD als ein Pin); Zuordnung vor dem Layout prüfen. DAT1/DAT2 offen (SPI-Modus).
+7. Ungenutzte ESP32-Pins (IO2, IO3, IO8, IO17, IO18, IO35-37, IO39-42, IO45-48) sind mit No-Connect markiert.
+Grund: nichts erfinden, was die Docs nicht festlegen; Annahmen stehen hier zur Prüfung.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-10-22 — Akku-Teiler R202 auf 39 kΩ geändert
+Entscheidung: R202 (unterer Teilerwiderstand zum ADC IO1) ist jetzt 39 kΩ statt 47 kΩ, R201 bleibt 100 kΩ. Bei 8,4 V liegen damit 2,36 V am ADC (vorher 2,69 V), bei 6,0 V 1,68 V.
+Grund: Die ESP32-Notizen nennen für 11 dB Dämpfung nur etwa 2,5 V als sicher (nicht gegen das Datenblatt geprüft).
+Hinweis: Die Unterspannungsschwelle der Firmware (etwa 6,4 V) muss mit dem Teilerverhältnis 139/39 berechnet werden. Die ADC-Kalibrierung des Moduls ist offen.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-11-04 — Akku-Teiler R202 auf 33 kΩ, Prüfungen von L201, AO3401A, USBLC6, DS3231, Batteriehalter
+Entscheidung: R202 ist jetzt 33 kΩ (R201 bleibt 100 kΩ), vorher 39 kΩ. Bei 8,4 V liegen 2,08 V am IO1 (39 kΩ: 2,36 V), bei 6,4 V (Abschaltschwelle) 1,59 V, bei 6,0 V 1,50 V. Divisor 133/33 = 4,03.
+Grund: Nach meiner Erinnerung (nicht aus dem Datenblatt geprüft) endet der ADC-Bereich des ESP32-S3 bei 12 dB Dämpfung bei etwa 2,45 V. 2,36 V lassen mit 1 %-Widerständen und 8,4 V bis 8,5 V Akku kaum Reserve. Der Teilerstrom beträgt 63 µA, 100 nF am Knoten bleibt.
+Prüfung L201 (Quelle: Bourns-Datenblatt SRP7028A, Rev. 06/24): SRP7028A-4R7M hat 4,7 µH, Isat 10 A, Irms 5,5 A, DCR 37 mΩ typ., 7,3 × 6,6 × 2,8 mm. Rippel bei 8,4 V, 3,3 V, 500 kHz etwa 0,85 A, Spitze etwa 1,5 A. Der KiCad-Footprint L_Bourns_SRP7028A_7.3x6.6mm passt, die Pads sind aber 2,95 mm breit, das Datenblatt empfiehlt 2,5 mm. Mouser-Bestand war nicht abrufbar. Alternative bei Platzmangel: Coilcraft XAL5030-472MEC (5 × 5 mm, 5,9 A), unverifiziert.
+Prüfung AO3401A: Vgs max ±12 V, bei 8,4 V (Vgs = −8,4 V) zulässig. Rds(on) 44 mΩ typ. bei −4,5 V, bei 1 A höchstens 55 mV Abfall. Pinbelegung G=1, S=2, D=3 stimmt mit dem KiCad-Symbol.
+Prüfung USBLC6-2SC6: Pin 5 (VBUS) muss an VBUS, nicht an GND. Die Schaltung entspricht dem. Das Datenblatt war nicht ladbar, Pinbelegung und Werte stammen aus dem Gedächtnis, keine Notizen angelegt.
+Prüfung DS3231MZ+: Das Datenblatt war nicht ladbar, keine Notizen angelegt.
+Batteriehalter BT401: Footprint Keystone_500 ist laut KiCad-Beschreibung für CR1220 (THT, Pad-Abstand 9,98 mm). Polarität (Pad 1 = +) und Mouser-Bestand sind nicht geprüft. Der LINX BAT-HLD-012-SMT ist laut Händlern für CR1216/1225, nicht für CR1220.
+Offen: Datenblätter von USBLC6-2SC6 und DS3231M liegen nicht vor. Wenn sie unter .kicad-agent/uploads/ abgelegt werden, lassen sich die Notizen erstellen.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-11-04 — RTC: PCF85263AT statt DS3231MZ+
+Entscheidung: Die RTC ist jetzt NXP PCF85263AT (SO-8) mit Quarz Y401 (32,768 kHz, Last 7 pF, Crystal_SMD_3215-2Pin_3.2x1.5mm). Der DS3231MZ+ entfällt.
+Grund: Der DS3231MZ+ kostet bei Mouser etwa 13 €. Für Zeitstempel im Handsender reichen ±20 ppm. PCF85263AT und MCP7940N waren preislich gleich. Gewählt wurde der PCF85263AT: Lastkondensatoren sind intern (CL 6/7/12,5 pF wählbar), VDD 0,9–5,5 V, VBAT 0,9–5,5 V, Strom 320 nA typ., Batterie-Umschaltung eingebaut (Standard Vth = 1,5 V), I²C-Adresse 0x51. Beim MCP7940N hätte man zwei externe C0G-Kondensatoren (um 6,8 pF) gebraucht, und die Software muss VBATEN setzen. Quelle: NXP-Datenblatt Rev. 5.4 (Mouser-Link nicht ladbar), Notizen in docs/parts/PCF85263AT/notes.md.
+Schaltung: SDA und SCL am Bus I2C_LOC (4,7 kΩ Pull-ups auf R401/R402), VDD an +3V3 mit C401, VBAT an CR1220 BT401 mit 100 nF C403, OSCI/OSCO am Quarz, INTA unbenutzt (No-Connect).
+Hinweis für die Firmware: Nach dem Reset gibt INTA standardmäßig 32,768 kHz aus (INTAPM=00). Vor der Nutzung als Interrupt INTAPM=10 setzen oder die Ausgabe abschalten. Die I²C-Adresse 0x51 (RTC) ist neu, Touch 0x38 und die IO-PCB-Adressen bleiben ohne Kollision.
+Offen: Quarz mit passender Lastkapazität (7 pF angenommen) aussuchen. Pull-up-Wert 4,7 kΩ statt der vorgeschlagenen etwa 2,7 kΩ bei 400 kHz ist unkritisch auf kurzem Bus.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-11-04 — Unterspannungsschutz: V1 nur Firmware, Hardware-Wächter für V2
+Entscheidung (Nutzer): In V1 gibt es keinen Hardware-Unterspannungsschutz für den Akku. Die Firmware warnt und schaltet unter etwa 6,4 V ab (Teilerverhältnis 133/33, ADC1 an IO1, 12 dB).
+Grund: Der Aufwand für einen Spannungswächter mit Hysterese (etwa 7 bis 10 Teile) lohnt sich für V1 nicht.
+Für V2 vorgemerkt (Variante A): Ein Spannungswächter oder Nanopower-Komparator sperrt den P-FET Q201 (Gate heute fest an GND) unter etwa 6,4 V, Wiedereinschalten bei etwa 7,0 V (Hysterese). Dazu ein N-FET (z. B. 2N7002) als Gate-Schalter mit Pull-up zur Source und ein Wächter am Akku vor dem FET. Der Schutz muss den Akku abtrennen, nicht den EN-Pin des Bucks, weil der Buck mit USB allein (etwa 4,4 V) starten muss. Ein passender Wächter ist noch nicht ausgesucht, MPN und Datenblatt fehlen.
+Alternative zu V2: ein 2S-Schutzmodul am Akkukabel (keine Änderung am Schaltplan).
+Risiko in V1: Stürzt die Firmware ab oder bleibt der Sender eingeschaltet, kann der Akku tiefentladen werden.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-11-05 — Mouser-Prüfung: Q201 auf SI2369BDS, Quarz Y401 6 pF, Titelblöcke gesetzt
+Entscheidung: (1) Q201 ist jetzt SI2369BDS-T1-GE3 (Vishay) statt AO3401A. Grund: AO3401A ist bei Mouser nicht gelistet. Der Vishay-Typ hat Vds −30 V, Rds(on) max. 39 mΩ bei −4,5 V (59 mV bei 1,5 A), Id −5,6 A, Vgs −20/+16 V, Pins G=1, S=2, D=3 und passt zum KiCad-Symbol Transistor_FET:AO3401A. Mouser 78-SI2369BDS-T1-GE3, 312431 auf Lager, ab 0,636 €. Alternative: SI2343CDS-T1-BE3 (Rds(on) 75 mΩ max., ab 0,817 €). Quelle: Vishay-Datenblätter Rev. B.
+(2) Quarz Y401: IQD LFXTAL084885 (32,768 kHz, 6 pF, 3,2 × 1,5 mm, Mouser 449-LFXTAL084885, ab 0,783 €) statt 7 pF. Ein 7-pF-Quarz in 3,2 × 1,5 mm war bei Mouser nicht zu finden. Die Firmware muss CL im PCF85263A auf 6 pF stellen (Standard 7 pF).
+(3) Batteriehalter BT401: Keystone 500 (Mouser 534-500, ab 1,27 €, 33911 auf Lager). Der Footprint passt bei Abstand und Bohrung. Keystone nennt als Zellen BR1212, CR1216, CL1220 und CR1225, CR1220 steht nicht ausdrücklich dabei. Pad 1 = Plus ist nicht belegt.
+(4) Titelblöcke aller fünf Blätter gesetzt: Titel je Blatt, Rev. 0.1, Datum 2026-11-05, Firma OpenDriveHub, Kommentar 1 "Schaltplan V1, Entwurf".
+(5) Mouser-Stand: SRP7028A-4R7M 1326 auf Lager, ab 0,946 €; PCF85263AT/AJ 154761 auf Lager, ab 1,30 €; USBLC6-2SC6 168029 auf Lager, ab 0,464 €; SS24 (Taiwan Semiconductor) 19696 auf Lager; ESP32-S3-WROOM-1U-N16R2 727 auf Lager, ab 5,40 €; TPS62933FDRLR nur 1 auf Lager (8000 erwartet am 2026-12-03), der Nutzer hat den Baustein vorrätig.
+
+*Session: Schenatic (#2, schematic)*
