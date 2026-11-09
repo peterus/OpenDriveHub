@@ -1,0 +1,958 @@
+{
+  "format": "solidcraft/48",
+  "name": "case_v2",
+  "units": "mm",
+  "params": [
+    {
+      "name": "PANEL_W",
+      "expr": "280 mm",
+      "unit": "mm",
+      "comment": "top-plate area width, 260–300 mm",
+      "model": false
+    },
+    {
+      "name": "PANEL_D",
+      "expr": "130 mm",
+      "unit": "mm",
+      "comment": "top-plate area depth, 120–150 mm",
+      "model": false
+    },
+    {
+      "name": "PLATE_T",
+      "expr": "3 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "CASE_H",
+      "expr": "45 mm",
+      "unit": "mm",
+      "comment": "bottom face to plate top, 40–55 mm",
+      "model": false
+    },
+    {
+      "name": "WALL_T",
+      "expr": "3 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BOTTOM_T",
+      "expr": "3 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "CORNER_R",
+      "expr": "18 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "CAP_LEN",
+      "expr": "30 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "LEDGE_W",
+      "expr": "6 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "PLATE_GAP",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SEAM_CLEAR",
+      "expr": "4 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "EDGE_MARGIN",
+      "expr": "8 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "MIN_GAP",
+      "expr": "4 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SCREW_CLEAR",
+      "expr": "3 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BED_USABLE",
+      "expr": "195 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "TILT_DEG",
+      "expr": "25 deg",
+      "unit": "deg",
+      "comment": "display tilt toward the user, 15–35 deg",
+      "model": false
+    },
+    {
+      "name": "DISP_PCB_W",
+      "expr": "106 mm",
+      "unit": "mm",
+      "comment": "display module PCB width, 100–112 mm",
+      "model": false
+    },
+    {
+      "name": "DISP_PCB_D",
+      "expr": "68 mm",
+      "unit": "mm",
+      "comment": "display module PCB depth, 62–74 mm",
+      "model": false
+    },
+    {
+      "name": "DISP_STACK_H",
+      "expr": "6 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "DISP_BEZEL",
+      "expr": "10 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "NAV_STRIP",
+      "expr": "22 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "NAV_ROW_FROM_FRONT",
+      "expr": "11 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "HOUSING_OVERHANG",
+      "expr": "10 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "M4_INSERT_OD",
+      "expr": "5.6 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "M4_INSERT_LEN",
+      "expr": "8 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "VIB_MOTOR_D",
+      "expr": "10 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "VIB_MOTOR_H",
+      "expr": "3 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "M3_POCKET_D",
+      "expr": "3.9 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "M3_POCKET_H",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "M2_POCKET_D",
+      "expr": "2.9 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "M2_POCKET_H",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "M3_CLEAR_D",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "M3_CSK_D",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "JS_BASE",
+      "expr": "38 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "JS_MOUNT",
+      "expr": "30 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "JS_BODY_D",
+      "expr": "30 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "JS_BODY_H",
+      "expr": "28 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "JS_PIN_H",
+      "expr": "6 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "JS_CUT_D",
+      "expr": "26 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SW_CUT_D",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SW_NUT_AF",
+      "expr": "9 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "EC_CUT_D",
+      "expr": "7.2 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "EC_NUT_AF",
+      "expr": "10 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "TACT_CUT_D",
+      "expr": "6.8 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SPK_OD",
+      "expr": "28 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SPK_H",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SPK_GRILLE_D",
+      "expr": "24 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "USBC_PITCH",
+      "expr": "17 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "TOGGLE_PITCH",
+      "expr": "18 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "ILLUM_PITCH",
+      "expr": "18 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "NAV_PITCH",
+      "expr": "10 mm",
+      "unit": "mm",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "V_joystick_l",
+      "suppressed": false,
+      "body_names": [
+        "V_joystick_l"
+      ],
+      "param_names": [
+        "d1",
+        "d2"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 40)",
+        12.0,
+        "CASE_H - PLATE_T - 34"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(30 mm) / 2",
+      "height": "34",
+      "operation": "new_body"
+    },
+    {
+      "id": 2,
+      "name": "V_encoder_l",
+      "suppressed": false,
+      "body_names": [
+        "V_encoder_l"
+      ],
+      "param_names": [
+        "d3",
+        "d4",
+        "d5"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(40)) - 6.25",
+        "(-PANEL_D/2 + 25) - 6.7",
+        "CASE_H - PLATE_T - 6.5"
+      ],
+      "length": "12.5",
+      "width": "13.4",
+      "height": "6.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "V_toggle_l1",
+      "suppressed": false,
+      "body_names": [
+        "V_toggle_l1"
+      ],
+      "param_names": [
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 40 + -1*TOGGLE_PITCH)) - 6.5",
+        "(PANEL_D/2 - 19) - 4.0",
+        "CASE_H - PLATE_T - 13"
+      ],
+      "length": "13",
+      "width": "8",
+      "height": "13",
+      "operation": "new_body"
+    },
+    {
+      "id": 4,
+      "name": "V_illum_l1",
+      "suppressed": false,
+      "body_names": [
+        "V_illum_l1"
+      ],
+      "param_names": [
+        "d9",
+        "d10",
+        "d11"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 40 + -1*ILLUM_PITCH)) - 7.0",
+        "(-PANEL_D/2 + 30) - 5.0",
+        "CASE_H - PLATE_T - 10"
+      ],
+      "length": "14",
+      "width": "10",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 5,
+      "name": "V_toggle_l2",
+      "suppressed": false,
+      "body_names": [
+        "V_toggle_l2"
+      ],
+      "param_names": [
+        "d12",
+        "d13",
+        "d14"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 40)) - 6.5",
+        "(PANEL_D/2 - 19) - 4.0",
+        "CASE_H - PLATE_T - 13"
+      ],
+      "length": "13",
+      "width": "8",
+      "height": "13",
+      "operation": "new_body"
+    },
+    {
+      "id": 6,
+      "name": "V_illum_l2",
+      "suppressed": false,
+      "body_names": [
+        "V_illum_l2"
+      ],
+      "param_names": [
+        "d15",
+        "d16",
+        "d17"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 40)) - 7.0",
+        "(-PANEL_D/2 + 30) - 5.0",
+        "CASE_H - PLATE_T - 10"
+      ],
+      "length": "14",
+      "width": "10",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 7,
+      "name": "V_toggle_l3",
+      "suppressed": false,
+      "body_names": [
+        "V_toggle_l3"
+      ],
+      "param_names": [
+        "d18",
+        "d19",
+        "d20"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 40 + 1*TOGGLE_PITCH)) - 6.5",
+        "(PANEL_D/2 - 19) - 4.0",
+        "CASE_H - PLATE_T - 13"
+      ],
+      "length": "13",
+      "width": "8",
+      "height": "13",
+      "operation": "new_body"
+    },
+    {
+      "id": 8,
+      "name": "V_illum_l3",
+      "suppressed": false,
+      "body_names": [
+        "V_illum_l3"
+      ],
+      "param_names": [
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 40 + 1*ILLUM_PITCH)) - 7.0",
+        "(-PANEL_D/2 + 30) - 5.0",
+        "CASE_H - PLATE_T - 10"
+      ],
+      "length": "14",
+      "width": "10",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 9,
+      "name": "V_joystick_r",
+      "suppressed": false,
+      "body_names": [
+        "V_joystick_r"
+      ],
+      "param_names": [
+        "d24",
+        "d25"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 40",
+        12.0,
+        "CASE_H - PLATE_T - 34"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(30 mm) / 2",
+      "height": "34",
+      "operation": "new_body"
+    },
+    {
+      "id": 10,
+      "name": "V_encoder_r",
+      "suppressed": false,
+      "body_names": [
+        "V_encoder_r"
+      ],
+      "param_names": [
+        "d26",
+        "d27",
+        "d28"
+      ],
+      "type": "box",
+      "corner": [
+        "(40) - 6.25",
+        "(-PANEL_D/2 + 25) - 6.7",
+        "CASE_H - PLATE_T - 6.5"
+      ],
+      "length": "12.5",
+      "width": "13.4",
+      "height": "6.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 11,
+      "name": "V_toggle_r1",
+      "suppressed": false,
+      "body_names": [
+        "V_toggle_r1"
+      ],
+      "param_names": [
+        "d29",
+        "d30",
+        "d31"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 40 + -1*TOGGLE_PITCH) - 6.5",
+        "(PANEL_D/2 - 19) - 4.0",
+        "CASE_H - PLATE_T - 13"
+      ],
+      "length": "13",
+      "width": "8",
+      "height": "13",
+      "operation": "new_body"
+    },
+    {
+      "id": 12,
+      "name": "V_illum_r1",
+      "suppressed": false,
+      "body_names": [
+        "V_illum_r1"
+      ],
+      "param_names": [
+        "d32",
+        "d33",
+        "d34"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 40 + -1*ILLUM_PITCH) - 7.0",
+        "(-PANEL_D/2 + 30) - 5.0",
+        "CASE_H - PLATE_T - 10"
+      ],
+      "length": "14",
+      "width": "10",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 13,
+      "name": "V_toggle_r2",
+      "suppressed": false,
+      "body_names": [
+        "V_toggle_r2"
+      ],
+      "param_names": [
+        "d35",
+        "d36",
+        "d37"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 40) - 6.5",
+        "(PANEL_D/2 - 19) - 4.0",
+        "CASE_H - PLATE_T - 13"
+      ],
+      "length": "13",
+      "width": "8",
+      "height": "13",
+      "operation": "new_body"
+    },
+    {
+      "id": 14,
+      "name": "V_illum_r2",
+      "suppressed": false,
+      "body_names": [
+        "V_illum_r2"
+      ],
+      "param_names": [
+        "d38",
+        "d39",
+        "d40"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 40) - 7.0",
+        "(-PANEL_D/2 + 30) - 5.0",
+        "CASE_H - PLATE_T - 10"
+      ],
+      "length": "14",
+      "width": "10",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 15,
+      "name": "V_toggle_r3",
+      "suppressed": false,
+      "body_names": [
+        "V_toggle_r3"
+      ],
+      "param_names": [
+        "d41",
+        "d42",
+        "d43"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 40 + 1*TOGGLE_PITCH) - 6.5",
+        "(PANEL_D/2 - 19) - 4.0",
+        "CASE_H - PLATE_T - 13"
+      ],
+      "length": "13",
+      "width": "8",
+      "height": "13",
+      "operation": "new_body"
+    },
+    {
+      "id": 16,
+      "name": "V_illum_r3",
+      "suppressed": false,
+      "body_names": [
+        "V_illum_r3"
+      ],
+      "param_names": [
+        "d44",
+        "d45",
+        "d46"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 40 + 1*ILLUM_PITCH) - 7.0",
+        "(-PANEL_D/2 + 30) - 5.0",
+        "CASE_H - PLATE_T - 10"
+      ],
+      "length": "14",
+      "width": "10",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 17,
+      "name": "V_pcb_toggle_l",
+      "suppressed": false,
+      "body_names": [
+        "V_pcb_toggle_l"
+      ],
+      "param_names": [
+        "d47",
+        "d48",
+        "d49"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 40)) - 30.0",
+        "(PANEL_D/2 - 19) - 12.0",
+        "CASE_H - 13 - 1.6"
+      ],
+      "length": "60",
+      "width": "24",
+      "height": "1.6",
+      "operation": "new_body"
+    },
+    {
+      "id": 18,
+      "name": "V_pcb_illum_l",
+      "suppressed": false,
+      "body_names": [
+        "V_pcb_illum_l"
+      ],
+      "param_names": [
+        "d50",
+        "d51",
+        "d52"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 40)) - 30.0",
+        "(-PANEL_D/2 + 30) - 12.0",
+        "CASE_H - 10 - 1.6"
+      ],
+      "length": "60",
+      "width": "24",
+      "height": "1.6",
+      "operation": "new_body"
+    },
+    {
+      "id": 19,
+      "name": "V_pcb_encoder_l",
+      "suppressed": false,
+      "body_names": [
+        "V_pcb_encoder_l"
+      ],
+      "param_names": [
+        "d53",
+        "d54",
+        "d55"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(40)) - 15.0",
+        "(-PANEL_D/2 + 25) - 11.0",
+        "CASE_H - 6.5 - 1.6"
+      ],
+      "length": "30",
+      "width": "22",
+      "height": "1.6",
+      "operation": "new_body"
+    },
+    {
+      "id": 20,
+      "name": "V_pcb_toggle_r",
+      "suppressed": false,
+      "body_names": [
+        "V_pcb_toggle_r"
+      ],
+      "param_names": [
+        "d56",
+        "d57",
+        "d58"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 40) - 30.0",
+        "(PANEL_D/2 - 19) - 12.0",
+        "CASE_H - 13 - 1.6"
+      ],
+      "length": "60",
+      "width": "24",
+      "height": "1.6",
+      "operation": "new_body"
+    },
+    {
+      "id": 21,
+      "name": "V_pcb_illum_r",
+      "suppressed": false,
+      "body_names": [
+        "V_pcb_illum_r"
+      ],
+      "param_names": [
+        "d59",
+        "d60",
+        "d61"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 40) - 30.0",
+        "(-PANEL_D/2 + 30) - 12.0",
+        "CASE_H - 10 - 1.6"
+      ],
+      "length": "60",
+      "width": "24",
+      "height": "1.6",
+      "operation": "new_body"
+    },
+    {
+      "id": 22,
+      "name": "V_pcb_encoder_r",
+      "suppressed": false,
+      "body_names": [
+        "V_pcb_encoder_r"
+      ],
+      "param_names": [
+        "d62",
+        "d63",
+        "d64"
+      ],
+      "type": "box",
+      "corner": [
+        "(40) - 15.0",
+        "(-PANEL_D/2 + 25) - 11.0",
+        "CASE_H - 6.5 - 1.6"
+      ],
+      "length": "30",
+      "width": "22",
+      "height": "1.6",
+      "operation": "new_body"
+    },
+    {
+      "id": 23,
+      "name": "V_battery",
+      "suppressed": false,
+      "body_names": [
+        "V_battery"
+      ],
+      "param_names": [
+        "d65",
+        "d66",
+        "d67"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - 40.0",
+        "(PANEL_D/2 - 27.5) - 17.5",
+        "BOTTOM_T"
+      ],
+      "length": "80",
+      "width": "35",
+      "height": "15",
+      "operation": "new_body"
+    },
+    {
+      "id": 24,
+      "name": "V_main_pcb",
+      "suppressed": false,
+      "body_names": [
+        "V_main_pcb"
+      ],
+      "param_names": [
+        "d68",
+        "d69",
+        "d70"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - 50.0",
+        "(PANEL_D/2 - 40) - 40.0",
+        "BOTTOM_T + 17"
+      ],
+      "length": "100",
+      "width": "80",
+      "height": "12",
+      "operation": "new_body"
+    },
+    {
+      "id": 25,
+      "name": "V_speaker",
+      "suppressed": false,
+      "body_names": [
+        "V_speaker"
+      ],
+      "param_names": [
+        "d71",
+        "d72",
+        "d73"
+      ],
+      "type": "box",
+      "corner": [
+        "(-60) - 14.0",
+        "(-PANEL_D/2 + 20) - 14.0",
+        "BOTTOM_T"
+      ],
+      "length": "28",
+      "width": "28",
+      "height": "6.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 26,
+      "name": "V_vib_motor",
+      "suppressed": false,
+      "body_names": [
+        "V_vib_motor"
+      ],
+      "param_names": [
+        "d74",
+        "d75",
+        "d76"
+      ],
+      "type": "box",
+      "corner": [
+        "(60) - 5.0",
+        "(-PANEL_D/2 + 20) - 5.0",
+        "BOTTOM_T"
+      ],
+      "length": "10",
+      "width": "10",
+      "height": "3",
+      "operation": "new_body"
+    },
+    {
+      "id": 27,
+      "name": "V_usb_c",
+      "suppressed": false,
+      "body_names": [
+        "V_usb_c"
+      ],
+      "param_names": [
+        "d77",
+        "d78",
+        "d79"
+      ],
+      "type": "box",
+      "corner": [
+        "(-PANEL_W/2 + 7.5) - 7.5",
+        "(-PANEL_D/2 + 35) - 6.5",
+        "BOTTOM_T + 8"
+      ],
+      "length": "15",
+      "width": "13",
+      "height": "8",
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 28,
+  "next_component_color_index": 0,
+  "favorites": [
+    "CASE_H",
+    "DISP_PCB_D",
+    "DISP_PCB_W",
+    "PANEL_D",
+    "PANEL_W",
+    "TILT_DEG"
+  ]
+}

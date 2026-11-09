@@ -26,7 +26,9 @@ BED_USABLE = 195       # two smallest extents of every printed part
 
 # --- Display housing ---
 TILT_DEG = 25          # display face tilt toward the user, 15–35
-DISP_PCB = (106, 68, 1.6)   # 4.3" capacitive placeholder: w, d, t (real module: verify)
+DISP_PCB_W = 106            # 4.3" capacitive placeholder (real module: verify), walk 100–112
+DISP_PCB_D = 68             # walk 62–74
+DISP_PCB = (DISP_PCB_W, DISP_PCB_D, 1.6)
 DISP_AA = (95, 54)          # active area
 DISP_STACK_H = 6            # PCB + glass stack height
 DISP_HOLES = (98, 60)       # M2 hole pattern

@@ -1,44 +1,95 @@
-"""Where every control, sub-PCB and plate screw sits, and the outline of every printed part.
+"""Where every control, sub-PCB, inner part and plate screw sits, and the outline of every printed part.
 
-Positions follow PANEL_W / PANEL_D so the layout scales with the panel. Left side mirrors right.
+Positions are expression strings in the parameter names of case_params, valid both in Python and
+as SolidCraft expressions (cos takes degrees in both), so the generator can hand them to SolidCraft
+and the design follows parameter changes. `ev` evaluates one with the current values. The left side
+mirrors the right.
 """
 
 from dataclasses import dataclass
-from math import cos, radians
+from math import cos as _cos, radians
 
 import case_params as P
+
+_NS = {"cos": lambda deg: _cos(radians(deg))}
+
+
+def ev(expr: str, **override) -> float:
+    """Value of an expression with the case_params values, `override` replacing some.
+
+    eval is safe here: it only ever sees the expression strings written in this module."""
+    names = {k: v for k, v in vars(P).items() if not k.startswith("_")}
+    return float(eval(expr, dict(_NS), {**names, **override}))
+
+
+def neg(expr: str) -> str:
+    return f"-({expr})"
 
 
 @dataclass(frozen=True)
 class Cutout:
     name: str
     kind: str
-    x: float
-    y: float
+    xe: str
+    ye: str
     w: float            # panel opening (round when d == 0)
     d: float
     keepout_w: float    # flange / nut / knob footprint above the panel
     keepout_d: float
     surface: str        # plate_l | plate_r | housing
 
+    @property
+    def x(self):
+        return ev(self.xe)
+
+    @property
+    def y(self):
+        return ev(self.ye)
+
 
 @dataclass(frozen=True)
-class SubPcb:
+class Box:
+    """An axis-aligned keep-out: centre expressions and size."""
     name: str
-    x0: float
-    y0: float
-    x1: float
-    y1: float
-    depth: float        # PCB distance below the surface top
-    surface: str
+    xe: str
+    ye: str
+    ze: str             # bottom
+    w: float
+    d: float
+    h: float
+    surface: str = ""
+
+    @property
+    def x0(self):
+        return ev(self.xe) - self.w / 2
+
+    @property
+    def x1(self):
+        return ev(self.xe) + self.w / 2
+
+    @property
+    def y0(self):
+        return ev(self.ye) - self.d / 2
+
+    @property
+    def y1(self):
+        return ev(self.ye) + self.d / 2
 
 
 @dataclass(frozen=True)
 class Screw:
-    x: float
-    y: float
+    xe: str
+    ye: str
     d: float            # head diameter
     support: str        # frame | seam_rib
+
+    @property
+    def x(self):
+        return ev(self.xe)
+
+    @property
+    def y(self):
+        return ev(self.ye)
 
 
 @dataclass(frozen=True)
@@ -49,91 +100,105 @@ class Outline:
     h: float
 
 
-# Cluster centres on the right plate; the left plate mirrors them.
-def joystick_pos():
-    return P.PANEL_W / 2 - 40, 12
+# Cluster centres on the right plate.
+JOY = ("PANEL_W/2 - 40", "12")
+TOGGLE = ("PANEL_W/2 - 40", "PANEL_D/2 - 19")
+ILLUM = ("PANEL_W/2 - 40", "-PANEL_D/2 + 30")
+ENCODER = ("40", "-PANEL_D/2 + 25")
+
+FACE_LEN = "DISP_PCB_D + DISP_BEZEL + NAV_STRIP"
+HOUSING_Y1 = "PANEL_D/2 + HOUSING_OVERHANG"
+HOUSING_Y0 = f"{HOUSING_Y1} - ({FACE_LEN})*cos(TILT_DEG)"
+HOUSING_HALF_W = "DISP_PCB_W/2 + DISP_BEZEL"
+NAV = ("0", f"{HOUSING_Y0} + NAV_ROW_FROM_FRONT*cos(TILT_DEG)")
 
 
-def toggle_row():
-    return P.PANEL_W / 2 - 40, P.PANEL_D / 2 - 19
+def housing_face_len() -> float:
+    return ev(FACE_LEN)
 
 
-def illum_row():
-    return P.PANEL_W / 2 - 40, -P.PANEL_D / 2 + 30
-
-
-def encoder_pos():
-    return 40, -P.PANEL_D / 2 + 25
-
-
-def housing_face_len():
-    return P.DISP_PCB[1] + P.DISP_BEZEL + P.NAV_STRIP
-
-
-def housing_footprint(tilt_deg=P.TILT_DEG):
+def housing_footprint(tilt_deg=None):
     """(x0, y0, x1, y1) of the display housing on the plates."""
-    half_w = P.DISP_PCB[0] / 2 + P.DISP_BEZEL
-    y1 = P.PANEL_D / 2 + P.HOUSING_OVERHANG
-    return -half_w, y1 - housing_face_len() * cos(radians(tilt_deg)), half_w, y1
+    o = {} if tilt_deg is None else {"TILT_DEG": tilt_deg}
+    hw = ev(HOUSING_HALF_W, **o)
+    return -hw, ev(HOUSING_Y0, **o), hw, ev(HOUSING_Y1, **o)
+
+
+def _at(base, dx, sign):
+    x = f"{base[0]} + {dx}" if dx else base[0]
+    return (x if sign > 0 else neg(x)), base[1]
 
 
 def _side(sign, surface):
-    jx, jy = joystick_pos()
-    tx, ty = toggle_row()
-    ix, iy = illum_row()
-    ex, ey = encoder_pos()
     tag = surface[-1]
-    out = [Cutout(f"joystick_{tag}", "joystick", sign * jx, jy, P.JS_CUT_D, 0, P.JS_BASE, P.JS_BASE, surface),
-           Cutout(f"encoder_{tag}", "encoder", sign * ex, ey, P.EC_CUT_D, 0, 20, 20, surface)]
+    out = [Cutout(f"joystick_{tag}", "joystick", *_at(JOY, 0, sign), P.JS_CUT_D, 0, P.JS_BASE, P.JS_BASE, surface),
+           Cutout(f"encoder_{tag}", "encoder", *_at(ENCODER, 0, sign), P.EC_CUT_D, 0, 20, 20, surface)]
     for i in (-1, 0, 1):
-        out.append(Cutout(f"toggle_{tag}{i + 2}", "toggle", sign * (tx + i * P.TOGGLE_PITCH), ty,
+        out.append(Cutout(f"toggle_{tag}{i + 2}", "toggle", *_at(TOGGLE, f"{i}*TOGGLE_PITCH" if i else 0, sign),
                           P.SW_CUT_D, 0, 11, 11, surface))
-        out.append(Cutout(f"illum_{tag}{i + 2}", "illum", sign * (ix + i * P.ILLUM_PITCH), iy,
+        out.append(Cutout(f"illum_{tag}{i + 2}", "illum", *_at(ILLUM, f"{i}*ILLUM_PITCH" if i else 0, sign),
                           *P.BTN_IL_CUT, *P.BTN_IL_BEZEL, surface))
     return out
 
 
 def nav_row():
     """Nav row centre in plan view, on the housing face."""
-    _, y0, _, _ = housing_footprint()
-    return 0, y0 + P.NAV_ROW_FROM_FRONT * cos(radians(P.TILT_DEG))
+    return ev(NAV[0]), ev(NAV[1])
 
 
 def cutouts():
-    nx, ny = nav_row()
-    nav = [Cutout(f"nav{i + 2}", "nav", nx + i * P.NAV_PITCH, ny, P.TACT_CUT_D, 0, 6, 6, "housing")
+    nav = [Cutout(f"nav{i + 2}", "nav", f"{i}*NAV_PITCH" if i else "0", NAV[1], P.TACT_CUT_D, 0, 6, 6, "housing")
            for i in (-1, 0, 1)]
     return _side(-1, "plate_l") + _side(1, "plate_r") + nav
 
 
-def _pcb(name, cx, cy, size, surface):
-    w, d, depth = size
-    return SubPcb(name, cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2, depth, surface)
-
-
 def sub_pcbs():
+    """Sub-PCBs under the plates; ze is the PCB bottom. The nav PCB follows the housing (Task 5)."""
     out = []
-    for sign, surface in ((-1, "plate_l"), (1, "plate_r")):
-        tag = surface[-1]
-        tx, ty = toggle_row()
-        ix, iy = illum_row()
-        ex, ey = encoder_pos()
-        out += [_pcb(f"toggle_{tag}", sign * tx, ty, P.PCB_TOGGLE, surface),
-                _pcb(f"illum_{tag}", sign * ix, iy, P.PCB_ILLUM, surface),
-                _pcb(f"encoder_{tag}", sign * ex, ey, P.PCB_ENCODER, surface)]
-    nx, ny = nav_row()
-    return out + [_pcb("nav", nx, ny, P.PCB_NAV, "housing")]
+    for sign, tag in ((-1, "l"), (1, "r")):
+        for name, base, (w, d, depth) in (("toggle", TOGGLE, P.PCB_TOGGLE), ("illum", ILLUM, P.PCB_ILLUM),
+                                          ("encoder", ENCODER, P.PCB_ENCODER)):
+            x, y = _at(base, 0, sign)
+            out.append(Box(f"pcb_{name}_{tag}", x, y, f"CASE_H - {depth} - 1.6", w, d, 1.6, f"plate_{tag}"))
+    return out
+
+
+def control_bodies():
+    """Bodies of the plate-mounted controls below the plate (ze = bottom)."""
+    out = []
+    below = "CASE_H - PLATE_T"
+    for c in cutouts():
+        if c.surface == "housing":
+            continue
+        if c.kind == "joystick":
+            h = P.JS_BODY_H + P.JS_PIN_H
+            out.append(Box(c.name, c.xe, c.ye, f"{below} - {h}", P.JS_BODY_D, P.JS_BODY_D, h, c.surface))
+        else:
+            w, d, h = {"toggle": P.SW_BODY, "illum": P.BTN_IL_BODY, "encoder": P.EC_BODY}[c.kind]
+            out.append(Box(c.name, c.xe, c.ye, f"{below} - {h}", w, d, h, c.surface))
+    return out
+
+
+def inner_parts():
+    """Battery, main PCB (with parts), speaker, vibration motor, USB-C pigtail."""
+    return [
+        Box("battery", "0", "PANEL_D/2 - 27.5", "BOTTOM_T", *P.BATT),
+        Box("main_pcb", "0", "PANEL_D/2 - 40", "BOTTOM_T + 17", P.MAIN_PCB[1], P.MAIN_PCB[0], 12),
+        Box("speaker", "-60", "-PANEL_D/2 + 20", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
+        Box("vib_motor", "60", "-PANEL_D/2 + 20", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
+        Box("usb_c", "-PANEL_W/2 + 7.5", "-PANEL_D/2 + 35", "BOTTOM_T + 8", 15, 13, 8),
+    ]
 
 
 def plate_screws():
     head = P.M3_CSK_D
-    edge_x = P.PANEL_W / 2 - P.LEDGE_W / 2
-    edge_y = P.PANEL_D / 2 - P.LEDGE_W / 2
-    right = ([Screw(edge_x, y, head, "frame") for y in (-40, 0, 40)]
-             + [Screw(x, -edge_y, head, "frame") for x in (30, 70, 110)]
-             + [Screw(110, edge_y, head, "frame")]
-             + [Screw(6, y, head, "seam_rib") for y in (-55, -25)])
-    return right + [Screw(-s.x, s.y, s.d, s.support) for s in right]
+    ex = "PANEL_W/2 - LEDGE_W/2"
+    ey = "PANEL_D/2 - LEDGE_W/2"
+    right = ([Screw(ex, y, head, "frame") for y in ("-40", "0", "40")]
+             + [Screw(x, neg(ey), head, "frame") for x in ("30", "70", "110")]
+             + [Screw("110", ey, head, "frame")]
+             + [Screw("6", y, head, "seam_rib") for y in ("-55", "-25")])
+    return right + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in right]
 
 
 def printed_outlines():
@@ -141,13 +206,12 @@ def printed_outlines():
     out_d = P.PANEL_D + 2 * P.WALL_T
     rail = P.WALL_T + P.LEDGE_W
     hx0, hy0, hx1, hy1 = housing_footprint()
-    face = housing_face_len()
     o = [Outline(f"cap_{c}", P.CAP_LEN, P.CAP_LEN, P.CASE_H) for c in ("fl", "fr", "rl", "rr")]
     o += [Outline(f"profile_{e}_{s}", out_w / 2 - P.CAP_LEN, rail, P.CASE_H)
           for e in ("front", "rear") for s in ("l", "r")]
     o += [Outline(f"profile_side_{s}", out_d - 2 * P.CAP_LEN, rail, P.CASE_H) for s in ("l", "r")]
     o += [Outline(f"plate_{s}", P.PANEL_W / 2, P.PANEL_D, P.PLATE_T) for s in ("l", "r")]
-    o.append(Outline("housing", hx1 - hx0, hy1 - hy0, face))
+    o.append(Outline("housing", hx1 - hx0, hy1 - hy0, housing_face_len()))
     o += [Outline(f"bottom_{s}", out_w / 2, out_d, P.BOTTOM_T) for s in ("l", "r")]
     o.append(Outline("battery_hatch", *P.BATT_HATCH, P.BOTTOM_T))
     return o

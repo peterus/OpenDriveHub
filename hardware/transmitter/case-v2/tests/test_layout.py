@@ -38,8 +38,7 @@ def test_no_cutout_near_seam():
 
 def test_sub_pcbs_clear_seam():
     for p in L.sub_pcbs():
-        if p.surface in PLATES:
-            assert p.x0 * p.x1 > 0 and min(abs(p.x0), abs(p.x1)) >= P.SEAM_CLEAR, p.name
+        assert p.x0 * p.x1 > 0 and min(abs(p.x0), abs(p.x1)) >= P.SEAM_CLEAR, p.name
 
 
 def test_cutouts_on_their_own_plate():
