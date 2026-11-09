@@ -1,0 +1,97 @@
+"""Every number of transmitter case v2, in mm and degrees.
+
+Bought-part sizes are copied from hardware/transmitter/parts/*.scad (file named per block);
+those files stay the source of truth. Coordinates: X right, Y away from the user (toward the
+display), Z up, z = 0 the bottom face, origin at the centre of the case footprint.
+"""
+
+# --- Case (driving parameters carry their allowed range) ---
+PANEL_W = 280          # top-plate area width, 260–300
+PANEL_D = 130          # top-plate area depth, 120–150
+PLATE_T = 3            # top plate thickness
+CASE_H = 45            # bottom face to plate top, without the display housing
+WALL_T = 3             # frame wall thickness
+BOTTOM_T = 3           # bottom plate thickness
+CORNER_R = 18          # corner cap radius in plan view (outer)
+CAP_LEN = 30           # corner cap leg length along each side
+LEDGE_W = 6            # frame ledge under the plate edge
+PLATE_GAP = 0.2        # plate edge to frame clearance
+
+# --- Layout rules ---
+SEAM_CLEAR = 4         # nothing within this distance of x = 0
+EDGE_MARGIN = 8        # keep-outs this far inside the plate outer edges
+MIN_GAP = 4            # keep-outs on one surface at least this far apart
+SCREW_CLEAR = 3        # screw centre to any keep-out
+BED_USABLE = 195       # two smallest extents of every printed part
+
+# --- Display housing ---
+TILT_DEG = 25          # display face tilt toward the user, 15–35
+DISP_PCB = (106, 68, 1.6)   # 4.3" capacitive placeholder: w, d, t (real module: verify)
+DISP_AA = (95, 54)          # active area
+DISP_STACK_H = 6            # PCB + glass stack height
+DISP_HOLES = (98, 60)       # M2 hole pattern
+DISP_BEZEL = 10             # housing border around the PCB
+NAV_STRIP = 22              # face length below the display carrying the nav row
+NAV_ROW_FROM_FRONT = 11     # nav row centre measured along the face from its front edge
+HOUSING_OVERHANG = 10       # housing reaches past the rear plate edge
+
+# --- Tray interface and inside ---
+TRAY_GRID = (120, 80)       # M4 insert grid, centred
+M4_INSERT_OD = 5.6          # verify with calipers
+M4_INSERT_LEN = 8           # verify with calipers
+BATT_HATCH = (90, 45)       # battery 80 x 35 + margin
+VIB_MOTOR_D = 10            # coin motor placeholder
+VIB_MOTOR_H = 3
+
+# --- Fasteners (parts/parameters.scad) ---
+M3_POCKET_D = 3.9
+M3_POCKET_H = 4.5
+M2_POCKET_D = 2.9
+M2_POCKET_H = 4.5
+M3_CLEAR_D = 3.4
+M3_CSK_D = 6.5
+
+# --- Bought parts ---
+# joystick.scad
+JS_BASE = 38
+JS_MOUNT = 30
+JS_BODY_D = 30
+JS_BODY_H = 28
+JS_PIN_H = 6
+JS_CUT_D = 26
+# toggle_switch.scad
+SW_CUT_D = 6.5
+SW_BODY = (13, 8, 13)
+SW_NUT_AF = 9
+# button_illuminated.scad
+BTN_IL_CUT = (12.5, 8.5)
+BTN_IL_BEZEL = (14, 10)
+BTN_IL_BODY = (14, 10, 10)
+# encoder.scad
+EC_CUT_D = 7.2
+EC_BODY = (12.5, 13.4, 6.5)
+EC_NUT_AF = 10
+# button_tact.scad
+TACT_CUT_D = 6.8
+TACT_BODY = (6, 6, 3.5)
+# battery.scad / parameters.scad
+BATT = (80, 35, 15)
+# pcb_main.scad
+MAIN_PCB = (80, 100, 1.6)
+# speaker.scad
+SPK_OD = 28
+SPK_H = 6.5
+SPK_GRILLE_D = 24
+# usb_c.scad / case/parameters.scad
+USBC_PITCH = 17
+USBC_OPENING = (13, 8)
+# pcb_subpanel.scad (outline w, d) and depth of the PCB below the plate top (layout_front.scad)
+PCB_TOGGLE = (60, 24, 13)
+PCB_ILLUM = (60, 24, 10)
+PCB_ENCODER = (30, 22, 6.5)
+PCB_NAV = (32, 30, 3.5)
+
+# --- Cluster pitches (layout_front.scad; fixed by the sub-PCBs) ---
+TOGGLE_PITCH = 18
+ILLUM_PITCH = 18
+NAV_PITCH = 10

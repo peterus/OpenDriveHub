@@ -58,3 +58,9 @@ renders/
 # Local MCP server configuration — machine-specific paths.
 # Copy .mcp.json.example and fill in the placeholders.
 .mcp.json
+
+# SolidCraft
+*.bak
+hardware/transmitter/case-v2/build.json
+hardware/transmitter/case-v2/export/
+__pycache__/
