@@ -1,7 +1,7 @@
 # Transmitter Case v2 — Design
 
 Date: 2026-11-09
-Status: approved by owner 2026-11-09
+Status: approved by owner 2026-11-09; amended 2026-11-09 (electronics change, joystick datasheet)
 
 ## Intent
 
@@ -100,14 +100,14 @@ truth):
 | Qty | Part | File | Notes |
 |-----|------|------|-------|
 | 1 | Display, **4.3" capacitive touch** | new — see below | replaces the 4.0" `display.scad` module |
-| 2 | Joystick JH-D400X-R4 | `joystick.scad` | 38 × 38 base, M3 on 30 × 30, 34 mm below panel |
+| 2 | Joystick JH-D400X-R4 | datasheet (below) | **`joystick.scad` is wrong** (models a small thumb stick); use the datasheet values below |
 | 6 | Long-bat toggle switch | `toggle_switch.scad` | Ø6.5 cut-out, 3 per side |
 | 6 | Illuminated push button | `button_illuminated.scad` | 12.5 × 8.5 cut-out, 3 per side |
 | 2 | EC11 rotary encoder | `encoder.scad` | Ø7.2 cut-out |
 | 3 | Tact nav button | `button_tact.scad` | 1 row of 3 |
 | 1 | 2S LiPo pouch 80 × 35 × 15 | `battery.scad` | |
-| 1 | Main PCB 80 × 100 | `pcb_main.scad` | |
-| 7 | Sub-panel PCBs | `pcb_subpanel.scad` | toggle×3 (2), illum×3 (2), encoder×1 (2), nav×3 (1) |
+| 1 | Main PCB | not designed yet | size unknown: parametric placeholder |
+| 1 | IO PCB | not designed yet | size unknown: parametric placeholder |
 | 1 | USB-C panel-mount pigtail, 17 mm screw pitch | `usb_c.scad` | |
 | 1 | 28 mm speaker | `speaker.scad` | |
 | 1 | **Vibration motor** (new) | none yet | coin type Ø10 × 3 mm or cylindrical ERM Ø6–7 × 12 mm; parametric placeholder |
@@ -118,10 +118,34 @@ rigidly to the bottom or a frame part, not to a top plate, so the
 vibration carries to the hands and, in phase 2, through the tray to the
 body. Driving it (transistor, GPIO) is part of the electronics task.
 
-The sub-panel PCBs exist as KiCad designs (at least the first one is
-merged). **Each cluster (3 toggles, 3 buttons, 1 encoder, 3 nav) keeps its
-internal geometry** so the sub-PCBs stay valid; clusters may move as a
-whole.
+**Electronics change (owner, 2026-11-09):** the small sub-panel PCBs are
+dropped. There is one **main PCB** and one **IO PCB**, both still being
+designed, sizes unknown. Every control is mounted to the plate (or the
+housing) on its own and wired to the IO PCB; IO PCB and main PCB are joined
+by a cable; the display is wired to the main PCB (it does not plug onto
+it). Consequences:
+
+- Controls can be placed freely: no fixed cluster pitches any more.
+- Main and IO PCB are parametric placeholder boxes in zones kept free
+  for them; when the boards are designed, only their parameters change.
+- Room for cable runs from every control to the IO PCB.
+- Panel-mount parts (joysticks, toggles, encoders) mount with their own
+  nut/screws. **How push buttons (illuminated, nav tacts) are held is open**
+  — the case provides a printed holder per button or row, screwed to the
+  underside of the plate/housing face, until the owner picks the buttons.
+
+### Joystick JH-D400X-R4 (manufacturer drawing)
+
+- Control box 40.4 × 40.4 × 25.5; with the X and Y pots (Ø16.5) on two
+  adjacent sides 49.6 × 49.6.
+- 33.5 below the top of a 1.5 mm panel to the box bottom → ≈ 35 below the
+  top of our 3 mm plate.
+- Panel hole Ø41; 4 × Ø2.5 on 32.5 × 32.5 (M2.5 × 14 screws).
+- Pressure ring above the panel Ø53.5; handle Ø35, top 94.5 above box
+  bottom (≈ 61 above the plate); deflection ±25°.
+- **Handle sweep:** at full deflection the handle edge reaches ≈ 42 mm from
+  the stick axis. Tall parts (toggle levers, the display housing) stay out
+  of that circle.
 
 ### Display — 4.3" capacitive
 
@@ -141,11 +165,11 @@ real module is chosen, only these parameters change.
 
 ### Size
 
-- Starting point: panel area of the current case, 280 × 130 mm, which
-  already fits the current control layout. Width may grow if the larger
-  display housing needs it.
+- Panel area 300 × 130 mm (was 280: the joystick handle sweep must clear
+  the display housing). Each top plate is 150 wide and still fits the bed.
 - Internal depth below the top plate must clear the deepest part: the
-  joystick body (≈ 34 mm below panel incl. pin block) plus wiring margin.
+  joystick box (≈ 35 mm below the plate top) plus wiring margin; 45 mm
+  total height holds.
 
 ## Decided
 
@@ -159,9 +183,9 @@ real module is chosen, only these parameters change.
 - Two phases: case now, tray later.
 - **Nav buttons move into the display housing**, as a row directly below
   the screen. The plate seam stays on the centre line (x = 0) and no
-  control cut-out or sub-PCB crosses it. The nav3 sub-PCB keeps its
-  geometry and mounts in the housing, parallel to the tilted face. The
-  two encoders stay on the left and right plates.
+  control cut-out crosses it. (The original reason — the nav3 sub-PCB —
+  is gone; the row stays below the screen because menu keys belong
+  there.) The two encoders stay on the left and right plates.
 
 ### Calls I made (owner can overrule)
 
@@ -184,8 +208,9 @@ real module is chosen, only these parameters change.
   under the flat bottom. No maximum depth was given; keep the box as
   shallow as the joystick body allows (target ≈ 45 mm total height
   without the display housing).
-- **Main PCB** no longer plugs directly onto the display (the display now
-  tilts); it lies flat inside, connected to the display by cable/FPC.
+- **Main PCB** lies flat at the rear above the battery, under the display
+  housing; **IO PCB** lies flat in the middle on standoffs from the bottom.
+  Both are wired; their zones are parameters.
 - **Display housing** is its own printed part spanning the two top plates
   at the rear, with tilt angle as a parameter (start at 25°).
 

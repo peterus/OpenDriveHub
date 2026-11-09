@@ -35,6 +35,18 @@
 
 ---
 
+## Amendment 2026-11-09 (during Task 3)
+
+Spec amended: sub-panel PCBs dropped (main PCB + IO PCB, sizes unknown, everything wired), real JH-D400X-R4 dimensions. Changes to the tasks below:
+
+- **Task 1 (rework):** `PANEL_W = 300`. Joystick from the datasheet: cut-out Ø41, pressure ring Ø53.5 (keep-out), box 49.6 × 49.6 × 35 below the plate top (pots on the outer and front side), M2.5 holes on 32.5 × 32.5, sweep radius `JS_SWEEP_R = 42`. Drop cluster-pitch and sub-PCB tests; add `test_toggles_clear_joystick_sweep` (toggle keep-out ≥ `JS_SWEEP_R` from the stick axis) and `test_joystick_sweep_clears_housing` (sweep circle ≥ `MIN_GAP` from `housing_footprint()`).
+- **Task 2 (rework):** remove `V_pcb_*`; add `V_main_pcb` (rear, above the battery) and `V_io_pcb` (middle, on standoffs) sized by `MAIN_PCB_W/D/H` and `IO_PCB_W/D/H` parameters; joystick keep-out becomes the 49.6 box.
+- **Task 4:** add `button_holder` bodies (one per illuminated-button row) screwed under the plate; nav tact holder moves to Task 5.
+- **Task 6:** standoffs for main and IO PCB instead of main PCB only.
+- Review Focus 1 now includes cable room: `test_no_vitamin_collides` stays the gate.
+
+---
+
 ## File Structure
 
 All new files in `hardware/transmitter/case-v2/`:
