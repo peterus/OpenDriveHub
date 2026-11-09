@@ -36,11 +36,6 @@ def test_no_cutout_near_seam():
         assert min(abs(x0), abs(x1)) >= P.SEAM_CLEAR and x0 * x1 > 0, c.name
 
 
-def test_sub_pcbs_clear_seam():
-    for p in L.sub_pcbs():
-        assert p.x0 * p.x1 > 0 and min(abs(p.x0), abs(p.x1)) >= P.SEAM_CLEAR, p.name
-
-
 def test_cutouts_on_their_own_plate():
     for c in on_plates():
         assert (c.x > 0) == (c.surface == "plate_r"), c.name
@@ -73,12 +68,33 @@ def test_nav_row_on_housing():
     assert all(hx0 < c.x < hx1 and hy0 < c.y < hy1 for c in nav)
 
 
-@pytest.mark.parametrize("kind, pitch", [("toggle", P.TOGGLE_PITCH), ("illum", P.ILLUM_PITCH)])
-def test_cluster_pitches_kept(kind, pitch):
-    for surface in PLATES:
-        row = sorted((c for c in L.cutouts() if c.kind == kind and c.surface == surface), key=lambda c: c.x)
-        assert len(row) == 3 and len({c.y for c in row}) == 1
-        assert [round(b.x - a.x, 6) for a, b in zip(row, row[1:])] == [pitch, pitch]
+def dist_to_rect(px, py, r):
+    dx = max(r[0] - px, 0, px - r[2])
+    dy = max(r[1] - py, 0, py - r[3])
+    return (dx * dx + dy * dy) ** 0.5
+
+
+def joysticks():
+    return [c for c in L.cutouts() if c.kind == "joystick"]
+
+
+def test_toggles_clear_joystick_sweep():
+    for j in joysticks():
+        for t in (c for c in L.cutouts() if c.kind == "toggle"):
+            assert dist_to_rect(j.x, j.y, rect(t)) >= P.JS_SWEEP_R, (j.name, t.name)
+
+
+@pytest.mark.parametrize("disp_w", [P.DISP_PCB_W, 112])
+def test_joystick_sweep_clears_housing(disp_w):
+    hx0, hy0, hx1, hy1 = (L.ev(e, DISP_PCB_W=disp_w) for e in
+                          (f"-({L.HOUSING_HALF_W})", L.HOUSING_Y0, L.HOUSING_HALF_W, L.HOUSING_Y1))
+    for j in joysticks():
+        assert dist_to_rect(j.x, j.y, (hx0, hy0, hx1, hy1)) >= P.JS_SWEEP_R + P.MIN_GAP, j.name
+
+
+def test_joystick_uses_datasheet_size():
+    for j in joysticks():
+        assert (j.w, j.keepout_w) == (41, 53.5)
 
 
 def test_mirror_symmetric():

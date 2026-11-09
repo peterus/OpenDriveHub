@@ -101,9 +101,9 @@ class Outline:
 
 
 # Cluster centres on the right plate.
-JOY = ("PANEL_W/2 - 40", "12")
-TOGGLE = ("PANEL_W/2 - 40", "PANEL_D/2 - 19")
-ILLUM = ("PANEL_W/2 - 40", "-PANEL_D/2 + 30")
+JOY = ("PANEL_W/2 - 37", "-5")
+TOGGLE = ("PANEL_W/2 - 37", "PANEL_D/2 - 14")
+ILLUM = ("PANEL_W/2 - 37", "-PANEL_D/2 + 22")
 ENCODER = ("40", "-PANEL_D/2 + 25")
 
 FACE_LEN = "DISP_PCB_D + DISP_BEZEL + NAV_STRIP"
@@ -131,7 +131,7 @@ def _at(base, dx, sign):
 
 def _side(sign, surface):
     tag = surface[-1]
-    out = [Cutout(f"joystick_{tag}", "joystick", *_at(JOY, 0, sign), P.JS_CUT_D, 0, P.JS_BASE, P.JS_BASE, surface),
+    out = [Cutout(f"joystick_{tag}", "joystick", *_at(JOY, 0, sign), P.JS_CUT_D, 0, P.JS_RING_D, P.JS_RING_D, surface),
            Cutout(f"encoder_{tag}", "encoder", *_at(ENCODER, 0, sign), P.EC_CUT_D, 0, 20, 20, surface)]
     for i in (-1, 0, 1):
         out.append(Cutout(f"toggle_{tag}{i + 2}", "toggle", *_at(TOGGLE, f"{i}*TOGGLE_PITCH" if i else 0, sign),
@@ -152,17 +152,6 @@ def cutouts():
     return _side(-1, "plate_l") + _side(1, "plate_r") + nav
 
 
-def sub_pcbs():
-    """Sub-PCBs under the plates; ze is the PCB bottom. The nav PCB follows the housing (Task 5)."""
-    out = []
-    for sign, tag in ((-1, "l"), (1, "r")):
-        for name, base, (w, d, depth) in (("toggle", TOGGLE, P.PCB_TOGGLE), ("illum", ILLUM, P.PCB_ILLUM),
-                                          ("encoder", ENCODER, P.PCB_ENCODER)):
-            x, y = _at(base, 0, sign)
-            out.append(Box(f"pcb_{name}_{tag}", x, y, f"CASE_H - {depth} - 1.6", w, d, 1.6, f"plate_{tag}"))
-    return out
-
-
 def control_bodies():
     """Bodies of the plate-mounted controls below the plate (ze = bottom)."""
     out = []
@@ -171,8 +160,10 @@ def control_bodies():
         if c.surface == "housing":
             continue
         if c.kind == "joystick":
-            h = P.JS_BODY_H + P.JS_PIN_H
-            out.append(Box(c.name, c.xe, c.ye, f"{below} - {h}", P.JS_BODY_D, P.JS_BODY_D, h, c.surface))
+            shift = (P.JS_BOX_POTS - P.JS_BOX) / 2           # pots on the outer and the front side
+            x = f"({c.xe}) + {shift}" if c.x > 0 else f"({c.xe}) - {shift}"
+            out.append(Box(c.name, x, f"({c.ye}) - {shift}", f"CASE_H - JS_BELOW", P.JS_BOX_POTS,
+                           P.JS_BOX_POTS, P.JS_BELOW - P.PLATE_T, c.surface))
         else:
             w, d, h = {"toggle": P.SW_BODY, "illum": P.BTN_IL_BODY, "encoder": P.EC_BODY}[c.kind]
             out.append(Box(c.name, c.xe, c.ye, f"{below} - {h}", w, d, h, c.surface))
@@ -180,13 +171,14 @@ def control_bodies():
 
 
 def inner_parts():
-    """Battery, main PCB (with parts), speaker, vibration motor, USB-C pigtail."""
+    """Battery, main and IO PCB zones, speaker, vibration motor, USB-C pigtail."""
     return [
         Box("battery", "0", "PANEL_D/2 - 27.5", "BOTTOM_T", *P.BATT),
-        Box("main_pcb", "0", "PANEL_D/2 - 40", "BOTTOM_T + 17", P.MAIN_PCB[1], P.MAIN_PCB[0], 12),
-        Box("speaker", "-60", "-PANEL_D/2 + 20", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
-        Box("vib_motor", "60", "-PANEL_D/2 + 20", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
-        Box("usb_c", "-PANEL_W/2 + 7.5", "-PANEL_D/2 + 35", "BOTTOM_T + 8", 15, 13, 8),
+        Box("main_pcb", "0", "PANEL_D/2 - MAIN_PCB_D/2", "BOTTOM_T + 17", P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
+        Box("io_pcb", "0", "-PANEL_D/2 + 5 + IO_PCB_D/2", "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
+        Box("speaker", "-75", "-PANEL_D/2 + 20", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
+        Box("vib_motor", "75", "-PANEL_D/2 + 20", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
+        Box("usb_c", "-PANEL_W/2 + 7.5", "-PANEL_D/2 + 12", "BOTTOM_T + 8", 15, 13, 8),
     ]
 
 
@@ -196,7 +188,7 @@ def plate_screws():
     ey = "PANEL_D/2 - LEDGE_W/2"
     right = ([Screw(ex, y, head, "frame") for y in ("-40", "0", "40")]
              + [Screw(x, neg(ey), head, "frame") for x in ("30", "70", "110")]
-             + [Screw("110", ey, head, "frame")]
+             + [Screw("80", ey, head, "frame")]
              + [Screw("6", y, head, "seam_rib") for y in ("-55", "-25")])
     return right + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in right]
 

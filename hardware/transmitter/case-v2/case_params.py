@@ -6,7 +6,7 @@ display), Z up, z = 0 the bottom face, origin at the centre of the case footprin
 """
 
 # --- Case (driving parameters carry their allowed range) ---
-PANEL_W = 280          # top-plate area width, 260–300
+PANEL_W = 300          # top-plate area width, 280–320
 PANEL_D = 130          # top-plate area depth, 120–150
 PLATE_T = 3            # top plate thickness
 CASE_H = 45            # bottom face to plate top, without the display housing
@@ -15,6 +15,7 @@ BOTTOM_T = 3           # bottom plate thickness
 CORNER_R = 18          # corner cap radius in plan view (outer)
 CAP_LEN = 30           # corner cap leg length along each side
 LEDGE_W = 6            # frame ledge under the plate edge
+LEDGE_T = 6            # ledge thickness (holds the M3 insert pockets)
 PLATE_GAP = 0.2        # plate edge to frame clearance
 
 # --- Layout rules ---
@@ -54,13 +55,15 @@ M3_CLEAR_D = 3.4
 M3_CSK_D = 6.5
 
 # --- Bought parts ---
-# joystick.scad
-JS_BASE = 38
-JS_MOUNT = 30
-JS_BODY_D = 30
-JS_BODY_H = 28
-JS_PIN_H = 6
-JS_CUT_D = 26
+# JH-D400X-R4 manufacturer drawing (parts/joystick.scad models a different, small stick)
+JS_CUT_D = 41          # panel hole
+JS_RING_D = 53.5       # pressure ring above the panel (keep-out)
+JS_MOUNT = 32.5        # 4 x M2.5 on this square
+JS_MOUNT_D = 2.7       # M2.5 clearance
+JS_BOX = 40.4          # control box
+JS_BOX_POTS = 49.6     # box with the X/Y pots on two adjacent sides
+JS_BELOW = 35          # plate top to box bottom (33.5 on a 1.5 mm panel)
+JS_SWEEP_R = 42        # handle edge reach from the axis at 25 deg
 # toggle_switch.scad
 SW_CUT_D = 6.5
 SW_BODY = (13, 8, 13)
@@ -78,8 +81,13 @@ TACT_CUT_D = 6.8
 TACT_BODY = (6, 6, 3.5)
 # battery.scad / parameters.scad
 BATT = (80, 35, 15)
-# pcb_main.scad
-MAIN_PCB = (80, 100, 1.6)
+# main and IO PCB: not designed yet, zones kept free (board + parts + connectors)
+MAIN_PCB_W = 80
+MAIN_PCB_D = 80
+MAIN_PCB_H = 15
+IO_PCB_W = 100
+IO_PCB_D = 70
+IO_PCB_H = 12
 # speaker.scad
 SPK_OD = 28
 SPK_H = 6.5
@@ -87,12 +95,6 @@ SPK_GRILLE_D = 24
 # usb_c.scad / case/parameters.scad
 USBC_PITCH = 17
 USBC_OPENING = (13, 8)
-# pcb_subpanel.scad (outline w, d) and depth of the PCB below the plate top (layout_front.scad)
-PCB_TOGGLE = (60, 24, 13)
-PCB_ILLUM = (60, 24, 10)
-PCB_ENCODER = (30, 22, 6.5)
-PCB_NAV = (32, 30, 3.5)
-
 # --- Cluster pitches (layout_front.scad; fixed by the sub-PCBs) ---
 TOGGLE_PITCH = 18
 ILLUM_PITCH = 18
