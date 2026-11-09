@@ -144,3 +144,49 @@ def test_plate_holes_open(design):
                      "body_name": f"hp{i}"}})
     res = run_script(cmds + [{"command": "inspect.interference", "params": {"bodies": names + PLATES}}])[-1]
     assert [(h["a"], h["b"]) for h in res["interferences"]] == []
+
+
+def housing_vitamin_names():
+    return [f"V_{b.name}" for b in L.housing_vitamins()]
+
+
+def test_housing_present_and_fits_bed(bodies):
+    assert "housing" in bodies and fits_bed(bodies["housing"])
+
+
+def test_housing_spans_seam(bodies):
+    lo, hi = bodies["housing"]["bbox"]["min"], bodies["housing"]["bbox"]["max"]
+    assert lo[0] < 0 < hi[0] and abs(lo[2] - P.CASE_H) < 0.05
+
+
+def test_housing_vitamins_present(bodies):
+    assert [n for n in housing_vitamin_names() if n not in bodies] == []
+
+
+def test_housing_clears_vitamins(design):
+    # The housing stands on the plates. SolidCraft 0.30.1 reports that face contact as a large
+    # bogus overlap (its intersect returns a body spanning both parts), so lift the housing by
+    # 0.01 mm first; a real overlap is far deeper than that.
+    from conftest import run_script
+    names = vitamin_names() + housing_vitamin_names()
+    res = run_script([{"command": "solid.move", "params": {"bodies": ["housing"], "translate": [0, 0, 0.01]}},
+                      {"command": "inspect.interference", "params": {"bodies": ["housing"] + PLATES + FRAME + names}}])
+    hits = [h for h in res[-1]["interferences"]
+            if "housing" in (h["a"], h["b"]) or (h["a"] in names) != (h["b"] in names)]
+    assert hits == [], [(h["a"], h["b"]) for h in hits]
+
+
+def test_housing_tilt_follows_parameter(design):
+    from math import radians, sin
+    from conftest import run_script
+    cmds = []
+    for tilt in (15, 35, 25):
+        cmds += [{"command": "parameters.change", "params": {"name": "TILT_DEG", "expression": f"{tilt} deg"}},
+                 {"command": "document.inspect", "params": {"measure": True}}]
+    res = run_script(cmds)
+    face = L.housing_face_len()
+    for k, tilt in enumerate((15, 35, 25)):
+        h = {b["name"]: b for b in res[2 * k + 1]["bodies"]}["housing"]
+        top = P.CASE_H + P.HOUSING_FRONT_H + face * sin(radians(tilt))
+        assert abs(h["bbox"]["max"][2] - top) < 0.1, (tilt, h["bbox"])
+        assert abs(h["bbox"]["min"][1] - L.housing_footprint(tilt_deg=tilt)[1]) < 0.1, tilt

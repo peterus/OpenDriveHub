@@ -138,7 +138,7 @@ def test_housing_screws_inside_footprint_at_tilt_ends():
         hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=tilt)
         for s in L.housing_screws():
             x, y = L.ev(s.xe, TILT_DEG=tilt), L.ev(s.ye, TILT_DEG=tilt)
-            assert hx0 + 6 <= x <= hx1 - 6 and hy0 + 20 <= y <= hy1 - 6, (tilt, s)
+            assert hx0 + 5 <= x <= hx1 - 5 and hy0 + 20 <= y <= hy1 - 6, (tilt, s)
 
 
 def test_cable_opening_under_housing():

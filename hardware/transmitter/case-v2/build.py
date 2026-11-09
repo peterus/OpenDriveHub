@@ -170,12 +170,84 @@ def plates(s: Script) -> None:
                 f"{PLATE_BOTTOM} - 1", "PLATE_T + 2")
 
 
+FACE_TOP = "(CASE_H + HOUSING_FRONT_H)"       # where the tilted face starts, above its front edge
+
+
+def local_box(s: Script, name: str, b: L.LocalBox) -> None:
+    s.cmd("solid.box", length=b.w, width=b.d, height=b.h,
+          corner=[f"({b.ue}) - {b.w / 2}", f"({b.ve}) - {b.d / 2}", b.we0], operation="new",
+          name=name, body_name=name)
+
+
+def local_cyl(s: Script, name: str, u: str, v: str, w0: str, d, h) -> None:
+    s.cmd("solid.cylinder", diameter=d, height=h, base=[u, v, w0], operation="new", name=name, body_name=name)
+
+
+def to_face(s: Script, names: list[str], tag: str) -> None:
+    """Move bodies built in the face frame (origin on the front edge of the face) onto the tilted face."""
+    s.cmd("solid.move", bodies=names, axis=[1, 0, 0], angle="TILT_DEG", name=f"Tilt{tag}")
+    s.cmd("solid.move", bodies=names, translate=[0, L.HOUSING_Y0, FACE_TOP], name=f"Place{tag}")
+
+
+def housing(s: Script) -> None:
+    """Wedge on the plates: vertical front wall, face tilted toward the user, open bottom."""
+    y0, y1, hw = L.HOUSING_Y0, L.HOUSING_Y1, L.HOUSING_HALF_W
+    s.cmd("sketch.create", plane="YZ", offset=f"-({hw})", name="HousingSideSk")
+    s.cmd("sketch.line", closed=True, points=[
+        [y0, "CASE_H"], [y1, "CASE_H"], [y1, f"{FACE_TOP} + ({L.FACE_LEN})*sin(TILT_DEG)"], [y0, FACE_TOP]])
+    s.cmd("sketch.finish")
+    s.cmd("solid.extrude", distance=f"2*({hw})", operation="new", name="HousingBlock", body_name="housing")
+    hx0, hy0, hx1, hy1 = L.housing_footprint()
+    s.cmd("solid.shell", faces=[[0, (hy0 + hy1) / 2, P.CASE_H]], thickness="HOUSING_WALL", name="HousingShell")
+
+    # Bosses behind the face (joined), then the openings and insert pockets (cut).
+    inner = "-HOUSING_WALL"
+    boss_h = P.DISP_STACK_H - P.DISP_PCB[2]
+    joins, cuts = [], []
+    for i, (du, dv) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
+        u, v = f"{du}*{P.DISP_HOLES[0] / 2}", f"{L.DISP_V} + {dv}*{P.DISP_HOLES[1] / 2}"
+        local_cyl(s, f"DispBoss{i}", u, v, f"{inner} - {boss_h}", "DISP_BOSS_D", boss_h + 0.5)
+        local_cyl(s, f"DispPocket{i}", u, v, f"{inner} - {boss_h} - 1", "M2_POCKET_D", "M2_POCKET_H + 1")
+        joins.append(f"DispBoss{i}")
+        cuts.append(f"DispPocket{i}")
+    nav_h = P.TACT_BODY[2]
+    for i, du in enumerate((-1, 1)):
+        u = f"{du}*NAV_BOARD_HOLE"
+        local_cyl(s, f"NavBoss{i}", u, "NAV_ROW_FROM_FRONT", f"{inner} - {nav_h}", "DISP_BOSS_D", nav_h + 0.5)
+        local_cyl(s, f"NavPocket{i}", u, "NAV_ROW_FROM_FRONT", f"{inner} - {nav_h} - 1", "M2_POCKET_D",
+                  "M2_POCKET_H + 1")
+        joins.append(f"NavBoss{i}")
+        cuts.append(f"NavPocket{i}")
+    win = L.LocalBox("DispWindow", "0", L.DISP_V, f"{inner} - 1", P.DISP_AA[0] + 1, P.DISP_AA[1] + 1, P.HOUSING_WALL + 2)
+    local_box(s, "DispWindow", win)
+    cuts.append("DispWindow")
+    for c in (c for c in L.cutouts() if c.kind == "nav"):
+        local_cyl(s, f"NavHole_{c.name}", c.xe, "NAV_ROW_FROM_FRONT", f"{inner} - 1", c.w, "HOUSING_WALL + 2")
+        cuts.append(f"NavHole_{c.name}")
+    vit = []
+    for b in L.housing_vitamins():
+        local_box(s, f"V_{b.name}", b)
+        vit.append(f"V_{b.name}")
+    to_face(s, joins + cuts + vit, "Face")
+    s.cmd("solid.combine", target="housing", tools=joins, operation="join", name="HousingBosses")
+    s.cmd("solid.combine", target="housing", tools=cuts, operation="cut", name="HousingOpenings")
+
+    # Screw bosses standing on the plates against the side walls, M3 inserts from below.
+    for i, sc in enumerate(L.housing_screws()):
+        # 0.2 above the plate: a base flush with the open bottom edge makes the kernel retry the join
+        s.cmd("solid.cylinder", diameter=7, height=10, base=[sc.xe, sc.ye, "CASE_H + 0.2"], operation="join",
+              targets=["housing"], name=f"HousingScrewBoss{i}")
+    for i, sc in enumerate(L.housing_screws()):
+        cut_cylinder(s, f"HousingInsert{i}", "housing", sc.xe, sc.ye, "M3_POCKET_D", "CASE_H - 1", "M3_POCKET_H + 1")
+
+
 def main() -> None:
     s = Script()
     parameters(s)
     vitamins(s)
     frame(s)
     plates(s)
+    housing(s)
     s.save(HERE / "build.json")
 
 

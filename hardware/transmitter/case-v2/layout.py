@@ -193,9 +193,40 @@ def plate_screws():
     return right + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in right]
 
 
+@dataclass(frozen=True)
+class LocalBox:
+    """A box in the frame of the tilted housing face: u along X, v up the face from its front edge,
+    w along the outward normal (w = 0 is the outer face). ue/ve/we0 are expressions; we0 is the
+    lowest w of the box."""
+    name: str
+    ue: str
+    ve: str
+    we0: str
+    w: float
+    d: float
+    h: float
+
+
+DISP_V = "NAV_STRIP + DISP_PCB_D/2"          # display centre, up the face
+
+
+def housing_vitamins():
+    """Display (PCB and glass) and nav parts behind the tilted face."""
+    glass_h = P.DISP_STACK_H - P.DISP_PCB[2]
+    out = [LocalBox("display_glass", "0", DISP_V, f"-HOUSING_WALL - {glass_h}", *P.DISP_AA, glass_h),
+           LocalBox("display_pcb", "0", DISP_V, "-HOUSING_WALL - DISP_STACK_H", P.DISP_PCB_W, P.DISP_PCB_D,
+                    P.DISP_PCB[2])]
+    for i in (-1, 0, 1):
+        out.append(LocalBox(f"nav{i + 2}", f"{i}*NAV_PITCH" if i else "0", "NAV_ROW_FROM_FRONT",
+                            f"-HOUSING_WALL - {P.TACT_BODY[2]}", P.TACT_BODY[0], P.TACT_BODY[1], P.TACT_BODY[2]))
+    out.append(LocalBox("nav_board", "0", "NAV_ROW_FROM_FRONT", f"-HOUSING_WALL - {P.TACT_BODY[2]} - {P.NAV_BOARD[2]}",
+                        *P.NAV_BOARD))
+    return out
+
+
 def housing_screws():
     """M3 from below through the plates into inserts in the housing."""
-    x = f"{HOUSING_HALF_W} - 12"
+    x = f"{HOUSING_HALF_W} - HOUSING_WALL - 3"     # boss (Ø7) merges into the side wall
     out = [Screw(x, y, P.M3_HEAD_D, "housing") for y in (f"{HOUSING_Y0} + 30", f"{HOUSING_Y1} - 20")]
     return out + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in out]
 

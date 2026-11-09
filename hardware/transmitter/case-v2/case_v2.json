@@ -172,6 +172,30 @@
       "model": false
     },
     {
+      "name": "HOUSING_FRONT_H",
+      "expr": "15 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "HOUSING_WALL",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "DISP_BOSS_D",
+      "expr": "5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "NAV_BOARD_HOLE",
+      "expr": "21 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
       "name": "M4_INSERT_OD",
       "expr": "5.6 mm",
       "unit": "mm",
@@ -5846,7 +5870,7 @@
       ],
       "type": "cylinder",
       "base": [
-        "DISP_PCB_W/2 + DISP_BEZEL - 12",
+        "DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3",
         "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
         "(CASE_H - PLATE_T) - 1"
       ],
@@ -5872,7 +5896,7 @@
       ],
       "type": "cylinder",
       "base": [
-        "DISP_PCB_W/2 + DISP_BEZEL - 12",
+        "DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3",
         "PANEL_D/2 + HOUSING_OVERHANG - 20",
         "(CASE_H - PLATE_T) - 1"
       ],
@@ -5898,7 +5922,7 @@
       ],
       "type": "cylinder",
       "base": [
-        "-(DISP_PCB_W/2 + DISP_BEZEL - 12)",
+        "-(DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3)",
         "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
         "(CASE_H - PLATE_T) - 1"
       ],
@@ -5924,7 +5948,7 @@
       ],
       "type": "cylinder",
       "base": [
-        "-(DISP_PCB_W/2 + DISP_BEZEL - 12)",
+        "-(DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3)",
         "PANEL_D/2 + HOUSING_OVERHANG - 20",
         "(CASE_H - PLATE_T) - 1"
       ],
@@ -5982,9 +6006,1047 @@
       "width": "30",
       "height": "PLATE_T + 2",
       "operation": "cut"
+    },
+    {
+      "id": 126,
+      "name": "HousingSideSk",
+      "suppressed": false,
+      "param_names": [
+        "d277"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-(DISP_PCB_W/2 + DISP_BEZEL)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [
+              -15.630778703664987,
+              45.0
+            ],
+            "fixed": true,
+            "exprs": {
+              "x": "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG)",
+              "y": "CASE_H"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [
+              75.0,
+              45.0
+            ],
+            "fixed": true,
+            "exprs": {
+              "x": "PANEL_D/2 + HOUSING_OVERHANG",
+              "y": "CASE_H"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [
+              75.0,
+              102.26182617406994
+            ],
+            "fixed": true,
+            "exprs": {
+              "x": "PANEL_D/2 + HOUSING_OVERHANG",
+              "y": "(CASE_H + HOUSING_FRONT_H) + (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*sin(TILT_DEG)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [
+              -15.630778703664987,
+              60.0
+            ],
+            "fixed": true,
+            "exprs": {
+              "x": "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG)",
+              "y": "(CASE_H + HOUSING_FRONT_H)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 127,
+      "name": "HousingBlock",
+      "suppressed": false,
+      "body_names": [
+        "housing"
+      ],
+      "param_names": [
+        "d278"
+      ],
+      "type": "extrude",
+      "sketch": 126,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2*(DISP_PCB_W/2 + DISP_BEZEL)",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 128,
+      "name": "HousingShell",
+      "suppressed": false,
+      "param_names": [
+        "d279"
+      ],
+      "face_names": [
+        "F127:side:l1"
+      ],
+      "type": "shell",
+      "faces": [
+        [
+          0.0,
+          29.684610648167506,
+          45.0
+        ]
+      ],
+      "thickness": "HOUSING_WALL"
+    },
+    {
+      "id": 129,
+      "name": "DispBoss0",
+      "suppressed": false,
+      "body_names": [
+        "DispBoss0"
+      ],
+      "param_names": [
+        "d280",
+        "d281"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*49.0",
+        "NAV_STRIP + DISP_PCB_D/2 + 1*30.0",
+        "-HOUSING_WALL - 4.4"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(DISP_BOSS_D) / 2",
+      "height": "4.9",
+      "operation": "new_body"
+    },
+    {
+      "id": 130,
+      "name": "DispPocket0",
+      "suppressed": false,
+      "body_names": [
+        "DispPocket0"
+      ],
+      "param_names": [
+        "d282",
+        "d283"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*49.0",
+        "NAV_STRIP + DISP_PCB_D/2 + 1*30.0",
+        "-HOUSING_WALL - 4.4 - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M2_POCKET_D) / 2",
+      "height": "M2_POCKET_H + 1",
+      "operation": "new_body"
+    },
+    {
+      "id": 131,
+      "name": "DispBoss1",
+      "suppressed": false,
+      "body_names": [
+        "DispBoss1"
+      ],
+      "param_names": [
+        "d284",
+        "d285"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*49.0",
+        "NAV_STRIP + DISP_PCB_D/2 + -1*30.0",
+        "-HOUSING_WALL - 4.4"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(DISP_BOSS_D) / 2",
+      "height": "4.9",
+      "operation": "new_body"
+    },
+    {
+      "id": 132,
+      "name": "DispPocket1",
+      "suppressed": false,
+      "body_names": [
+        "DispPocket1"
+      ],
+      "param_names": [
+        "d286",
+        "d287"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*49.0",
+        "NAV_STRIP + DISP_PCB_D/2 + -1*30.0",
+        "-HOUSING_WALL - 4.4 - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M2_POCKET_D) / 2",
+      "height": "M2_POCKET_H + 1",
+      "operation": "new_body"
+    },
+    {
+      "id": 133,
+      "name": "DispBoss2",
+      "suppressed": false,
+      "body_names": [
+        "DispBoss2"
+      ],
+      "param_names": [
+        "d288",
+        "d289"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*49.0",
+        "NAV_STRIP + DISP_PCB_D/2 + 1*30.0",
+        "-HOUSING_WALL - 4.4"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(DISP_BOSS_D) / 2",
+      "height": "4.9",
+      "operation": "new_body"
+    },
+    {
+      "id": 134,
+      "name": "DispPocket2",
+      "suppressed": false,
+      "body_names": [
+        "DispPocket2"
+      ],
+      "param_names": [
+        "d290",
+        "d291"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*49.0",
+        "NAV_STRIP + DISP_PCB_D/2 + 1*30.0",
+        "-HOUSING_WALL - 4.4 - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M2_POCKET_D) / 2",
+      "height": "M2_POCKET_H + 1",
+      "operation": "new_body"
+    },
+    {
+      "id": 135,
+      "name": "DispBoss3",
+      "suppressed": false,
+      "body_names": [
+        "DispBoss3"
+      ],
+      "param_names": [
+        "d292",
+        "d293"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*49.0",
+        "NAV_STRIP + DISP_PCB_D/2 + -1*30.0",
+        "-HOUSING_WALL - 4.4"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(DISP_BOSS_D) / 2",
+      "height": "4.9",
+      "operation": "new_body"
+    },
+    {
+      "id": 136,
+      "name": "DispPocket3",
+      "suppressed": false,
+      "body_names": [
+        "DispPocket3"
+      ],
+      "param_names": [
+        "d294",
+        "d295"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*49.0",
+        "NAV_STRIP + DISP_PCB_D/2 + -1*30.0",
+        "-HOUSING_WALL - 4.4 - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M2_POCKET_D) / 2",
+      "height": "M2_POCKET_H + 1",
+      "operation": "new_body"
+    },
+    {
+      "id": 137,
+      "name": "NavBoss0",
+      "suppressed": false,
+      "body_names": [
+        "NavBoss0"
+      ],
+      "param_names": [
+        "d296",
+        "d297"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*NAV_BOARD_HOLE",
+        "NAV_ROW_FROM_FRONT",
+        "-HOUSING_WALL - 3.5"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(DISP_BOSS_D) / 2",
+      "height": "4",
+      "operation": "new_body"
+    },
+    {
+      "id": 138,
+      "name": "NavPocket0",
+      "suppressed": false,
+      "body_names": [
+        "NavPocket0"
+      ],
+      "param_names": [
+        "d298",
+        "d299"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*NAV_BOARD_HOLE",
+        "NAV_ROW_FROM_FRONT",
+        "-HOUSING_WALL - 3.5 - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M2_POCKET_D) / 2",
+      "height": "M2_POCKET_H + 1",
+      "operation": "new_body"
+    },
+    {
+      "id": 139,
+      "name": "NavBoss1",
+      "suppressed": false,
+      "body_names": [
+        "NavBoss1"
+      ],
+      "param_names": [
+        "d300",
+        "d301"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*NAV_BOARD_HOLE",
+        "NAV_ROW_FROM_FRONT",
+        "-HOUSING_WALL - 3.5"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(DISP_BOSS_D) / 2",
+      "height": "4",
+      "operation": "new_body"
+    },
+    {
+      "id": 140,
+      "name": "NavPocket1",
+      "suppressed": false,
+      "body_names": [
+        "NavPocket1"
+      ],
+      "param_names": [
+        "d302",
+        "d303"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*NAV_BOARD_HOLE",
+        "NAV_ROW_FROM_FRONT",
+        "-HOUSING_WALL - 3.5 - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M2_POCKET_D) / 2",
+      "height": "M2_POCKET_H + 1",
+      "operation": "new_body"
+    },
+    {
+      "id": 141,
+      "name": "DispWindow",
+      "suppressed": false,
+      "body_names": [
+        "DispWindow"
+      ],
+      "param_names": [
+        "d304",
+        "d305",
+        "d306"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - 48.0",
+        "(NAV_STRIP + DISP_PCB_D/2) - 27.5",
+        "-HOUSING_WALL - 1"
+      ],
+      "length": "96",
+      "width": "55",
+      "height": "4.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 142,
+      "name": "NavHole_nav1",
+      "suppressed": false,
+      "body_names": [
+        "NavHole_nav1"
+      ],
+      "param_names": [
+        "d307",
+        "d308"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*NAV_PITCH",
+        "NAV_ROW_FROM_FRONT",
+        "-HOUSING_WALL - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.8 mm) / 2",
+      "height": "HOUSING_WALL + 2",
+      "operation": "new_body"
+    },
+    {
+      "id": 143,
+      "name": "NavHole_nav2",
+      "suppressed": false,
+      "body_names": [
+        "NavHole_nav2"
+      ],
+      "param_names": [
+        "d309",
+        "d310"
+      ],
+      "type": "cylinder",
+      "base": [
+        0.0,
+        "NAV_ROW_FROM_FRONT",
+        "-HOUSING_WALL - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.8 mm) / 2",
+      "height": "HOUSING_WALL + 2",
+      "operation": "new_body"
+    },
+    {
+      "id": 144,
+      "name": "NavHole_nav3",
+      "suppressed": false,
+      "body_names": [
+        "NavHole_nav3"
+      ],
+      "param_names": [
+        "d311",
+        "d312"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*NAV_PITCH",
+        "NAV_ROW_FROM_FRONT",
+        "-HOUSING_WALL - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.8 mm) / 2",
+      "height": "HOUSING_WALL + 2",
+      "operation": "new_body"
+    },
+    {
+      "id": 145,
+      "name": "V_display_glass",
+      "suppressed": false,
+      "body_names": [
+        "V_display_glass"
+      ],
+      "param_names": [
+        "d313",
+        "d314",
+        "d315"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - 47.5",
+        "(NAV_STRIP + DISP_PCB_D/2) - 27.0",
+        "-HOUSING_WALL - 4.4"
+      ],
+      "length": "95",
+      "width": "54",
+      "height": "4.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 146,
+      "name": "V_display_pcb",
+      "suppressed": false,
+      "body_names": [
+        "V_display_pcb"
+      ],
+      "param_names": [
+        "d316",
+        "d317",
+        "d318"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - 53.0",
+        "(NAV_STRIP + DISP_PCB_D/2) - 34.0",
+        "-HOUSING_WALL - DISP_STACK_H"
+      ],
+      "length": "106",
+      "width": "68",
+      "height": "1.6",
+      "operation": "new_body"
+    },
+    {
+      "id": 147,
+      "name": "V_nav1",
+      "suppressed": false,
+      "body_names": [
+        "V_nav1"
+      ],
+      "param_names": [
+        "d319",
+        "d320",
+        "d321"
+      ],
+      "type": "box",
+      "corner": [
+        "(-1*NAV_PITCH) - 3.0",
+        "(NAV_ROW_FROM_FRONT) - 3.0",
+        "-HOUSING_WALL - 3.5"
+      ],
+      "length": "6",
+      "width": "6",
+      "height": "3.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 148,
+      "name": "V_nav2",
+      "suppressed": false,
+      "body_names": [
+        "V_nav2"
+      ],
+      "param_names": [
+        "d322",
+        "d323",
+        "d324"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - 3.0",
+        "(NAV_ROW_FROM_FRONT) - 3.0",
+        "-HOUSING_WALL - 3.5"
+      ],
+      "length": "6",
+      "width": "6",
+      "height": "3.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 149,
+      "name": "V_nav3",
+      "suppressed": false,
+      "body_names": [
+        "V_nav3"
+      ],
+      "param_names": [
+        "d325",
+        "d326",
+        "d327"
+      ],
+      "type": "box",
+      "corner": [
+        "(1*NAV_PITCH) - 3.0",
+        "(NAV_ROW_FROM_FRONT) - 3.0",
+        "-HOUSING_WALL - 3.5"
+      ],
+      "length": "6",
+      "width": "6",
+      "height": "3.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 150,
+      "name": "V_nav_board",
+      "suppressed": false,
+      "body_names": [
+        "V_nav_board"
+      ],
+      "param_names": [
+        "d328",
+        "d329",
+        "d330"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - 25.0",
+        "(NAV_ROW_FROM_FRONT) - 8.0",
+        "-HOUSING_WALL - 3.5 - 1.6"
+      ],
+      "length": "50",
+      "width": "16",
+      "height": "1.6",
+      "operation": "new_body"
+    },
+    {
+      "id": 151,
+      "name": "TiltFace",
+      "suppressed": false,
+      "param_names": [
+        "d331",
+        "d332",
+        "d333",
+        "d334"
+      ],
+      "type": "move",
+      "bodies": [
+        "DispBoss0",
+        "DispBoss1",
+        "DispBoss2",
+        "DispBoss3",
+        "NavBoss0",
+        "NavBoss1",
+        "DispPocket0",
+        "DispPocket1",
+        "DispPocket2",
+        "DispPocket3",
+        "NavPocket0",
+        "NavPocket1",
+        "DispWindow",
+        "NavHole_nav1",
+        "NavHole_nav2",
+        "NavHole_nav3",
+        "V_display_glass",
+        "V_display_pcb",
+        "V_nav1",
+        "V_nav2",
+        "V_nav3",
+        "V_nav_board"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "angle": "TILT_DEG"
+    },
+    {
+      "id": 152,
+      "name": "PlaceFace",
+      "suppressed": false,
+      "param_names": [
+        "d335",
+        "d336",
+        "d337"
+      ],
+      "type": "move",
+      "bodies": [
+        "DispBoss0",
+        "DispBoss1",
+        "DispBoss2",
+        "DispBoss3",
+        "NavBoss0",
+        "NavBoss1",
+        "DispPocket0",
+        "DispPocket1",
+        "DispPocket2",
+        "DispPocket3",
+        "NavPocket0",
+        "NavPocket1",
+        "DispWindow",
+        "NavHole_nav1",
+        "NavHole_nav2",
+        "NavHole_nav3",
+        "V_display_glass",
+        "V_display_pcb",
+        "V_nav1",
+        "V_nav2",
+        "V_nav3",
+        "V_nav_board"
+      ],
+      "translate": [
+        "0",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG)",
+        "(CASE_H + HOUSING_FRONT_H)"
+      ]
+    },
+    {
+      "id": 153,
+      "name": "HousingBosses",
+      "suppressed": false,
+      "type": "combine",
+      "target": "housing",
+      "tools": [
+        "DispBoss0",
+        "DispBoss1",
+        "DispBoss2",
+        "DispBoss3",
+        "NavBoss0",
+        "NavBoss1"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    },
+    {
+      "id": 154,
+      "name": "HousingOpenings",
+      "suppressed": false,
+      "type": "combine",
+      "target": "housing",
+      "tools": [
+        "DispPocket0",
+        "DispPocket1",
+        "DispPocket2",
+        "DispPocket3",
+        "NavPocket0",
+        "NavPocket1",
+        "DispWindow",
+        "NavHole_nav1",
+        "NavHole_nav2",
+        "NavHole_nav3"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 155,
+      "name": "HousingScrewBoss0",
+      "suppressed": false,
+      "param_names": [
+        "d338",
+        "d339"
+      ],
+      "participants": [
+        "housing"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        "CASE_H + 0.2"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(7 mm) / 2",
+      "height": "10",
+      "operation": "join"
+    },
+    {
+      "id": 156,
+      "name": "HousingScrewBoss1",
+      "suppressed": false,
+      "param_names": [
+        "d340",
+        "d341"
+      ],
+      "participants": [
+        "housing"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        "CASE_H + 0.2"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(7 mm) / 2",
+      "height": "10",
+      "operation": "join"
+    },
+    {
+      "id": 157,
+      "name": "HousingScrewBoss2",
+      "suppressed": false,
+      "param_names": [
+        "d342",
+        "d343"
+      ],
+      "participants": [
+        "housing"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        "CASE_H + 0.2"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(7 mm) / 2",
+      "height": "10",
+      "operation": "join"
+    },
+    {
+      "id": 158,
+      "name": "HousingScrewBoss3",
+      "suppressed": false,
+      "param_names": [
+        "d344",
+        "d345"
+      ],
+      "participants": [
+        "housing"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        "CASE_H + 0.2"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(7 mm) / 2",
+      "height": "10",
+      "operation": "join"
+    },
+    {
+      "id": 159,
+      "name": "HousingInsert0",
+      "suppressed": false,
+      "param_names": [
+        "d346",
+        "d347"
+      ],
+      "participants": [
+        "housing"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        "CASE_H - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 160,
+      "name": "HousingInsert1",
+      "suppressed": false,
+      "param_names": [
+        "d348",
+        "d349"
+      ],
+      "participants": [
+        "housing"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        "CASE_H - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 161,
+      "name": "HousingInsert2",
+      "suppressed": false,
+      "param_names": [
+        "d350",
+        "d351"
+      ],
+      "participants": [
+        "housing"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        "CASE_H - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 162,
+      "name": "HousingInsert3",
+      "suppressed": false,
+      "param_names": [
+        "d352",
+        "d353"
+      ],
+      "participants": [
+        "housing"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        "CASE_H - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
     }
   ],
-  "next_id": 126,
+  "next_id": 163,
   "next_component_color_index": 0,
   "favorites": [
     "CASE_H",

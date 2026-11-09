@@ -40,6 +40,11 @@ DISP_BEZEL = 10             # housing border around the PCB
 NAV_STRIP = 22              # face length below the display carrying the nav row
 NAV_ROW_FROM_FRONT = 11     # nav row centre measured along the face from its front edge
 HOUSING_OVERHANG = 10       # housing reaches past the rear plate edge
+HOUSING_FRONT_H = 15        # vertical front wall under the tilted face (room for the nav tacts)
+HOUSING_WALL = 2.5
+DISP_BOSS_D = 5             # M2 bosses holding the display PCB behind the face
+NAV_BOARD = (50, 16, 1.6)   # carrier for the 3 nav tacts, M2 holes at +-NAV_BOARD_HOLE
+NAV_BOARD_HOLE = 21
 
 # --- Tray interface and inside ---
 TRAY_GRID = (120, 80)       # M4 insert grid, centred
