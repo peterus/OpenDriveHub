@@ -74,6 +74,13 @@ The case must not need any change when the tray arrives.
   than the current 4.0" ST7796 module; that is a separate electronics task.
 - Retiring the OpenSCAD case. It stays in the repo untouched until v2 has
   been printed and accepted.
+- **Transport lid** — a snap-on cover protecting sticks and toggle levers
+  in a bag. Wanted, but later; v2 does not need to prepare for it.
+- **Swappable control fields** (using `hardware/modules/` in panel
+  pockets) — was in the original concept, deliberately left out for now.
+  v2 uses fixed cut-outs.
+- Considered and rejected by the owner: emergency-stop button, display
+  sun visor, external SMA antenna.
 
 ## Anti-goals (would make this a failure even if it technically works)
 
@@ -103,6 +110,13 @@ truth):
 | 7 | Sub-panel PCBs | `pcb_subpanel.scad` | toggle×3 (2), illum×3 (2), encoder×1 (2), nav×3 (1) |
 | 1 | USB-C panel-mount pigtail, 17 mm screw pitch | `usb_c.scad` | |
 | 1 | 28 mm speaker | `speaker.scad` | |
+| 1 | **Vibration motor** (new) | none yet | coin type Ø10 × 3 mm or cylindrical ERM Ø6–7 × 12 mm; parametric placeholder |
+
+**Vibration motor (owner's decision):** a fair hall is too loud for the
+speaker, so alarms (low battery, link loss) must be felt. Mount the motor
+rigidly to the bottom or a frame part, not to a top plate, so the
+vibration carries to the hands and, in phase 2, through the tray to the
+body. Driving it (transistor, GPIO) is part of the electronics task.
 
 The sub-panel PCBs exist as KiCad designs (at least the first one is
 merged). **Each cluster (3 toggles, 3 buttons, 1 encoder, 3 nav) keeps its
