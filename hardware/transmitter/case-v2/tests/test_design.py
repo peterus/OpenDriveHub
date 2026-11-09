@@ -98,3 +98,49 @@ def test_frame_has_plate_insert_pockets(design):
         res = run_script(cmds + [{"command": "inspect.interference", "params": {"bodies": names + FRAME}}])[-1]
         hit = {n for pair in res["interferences"] for n in (pair["a"], pair["b"]) if n.startswith("probe")}
         assert hit == (set(names) if should_hit else set()), (diameter, sorted(hit))
+
+
+PLATES = ["plate_l", "plate_r"]
+
+
+def test_plates_present_and_flat(bodies):
+    for n in PLATES:
+        lo, hi = bodies[n]["bbox"]["min"], bodies[n]["bbox"]["max"]
+        assert abs(hi[2] - P.CASE_H) < 0.05, n
+        # flat top; only the button sleeves reach below the plate
+        assert hi[2] - lo[2] <= P.PLATE_T + P.SLEEVE_H + 0.05, n
+
+
+def test_plates_split_at_seam(bodies):
+    assert bodies["plate_l"]["bbox"]["max"][0] <= -0.09
+    assert bodies["plate_r"]["bbox"]["min"][0] >= 0.09
+
+
+def test_plates_fit_bed(bodies):
+    assert [n for n in PLATES if not fits_bed(bodies[n])] == []
+
+
+def test_plates_inside_frame(interference):
+    assert interference(PLATES + FRAME) == []
+
+
+def test_printed_parts_clear_vitamins(interference):
+    names = vitamin_names()
+    hits = [h for h in interference(PLATES + FRAME + names)
+            if (h["a"] in names) != (h["b"] in names)]
+    assert hits == [], [(h["a"], h["b"]) for h in hits]
+
+
+def test_plate_holes_open(design):
+    """A probe standing in every cut-out and screw hole of the plates touches no plate."""
+    from conftest import run_script
+    pts = [(c.x, c.y, min(c.w, c.d or c.w) - 1) for c in L.cutouts() if c.surface != "housing"]
+    pts += [(s.x, s.y, P.M3_CLEAR_D - 1) for s in L.plate_screws() + L.housing_screws()]
+    cmds, names = [], []
+    for i, (x, y, d) in enumerate(pts):
+        names.append(f"hp{i}")
+        cmds.append({"command": "solid.cylinder", "params": {"diameter": d, "height": P.PLATE_T + 2,
+                     "base": [x, y, P.CASE_H - P.PLATE_T - 1], "operation": "new", "name": f"hp{i}",
+                     "body_name": f"hp{i}"}})
+    res = run_script(cmds + [{"command": "inspect.interference", "params": {"bodies": names + PLATES}}])[-1]
+    assert [(h["a"], h["b"]) for h in res["interferences"]] == []

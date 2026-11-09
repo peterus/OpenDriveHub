@@ -73,6 +73,24 @@
       "model": false
     },
     {
+      "name": "SLEEVE_H",
+      "expr": "6 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SLEEVE_WALL",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "SLEEVE_FIT",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
       "name": "SEAM_CLEAR",
       "expr": "4 mm",
       "unit": "mm",
@@ -208,7 +226,7 @@
       "model": false
     },
     {
-      "name": "M3_CSK_D",
+      "name": "M3_HEAD_D",
       "expr": "6.5 mm",
       "unit": "mm",
       "model": false
@@ -486,6 +504,30 @@
     {
       "name": "d95",
       "expr": "CORNER_R - WALL_T",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d126",
+      "expr": "PANEL_W - 2*PLATE_GAP",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d127",
+      "expr": "(PANEL_D - 2*PLATE_GAP)/2",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d128",
+      "expr": "PANEL_D - 2*PLATE_GAP",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d129",
+      "expr": "CORNER_R - WALL_T - PLATE_GAP",
       "unit": "mm",
       "model": true
     }
@@ -897,7 +939,7 @@
       "type": "box",
       "corner": [
         "(0) - 40.0",
-        "(PANEL_D/2 - MAIN_PCB_D/2) - 40.0",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) - 40.0",
         "BOTTOM_T + 17"
       ],
       "length": "80",
@@ -920,7 +962,7 @@
       "type": "box",
       "corner": [
         "(0) - 50.0",
-        "(-PANEL_D/2 + 5 + IO_PCB_D/2) - 35.0",
+        "(-PANEL_D/2 + LEDGE_W + 2 + IO_PCB_D/2) - 35.0",
         "BOTTOM_T + 3"
       ],
       "length": "100",
@@ -943,7 +985,7 @@
       "type": "box",
       "corner": [
         "(-75) - 14.0",
-        "(-PANEL_D/2 + 20) - 14.0",
+        "(-PANEL_D/2 + 22) - 14.0",
         "BOTTOM_T"
       ],
       "length": "28",
@@ -989,7 +1031,7 @@
       "type": "box",
       "corner": [
         "(-PANEL_W/2 + 7.5) - 7.5",
-        "(-PANEL_D/2 + 12) - 6.5",
+        "(PANEL_D/2 - 40) - 6.5",
         "BOTTOM_T + 8"
       ],
       "length": "15",
@@ -3925,9 +3967,2024 @@
       ],
       "operation": "join",
       "keep_tools": false
+    },
+    {
+      "id": 61,
+      "name": "PlateSk",
+      "suppressed": false,
+      "param_names": [
+        "d125"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "(CASE_H - PLATE_T)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "corner1",
+            "pos": [
+              -149.8,
+              -64.79999999935524
+            ],
+            "fixed": false
+          },
+          {
+            "id": "corner2",
+            "pos": [
+              149.8,
+              -64.79999999945854
+            ],
+            "fixed": false
+          },
+          {
+            "id": "corner3",
+            "pos": [
+              -149.8,
+              64.80000000103959
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [
+              0.0,
+              -100.0
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p6",
+            "pos": [
+              0.0,
+              100.0
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p7",
+            "pos": [
+              -135.00000000000512,
+              -64.79999999936034
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [
+              -149.8,
+              -49.99999999936034
+            ],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [
+              -135.0,
+              -49.99999999936034
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [
+              134.9999999999949,
+              -64.79999999945343
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [
+              149.8,
+              -49.99999999945343
+            ],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [
+              135.0,
+              -49.99999999945343
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [
+              149.8,
+              50.00000000124559
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p12",
+            "pos": [
+              134.9999999999893,
+              64.80000000124559
+            ],
+            "fixed": false
+          },
+          {
+            "id": "a3.center",
+            "pos": [
+              135.0,
+              50.00000000124559
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p13",
+            "pos": [
+              -135.00000000001071,
+              64.8000000010503
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p14",
+            "pos": [
+              -149.8,
+              50.000000001050296
+            ],
+            "fixed": false
+          },
+          {
+            "id": "a4.center",
+            "pos": [
+              -135.0,
+              50.000000001050296
+            ],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 6,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 10,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 13,
+            "b": 15,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 16,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": true,
+            "link": "j1"
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 8,
+            "a": 7,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 11,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 14,
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 17,
+            "a": 15,
+            "b": 16,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "symmetric",
+            "p": 1,
+            "q": 2,
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "point_line_distance",
+            "p": 3,
+            "l": 1,
+            "value": 299.6,
+            "param": "d126"
+          },
+          {
+            "id": "k7",
+            "type": "point_line_distance",
+            "p": 0,
+            "l": 0,
+            "value": 64.8,
+            "param": "d127"
+          },
+          {
+            "id": "k8",
+            "type": "distance",
+            "p": 3,
+            "q": 1,
+            "value": 129.6,
+            "param": "d128"
+          },
+          {
+            "id": "k9",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 0
+          },
+          {
+            "id": "k10",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 3
+          },
+          {
+            "id": "k11",
+            "type": "tangent",
+            "a": 0,
+            "b": 5
+          },
+          {
+            "id": "k12",
+            "type": "tangent",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "id": "k13",
+            "type": "radius",
+            "c": 5,
+            "value": 14.8,
+            "param": "d129"
+          },
+          {
+            "id": "k14",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 0
+          },
+          {
+            "id": "k15",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 1
+          },
+          {
+            "id": "k16",
+            "type": "tangent",
+            "a": 0,
+            "b": 6
+          },
+          {
+            "id": "k17",
+            "type": "tangent",
+            "a": 1,
+            "b": 6
+          },
+          {
+            "id": "k18",
+            "type": "equal",
+            "a": 5,
+            "b": 6
+          },
+          {
+            "id": "k19",
+            "type": "tangent",
+            "a": 1,
+            "b": 7
+          },
+          {
+            "id": "k20",
+            "type": "tangent",
+            "a": 2,
+            "b": 7
+          },
+          {
+            "id": "k21",
+            "type": "equal",
+            "a": 5,
+            "b": 7
+          },
+          {
+            "id": "k22",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 2
+          },
+          {
+            "id": "k23",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 3
+          },
+          {
+            "id": "k24",
+            "type": "tangent",
+            "a": 2,
+            "b": 8
+          },
+          {
+            "id": "k25",
+            "type": "tangent",
+            "a": 3,
+            "b": 8
+          },
+          {
+            "id": "k26",
+            "type": "equal",
+            "a": 5,
+            "b": 8
+          }
+        ],
+        "links": [
+          {
+            "id": "j1",
+            "kind": "project",
+            "source": {
+              "type": "sketch_axis",
+              "name": "y"
+            }
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "corner": 3,
+          "j": 1,
+          "k": 26,
+          "l": 5,
+          "p": 14
+        }
+      }
+    },
+    {
+      "id": 62,
+      "name": "Plate",
+      "suppressed": false,
+      "body_names": [
+        "plate_r"
+      ],
+      "param_names": [
+        "d130"
+      ],
+      "type": "extrude",
+      "sketch": 61,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "PLATE_T",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 63,
+      "name": "SplitPlates",
+      "suppressed": false,
+      "body_names": [
+        "plate_l"
+      ],
+      "type": "split",
+      "body": "plate_r",
+      "plane": {
+        "type": "custom",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 64,
+      "name": "Seam_plate_r",
+      "suppressed": false,
+      "param_names": [
+        "d131",
+        "d132",
+        "d133"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - (2*PLATE_GAP)/2",
+        "(0) - (PANEL_D + 2)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "2*PLATE_GAP",
+      "width": "PANEL_D + 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 65,
+      "name": "Seam_plate_l",
+      "suppressed": false,
+      "param_names": [
+        "d134",
+        "d135",
+        "d136"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - (2*PLATE_GAP)/2",
+        "(0) - (PANEL_D + 2)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "2*PLATE_GAP",
+      "width": "PANEL_D + 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 66,
+      "name": "Sleeve_illum_l1",
+      "suppressed": false,
+      "param_names": [
+        "d137",
+        "d138",
+        "d139"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37 + -1*ILLUM_PITCH)) - (14 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H"
+      ],
+      "length": "14 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "width": "10 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "height": "SLEEVE_H + 0.5",
+      "operation": "join"
+    },
+    {
+      "id": 67,
+      "name": "Sleeve_illum_l2",
+      "suppressed": false,
+      "param_names": [
+        "d140",
+        "d141",
+        "d142"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37)) - (14 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H"
+      ],
+      "length": "14 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "width": "10 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "height": "SLEEVE_H + 0.5",
+      "operation": "join"
+    },
+    {
+      "id": 68,
+      "name": "Sleeve_illum_l3",
+      "suppressed": false,
+      "param_names": [
+        "d143",
+        "d144",
+        "d145"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37 + 1*ILLUM_PITCH)) - (14 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H"
+      ],
+      "length": "14 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "width": "10 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "height": "SLEEVE_H + 0.5",
+      "operation": "join"
+    },
+    {
+      "id": 69,
+      "name": "Sleeve_illum_r1",
+      "suppressed": false,
+      "param_names": [
+        "d146",
+        "d147",
+        "d148"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37 + -1*ILLUM_PITCH) - (14 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H"
+      ],
+      "length": "14 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "width": "10 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "height": "SLEEVE_H + 0.5",
+      "operation": "join"
+    },
+    {
+      "id": 70,
+      "name": "Sleeve_illum_r2",
+      "suppressed": false,
+      "param_names": [
+        "d149",
+        "d150",
+        "d151"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37) - (14 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H"
+      ],
+      "length": "14 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "width": "10 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "height": "SLEEVE_H + 0.5",
+      "operation": "join"
+    },
+    {
+      "id": 71,
+      "name": "Sleeve_illum_r3",
+      "suppressed": false,
+      "param_names": [
+        "d152",
+        "d153",
+        "d154"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37 + 1*ILLUM_PITCH) - (14 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*(SLEEVE_FIT + SLEEVE_WALL))/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H"
+      ],
+      "length": "14 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "width": "10 + 2*(SLEEVE_FIT + SLEEVE_WALL)",
+      "height": "SLEEVE_H + 0.5",
+      "operation": "join"
+    },
+    {
+      "id": 72,
+      "name": "Cut_joystick_l",
+      "suppressed": false,
+      "param_names": [
+        "d155",
+        "d156"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 37)",
+        -5.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(41 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 73,
+      "name": "JsHole_joystick_l0",
+      "suppressed": false,
+      "param_names": [
+        "d157",
+        "d158"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/2 - 37)) + 1*JS_MOUNT/2",
+        "(-5) + 1*JS_MOUNT/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(JS_MOUNT_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 74,
+      "name": "JsHole_joystick_l1",
+      "suppressed": false,
+      "param_names": [
+        "d159",
+        "d160"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/2 - 37)) + 1*JS_MOUNT/2",
+        "(-5) + -1*JS_MOUNT/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(JS_MOUNT_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 75,
+      "name": "JsHole_joystick_l2",
+      "suppressed": false,
+      "param_names": [
+        "d161",
+        "d162"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/2 - 37)) + -1*JS_MOUNT/2",
+        "(-5) + 1*JS_MOUNT/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(JS_MOUNT_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 76,
+      "name": "JsHole_joystick_l3",
+      "suppressed": false,
+      "param_names": [
+        "d163",
+        "d164"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/2 - 37)) + -1*JS_MOUNT/2",
+        "(-5) + -1*JS_MOUNT/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(JS_MOUNT_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 77,
+      "name": "Cut_encoder_l",
+      "suppressed": false,
+      "param_names": [
+        "d165",
+        "d166"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(40)",
+        "-PANEL_D/2 + 25",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(7.2 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 78,
+      "name": "Cut_toggle_l1",
+      "suppressed": false,
+      "param_names": [
+        "d167",
+        "d168"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 37 + -1*TOGGLE_PITCH)",
+        "PANEL_D/2 - 14",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.5 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 79,
+      "name": "Cut_illum_l1",
+      "suppressed": false,
+      "param_names": [
+        "d169",
+        "d170",
+        "d171"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37 + -1*ILLUM_PITCH)) - (12.5)/2",
+        "(-PANEL_D/2 + 22) - (8.5)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "12.5",
+      "width": "8.5",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 80,
+      "name": "SleeveBore_illum_l1",
+      "suppressed": false,
+      "param_names": [
+        "d172",
+        "d173",
+        "d174"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37 + -1*ILLUM_PITCH)) - (14 + 2*SLEEVE_FIT)/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*SLEEVE_FIT)/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H - 1"
+      ],
+      "length": "14 + 2*SLEEVE_FIT",
+      "width": "10 + 2*SLEEVE_FIT",
+      "height": "SLEEVE_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 81,
+      "name": "Cut_toggle_l2",
+      "suppressed": false,
+      "param_names": [
+        "d175",
+        "d176"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 37)",
+        "PANEL_D/2 - 14",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.5 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 82,
+      "name": "Cut_illum_l2",
+      "suppressed": false,
+      "param_names": [
+        "d177",
+        "d178",
+        "d179"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37)) - (12.5)/2",
+        "(-PANEL_D/2 + 22) - (8.5)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "12.5",
+      "width": "8.5",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 83,
+      "name": "SleeveBore_illum_l2",
+      "suppressed": false,
+      "param_names": [
+        "d180",
+        "d181",
+        "d182"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37)) - (14 + 2*SLEEVE_FIT)/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*SLEEVE_FIT)/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H - 1"
+      ],
+      "length": "14 + 2*SLEEVE_FIT",
+      "width": "10 + 2*SLEEVE_FIT",
+      "height": "SLEEVE_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 84,
+      "name": "Cut_toggle_l3",
+      "suppressed": false,
+      "param_names": [
+        "d183",
+        "d184"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 37 + 1*TOGGLE_PITCH)",
+        "PANEL_D/2 - 14",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.5 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 85,
+      "name": "Cut_illum_l3",
+      "suppressed": false,
+      "param_names": [
+        "d185",
+        "d186",
+        "d187"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37 + 1*ILLUM_PITCH)) - (12.5)/2",
+        "(-PANEL_D/2 + 22) - (8.5)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "12.5",
+      "width": "8.5",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 86,
+      "name": "SleeveBore_illum_l3",
+      "suppressed": false,
+      "param_names": [
+        "d188",
+        "d189",
+        "d190"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-(PANEL_W/2 - 37 + 1*ILLUM_PITCH)) - (14 + 2*SLEEVE_FIT)/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*SLEEVE_FIT)/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H - 1"
+      ],
+      "length": "14 + 2*SLEEVE_FIT",
+      "width": "10 + 2*SLEEVE_FIT",
+      "height": "SLEEVE_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 87,
+      "name": "Cut_joystick_r",
+      "suppressed": false,
+      "param_names": [
+        "d191",
+        "d192"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 37",
+        -5.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(41 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 88,
+      "name": "JsHole_joystick_r0",
+      "suppressed": false,
+      "param_names": [
+        "d193",
+        "d194"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/2 - 37) + 1*JS_MOUNT/2",
+        "(-5) + 1*JS_MOUNT/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(JS_MOUNT_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 89,
+      "name": "JsHole_joystick_r1",
+      "suppressed": false,
+      "param_names": [
+        "d195",
+        "d196"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/2 - 37) + 1*JS_MOUNT/2",
+        "(-5) + -1*JS_MOUNT/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(JS_MOUNT_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 90,
+      "name": "JsHole_joystick_r2",
+      "suppressed": false,
+      "param_names": [
+        "d197",
+        "d198"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/2 - 37) + -1*JS_MOUNT/2",
+        "(-5) + 1*JS_MOUNT/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(JS_MOUNT_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 91,
+      "name": "JsHole_joystick_r3",
+      "suppressed": false,
+      "param_names": [
+        "d199",
+        "d200"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/2 - 37) + -1*JS_MOUNT/2",
+        "(-5) + -1*JS_MOUNT/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(JS_MOUNT_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 92,
+      "name": "Cut_encoder_r",
+      "suppressed": false,
+      "param_names": [
+        "d201",
+        "d202"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        40.0,
+        "-PANEL_D/2 + 25",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(7.2 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 93,
+      "name": "Cut_toggle_r1",
+      "suppressed": false,
+      "param_names": [
+        "d203",
+        "d204"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 37 + -1*TOGGLE_PITCH",
+        "PANEL_D/2 - 14",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.5 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 94,
+      "name": "Cut_illum_r1",
+      "suppressed": false,
+      "param_names": [
+        "d205",
+        "d206",
+        "d207"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37 + -1*ILLUM_PITCH) - (12.5)/2",
+        "(-PANEL_D/2 + 22) - (8.5)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "12.5",
+      "width": "8.5",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 95,
+      "name": "SleeveBore_illum_r1",
+      "suppressed": false,
+      "param_names": [
+        "d208",
+        "d209",
+        "d210"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37 + -1*ILLUM_PITCH) - (14 + 2*SLEEVE_FIT)/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*SLEEVE_FIT)/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H - 1"
+      ],
+      "length": "14 + 2*SLEEVE_FIT",
+      "width": "10 + 2*SLEEVE_FIT",
+      "height": "SLEEVE_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 96,
+      "name": "Cut_toggle_r2",
+      "suppressed": false,
+      "param_names": [
+        "d211",
+        "d212"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 37",
+        "PANEL_D/2 - 14",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.5 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 97,
+      "name": "Cut_illum_r2",
+      "suppressed": false,
+      "param_names": [
+        "d213",
+        "d214",
+        "d215"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37) - (12.5)/2",
+        "(-PANEL_D/2 + 22) - (8.5)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "12.5",
+      "width": "8.5",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 98,
+      "name": "SleeveBore_illum_r2",
+      "suppressed": false,
+      "param_names": [
+        "d216",
+        "d217",
+        "d218"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37) - (14 + 2*SLEEVE_FIT)/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*SLEEVE_FIT)/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H - 1"
+      ],
+      "length": "14 + 2*SLEEVE_FIT",
+      "width": "10 + 2*SLEEVE_FIT",
+      "height": "SLEEVE_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 99,
+      "name": "Cut_toggle_r3",
+      "suppressed": false,
+      "param_names": [
+        "d219",
+        "d220"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 37 + 1*TOGGLE_PITCH",
+        "PANEL_D/2 - 14",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(6.5 mm) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 100,
+      "name": "Cut_illum_r3",
+      "suppressed": false,
+      "param_names": [
+        "d221",
+        "d222",
+        "d223"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37 + 1*ILLUM_PITCH) - (12.5)/2",
+        "(-PANEL_D/2 + 22) - (8.5)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "12.5",
+      "width": "8.5",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 101,
+      "name": "SleeveBore_illum_r3",
+      "suppressed": false,
+      "param_names": [
+        "d224",
+        "d225",
+        "d226"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(PANEL_W/2 - 37 + 1*ILLUM_PITCH) - (14 + 2*SLEEVE_FIT)/2",
+        "(-PANEL_D/2 + 22) - (10 + 2*SLEEVE_FIT)/2",
+        "(CASE_H - PLATE_T) - SLEEVE_H - 1"
+      ],
+      "length": "14 + 2*SLEEVE_FIT",
+      "width": "10 + 2*SLEEVE_FIT",
+      "height": "SLEEVE_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 102,
+      "name": "ScrewHole0",
+      "suppressed": false,
+      "param_names": [
+        "d227",
+        "d228"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -40.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 103,
+      "name": "ScrewHole1",
+      "suppressed": false,
+      "param_names": [
+        "d229",
+        "d230"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        0.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 104,
+      "name": "ScrewHole2",
+      "suppressed": false,
+      "param_names": [
+        "d231",
+        "d232"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        40.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 105,
+      "name": "ScrewHole3",
+      "suppressed": false,
+      "param_names": [
+        "d233",
+        "d234"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 106,
+      "name": "ScrewHole4",
+      "suppressed": false,
+      "param_names": [
+        "d235",
+        "d236"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 107,
+      "name": "ScrewHole5",
+      "suppressed": false,
+      "param_names": [
+        "d237",
+        "d238"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 108,
+      "name": "ScrewHole6",
+      "suppressed": false,
+      "param_names": [
+        "d239",
+        "d240"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 109,
+      "name": "ScrewHole7",
+      "suppressed": false,
+      "param_names": [
+        "d241",
+        "d242"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        6.0,
+        -55.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 110,
+      "name": "ScrewHole8",
+      "suppressed": false,
+      "param_names": [
+        "d243",
+        "d244"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        6.0,
+        -25.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 111,
+      "name": "ScrewHole9",
+      "suppressed": false,
+      "param_names": [
+        "d245",
+        "d246"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -40.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 112,
+      "name": "ScrewHole10",
+      "suppressed": false,
+      "param_names": [
+        "d247",
+        "d248"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        0.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 113,
+      "name": "ScrewHole11",
+      "suppressed": false,
+      "param_names": [
+        "d249",
+        "d250"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        40.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 114,
+      "name": "ScrewHole12",
+      "suppressed": false,
+      "param_names": [
+        "d251",
+        "d252"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 115,
+      "name": "ScrewHole13",
+      "suppressed": false,
+      "param_names": [
+        "d253",
+        "d254"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 116,
+      "name": "ScrewHole14",
+      "suppressed": false,
+      "param_names": [
+        "d255",
+        "d256"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 117,
+      "name": "ScrewHole15",
+      "suppressed": false,
+      "param_names": [
+        "d257",
+        "d258"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 118,
+      "name": "ScrewHole16",
+      "suppressed": false,
+      "param_names": [
+        "d259",
+        "d260"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(6)",
+        -55.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 119,
+      "name": "ScrewHole17",
+      "suppressed": false,
+      "param_names": [
+        "d261",
+        "d262"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(6)",
+        -25.0,
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 120,
+      "name": "HousingScrew0",
+      "suppressed": false,
+      "param_names": [
+        "d263",
+        "d264"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL - 12",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 121,
+      "name": "HousingScrew1",
+      "suppressed": false,
+      "param_names": [
+        "d265",
+        "d266"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL - 12",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 122,
+      "name": "HousingScrew2",
+      "suppressed": false,
+      "param_names": [
+        "d267",
+        "d268"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL - 12)",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 123,
+      "name": "HousingScrew3",
+      "suppressed": false,
+      "param_names": [
+        "d269",
+        "d270"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL - 12)",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 124,
+      "name": "CableOpening_plate_r",
+      "suppressed": false,
+      "param_names": [
+        "d271",
+        "d272",
+        "d273"
+      ],
+      "participants": [
+        "plate_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(0.0) - (60)/2",
+        "(35.0) - (30)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "60",
+      "width": "30",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 125,
+      "name": "CableOpening_plate_l",
+      "suppressed": false,
+      "param_names": [
+        "d274",
+        "d275",
+        "d276"
+      ],
+      "participants": [
+        "plate_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(0.0) - (60)/2",
+        "(35.0) - (30)/2",
+        "(CASE_H - PLATE_T) - 1"
+      ],
+      "length": "60",
+      "width": "30",
+      "height": "PLATE_T + 2",
+      "operation": "cut"
     }
   ],
-  "next_id": 61,
+  "next_id": 126,
   "next_component_color_index": 0,
   "favorites": [
     "CASE_H",

@@ -174,16 +174,16 @@ def inner_parts():
     """Battery, main and IO PCB zones, speaker, vibration motor, USB-C pigtail."""
     return [
         Box("battery", "0", "PANEL_D/2 - 27.5", "BOTTOM_T", *P.BATT),
-        Box("main_pcb", "0", "PANEL_D/2 - MAIN_PCB_D/2", "BOTTOM_T + 17", P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
-        Box("io_pcb", "0", "-PANEL_D/2 + 5 + IO_PCB_D/2", "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
-        Box("speaker", "-75", "-PANEL_D/2 + 20", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
+        Box("main_pcb", "0", "PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2", "BOTTOM_T + 17", P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
+        Box("io_pcb", "0", "-PANEL_D/2 + LEDGE_W + 2 + IO_PCB_D/2", "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
+        Box("speaker", "-75", "-PANEL_D/2 + 22", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
         Box("vib_motor", "75", "-PANEL_D/2 + 20", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
-        Box("usb_c", "-PANEL_W/2 + 7.5", "-PANEL_D/2 + 12", "BOTTOM_T + 8", 15, 13, 8),
+        Box("usb_c", "-PANEL_W/2 + 7.5", "PANEL_D/2 - 40", "BOTTOM_T + 8", 15, 13, 8),
     ]
 
 
 def plate_screws():
-    head = P.M3_CSK_D
+    head = P.M3_HEAD_D
     ex = "PANEL_W/2 - LEDGE_W/2"
     ey = "PANEL_D/2 - LEDGE_W/2"
     right = ([Screw(ex, y, head, "frame") for y in ("-40", "0", "40")]
@@ -191,6 +191,18 @@ def plate_screws():
              + [Screw("80", ey, head, "frame")]
              + [Screw("6", y, head, "seam_rib") for y in ("-55", "-25")])
     return right + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in right]
+
+
+def housing_screws():
+    """M3 from below through the plates into inserts in the housing."""
+    x = f"{HOUSING_HALF_W} - 12"
+    out = [Screw(x, y, P.M3_HEAD_D, "housing") for y in (f"{HOUSING_Y0} + 30", f"{HOUSING_Y1} - 20")]
+    return out + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in out]
+
+
+def cable_opening():
+    """(x0, y0, x1, y1) of the opening in the plates under the housing for display and nav cables."""
+    return -30, 20, 30, 50
 
 
 def printed_outlines():

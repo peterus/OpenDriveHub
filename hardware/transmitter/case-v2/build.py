@@ -109,11 +109,73 @@ def frame(s: Script) -> None:
         s.cmd("body.rename", body=f"SideHi{tag}", name=f"profile_side_{tag}")
 
 
+PLATE_BOTTOM = "(CASE_H - PLATE_T)"
+
+
+def cut_cylinder(s: Script, name: str, body: str, x: str, y: str, d, z0: str, h: str) -> None:
+    s.cmd("solid.cylinder", diameter=d, height=h, base=[x, y, z0], operation="cut", targets=[body], name=name)
+
+
+def cut_box(s: Script, name: str, body: str, x: str, y: str, w, d, z0: str, h: str) -> None:
+    s.cmd("solid.box", length=w, width=d, height=h, corner=[f"({x}) - ({w})/2", f"({y}) - ({d})/2", z0],
+          operation="cut", targets=[body], name=name)
+
+
+def plate_of(x: float) -> str:
+    return "plate_r" if x > 0 else "plate_l"
+
+
+def plates(s: Script) -> None:
+    """Two flat plates in the frame pocket, seam on x = 0, button sleeves printed on the underside."""
+    pw, pd = P.PANEL_W, P.PANEL_D
+    rrect(s, "PlateSk", "PANEL_W - 2*PLATE_GAP", "PANEL_D - 2*PLATE_GAP", "CORNER_R - WALL_T - PLATE_GAP",
+          (pw, pd), offset=PLATE_BOTTOM)
+    s.cmd("solid.extrude", distance="PLATE_T", operation="new", name="Plate", body_name="Plates")
+    split(s, "Plates", [0, 0, 0], [1, 0, 0], "plate_r", "plate_l", "SplitPlates")
+    for body in ("plate_r", "plate_l"):
+        cut_box(s, f"Seam_{body}", body, "0", "0", "2*PLATE_GAP", "PANEL_D + 2", f"{PLATE_BOTTOM} - 1", "PLATE_T + 2")
+    illum = [c for c in L.cutouts() if c.kind == "illum"]
+    sleeve = lambda n: f"{n} + 2*(SLEEVE_FIT + SLEEVE_WALL)"  # noqa: E731
+    # joins first: a later join would fill a cut
+    for c in illum:
+        s.cmd("solid.box", length=sleeve(P.BTN_IL_BODY[0]), width=sleeve(P.BTN_IL_BODY[1]),
+              height="SLEEVE_H + 0.5",
+              corner=[f"({c.xe}) - ({sleeve(P.BTN_IL_BODY[0])})/2", f"({c.ye}) - ({sleeve(P.BTN_IL_BODY[1])})/2",
+                      f"{PLATE_BOTTOM} - SLEEVE_H"],
+              operation="join", targets=[c.surface], name=f"Sleeve_{c.name}")
+    for c in L.cutouts():
+        if c.surface == "housing":
+            continue
+        thru = (f"{PLATE_BOTTOM} - 1", "PLATE_T + 2")
+        if c.kind == "illum":
+            cut_box(s, f"Cut_{c.name}", c.surface, c.xe, c.ye, c.w, c.d, *thru)
+            inner = lambda n: f"{n} + 2*SLEEVE_FIT"  # noqa: E731
+            cut_box(s, f"SleeveBore_{c.name}", c.surface, c.xe, c.ye, inner(P.BTN_IL_BODY[0]),
+                    inner(P.BTN_IL_BODY[1]), f"{PLATE_BOTTOM} - SLEEVE_H - 1", "SLEEVE_H + 1")
+        else:
+            cut_cylinder(s, f"Cut_{c.name}", c.surface, c.xe, c.ye, c.w, *thru)
+        if c.kind == "joystick":
+            for i, (dx, dy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
+                cut_cylinder(s, f"JsHole_{c.name}{i}", c.surface, f"({c.xe}) + {dx}*JS_MOUNT/2",
+                             f"({c.ye}) + {dy}*JS_MOUNT/2", "JS_MOUNT_D", *thru)
+    for i, sc in enumerate(L.plate_screws()):
+        body = plate_of(sc.x)
+        cut_cylinder(s, f"ScrewHole{i}", body, sc.xe, sc.ye, "M3_CLEAR_D", f"{PLATE_BOTTOM} - 1", "PLATE_T + 2")
+    for i, sc in enumerate(L.housing_screws()):
+        cut_cylinder(s, f"HousingScrew{i}", plate_of(sc.x), sc.xe, sc.ye, "M3_CLEAR_D",
+                     f"{PLATE_BOTTOM} - 1", "PLATE_T + 2")
+    x0, y0, x1, y1 = L.cable_opening()
+    for body in ("plate_r", "plate_l"):
+        cut_box(s, f"CableOpening_{body}", body, str((x0 + x1) / 2), str((y0 + y1) / 2), x1 - x0, y1 - y0,
+                f"{PLATE_BOTTOM} - 1", "PLATE_T + 2")
+
+
 def main() -> None:
     s = Script()
     parameters(s)
     vitamins(s)
     frame(s)
+    plates(s)
     s.save(HERE / "build.json")
 
 

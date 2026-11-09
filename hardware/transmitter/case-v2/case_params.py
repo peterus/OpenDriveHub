@@ -16,7 +16,10 @@ CORNER_R = 18          # corner cap radius in plan view (outer)
 CAP_LEN = 30           # corner cap leg length along each side
 LEDGE_W = 6            # frame ledge under the plate edge
 LEDGE_T = 6            # ledge thickness (holds the M3 insert pockets)
-PLATE_GAP = 0.2        # plate edge to frame clearance
+PLATE_GAP = 0.2        # plate edge to frame clearance (and half the seam gap)
+SLEEVE_H = 6           # button sleeves under the plate
+SLEEVE_WALL = 1.6
+SLEEVE_FIT = 0.15      # sleeve inner clearance per side around a button body
 
 # --- Layout rules ---
 SEAM_CLEAR = 4         # nothing within this distance of x = 0
@@ -52,7 +55,7 @@ M3_POCKET_H = 4.5
 M2_POCKET_D = 2.9
 M2_POCKET_H = 4.5
 M3_CLEAR_D = 3.4
-M3_CSK_D = 6.5
+M3_HEAD_D = 6.5        # pan head (no countersinks: they cost 3.5 s each to rebuild)
 
 # --- Bought parts ---
 # JH-D400X-R4 manufacturer drawing (parts/joystick.scad models a different, small stick)

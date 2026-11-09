@@ -131,3 +131,28 @@ def test_housing_footprint_follows_tilt():
     steep = L.housing_footprint(tilt_deg=35)
     assert flat[1] < steep[1]           # a steeper face reaches less far toward the user
     assert flat[3] == steep[3] == P.PANEL_D / 2 + P.HOUSING_OVERHANG
+
+
+def test_housing_screws_inside_footprint_at_tilt_ends():
+    for tilt in (15, 35):
+        hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=tilt)
+        for s in L.housing_screws():
+            x, y = L.ev(s.xe, TILT_DEG=tilt), L.ev(s.ye, TILT_DEG=tilt)
+            assert hx0 + 6 <= x <= hx1 - 6 and hy0 + 20 <= y <= hy1 - 6, (tilt, s)
+
+
+def test_cable_opening_under_housing():
+    hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=35)
+    x0, y0, x1, y1 = L.cable_opening()
+    assert hx0 < x0 and x1 < hx1 and hy0 < y0 and y1 < P.PANEL_D / 2 - P.LEDGE_W
+
+
+def test_inner_parts_clear_ledges():
+    """Inside parts stay within the ledges, except the USB-C socket, which sits in a side profile."""
+    ix, iy = P.PANEL_W / 2 - P.LEDGE_W, P.PANEL_D / 2 - P.LEDGE_W
+    for b in L.inner_parts():
+        if b.name == "usb_c":
+            side = P.PANEL_D / 2 + P.WALL_T - P.CAP_LEN       # side profile spans |y| < side
+            assert -side < b.y0 and b.y1 < side, b.name
+        else:
+            assert -ix < b.x0 and b.x1 < ix and -iy < b.y0 and b.y1 < iy, b.name
