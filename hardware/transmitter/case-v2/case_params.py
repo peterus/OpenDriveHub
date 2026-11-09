@@ -11,7 +11,7 @@ PANEL_D = 130          # top-plate area depth, 120–150
 PLATE_T = 3            # top plate thickness
 CASE_H = 45            # bottom face to plate top, without the display housing
 WALL_T = 3             # frame wall thickness
-BOTTOM_T = 3           # bottom plate thickness
+BOTTOM_T = 5           # bottom plate thickness (room for counterbored screw heads)
 CORNER_R = 18          # corner cap radius in plan view (outer)
 CAP_LEN = 30           # corner cap leg length along each side
 LEDGE_W = 6            # frame ledge under the plate edge
@@ -47,12 +47,25 @@ NAV_BOARD = (50, 16, 1.6)   # carrier for the 3 nav tacts, M2 holes at +-NAV_BOA
 NAV_BOARD_HOLE = 21
 
 # --- Tray interface and inside ---
-TRAY_GRID = (120, 80)       # M4 insert grid, centred
+TRAY_GRID_X = 200           # M4 insert grid, centred (wide: clear of the board zones)
+TRAY_GRID_Y = 90
+TRAY_BOSS_D = 12
+TRAY_BOSS_H = 12            # from the bottom face
 M4_INSERT_OD = 5.6          # verify with calipers
 M4_INSERT_LEN = 8           # verify with calipers
-BATT_HATCH = (90, 45)       # battery 80 x 35 + margin
+BATT_HATCH_X = 100          # rebate the hatch sits in (screws at both ends)
+BATT_HATCH_Y = 45
+BATT_HATCH = (BATT_HATCH_X, BATT_HATCH_Y)
+BATT_HOLE_X = 84            # opening the battery passes through
+BATT_HOLE_Y = 39
+HATCH_T = 2
+M3_HEAD_H = 2.6             # counterbore depth for pan heads in the bottom
 VIB_MOTOR_D = 10            # coin motor placeholder
 VIB_MOTOR_H = 3
+
+STANDOFF_D = 7
+SEAM_POST = (20, 10)        # x, y of the posts under the plate seam
+SEAM_POST_X = 20
 
 # --- Fasteners (parts/parameters.scad) ---
 M3_POCKET_D = 3.9
@@ -90,11 +103,11 @@ TACT_BODY = (6, 6, 3.5)
 # battery.scad / parameters.scad
 BATT = (80, 35, 15)
 # main and IO PCB: not designed yet, zones kept free (board + parts + connectors)
-MAIN_PCB_W = 80
-MAIN_PCB_D = 80
+MAIN_PCB_W = 100
+MAIN_PCB_D = 45
 MAIN_PCB_H = 15
-IO_PCB_W = 100
-IO_PCB_D = 70
+IO_PCB_W = 76
+IO_PCB_D = 65
 IO_PCB_H = 12
 # speaker.scad
 SPK_OD = 28
@@ -102,7 +115,8 @@ SPK_H = 6.5
 SPK_GRILLE_D = 24
 # usb_c.scad / case/parameters.scad
 USBC_PITCH = 17
-USBC_OPENING = (13, 8)
+USBC_OPENING_W = 13
+USBC_OPENING_H = 8
 # --- Cluster pitches (layout_front.scad; fixed by the sub-PCBs) ---
 TOGGLE_PITCH = 18
 ILLUM_PITCH = 18

@@ -156,3 +156,36 @@ def test_inner_parts_clear_ledges():
             assert -side < b.y0 and b.y1 < side, b.name
         else:
             assert -ix < b.x0 and b.x1 < ix and -iy < b.y0 and b.y1 < iy, b.name
+
+
+def boxes_overlap(a, b, gap=0.0):
+    return a.x0 < b.x1 + gap and b.x0 < a.x1 + gap and a.y0 < b.y1 + gap and b.y0 < a.y1 + gap
+
+
+def test_tray_grid_clears_hatch():
+    hx, hy = P.BATT_HATCH
+    bx, by = L.ev(L.BATTERY[0]), L.ev(L.BATTERY[1])
+    for x, y in L.tray_points():
+        assert abs(x - bx) > hx / 2 + 5 or abs(y - by) > hy / 2 + 5, (x, y)
+
+
+def test_supports_clear_board_zones():
+    """Standoffs and seam posts never stand inside another board's zone in plan view."""
+    zones = {b.name: b for b in L.inner_parts()}
+    for sup in L.supports():
+        for name in ("io_pcb", "main_pcb", "battery"):
+            if sup.carries != name:
+                assert not boxes_overlap(sup, zones[name]), (sup.name, name)
+
+
+def test_seam_posts_under_seam_screws():
+    seam = [s for s in L.plate_screws() if s.support == "seam_rib"]
+    posts = [p for p in L.supports() if p.carries == "plates"]
+    for s in seam:
+        assert any(p.x0 + 2 < s.x < p.x1 - 2 and p.y0 + 2 < s.y < p.y1 - 2 for p in posts), s
+
+
+def test_supports_clear_ledges():
+    ix, iy = P.PANEL_W / 2 - P.LEDGE_W, P.PANEL_D / 2 - P.LEDGE_W
+    for b in L.supports():
+        assert -ix < b.x0 and b.x1 < ix and -iy < b.y0 and b.y1 < iy, b.name

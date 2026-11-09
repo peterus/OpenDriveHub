@@ -43,9 +43,16 @@ def box(s: Script, b: L.Box, body: str) -> None:
           name=body, body_name=body)
 
 
+ROUND = {"speaker", "vib_motor"}
+
+
 def vitamins(s: Script) -> None:
     for b in L.control_bodies() + L.inner_parts():
-        box(s, b, f"V_{b.name}")
+        if b.name in ROUND:
+            s.cmd("solid.cylinder", diameter=b.w, height=b.h, base=[b.xe, b.ye, b.ze], operation="new",
+                  name=f"V_{b.name}", body_name=f"V_{b.name}")
+        else:
+            box(s, b, f"V_{b.name}")
 
 
 OUT_W = "(PANEL_W + 2*WALL_T)"
@@ -110,6 +117,8 @@ def frame(s: Script) -> None:
 
 
 PLATE_BOTTOM = "(CASE_H - PLATE_T)"
+FRAME = ["cap_fl", "cap_fr", "cap_rl", "cap_rr", "profile_front_l", "profile_front_r",
+         "profile_rear_l", "profile_rear_r", "profile_side_l", "profile_side_r"]
 
 
 def cut_cylinder(s: Script, name: str, body: str, x: str, y: str, d, z0: str, h: str) -> None:
@@ -241,6 +250,115 @@ def housing(s: Script) -> None:
         cut_cylinder(s, f"HousingInsert{i}", "housing", sc.xe, sc.ye, "M3_POCKET_D", "CASE_H - 1", "M3_POCKET_H + 1")
 
 
+def half_of(x: float) -> str:
+    return "bottom_r" if x > 0 else "bottom_l"
+
+
+def join_cylinder(s: Script, name: str, body: str, x: str, y: str, d, z0: str, h: str) -> None:
+    s.cmd("solid.cylinder", diameter=d, height=h, base=[x, y, z0], operation="join", targets=[body], name=name)
+
+
+def join_box(s: Script, name: str, body: str, x0: str, y0: str, z0: str, w: str, d: str, h: str) -> None:
+    s.cmd("solid.box", length=w, width=d, height=h, corner=[x0, y0, z0], operation="join", targets=[body], name=name)
+
+
+def bottom(s: Script) -> None:
+    """Two flat bottom halves in the frame's bottom pocket with the tray bosses, standoffs, seam posts,
+    battery hatch, motor and speaker mounts; USB-C opening and bottom insert pockets in the frame."""
+    pw, pd = P.PANEL_W, P.PANEL_D
+    rrect(s, "BottomSk", "PANEL_W - 2*PLATE_GAP", "PANEL_D - 2*PLATE_GAP", "CORNER_R - WALL_T - PLATE_GAP", (pw, pd))
+    s.cmd("solid.extrude", distance="BOTTOM_T", operation="new", name="Bottom", body_name="Bottoms")
+    split(s, "Bottoms", [0, 0, 0], [1, 0, 0], "bottom_r", "bottom_l", "SplitBottoms")
+    for body in ("bottom_r", "bottom_l"):
+        cut_box(s, f"Seam_{body}", body, "0", "0", "2*PLATE_GAP", "PANEL_D + 2", "-1", "BOTTOM_T + 2")
+    sink = "BOTTOM_T - 0.5"                      # joins start 0.5 inside the bottom
+    up = lambda h: f"({h}) + 0.5"                # noqa: E731
+
+    # --- joins ---
+    for sup in L.supports():
+        if sup.carries == "plates":              # half a post on each bottom half
+            for body, x0 in (("bottom_r", "PLATE_GAP"), ("bottom_l", "-SEAM_POST_X/2")):
+                join_box(s, f"SeamPost{sup.ye}_{body}", body, x0, f"({sup.ye}) - {sup.d / 2}", sink,
+                         "SEAM_POST_X/2 - PLATE_GAP", sup.d, up(sup.h))
+        else:
+            join_cylinder(s, f"Standoff_{sup.name}", half_of(sup.x0 + sup.w / 2), sup.xe, sup.ye, "STANDOFF_D",
+                          sink, up(sup.h))
+    inner_x, inner_y = "PANEL_W/2 - LEDGE_W - 0.5", "PANEL_D/2 - LEDGE_W - 0.5"
+    for i, (x, y) in enumerate(L.tray_points()):
+        body, sx, sy = half_of(x), (1 if x > 0 else -1), (1 if y > 0 else -1)
+        xe, ye = f"{sx}*TRAY_GRID_X/2", f"{sy}*TRAY_GRID_Y/2"
+        join_cylinder(s, f"TrayBoss{i}", body, xe, ye, "TRAY_BOSS_D", sink, up("TRAY_BOSS_H - BOTTOM_T"))
+        # ribs from the boss to the frame ledges, so the strap load reaches the frame
+        rib_y0 = ye if sy > 0 else f"-({inner_y})"
+        join_box(s, f"TrayRibY{i}", body, f"{xe} - 1.5", rib_y0, sink, "3", f"{inner_y} - TRAY_GRID_Y/2",
+                 up("TRAY_BOSS_H - BOTTOM_T"))
+        rib_x0 = xe if sx > 0 else f"-({inner_x})"
+        join_box(s, f"TrayRibX{i}", body, rib_x0, f"{ye} - 1.5", sink, f"{inner_x} - TRAY_GRID_X/2", "3",
+                 up("TRAY_BOSS_H - BOTTOM_T"))
+    bx, by = L.BATTERY
+    hatch_screw_x = "BATT_HATCH_X/2 - 2.5"
+    for i, sx in enumerate((1, -1)):
+        join_cylinder(s, f"HatchBoss{i}", half_of(sx), f"{sx}*({hatch_screw_x})", by, 8, sink, up(6))
+    motor = next(b for b in L.inner_parts() if b.name == "vib_motor")
+    spk = next(b for b in L.inner_parts() if b.name == "speaker")
+    join_cylinder(s, "MotorClip", half_of(L.ev(motor.xe)), motor.xe, motor.ye, "VIB_MOTOR_D + 4", sink, up("VIB_MOTOR_H"))
+    join_cylinder(s, "SpeakerRing", half_of(L.ev(spk.xe)), spk.xe, spk.ye, "SPK_OD + 4", sink, up(3))
+
+    # --- cuts ---
+    pocket_top = f"CASE_H - PLATE_T - M3_POCKET_H"
+    for sup in L.supports():
+        if sup.carries == "plates":
+            for body, sx in (("bottom_r", 1), ("bottom_l", -1)):
+                cut_cylinder(s, f"SeamInsert{sup.ye}_{body}", body, f"{sx}*6", sup.ye, "M3_POCKET_D", pocket_top,
+                             "M3_POCKET_H + 1")
+        else:
+            top = f"({sup.ze}) + {sup.h}"
+            cut_cylinder(s, f"StandoffInsert_{sup.name}", half_of(sup.x0 + sup.w / 2), sup.xe, sup.ye, "M3_POCKET_D",
+                         f"{top} - M3_POCKET_H", "M3_POCKET_H + 1")
+    for i, (x, y) in enumerate(L.tray_points()):
+        sx, sy = (1 if x > 0 else -1), (1 if y > 0 else -1)
+        cut_cylinder(s, f"TrayInsert{i}", half_of(x), f"{sx}*TRAY_GRID_X/2", f"{sy}*TRAY_GRID_Y/2",
+                     "M4_INSERT_OD - 0.1", "-1", "M4_INSERT_LEN + 1.5")
+    frame_screws = [sc for sc in L.plate_screws() if sc.support == "frame"]
+    for i, sc in enumerate(frame_screws):
+        body = half_of(sc.x)
+        cut_cylinder(s, f"BottomScrew{i}", body, sc.xe, sc.ye, "M3_CLEAR_D", "-1", "BOTTOM_T + 2")
+        cut_cylinder(s, f"BottomHead{i}", body, sc.xe, sc.ye, "M3_HEAD_D + 0.4", "-1", "M3_HEAD_H + 1")
+        s.cmd("solid.cylinder", diameter="M3_POCKET_D", height="M3_POCKET_H + 1", base=[sc.xe, sc.ye, "BOTTOM_T - 1"],
+              operation="cut", targets=FRAME, name=f"FrameBottomInsert{i}")
+    # battery hatch: through opening, rebate for the hatch, inserts in the bosses
+    for body in ("bottom_r", "bottom_l"):
+        cut_box(s, f"BattHole_{body}", body, bx, by, "BATT_HOLE_X", "BATT_HOLE_Y", "-1", "BOTTOM_T + 2")
+        cut_box(s, f"BattRebate_{body}", body, bx, by, "BATT_HATCH_X", "BATT_HATCH_Y", "-1", "HATCH_T + 1")
+    for i, sx in enumerate((1, -1)):
+        cut_cylinder(s, f"HatchInsert{i}", half_of(sx), f"{sx}*({hatch_screw_x})", by, "M3_POCKET_D", "HATCH_T - 0.01",
+                     "M3_POCKET_H + 1")
+    cut_cylinder(s, "MotorBore", half_of(L.ev(motor.xe)), motor.xe, motor.ye, "VIB_MOTOR_D + 0.3", "BOTTOM_T",
+                 "VIB_MOTOR_H + 1")
+    cut_cylinder(s, "SpeakerBore", half_of(L.ev(spk.xe)), spk.xe, spk.ye, "SPK_OD + 0.4", "BOTTOM_T", "4")
+    for i, (dx, dy) in enumerate([(0, 0)] + [(7 * c, 7 * w) for c, w in
+                                             ((1, 0), (0.5, 0.866), (-0.5, 0.866), (-1, 0), (-0.5, -0.866), (0.5, -0.866))]):
+        cut_cylinder(s, f"Grille{i}", half_of(L.ev(spk.xe)), f"({spk.xe}) + {dx:.3f}", f"({spk.ye}) + {dy:.3f}", 2.5,
+                     "-1", "BOTTOM_T + 2")
+    # USB-C through the left side profile
+    usb = next(b for b in L.inner_parts() if b.name == "usb_c")
+    usb_z = f"({usb.ze}) + {usb.h / 2}"
+    s.cmd("solid.box", length="WALL_T + 4", width="USBC_OPENING_W", height="USBC_OPENING_H",
+          corner=["-PANEL_W/2 - WALL_T - 2", f"({usb.ye}) - USBC_OPENING_W/2", f"{usb_z} - USBC_OPENING_H/2"],
+          operation="cut", targets=["profile_side_l"], name="UsbOpening")
+    for i, sy in enumerate((1, -1)):
+        s.cmd("solid.cylinder", diameter=2.4, height="WALL_T + 4", axis="X",
+              base=["-PANEL_W/2 - WALL_T - 2", f"({usb.ye}) + {sy}*USBC_PITCH/2", usb_z], operation="cut",
+              targets=["profile_side_l"], name=f"UsbScrew{i}")
+    # the hatch itself
+    s.cmd("solid.box", length="BATT_HATCH_X - 0.4", width="BATT_HATCH_Y - 0.4", height="HATCH_T",
+          corner=[f"({bx}) - (BATT_HATCH_X - 0.4)/2", f"({by}) - (BATT_HATCH_Y - 0.4)/2", "0"], operation="new",
+          name="Hatch", body_name="battery_hatch")
+    for i, sx in enumerate((1, -1)):
+        cut_cylinder(s, f"HatchScrew{i}", "battery_hatch", f"{sx}*({hatch_screw_x})", by, "M3_CLEAR_D", "-1",
+                     "HATCH_T + 2")
+
+
 def main() -> None:
     s = Script()
     parameters(s)
@@ -248,6 +366,7 @@ def main() -> None:
     frame(s)
     plates(s)
     housing(s)
+    bottom(s)
     s.save(HERE / "build.json")
 
 

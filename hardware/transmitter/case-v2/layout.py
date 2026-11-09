@@ -170,16 +170,46 @@ def control_bodies():
     return out
 
 
+BATTERY = ("0", "PANEL_D/2 - LEDGE_W - 2 - 17.5")
+MAIN_Y = "PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2"
+IO_X = "SEAM_POST_X/2 + 4 + IO_PCB_W/2"
+IO_Y = "-PANEL_D/2 + LEDGE_W + 2 + IO_PCB_D/2"
+
+
 def inner_parts():
     """Battery, main and IO PCB zones, speaker, vibration motor, USB-C pigtail."""
     return [
-        Box("battery", "0", "PANEL_D/2 - 27.5", "BOTTOM_T", *P.BATT),
-        Box("main_pcb", "0", "PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2", "BOTTOM_T + 17", P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
-        Box("io_pcb", "0", "-PANEL_D/2 + LEDGE_W + 2 + IO_PCB_D/2", "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
+        Box("battery", *BATTERY, "BOTTOM_T", *P.BATT),
+        Box("main_pcb", "0", MAIN_Y, "BOTTOM_T + 17", P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
+        Box("io_pcb", IO_X, IO_Y, "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
         Box("speaker", "-75", "-PANEL_D/2 + 22", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
-        Box("vib_motor", "75", "-PANEL_D/2 + 20", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
+        Box("vib_motor", "-40", "-PANEL_D/2 + 20", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
         Box("usb_c", "-PANEL_W/2 + 7.5", "PANEL_D/2 - 40", "BOTTOM_T + 8", 15, 13, 8),
     ]
+
+
+@dataclass(frozen=True)
+class Support(Box):
+    carries: str = ""
+
+
+def supports():
+    """Standoffs from the bottom (main and IO PCB) and the posts under the plate seam.
+    Each spans ze..ze+h; `carries` names what sits on it."""
+    out = []
+    for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
+        out.append(Support(f"main_standoff{i}", f"{sx}*(MAIN_PCB_W/2 - 4)", f"({MAIN_Y}) + {sy}*(MAIN_PCB_D/2 - 4)",
+                           "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, 17, carries="main_pcb"))
+        out.append(Support(f"io_standoff{i}", f"({IO_X}) + {sx}*(IO_PCB_W/2 - 4)", f"({IO_Y}) + {sy}*(IO_PCB_D/2 - 4)",
+                           "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, 3, carries="io_pcb"))
+    for y in ("-53", "-25"):
+        out.append(Support(f"seam_post{y}", "0", y, "BOTTOM_T", *P.SEAM_POST, P.CASE_H - P.PLATE_T - P.BOTTOM_T,
+                           carries="plates"))
+    return out
+
+
+def tray_points():
+    return [(sx * P.TRAY_GRID_X / 2, sy * P.TRAY_GRID_Y / 2) for sx in (1, -1) for sy in (1, -1)]
 
 
 def plate_screws():
@@ -189,7 +219,7 @@ def plate_screws():
     right = ([Screw(ex, y, head, "frame") for y in ("-40", "0", "40")]
              + [Screw(x, neg(ey), head, "frame") for x in ("30", "70", "110")]
              + [Screw("80", ey, head, "frame")]
-             + [Screw("6", y, head, "seam_rib") for y in ("-55", "-25")])
+             + [Screw("6", y, head, "seam_rib") for y in ("-53", "-25")])
     return right + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in right]
 
 

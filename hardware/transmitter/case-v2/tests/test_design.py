@@ -1,9 +1,131 @@
+"""Design checks through solidcraft-cli.
+
+Loading the design rebuilds its whole timeline (tens of seconds), so every interference and probe
+check runs in one session (the `checks` fixture); only the tilt walk needs a session of its own.
+"""
+
+from math import radians, sin
+
+import pytest
+
+import case_params as P
 import layout as L
+from conftest import run_script
+
+FRAME = ["cap_fl", "cap_fr", "cap_rl", "cap_rr", "profile_front_l", "profile_front_r",
+         "profile_rear_l", "profile_rear_r", "profile_side_l", "profile_side_r"]
+PLATES = ["plate_l", "plate_r"]
+BOTTOMS = ["bottom_l", "bottom_r", "battery_hatch"]
+PRINTED = FRAME + PLATES + ["housing"] + BOTTOMS
 
 
 def vitamin_names():
     return [f"V_{b.name}" for b in L.control_bodies() + L.inner_parts()]
 
+
+def housing_vitamin_names():
+    return [f"V_{b.name}" for b in L.housing_vitamins()]
+
+
+def all_vitamins():
+    return vitamin_names() + housing_vitamin_names()
+
+
+def fits_bed(body):
+    lo, hi = body["bbox"]["min"], body["bbox"]["max"]
+    return sorted(h - l for l, h in zip(lo, hi))[1] <= P.BED_USABLE
+
+
+# --- probes: cylinders standing where a hole or pocket must be ---------------------------------
+
+def probes(key, diameter, top, depth, points):
+    """Probe cylinders ending 0.5 short of `top` (depth > 0: below it, for a pocket opening upward;
+    depth < 0: above it, for a pocket opening downward). Names and the commands that make them."""
+    cmds, names = [], []
+    z0 = top - depth - 0.5 if depth > 0 else top + 0.5
+    for i, (x, y, *d) in enumerate(points):
+        name = f"{key}{i}"
+        names.append(name)
+        cmds.append({"command": "solid.cylinder", "params": {
+            "diameter": d[0] if d else diameter, "height": abs(depth), "base": [x, y, z0],
+            "operation": "new", "name": name, "body_name": name}})
+    return cmds, names
+
+
+def frame_screws():
+    return [(s.x, s.y) for s in L.plate_screws() if s.support == "frame"]
+
+
+def seam_screws():
+    return [(s.x, s.y) for s in L.plate_screws() if s.support == "seam_rib"]
+
+
+def plate_holes():
+    pts = [(c.x, c.y, min(c.w, c.d or c.w) - 1) for c in L.cutouts() if c.surface != "housing"]
+    return pts + [(s.x, s.y, P.M3_CLEAR_D - 1) for s in L.plate_screws() + L.housing_screws()]
+
+
+TOP = P.CASE_H - P.PLATE_T
+NARROW, WIDE = P.M3_POCKET_D - 0.8, P.M3_POCKET_D + 2
+PROBES = {   # key: (probe set, bodies it is checked against, every probe should hit)
+    "plateins_n": (probes("plateins_n", NARROW, TOP, P.M3_POCKET_H - 1, frame_screws()), FRAME, False),
+    "plateins_w": (probes("plateins_w", WIDE, TOP, P.M3_POCKET_H - 1, frame_screws()), FRAME, True),
+    "botins_n": (probes("botins_n", NARROW, P.BOTTOM_T, -(P.M3_POCKET_H - 1), frame_screws()), FRAME, False),
+    "botins_w": (probes("botins_w", WIDE, P.BOTTOM_T, -(P.M3_POCKET_H - 1), frame_screws()), FRAME, True),
+    "seam_n": (probes("seam_n", NARROW, TOP, P.M3_POCKET_H - 1, seam_screws()), BOTTOMS, False),
+    "seam_w": (probes("seam_w", WIDE, TOP, P.M3_POCKET_H - 1, seam_screws()), BOTTOMS, True),
+    "tray_n": (probes("tray_n", P.M4_INSERT_OD - 1.2, 0, -(P.M4_INSERT_LEN - 1), L.tray_points()), BOTTOMS, False),
+    "tray_w": (probes("tray_w", P.M4_INSERT_OD + 3, 0, -(P.M4_INSERT_LEN - 1), L.tray_points()), BOTTOMS, True),
+    "holes": (probes("holes", 0, P.CASE_H + 1, P.PLATE_T + 2, plate_holes()), PLATES, False),
+}
+GROUPS = {   # key: bodies checked against each other
+    "frame": FRAME,
+    "plates_frame": PLATES + FRAME,
+    "vitamins": all_vitamins(),
+    "all": PRINTED + all_vitamins(),
+}
+
+
+@pytest.fixture(scope="module")
+def checks(design) -> dict:
+    """One session: measure, then (housing lifted 0.01 mm) every probe set and group interference.
+
+    The housing stands on the plates; SolidCraft 0.30.1 reports that face contact as a large bogus
+    overlap (its intersect returns a body spanning both parts). Lifted by 0.01 mm it reports none,
+    and a real overlap is far deeper than that."""
+    cmds = [{"command": "document.inspect", "params": {"measure": True}},
+            {"command": "solid.move", "params": {"bodies": ["housing"], "translate": [0, 0, 0.01]}}]
+    keys = []
+    for key, ((make, names), against, _) in PROBES.items():
+        cmds += make + [{"command": "inspect.interference", "params": {"bodies": names + against}}]
+        keys.append(key)
+    for key, names in GROUPS.items():
+        cmds.append({"command": "inspect.interference", "params": {"bodies": names}})
+        keys.append(key)
+    res = run_script(cmds)
+    interferences = [r for c, r in zip(cmds, res) if c["command"] == "inspect.interference"]
+    for r in interferences:
+        assert not r.get("unchecked"), r.get("unchecked")
+    out = {k: r["interferences"] for k, r in zip(keys, interferences)}
+    out["bodies"] = {b["name"]: b for b in res[0]["bodies"]}
+    return out
+
+
+@pytest.fixture(scope="module")
+def bodies(checks) -> dict:
+    return checks["bodies"]
+
+
+def pairs(hits):
+    return [(h["a"], h["b"]) for h in hits]
+
+
+def probe_hits(checks, key):
+    (_, names), _, _ = PROBES[key]
+    return {n for h in checks[key] for n in (h["a"], h["b"]) if n in names}
+
+
+# --- build and bought parts ----------------------------------------------------------------------
 
 def test_design_builds_clean(build_report):
     bad = [line for line in build_report.splitlines() if line.startswith(("FAIL", "WARN", "SKETCH"))]
@@ -15,8 +137,7 @@ def test_no_sub_pcbs_left(bodies):
 
 
 def test_vitamin_bodies_present(bodies):
-    missing = [n for n in vitamin_names() if n not in bodies]
-    assert not missing, missing
+    assert [n for n in all_vitamins() if n not in bodies] == []
 
 
 def test_vitamins_follow_layout(bodies):
@@ -25,16 +146,15 @@ def test_vitamins_follow_layout(bodies):
         assert abs(box["min"][0] - b.x0) < 0.05 and abs(box["max"][1] - b.y1) < 0.05, b.name
 
 
-import case_params as P
-
-FRAME = ["cap_fl", "cap_fr", "cap_rl", "cap_rr", "profile_front_l", "profile_front_r",
-         "profile_rear_l", "profile_rear_r", "profile_side_l", "profile_side_r"]
+def test_no_vitamin_collides(checks):
+    assert pairs(checks["vitamins"]) == []
 
 
-def fits_bed(body):
-    lo, hi = body["bbox"]["min"], body["bbox"]["max"]
-    return sorted(h - l for l, h in zip(lo, hi))[1] <= P.BED_USABLE
+def test_all_printed_parts_clear_vitamins(checks):
+    assert pairs(checks["all"]) == []
 
+
+# --- frame ---------------------------------------------------------------------------------------
 
 def test_frame_bodies_present(bodies):
     assert [n for n in FRAME if n not in bodies] == []
@@ -52,8 +172,8 @@ def test_frame_parts_fit_bed(bodies):
     assert [n for n in FRAME if not fits_bed(bodies[n])] == []
 
 
-def test_frame_parts_do_not_overlap(interference):
-    assert interference(FRAME) == []
+def test_frame_parts_do_not_overlap(checks):
+    assert pairs(checks["frame"]) == []
 
 
 def test_front_profile_split_at_seam(bodies):
@@ -70,38 +190,22 @@ def test_frame_pieces_are_single_solids(bodies):
 
 def test_every_frame_piece_holds_a_plate_screw(bodies):
     owners = set()
-    for s in (s for s in L.plate_screws() if s.support == "frame"):
-        hits = [n for n in FRAME if bodies[n]["bbox"]["min"][0] <= s.x <= bodies[n]["bbox"]["max"][0]
-                and bodies[n]["bbox"]["min"][1] <= s.y <= bodies[n]["bbox"]["max"][1]]
-        assert len(hits) == 1, (s, hits)
+    for x, y in frame_screws():
+        hits = [n for n in FRAME if bodies[n]["bbox"]["min"][0] <= x <= bodies[n]["bbox"]["max"][0]
+                and bodies[n]["bbox"]["min"][1] <= y <= bodies[n]["bbox"]["max"][1]]
+        assert len(hits) == 1, (x, y, hits)
         owners.add(hits[0])
     assert owners == set(FRAME)
 
 
-def probes(diameter, top, depth, screws):
-    """Probe cylinders standing in the pockets: names and the commands that make them."""
-    cmds, names = [], []
-    for i, s in enumerate(screws):
-        names.append(f"probe{i}")
-        cmds.append({"command": "solid.cylinder", "params": {
-            "diameter": diameter, "height": depth, "base": [s.x, s.y, top - depth - 0.5],
-            "operation": "new", "name": f"probe{i}", "body_name": f"probe{i}"}})
-    return cmds, names
+@pytest.mark.parametrize("key", ["plateins_n", "plateins_w", "botins_n", "botins_w"])
+def test_frame_insert_pockets(checks, key):
+    """A narrow probe stands free in every pocket; a wide one hits the material around it."""
+    (_, names), _, should_hit = PROBES[key]
+    assert probe_hits(checks, key) == (set(names) if should_hit else set())
 
 
-def test_frame_has_plate_insert_pockets(design):
-    from conftest import run_script
-    screws = [s for s in L.plate_screws() if s.support == "frame"]
-    top = P.CASE_H - P.PLATE_T
-    for diameter, should_hit in ((P.M3_POCKET_D - 0.8, False), (P.M3_POCKET_D + 2, True)):
-        cmds, names = probes(diameter, top, P.M3_POCKET_H - 1, screws)
-        res = run_script(cmds + [{"command": "inspect.interference", "params": {"bodies": names + FRAME}}])[-1]
-        hit = {n for pair in res["interferences"] for n in (pair["a"], pair["b"]) if n.startswith("probe")}
-        assert hit == (set(names) if should_hit else set()), (diameter, sorted(hit))
-
-
-PLATES = ["plate_l", "plate_r"]
-
+# --- plates --------------------------------------------------------------------------------------
 
 def test_plates_present_and_flat(bodies):
     for n in PLATES:
@@ -120,35 +224,16 @@ def test_plates_fit_bed(bodies):
     assert [n for n in PLATES if not fits_bed(bodies[n])] == []
 
 
-def test_plates_inside_frame(interference):
-    assert interference(PLATES + FRAME) == []
+def test_plates_inside_frame(checks):
+    assert pairs(checks["plates_frame"]) == []
 
 
-def test_printed_parts_clear_vitamins(interference):
-    names = vitamin_names()
-    hits = [h for h in interference(PLATES + FRAME + names)
-            if (h["a"] in names) != (h["b"] in names)]
-    assert hits == [], [(h["a"], h["b"]) for h in hits]
-
-
-def test_plate_holes_open(design):
+def test_plate_holes_open(checks):
     """A probe standing in every cut-out and screw hole of the plates touches no plate."""
-    from conftest import run_script
-    pts = [(c.x, c.y, min(c.w, c.d or c.w) - 1) for c in L.cutouts() if c.surface != "housing"]
-    pts += [(s.x, s.y, P.M3_CLEAR_D - 1) for s in L.plate_screws() + L.housing_screws()]
-    cmds, names = [], []
-    for i, (x, y, d) in enumerate(pts):
-        names.append(f"hp{i}")
-        cmds.append({"command": "solid.cylinder", "params": {"diameter": d, "height": P.PLATE_T + 2,
-                     "base": [x, y, P.CASE_H - P.PLATE_T - 1], "operation": "new", "name": f"hp{i}",
-                     "body_name": f"hp{i}"}})
-    res = run_script(cmds + [{"command": "inspect.interference", "params": {"bodies": names + PLATES}}])[-1]
-    assert [(h["a"], h["b"]) for h in res["interferences"]] == []
+    assert probe_hits(checks, "holes") == set()
 
 
-def housing_vitamin_names():
-    return [f"V_{b.name}" for b in L.housing_vitamins()]
-
+# --- display housing -----------------------------------------------------------------------------
 
 def test_housing_present_and_fits_bed(bodies):
     assert "housing" in bodies and fits_bed(bodies["housing"])
@@ -163,22 +248,7 @@ def test_housing_vitamins_present(bodies):
     assert [n for n in housing_vitamin_names() if n not in bodies] == []
 
 
-def test_housing_clears_vitamins(design):
-    # The housing stands on the plates. SolidCraft 0.30.1 reports that face contact as a large
-    # bogus overlap (its intersect returns a body spanning both parts), so lift the housing by
-    # 0.01 mm first; a real overlap is far deeper than that.
-    from conftest import run_script
-    names = vitamin_names() + housing_vitamin_names()
-    res = run_script([{"command": "solid.move", "params": {"bodies": ["housing"], "translate": [0, 0, 0.01]}},
-                      {"command": "inspect.interference", "params": {"bodies": ["housing"] + PLATES + FRAME + names}}])
-    hits = [h for h in res[-1]["interferences"]
-            if "housing" in (h["a"], h["b"]) or (h["a"] in names) != (h["b"] in names)]
-    assert hits == [], [(h["a"], h["b"]) for h in hits]
-
-
 def test_housing_tilt_follows_parameter(design):
-    from math import radians, sin
-    from conftest import run_script
     cmds = []
     for tilt in (15, 35, 25):
         cmds += [{"command": "parameters.change", "params": {"name": "TILT_DEG", "expression": f"{tilt} deg"}},
@@ -190,3 +260,26 @@ def test_housing_tilt_follows_parameter(design):
         top = P.CASE_H + P.HOUSING_FRONT_H + face * sin(radians(tilt))
         assert abs(h["bbox"]["max"][2] - top) < 0.1, (tilt, h["bbox"])
         assert abs(h["bbox"]["min"][1] - L.housing_footprint(tilt_deg=tilt)[1]) < 0.1, tilt
+
+
+# --- bottom --------------------------------------------------------------------------------------
+
+def test_bottom_bodies_present_and_fit_bed(bodies):
+    assert [n for n in BOTTOMS if n not in bodies or not fits_bed(bodies[n])] == []
+
+
+def test_bottom_outside_flat(bodies):
+    for n in ("bottom_l", "bottom_r"):
+        assert abs(bodies[n]["bbox"]["min"][2]) < 0.01, n
+    assert min(b["bbox"]["min"][2] for b in bodies.values()) > -0.01
+
+
+@pytest.mark.parametrize("key", ["tray_n", "tray_w", "seam_n", "seam_w"])
+def test_bottom_insert_pockets(checks, key):
+    """Tray inserts on the grid, plate inserts in the seam posts."""
+    (_, names), _, should_hit = PROBES[key]
+    assert probe_hits(checks, key) == (set(names) if should_hit else set())
+
+
+def test_vib_motor_sits_on_bottom(bodies):
+    assert abs(bodies["V_vib_motor"]["bbox"]["min"][2] - P.BOTTOM_T) < 0.01
