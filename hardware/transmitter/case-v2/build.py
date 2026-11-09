@@ -79,8 +79,11 @@ def frame(s: Script) -> None:
     """One ring (wall, top and bottom ledge, insert pockets), then split into caps and profiles."""
     pw, pd = P.PANEL_W, P.PANEL_D
     rrect(s, "FrameOuterSk", OUT_W, OUT_D, "CORNER_R", (pw + 6, pd + 6))
-    s.cmd("solid.extrude", distance="CASE_H", name="FrameOuter", body_name="Frame")
-    s.cmd("solid.fillet", edges=[[0, pd / 2 + P.WALL_T, P.CASE_H]], radius=2, name="FrameTopRound")
+    s.cmd("solid.extrude", distance="CASE_H - 2", name="FrameOuter", body_name="Frame")
+    # 2 mm 45 deg chamfer on the top outer edge as a tapered extrusion: an edge pick (fillet) is a
+    # fixed point and followed the wrong edge after a panel-size change
+    rrect(s, "FrameTopSk", OUT_W, OUT_D, "CORNER_R", (pw + 6, pd + 6), offset="CASE_H - 2")
+    s.cmd("solid.extrude", distance="2", taper="-45 deg", operation="join", targets=["Frame"], name="FrameTopChamfer")
     rrect(s, "FrameHoleSk", "PANEL_W - 2*LEDGE_W", "PANEL_D - 2*LEDGE_W", "CORNER_R - WALL_T - LEDGE_W",
           (pw - 12, pd - 12), offset="-1")
     s.cmd("solid.extrude", distance="CASE_H + 2", operation="cut", targets=["Frame"], name="FrameHole")
