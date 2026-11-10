@@ -12,8 +12,8 @@ import case_params as P
 import layout as L
 from conftest import run_script
 
-FRAME = ["cap_fl", "cap_fr", "cap_rl", "cap_rr", "profile_front_l", "profile_front_r",
-         "profile_rear_l", "profile_rear_r", "profile_side_l", "profile_side_r"]
+FRAME = ["cap_fl", "cap_fr", "cap_rl", "cap_rr", "profile_front", "profile_rear",
+         "profile_side_l", "profile_side_r"]
 PLATES = ["plate_l", "plate_r"]
 BOTTOMS = ["bottom_l", "bottom_r", "battery_hatch"]
 PRINTED = FRAME + PLATES + ["housing"] + BOTTOMS
@@ -90,18 +90,6 @@ def cyl_probes(key, items):
     return cmds, names
 
 
-def pin_probes(key, diameter):
-    items = []
-    for p in L.frame_pins():
-        z = L.ev(p.ze)
-        h = P.PIN_LEN - 1
-        if p.axis == "X":
-            items.append((p.x - h / 2, p.y, z, diameter, h, "X"))
-        else:
-            items.append((p.x, p.y - h / 2, z, diameter, h, "Y"))
-    return cyl_probes(key, items)
-
-
 def ring_wall_points():
     pts = []
     ring = P.JS_BOX_POTS + 2 * (1 + P.STIFF_WALL)
@@ -117,7 +105,6 @@ def hatch_screws():
 
 
 PROBES.update({
-    "pins": (pin_probes("pins", P.PIN_D - 0.6), FRAME, False),
     "ring": (cyl_probes("ring", ring_wall_points()), PLATES, True),
     "anchor_slot": (cyl_probes("anchor_slot", [(L.ev(a.xe), L.ev(a.ye) - 2, P.BOTTOM_T + 0.4, 0.8, 4, "Y")
                                               for a in L.cable_anchors()]), BOTTOMS, False),
@@ -225,9 +212,11 @@ def test_frame_parts_do_not_overlap(checks):
     assert pairs(checks["frame"]) == []
 
 
-def test_front_profile_split_at_seam(bodies):
-    assert bodies["profile_front_l"]["bbox"]["max"][0] <= 0.01
-    assert bodies["profile_front_r"]["bbox"]["min"][0] >= -0.01
+def test_front_and_rear_profiles_span_the_seam(bodies):
+    # one piece across x = 0, so both plates and both bottom halves screw into the same part
+    for n in ("profile_front", "profile_rear"):
+        assert bodies[n]["bbox"]["min"][0] < -50 and bodies[n]["bbox"]["max"][0] > 50, n
+        assert fits_bed(bodies[n]), n
 
 
 def test_frame_pieces_are_single_solids(bodies):
@@ -334,9 +323,9 @@ def test_vib_motor_sits_on_bottom(bodies):
     assert abs(bodies["V_vib_motor"]["bbox"]["min"][2] - P.BOTTOM_T) < 0.01
 
 
-@pytest.mark.parametrize("key", ["pins", "ring", "anchor_slot", "anchor_roof", "hatch_csk"])
+@pytest.mark.parametrize("key", ["ring", "anchor_slot", "anchor_roof", "hatch_csk"])
 def test_improvements_present(checks, key):
-    """Frame pin holes open, stiffening ring under the plate, tie slots open under a roof,
+    """Stiffening ring under the plate, tie slots open under a roof,
     countersinks open in the battery hatch."""
     (_, names), _, should_hit = PROBES[key]
     assert probe_hits(checks, key) == (set(names) if should_hit else set())

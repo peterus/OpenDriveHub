@@ -241,24 +241,6 @@ def test_housing_rear_not_too_tall():
     assert P.TILT_DEG <= 15 and rear <= 40, rear
 
 
-def test_every_frame_joint_has_two_pins():
-    joints = {}
-    for p in L.frame_pins():
-        joints.setdefault(p.joint, []).append(p)
-    assert len(joints) == 10 and all(len(v) == 2 for v in joints.values()), sorted(joints)
-
-
-def test_pins_clear_of_insert_pockets():
-    from math import hypot
-    for p in L.frame_pins():
-        for s in L.plate_screws():
-            # a pin runs along its axis for PIN_LEN; the pockets sit at the screw positions
-            along = abs((s.x - p.x) if p.axis == "X" else (s.y - p.y))
-            across = abs((s.y - p.y) if p.axis == "X" else (s.x - p.x))
-            if across < P.M3_POCKET_D / 2 + P.PIN_D / 2 + 0.5:
-                assert along >= P.PIN_LEN / 2 + P.M3_POCKET_D / 2 + 0.5, (p, s)
-
-
 def test_cable_anchors_flat_and_clear_of_board_zones():
     zones = [b for b in L.inner_parts() if b.name in ("io_pcb", "main_pcb", "battery")]
     for a in L.cable_anchors():
@@ -271,3 +253,9 @@ def test_joystick_stiffener_inside_plate():
     for r in L.joystick_stiffeners():
         assert -P.PANEL_W / 2 + P.LEDGE_W <= r.x0 and r.x1 <= P.PANEL_W / 2 - P.LEDGE_W, r.name
         assert -P.PANEL_D / 2 + P.LEDGE_W <= r.y0 and r.y1 <= P.PANEL_D / 2 - P.LEDGE_W, r.name
+
+
+def test_front_rear_profiles_fit_the_bed_in_one_piece():
+    o = {x.name: x for x in L.printed_outlines()}
+    assert "profile_front" in o and "profile_rear" in o and "profile_front_l" not in o
+    assert L.fits_bed(o["profile_front"].w, o["profile_front"].d, o["profile_front"].h)

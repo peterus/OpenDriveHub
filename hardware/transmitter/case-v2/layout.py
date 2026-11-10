@@ -270,42 +270,6 @@ def cable_opening():
     return -30, 20, 30, 50
 
 
-@dataclass(frozen=True)
-class Pin:
-    """Alignment pin hole across a frame joint: centre (xe, ye, ze), along `axis`."""
-    joint: str
-    axis: str
-    xe: str
-    ye: str
-    ze: str
-
-    @property
-    def x(self):
-        return ev(self.xe)
-
-    @property
-    def y(self):
-        return ev(self.ye)
-
-
-PIN_Z = ("CASE_H - PLATE_T - LEDGE_T/2", "BOTTOM_T + LEDGE_T/2")   # middle of top and bottom ledge
-CAP_X = "(PANEL_W/2 + WALL_T - CAP_LEN)"
-CAP_Y = "(PANEL_D/2 + WALL_T - CAP_LEN)"
-
-
-def frame_pins():
-    """Two pins (top and bottom ledge) at each of the 10 frame joints."""
-    ledge_y = "PANEL_D/2 - LEDGE_W/2"
-    ledge_x = "PANEL_W/2 - LEDGE_W/2"
-    joints = [("seam_front", "X", "0", neg(ledge_y)), ("seam_rear", "X", "0", ledge_y)]
-    for sx, t in ((1, "r"), (-1, "l")):
-        x = CAP_X if sx > 0 else neg(CAP_X)
-        lx = ledge_x if sx > 0 else neg(ledge_x)
-        joints += [(f"front_{t}", "X", x, neg(ledge_y)), (f"rear_{t}", "X", x, ledge_y),
-                   (f"side_{t}f", "Y", lx, neg(CAP_Y)), (f"side_{t}r", "Y", lx, CAP_Y)]
-    return [Pin(j, a, x, y, z) for j, a, x, y in joints for z in PIN_Z]
-
-
 def cable_anchors():
     w, d, h = P.ANCHOR
     pts = [("-50", "-40"), ("50", "-40"), ("-50", "30"), ("50", "30"), ("-100", "20"), ("100", "20")]
@@ -343,8 +307,7 @@ def printed_outlines():
     rail = P.WALL_T + P.LEDGE_W
     hx0, hy0, hx1, hy1 = housing_footprint()
     o = [Outline(f"cap_{c}", P.CAP_LEN, P.CAP_LEN, P.CASE_H) for c in ("fl", "fr", "rl", "rr")]
-    o += [Outline(f"profile_{e}_{s}", out_w / 2 - P.CAP_LEN, rail, P.CASE_H)
-          for e in ("front", "rear") for s in ("l", "r")]
+    o += [Outline(f"profile_{e}", P.PROFILE_FR_LEN, rail, P.CASE_H) for e in ("front", "rear")]
     o += [Outline(f"profile_side_{s}", out_d - 2 * P.CAP_LEN, rail, P.CASE_H) for s in ("l", "r")]
     o += [Outline(f"plate_{s}", P.PANEL_W / 2, P.PANEL_D, P.PLATE_T) for s in ("l", "r")]
     o.append(Outline("housing", hx1 - hx0, hy1 - hy0, housing_face_len()))

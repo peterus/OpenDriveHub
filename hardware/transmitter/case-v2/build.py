@@ -24,6 +24,9 @@ DRIVING = {
 }
 
 
+DERIVED = {"CAP_LEN": "(PANEL_W + 2*WALL_T - PROFILE_FR_LEN)/2"}
+
+
 def parameters(s: Script) -> None:
     """Every scalar of case_params as a user parameter; the driving ones are favourites."""
     for name, value in vars(P).items():
@@ -33,6 +36,8 @@ def parameters(s: Script) -> None:
         params = {"name": name, "expression": f"{value} {unit}", "unit": unit}
         if name in DRIVING:
             params.update(comment=DRIVING[name], favorite=True)
+        if name in DERIVED:
+            params["expression"] = DERIVED[name]
         s.cmd("parameters.add", **params)
 
 
@@ -99,34 +104,29 @@ def frame(s: Script) -> None:
         s.cmd("solid.cylinder", diameter="M3_POCKET_D", height="M3_POCKET_H + 1",
               base=[sc.xe, sc.ye, "CASE_H - PLATE_T - M3_POCKET_H"], operation="cut", targets=["Frame"],
               name=f"PlateInsert{i}")
-    # Caps and profiles. Every split cuts one connected body: the kernel refuses a body made of
-    # several pieces. Halves first, then rear/front, then the corners; the two halves of each side
-    # profile are joined again.
-    split(s, "Frame", [0, 0, 0], [1, 0, 0], "HalfR", "HalfL", "SplitSeam")
-    for tag, sx in (("r", 1), ("l", -1)):
-        half = f"Half{tag.upper()}"
-        cx = CAP_X if sx > 0 else f"-{CAP_X}"
-        split(s, half, [0, 0, 0], [0, 1, 0], f"Rear{tag}", f"Front{tag}", f"SplitRearFront{tag}")
-        split(s, f"Rear{tag}", [cx, 0, 0], [sx, 0, 0], f"RearCorner{tag}", f"profile_rear_{tag}",
-              f"SplitRearCorner{tag}")
-        split(s, f"RearCorner{tag}", [0, CAP_Y, 0], [0, 1, 0], f"cap_r{tag}", f"SideHi{tag}", f"SplitCapR{tag}")
-        split(s, f"Front{tag}", [cx, 0, 0], [sx, 0, 0], f"FrontCorner{tag}", f"profile_front_{tag}",
-              f"SplitFrontCorner{tag}")
-        split(s, f"FrontCorner{tag}", [0, f"-{CAP_Y}", 0], [0, -1, 0], f"cap_f{tag}", f"SideLo{tag}",
-              f"SplitCapF{tag}")
-        s.cmd("solid.combine", target=f"SideHi{tag}", tools=[f"SideLo{tag}"], operation="join",
-              name=f"JoinSide{tag}")
+    # Caps and profiles. Every split cuts one connected body (the kernel refuses a body made of several
+    # pieces): rear/front half first, then the right and left corner off each half, then the cap off
+    # each corner. Front and rear profiles stay one piece across x = 0, so both plates and both bottom
+    # halves screw into the same part. The two halves of each side profile are joined again.
+    split(s, "Frame", [0, 0, 0], [0, 1, 0], "Rear", "Front", "SplitRearFront")
+    for end, sy in (("rear", 1), ("front", -1)):
+        half = end.capitalize()
+        cy = CAP_Y if sy > 0 else f"-{CAP_Y}"
+        split(s, half, [CAP_X, 0, 0], [1, 0, 0], f"{half}CornerR", f"{half}Rest", f"Split{half}CornerR")
+        split(s, f"{half}Rest", [f"-{CAP_X}", 0, 0], [-1, 0, 0], f"{half}CornerL", f"profile_{end}",
+              f"Split{half}CornerL")
+        for tag in ("r", "l"):
+            part = "Hi" if sy > 0 else "Lo"
+            split(s, f"{half}Corner{tag.upper()}", [0, cy, 0], [0, sy, 0], f"cap_{end[0]}{tag}", f"Side{part}{tag}",
+                  f"SplitCap{end[0].upper()}{tag}")
+    for tag in ("r", "l"):
+        s.cmd("solid.combine", target=f"SideHi{tag}", tools=[f"SideLo{tag}"], operation="join", name=f"JoinSide{tag}")
         s.cmd("body.rename", body=f"SideHi{tag}", name=f"profile_side_{tag}")
-    # alignment pin holes across every joint (pin: a piece of 1.75 mm filament)
-    for i, p in enumerate(L.frame_pins()):
-        base = ([f"({p.xe}) - PIN_LEN/2", p.ye, p.ze] if p.axis == "X" else [p.xe, f"({p.ye}) - PIN_LEN/2", p.ze])
-        s.cmd("solid.cylinder", diameter="PIN_D", height="PIN_LEN", base=base, axis=p.axis, operation="cut",
-              targets=FRAME, name=f"Pin_{p.joint}{i % 2}")
 
 
 PLATE_BOTTOM = "(CASE_H - PLATE_T)"
-FRAME = ["cap_fl", "cap_fr", "cap_rl", "cap_rr", "profile_front_l", "profile_front_r",
-         "profile_rear_l", "profile_rear_r", "profile_side_l", "profile_side_r"]
+FRAME = ["cap_fl", "cap_fr", "cap_rl", "cap_rr", "profile_front", "profile_rear",
+         "profile_side_l", "profile_side_r"]
 
 
 def cut_cylinder(s: Script, name: str, body: str, x: str, y: str, d, z0: str, h: str) -> None:

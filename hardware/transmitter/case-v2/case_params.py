@@ -13,7 +13,8 @@ CASE_H = 45            # bottom face to plate top, without the display housing
 WALL_T = 3             # frame wall thickness
 BOTTOM_T = 5           # bottom plate thickness (room for counterbored screw heads)
 CORNER_R = 18          # corner cap radius in plan view (outer)
-CAP_LEN = 30           # corner cap leg length along each side
+PROFILE_FR_LEN = 194   # front and rear profile, one piece across the seam (fits the 195 bed)
+CAP_LEN = (PANEL_W + 2 * WALL_T - PROFILE_FR_LEN) / 2   # corner cap leg; derived (31 at PANEL_W 250)
 LEDGE_W = 6            # frame ledge under the plate edge
 LEDGE_T = 6            # ledge thickness (holds the M3 insert pockets)
 PLATE_GAP = 0.2        # plate edge to frame clearance (and half the seam gap)
@@ -22,8 +23,6 @@ SLEEVE_WALL = 1.6
 SLEEVE_FIT = 0.15      # sleeve inner clearance per side around a button body
 STIFF_DEPTH = 6        # stiffening ring + ribs under the plate around each joystick
 STIFF_WALL = 3
-PIN_D = 2.2            # alignment pin holes at every frame joint (pin: 1.75 mm filament)
-PIN_LEN = 10           # total, half on each side of the joint
 
 # --- Layout rules ---
 SEAM_CLEAR = 4         # nothing within this distance of x = 0
