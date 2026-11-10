@@ -165,8 +165,10 @@ real module is chosen, only these parameters change.
 
 ### Size
 
-- Panel area 300 × 130 mm (was 280: the joystick handle sweep must clear
-  the display housing). Each top plate is 150 wide and still fits the bed.
+- Panel area 250 × 180 mm, outside 256 × 186 (owner, 2026-11-10: closer to
+  an RC transmitter's proportions, not a long box; ratio 1.25–1.5). The
+  joysticks sit in front of the display housing so the handle sweep clears
+  it. Each top plate is 125 × 180 and fits the bed.
 - Internal depth below the top plate must clear the deepest part: the
   joystick box (≈ 35 mm below the plate top) plus wiring margin; 45 mm
   total height holds.
@@ -181,6 +183,8 @@ real module is chosen, only these parameters change.
 - Existing controls; 4.3" capacitive display.
 - Flat box, no grips.
 - Two phases: case now, tray later.
+- **Four nav buttons, spread evenly under the screen** (owner, 2026-11-10;
+  pitch = active-area width / 4).
 - **Nav buttons move into the display housing**, as a row directly below
   the screen. The plate seam stays on the centre line (x = 0) and no
   control cut-out crosses it. (The original reason — the nav3 sub-PCB —

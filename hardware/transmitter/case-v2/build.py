@@ -15,8 +15,8 @@ from scb import Script  # noqa: E402
 HERE = Path(__file__).resolve().parent
 
 DRIVING = {
-    "PANEL_W": "top-plate area width, 280–320 mm",
-    "PANEL_D": "top-plate area depth, 120–150 mm",
+    "PANEL_W": "top-plate area width, 240–280 mm",
+    "PANEL_D": "top-plate area depth, 160–190 mm",
     "CASE_H": "bottom face to plate top, 40–55 mm",
     "TILT_DEG": "display tilt toward the user, 15–35 deg",
     "DISP_PCB_W": "display module PCB width, 100–112 mm",
@@ -210,7 +210,10 @@ def housing(s: Script) -> None:
     s.cmd("sketch.finish")
     s.cmd("solid.extrude", distance=f"2*({hw})", operation="new", name="HousingBlock", body_name="housing")
     hx0, hy0, hx1, hy1 = L.housing_footprint()
-    s.cmd("solid.shell", faces=[[0, (hy0 + hy1) / 2, P.CASE_H]], thickness="HOUSING_WALL", name="HousingShell")
+    # pick the open bottom inside the plates' cable opening: elsewhere the plate top face lies in the
+    # same plane and the pick lands on the plate
+    cx0, cy0, cx1, cy1 = L.cable_opening()
+    s.cmd("solid.shell", faces=[[0, (cy0 + cy1) / 2, P.CASE_H]], thickness="HOUSING_WALL", name="HousingShell")
 
     # Bosses behind the face (joined), then the openings and insert pockets (cut).
     inner = "-HOUSING_WALL"

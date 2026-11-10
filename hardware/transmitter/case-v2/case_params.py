@@ -6,8 +6,8 @@ display), Z up, z = 0 the bottom face, origin at the centre of the case footprin
 """
 
 # --- Case (driving parameters carry their allowed range) ---
-PANEL_W = 300          # top-plate area width, 280–320
-PANEL_D = 130          # top-plate area depth, 120–150
+PANEL_W = 250          # top-plate area width, 240–280
+PANEL_D = 180          # top-plate area depth, 160–190 (owner: closer to square, not a long box)
 PLATE_T = 3            # top plate thickness
 CASE_H = 45            # bottom face to plate top, without the display housing
 WALL_T = 3             # frame wall thickness
@@ -26,14 +26,16 @@ SEAM_CLEAR = 4         # nothing within this distance of x = 0
 EDGE_MARGIN = 8        # keep-outs this far inside the plate outer edges
 MIN_GAP = 4            # keep-outs on one surface at least this far apart
 SCREW_CLEAR = 3        # screw centre to any keep-out
-BED_USABLE = 195       # two smallest extents of every printed part
+BED_USABLE = 195       # every printed part fits 195 x 195 lying flat ...
+BED_Z = 190            # ... or standing, within this build height
 
 # --- Display housing ---
 TILT_DEG = 25          # display face tilt toward the user, 15–35
 DISP_PCB_W = 106            # 4.3" capacitive placeholder (real module: verify), walk 100–112
 DISP_PCB_D = 68             # walk 62–74
 DISP_PCB = (DISP_PCB_W, DISP_PCB_D, 1.6)
-DISP_AA = (95, 54)          # active area
+DISP_AA_W = 95              # active area
+DISP_AA = (DISP_AA_W, 54)
 DISP_STACK_H = 6            # PCB + glass stack height
 DISP_HOLES = (98, 60)       # M2 hole pattern
 DISP_BEZEL = 10             # housing border around the PCB
@@ -43,14 +45,14 @@ HOUSING_OVERHANG = 10       # housing reaches past the rear plate edge
 HOUSING_FRONT_H = 15        # vertical front wall under the tilted face (room for the nav tacts)
 HOUSING_WALL = 2.5
 DISP_BOSS_D = 5             # M2 bosses holding the display PCB behind the face
-NAV_BOARD = (50, 16, 1.6)   # carrier for the 3 nav tacts, M2 holes at +-NAV_BOARD_HOLE
-NAV_BOARD_HOLE = 21
+NAV_BOARD = (92, 16, 1.6)   # carrier for the 4 nav tacts, M2 holes at +-NAV_BOARD_HOLE
+NAV_BOARD_HOLE = 42
 
 # --- Tray interface and inside ---
-TRAY_GRID_X = 200           # M4 insert grid, centred (wide: clear of the board zones)
-TRAY_GRID_Y = 90
+TRAY_GRID_X = 200           # M4 insert grid, centred (clear of the board zones)
+TRAY_GRID_Y = 120
 TRAY_BOSS_D = 12
-TRAY_BOSS_H = 12            # from the bottom face
+TRAY_BOSS_H = 9.5           # from the bottom face; stays under the joystick boxes (z 10)
 M4_INSERT_OD = 5.6          # verify with calipers
 M4_INSERT_LEN = 8           # verify with calipers
 BATT_HATCH_X = 100          # rebate the hatch sits in (screws at both ends)
@@ -117,7 +119,7 @@ SPK_GRILLE_D = 24
 USBC_PITCH = 17
 USBC_OPENING_W = 13
 USBC_OPENING_H = 8
-# --- Cluster pitches (layout_front.scad; fixed by the sub-PCBs) ---
-TOGGLE_PITCH = 18
+# --- Pitches ---
+TOGGLE_PITCH = 17
 ILLUM_PITCH = 18
-NAV_PITCH = 10
+NAV_PITCH = DISP_AA_W / 4      # 4 nav keys spread evenly under the screen

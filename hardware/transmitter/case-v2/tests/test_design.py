@@ -33,7 +33,7 @@ def all_vitamins():
 
 def fits_bed(body):
     lo, hi = body["bbox"]["min"], body["bbox"]["max"]
-    return sorted(h - l for l, h in zip(lo, hi))[1] <= P.BED_USABLE
+    return L.fits_bed(*(h - l for l, h in zip(lo, hi)))
 
 
 # --- probes: cylinders standing where a hole or pocket must be ---------------------------------

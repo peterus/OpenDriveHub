@@ -27,7 +27,7 @@ def on_plates():
 def test_counts():
     kinds = [c.kind for c in L.cutouts()]
     assert {k: kinds.count(k) for k in set(kinds)} == {
-        "joystick": 2, "toggle": 6, "illum": 6, "encoder": 2, "nav": 3}
+        "joystick": 2, "toggle": 6, "illum": 6, "encoder": 2, "nav": 4}
 
 
 def test_no_cutout_near_seam():
@@ -63,9 +63,22 @@ def test_plate_cutouts_clear_housing():
 def test_nav_row_on_housing():
     nav = sorted((c for c in L.cutouts() if c.kind == "nav"), key=lambda c: c.x)
     assert all(c.surface == "housing" for c in nav)
-    assert [round(b.x - a.x, 6) for a, b in zip(nav, nav[1:])] == [P.NAV_PITCH, P.NAV_PITCH]
+    # evenly spread under the screen: equal gaps, centred, spanning the active area
+    gaps = [round(b.x - a.x, 6) for a, b in zip(nav, nav[1:])]
+    assert len(set(gaps)) == 1 and abs(nav[0].x + nav[-1].x) < 1e-9
+    assert abs((nav[-1].x - nav[0].x) - P.DISP_AA[0] * 3 / 4) < 1e-6
     hx0, hy0, hx1, hy1 = L.housing_footprint()
     assert all(hx0 < c.x < hx1 and hy0 < c.y < hy1 for c in nav)
+
+
+def test_proportions_closer_to_square():
+    # owner: not a long "lunch box" — closer to an RC transmitter, but not square
+    w, d = P.PANEL_W + 2 * P.WALL_T, P.PANEL_D + 2 * P.WALL_T
+    assert 1.25 <= w / d <= 1.5, w / d
+
+
+def test_bed_fit_rejects_a_plate_too_deep():
+    assert not L.fits_bed(150, 200, 3) and L.fits_bed(150, 190, 3) and L.fits_bed(9, 45, 190)
 
 
 def dist_to_rect(px, py, r):
@@ -123,7 +136,7 @@ def test_screws_on_every_plate_edge():
 
 def test_printed_parts_fit_bed():
     for o in L.printed_outlines():
-        assert sorted((o.w, o.d, o.h))[1] <= P.BED_USABLE, o.name
+        assert L.fits_bed(o.w, o.d, o.h), o.name
 
 
 def test_housing_footprint_follows_tilt():

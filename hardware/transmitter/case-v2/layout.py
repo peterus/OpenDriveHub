@@ -101,10 +101,10 @@ class Outline:
 
 
 # Cluster centres on the right plate.
-JOY = ("PANEL_W/2 - 37", "-5")
-TOGGLE = ("PANEL_W/2 - 37", "PANEL_D/2 - 14")
-ILLUM = ("PANEL_W/2 - 37", "-PANEL_D/2 + 22")
-ENCODER = ("40", "-PANEL_D/2 + 25")
+JOY = ("PANEL_W/2 - 37", "-PANEL_D/2 + 52")
+TOGGLE = ("PANEL_W/2 - 32", "PANEL_D/2 - 25")
+ILLUM = ("PANEL_W/2 - 37", "-PANEL_D/2 + 15")
+ENCODER = ("35", "-PANEL_D/2 + 22")
 
 FACE_LEN = "DISP_PCB_D + DISP_BEZEL + NAV_STRIP"
 HOUSING_Y1 = "PANEL_D/2 + HOUSING_OVERHANG"
@@ -141,14 +141,18 @@ def _side(sign, surface):
     return out
 
 
+def nav_u(i: int) -> str:
+    """Across-position of nav key i (0..3): spread evenly under the screen's active area."""
+    return f"({i} - 1.5)*DISP_AA_W/4"
+
+
 def nav_row():
     """Nav row centre in plan view, on the housing face."""
     return ev(NAV[0]), ev(NAV[1])
 
 
 def cutouts():
-    nav = [Cutout(f"nav{i + 2}", "nav", f"{i}*NAV_PITCH" if i else "0", NAV[1], P.TACT_CUT_D, 0, 6, 6, "housing")
-           for i in (-1, 0, 1)]
+    nav = [Cutout(f"nav{i + 1}", "nav", nav_u(i), NAV[1], P.TACT_CUT_D, 0, 6, 6, "housing") for i in range(4)]
     return _side(-1, "plate_l") + _side(1, "plate_r") + nav
 
 
@@ -172,8 +176,8 @@ def control_bodies():
 
 BATTERY = ("0", "PANEL_D/2 - LEDGE_W - 2 - 17.5")
 MAIN_Y = "PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2"
-IO_X = "SEAM_POST_X/2 + 4 + IO_PCB_W/2"
-IO_Y = "-PANEL_D/2 + LEDGE_W + 2 + IO_PCB_D/2"
+IO_X = "0"
+IO_Y = "-PANEL_D/2 + 60 + IO_PCB_D/2"
 
 
 def inner_parts():
@@ -182,8 +186,8 @@ def inner_parts():
         Box("battery", *BATTERY, "BOTTOM_T", *P.BATT),
         Box("main_pcb", "0", MAIN_Y, "BOTTOM_T + 17", P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
         Box("io_pcb", IO_X, IO_Y, "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
-        Box("speaker", "-75", "-PANEL_D/2 + 22", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
-        Box("vib_motor", "-40", "-PANEL_D/2 + 20", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
+        Box("speaker", "-35", "-PANEL_D/2 + 30", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
+        Box("vib_motor", "35", "-PANEL_D/2 + 30", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
         Box("usb_c", "-PANEL_W/2 + 7.5", "PANEL_D/2 - 40", "BOTTOM_T + 8", 15, 13, 8),
     ]
 
@@ -202,7 +206,7 @@ def supports():
                            "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, 17, carries="main_pcb"))
         out.append(Support(f"io_standoff{i}", f"({IO_X}) + {sx}*(IO_PCB_W/2 - 4)", f"({IO_Y}) + {sy}*(IO_PCB_D/2 - 4)",
                            "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, 3, carries="io_pcb"))
-    for y in ("-53", "-25"):
+    for y in ("-PANEL_D/2 + 15", "-PANEL_D/2 + 50"):
         out.append(Support(f"seam_post{y}", "0", y, "BOTTOM_T", *P.SEAM_POST, P.CASE_H - P.PLATE_T - P.BOTTOM_T,
                            carries="plates"))
     return out
@@ -216,10 +220,10 @@ def plate_screws():
     head = P.M3_HEAD_D
     ex = "PANEL_W/2 - LEDGE_W/2"
     ey = "PANEL_D/2 - LEDGE_W/2"
-    right = ([Screw(ex, y, head, "frame") for y in ("-40", "0", "40")]
+    right = ([Screw(ex, y, head, "frame") for y in ("-60", "-20", "20", "60")]
              + [Screw(x, neg(ey), head, "frame") for x in ("30", "70", "110")]
-             + [Screw("80", ey, head, "frame")]
-             + [Screw("6", y, head, "seam_rib") for y in ("-53", "-25")])
+             + [Screw(x, ey, head, "frame") for x in ("80", "110")]
+             + [Screw("6", y, head, "seam_rib") for y in ("-PANEL_D/2 + 15", "-PANEL_D/2 + 50")])
     return right + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in right]
 
 
@@ -246,8 +250,8 @@ def housing_vitamins():
     out = [LocalBox("display_glass", "0", DISP_V, f"-HOUSING_WALL - {glass_h}", *P.DISP_AA, glass_h),
            LocalBox("display_pcb", "0", DISP_V, "-HOUSING_WALL - DISP_STACK_H", P.DISP_PCB_W, P.DISP_PCB_D,
                     P.DISP_PCB[2])]
-    for i in (-1, 0, 1):
-        out.append(LocalBox(f"nav{i + 2}", f"{i}*NAV_PITCH" if i else "0", "NAV_ROW_FROM_FRONT",
+    for i in range(4):
+        out.append(LocalBox(f"nav{i + 1}", nav_u(i), "NAV_ROW_FROM_FRONT",
                             f"-HOUSING_WALL - {P.TACT_BODY[2]}", P.TACT_BODY[0], P.TACT_BODY[1], P.TACT_BODY[2]))
     out.append(LocalBox("nav_board", "0", "NAV_ROW_FROM_FRONT", f"-HOUSING_WALL - {P.TACT_BODY[2]} - {P.NAV_BOARD[2]}",
                         *P.NAV_BOARD))
@@ -264,6 +268,12 @@ def housing_screws():
 def cable_opening():
     """(x0, y0, x1, y1) of the opening in the plates under the housing for display and nav cables."""
     return -30, 20, 30, 50
+
+
+def fits_bed(*dims) -> bool:
+    """A part fits when it lies flat in BED_USABLE x BED_USABLE, or stands within BED_Z."""
+    from itertools import permutations
+    return any(a <= P.BED_USABLE and b <= P.BED_USABLE and h <= P.BED_Z for a, b, h in permutations(dims))
 
 
 def printed_outlines():
