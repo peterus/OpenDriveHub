@@ -7,7 +7,7 @@ display), Z up, z = 0 the bottom face, origin at the centre of the case footprin
 
 # --- Case (driving parameters carry their allowed range) ---
 PANEL_W = 250          # top-plate area width, 240–280
-PANEL_D = 180          # top-plate area depth, 160–190 (owner: closer to square, not a long box)
+PANEL_D = 190          # top-plate area depth, 180–195 (owner: closer to square, not a long box)
 PLATE_T = 3            # top plate thickness
 CASE_H = 45            # bottom face to plate top, without the display housing
 WALL_T = 3             # frame wall thickness
@@ -20,6 +20,10 @@ PLATE_GAP = 0.2        # plate edge to frame clearance (and half the seam gap)
 SLEEVE_H = 6           # button sleeves under the plate
 SLEEVE_WALL = 1.6
 SLEEVE_FIT = 0.15      # sleeve inner clearance per side around a button body
+STIFF_DEPTH = 6        # stiffening ring + ribs under the plate around each joystick
+STIFF_WALL = 3
+PIN_D = 2.2            # alignment pin holes at every frame joint (pin: 1.75 mm filament)
+PIN_LEN = 10           # total, half on each side of the joint
 
 # --- Layout rules ---
 SEAM_CLEAR = 4         # nothing within this distance of x = 0
@@ -30,7 +34,7 @@ BED_USABLE = 195       # every printed part fits 195 x 195 lying flat ...
 BED_Z = 190            # ... or standing, within this build height
 
 # --- Display housing ---
-TILT_DEG = 25          # display face tilt toward the user, 15–35
+TILT_DEG = 15          # display face tilt toward the user, 10–25 (owner: 25 was too steep)
 DISP_PCB_W = 106            # 4.3" capacitive placeholder (real module: verify), walk 100–112
 DISP_PCB_D = 68             # walk 62–74
 DISP_PCB = (DISP_PCB_W, DISP_PCB_D, 1.6)
@@ -38,11 +42,11 @@ DISP_AA_W = 95              # active area
 DISP_AA = (DISP_AA_W, 54)
 DISP_STACK_H = 6            # PCB + glass stack height
 DISP_HOLES = (98, 60)       # M2 hole pattern
-DISP_BEZEL = 10             # housing border around the PCB
-NAV_STRIP = 22              # face length below the display carrying the nav row
-NAV_ROW_FROM_FRONT = 11     # nav row centre measured along the face from its front edge
-HOUSING_OVERHANG = 10       # housing reaches past the rear plate edge
-HOUSING_FRONT_H = 15        # vertical front wall under the tilted face (room for the nav tacts)
+DISP_BEZEL = 7              # housing border above the PCB (and at the sides: +3)
+NAV_STRIP = 20              # face length below the display carrying the nav row
+NAV_ROW_FROM_FRONT = 10     # nav row centre measured along the face from its front edge
+HOUSING_OVERHANG = WALL_T   # housing rear flush with the back of the case (owner)
+HOUSING_FRONT_H = 12        # vertical front wall under the tilted face (room for the nav tacts)
 HOUSING_WALL = 2.5
 DISP_BOSS_D = 5             # M2 bosses holding the display PCB behind the face
 NAV_BOARD = (92, 16, 1.6)   # carrier for the 4 nav tacts, M2 holes at +-NAV_BOARD_HOLE
@@ -55,15 +59,18 @@ TRAY_BOSS_D = 12
 TRAY_BOSS_H = 9.5           # from the bottom face; stays under the joystick boxes (z 10)
 M4_INSERT_OD = 5.6          # verify with calipers
 M4_INSERT_LEN = 8           # verify with calipers
-BATT_HATCH_X = 100          # rebate the hatch sits in (screws at both ends)
+BATT_HATCH_X = 106          # rebate the hatch sits in (countersunk screws 5 mm in from both ends)
 BATT_HATCH_Y = 45
 BATT_HATCH = (BATT_HATCH_X, BATT_HATCH_Y)
 BATT_HOLE_X = 84            # opening the battery passes through
 BATT_HOLE_Y = 39
-HATCH_T = 2
+HATCH_T = 3                 # room for countersunk M3 heads (flat bottom)
+M3_CSK_D = 6.5
 M3_HEAD_H = 2.6             # counterbore depth for pan heads in the bottom
 VIB_MOTOR_D = 10            # coin motor placeholder
 VIB_MOTOR_H = 3
+ANCHOR = (10, 6, 3)         # cable-tie anchor on the bottom: x, y, height
+ANCHOR_SLOT = (4.5, 1.6)    # tie slot width, height (runs along y)
 
 STANDOFF_D = 7
 SEAM_POST = (20, 10)        # x, y of the posts under the plate seam

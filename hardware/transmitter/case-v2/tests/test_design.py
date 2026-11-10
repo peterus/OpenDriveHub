@@ -78,6 +78,55 @@ PROBES = {   # key: (probe set, bodies it is checked against, every probe should
     "tray_w": (probes("tray_w", P.M4_INSERT_OD + 3, 0, -(P.M4_INSERT_LEN - 1), L.tray_points()), BOTTOMS, True),
     "holes": (probes("holes", 0, P.CASE_H + 1, P.PLATE_T + 2, plate_holes()), PLATES, False),
 }
+def cyl_probes(key, items):
+    """Probe cylinders from (x, y, z0, diameter, height, axis) tuples."""
+    cmds, names = [], []
+    for i, (x, y, z, d, h, axis) in enumerate(items):
+        name = f"{key}{i}"
+        names.append(name)
+        cmds.append({"command": "solid.cylinder", "params": {
+            "diameter": d, "height": h, "base": [x, y, z], "axis": axis,
+            "operation": "new", "name": name, "body_name": name}})
+    return cmds, names
+
+
+def pin_probes(key, diameter):
+    items = []
+    for p in L.frame_pins():
+        z = L.ev(p.ze)
+        h = P.PIN_LEN - 1
+        if p.axis == "X":
+            items.append((p.x - h / 2, p.y, z, diameter, h, "X"))
+        else:
+            items.append((p.x, p.y - h / 2, z, diameter, h, "Y"))
+    return cyl_probes(key, items)
+
+
+def ring_wall_points():
+    pts = []
+    ring = P.JS_BOX_POTS + 2 * (1 + P.STIFF_WALL)
+    for b in (b for b in L.control_bodies() if b.name.startswith("joystick")):
+        x, y = L.ev(b.xe), L.ev(b.ye)
+        pts += [(x + ring / 2 - P.STIFF_WALL / 2, y), (x, y - ring / 2 + P.STIFF_WALL / 2)]
+    return [(x, y, TOP - P.STIFF_DEPTH + 1, 1.2, P.STIFF_DEPTH - 2, "Z") for x, y in pts]
+
+
+def hatch_screws():
+    bx, by = L.ev(L.BATTERY[0]), L.ev(L.BATTERY[1])
+    return [(sx * (P.BATT_HATCH_X / 2 - 5), by) for sx in (1, -1)]
+
+
+PROBES.update({
+    "pins": (pin_probes("pins", P.PIN_D - 0.6), FRAME, False),
+    "ring": (cyl_probes("ring", ring_wall_points()), PLATES, True),
+    "anchor_slot": (cyl_probes("anchor_slot", [(L.ev(a.xe), L.ev(a.ye) - 2, P.BOTTOM_T + 0.4, 0.8, 4, "Y")
+                                              for a in L.cable_anchors()]), BOTTOMS, False),
+    "anchor_roof": (cyl_probes("anchor_roof", [(L.ev(a.xe), L.ev(a.ye), P.BOTTOM_T + P.ANCHOR_SLOT[1] + 0.3, 1,
+                                                0.8, "Z") for a in L.cable_anchors()]), BOTTOMS, True),
+    # 45 deg cone: at z = 0.8 it is M3_CSK_D - 1.6 wide; the probe stays inside it and wider than the hole
+    "hatch_csk": (cyl_probes("hatch_csk", [(x, y, 0.2, P.M3_CSK_D - 2.2, 0.6, "Z") for x, y in hatch_screws()]),
+                  ["battery_hatch"], False),
+})
 GROUPS = {   # key: bodies checked against each other
     "frame": FRAME,
     "plates_frame": PLATES + FRAME,
@@ -250,12 +299,12 @@ def test_housing_vitamins_present(bodies):
 
 def test_housing_tilt_follows_parameter(design):
     cmds = []
-    for tilt in (15, 35, 25):
+    for tilt in (10, 25, 15):
         cmds += [{"command": "parameters.change", "params": {"name": "TILT_DEG", "expression": f"{tilt} deg"}},
                  {"command": "document.inspect", "params": {"measure": True}}]
     res = run_script(cmds)
     face = L.housing_face_len()
-    for k, tilt in enumerate((15, 35, 25)):
+    for k, tilt in enumerate((10, 25, 15)):
         h = {b["name"]: b for b in res[2 * k + 1]["bodies"]}["housing"]
         top = P.CASE_H + P.HOUSING_FRONT_H + face * sin(radians(tilt))
         assert abs(h["bbox"]["max"][2] - top) < 0.1, (tilt, h["bbox"])
@@ -283,3 +332,16 @@ def test_bottom_insert_pockets(checks, key):
 
 def test_vib_motor_sits_on_bottom(bodies):
     assert abs(bodies["V_vib_motor"]["bbox"]["min"][2] - P.BOTTOM_T) < 0.01
+
+
+@pytest.mark.parametrize("key", ["pins", "ring", "anchor_slot", "anchor_roof", "hatch_csk"])
+def test_improvements_present(checks, key):
+    """Frame pin holes open, stiffening ring under the plate, tie slots open under a roof,
+    countersinks open in the battery hatch."""
+    (_, names), _, should_hit = PROBES[key]
+    assert probe_hits(checks, key) == (set(names) if should_hit else set())
+
+
+def test_battery_hatch_flush_and_thick(bodies):
+    h = bodies["battery_hatch"]["bbox"]
+    assert abs(h["min"][2]) < 0.01 and abs(h["max"][2] - P.HATCH_T) < 0.01

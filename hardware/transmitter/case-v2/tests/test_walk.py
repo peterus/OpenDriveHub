@@ -5,6 +5,8 @@ Not `parameters.change {changes: {...}}`: in SolidCraft 0.30.1 setting PANEL_W 2
 together breaks the frame's BottomPocket cut ("lumps: shell boundaries intersect or touch"), while
 the same values set one after the other, or a fresh build with them, are clean."""
 
+import os
+
 import pytest
 
 import case_params as P
@@ -12,27 +14,32 @@ from conftest import run_script
 from test_design import PRINTED, fits_bed
 
 STATES = {
-    "low": {"PANEL_W": "240 mm", "PANEL_D": "160 mm", "TILT_DEG": "15 deg", "DISP_PCB_W": "100 mm",
+    "low": {"PANEL_W": "240 mm", "PANEL_D": "180 mm", "TILT_DEG": "10 deg", "DISP_PCB_W": "100 mm",
             "DISP_PCB_D": "62 mm"},
-    "high": {"PANEL_W": "280 mm", "PANEL_D": "190 mm", "TILT_DEG": "35 deg", "DISP_PCB_W": "112 mm",
+    "high": {"PANEL_W": "280 mm", "PANEL_D": "195 mm", "TILT_DEG": "25 deg", "DISP_PCB_W": "112 mm",
              "DISP_PCB_D": "74 mm"},
     "default": {"PANEL_W": f"{P.PANEL_W} mm", "PANEL_D": f"{P.PANEL_D} mm", "TILT_DEG": f"{P.TILT_DEG} deg",
                 "DISP_PCB_W": f"{P.DISP_PCB_W} mm", "DISP_PCB_D": f"{P.DISP_PCB_D} mm"},
 }
 
 
+# WALK=low or WALK=high runs only that end and the way back (each fits a 10-minute command limit)
+ONLY = os.environ.get("WALK")
+RUN = [ONLY, "default"] if ONLY else list(STATES)
+
+
 @pytest.fixture(scope="module")
 def walk(design) -> dict:
     cmds = []
-    for changes in STATES.values():
+    for changes in (STATES[k] for k in RUN):
         cmds += [{"command": "parameters.change", "params": {"name": n, "expression": e}} for n, e in changes.items()]
         cmds.append({"command": "document.inspect", "params": {"measure": True, "sketches": False}})
     res = run_script(cmds)
     inspections = [r for c, r in zip(cmds, res) if c["command"] == "document.inspect"]
-    return dict(zip(STATES, inspections))
+    return dict(zip(RUN, inspections))
 
 
-@pytest.mark.parametrize("state", list(STATES))
+@pytest.mark.parametrize("state", RUN)
 def test_parameter_walk(walk, state):
     inspection = walk[state]
     # A "Boolean retry" warning means the kernel nudged a tool; the result may still be right, so it
@@ -50,6 +57,7 @@ def test_parameter_walk(walk, state):
             assert abs(vl - vr) <= 1e-4 * vr, (state, n, vl, vr)
 
 
+@pytest.mark.skipif(ONLY == "low", reason="the high end is not walked")
 def test_bed_fit_at_range_ends(walk):
     bodies = {b["name"]: b for b in walk["high"]["bodies"]}
     assert [n for n in PRINTED if not fits_bed(bodies[n])] == []

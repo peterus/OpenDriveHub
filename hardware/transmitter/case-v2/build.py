@@ -16,9 +16,9 @@ HERE = Path(__file__).resolve().parent
 
 DRIVING = {
     "PANEL_W": "top-plate area width, 240–280 mm",
-    "PANEL_D": "top-plate area depth, 160–190 mm",
+    "PANEL_D": "top-plate area depth, 180–195 mm",
     "CASE_H": "bottom face to plate top, 40–55 mm",
-    "TILT_DEG": "display tilt toward the user, 15–35 deg",
+    "TILT_DEG": "display tilt toward the user, 10–25 deg",
     "DISP_PCB_W": "display module PCB width, 100–112 mm",
     "DISP_PCB_D": "display module PCB depth, 62–74 mm",
 }
@@ -117,6 +117,11 @@ def frame(s: Script) -> None:
         s.cmd("solid.combine", target=f"SideHi{tag}", tools=[f"SideLo{tag}"], operation="join",
               name=f"JoinSide{tag}")
         s.cmd("body.rename", body=f"SideHi{tag}", name=f"profile_side_{tag}")
+    # alignment pin holes across every joint (pin: a piece of 1.75 mm filament)
+    for i, p in enumerate(L.frame_pins()):
+        base = ([f"({p.xe}) - PIN_LEN/2", p.ye, p.ze] if p.axis == "X" else [p.xe, f"({p.ye}) - PIN_LEN/2", p.ze])
+        s.cmd("solid.cylinder", diameter="PIN_D", height="PIN_LEN", base=base, axis=p.axis, operation="cut",
+              targets=FRAME, name=f"Pin_{p.joint}{i % 2}")
 
 
 PLATE_BOTTOM = "(CASE_H - PLATE_T)"
@@ -137,6 +142,33 @@ def plate_of(x: float) -> str:
     return "plate_r" if x > 0 else "plate_l"
 
 
+def stiffeners(s: Script) -> None:
+    """Ring around each joystick box and two ribs from it to the front and side ledges, printed with
+    the plate (joins sink 0.5 into it). Expressions, so they follow the panel size."""
+    half = "(JS_BOX_POTS/2 + 1 + STIFF_WALL)"
+    z0, h = f"{PLATE_BOTTOM} - STIFF_DEPTH", "STIFF_DEPTH + 0.5"
+    for b in (b for b in L.control_bodies() if b.name.startswith("joystick")):
+        body, sx = b.surface, (1 if L.ev(b.xe) > 0 else -1)
+        cx, cy = f"({b.xe})", f"({b.ye})"
+        walls = [  # (name, x0, y0, length, width)
+            ("S", f"{cx} - {half}", f"{cy} - {half}", f"2*{half}", "STIFF_WALL"),
+            ("N", f"{cx} - {half}", f"{cy} + {half} - STIFF_WALL", f"2*{half}", "STIFF_WALL"),
+            ("W", f"{cx} - {half}", f"{cy} - {half} + STIFF_WALL", "STIFF_WALL", f"2*{half} - 2*STIFF_WALL"),
+            ("E", f"{cx} + {half} - STIFF_WALL", f"{cy} - {half} + STIFF_WALL", "STIFF_WALL",
+             f"2*{half} - 2*STIFF_WALL"),
+        ]
+        front0 = "-(PANEL_D/2 - LEDGE_W) + 0.5"
+        walls.append(("Front", f"{cx} - STIFF_WALL/2", front0, "STIFF_WALL", f"({cy} - {half} + 0.5) - ({front0})"))
+        if sx > 0:
+            walls.append(("Side", f"{cx} + {half} - 0.5", f"{cy} - STIFF_WALL/2",
+                          f"(PANEL_W/2 - LEDGE_W - 0.5) - ({cx} + {half} - 0.5)", "STIFF_WALL"))
+        else:
+            walls.append(("Side", "-(PANEL_W/2 - LEDGE_W - 0.5)", f"{cy} - STIFF_WALL/2",
+                          f"({cx} - {half} + 0.5) + (PANEL_W/2 - LEDGE_W - 0.5)", "STIFF_WALL"))
+        for name, x0, y0, w, d in walls:
+            join_box(s, f"Stiff{name}_{b.name}", body, x0, y0, z0, w, d, h)
+
+
 def plates(s: Script) -> None:
     """Two flat plates in the frame pocket, seam on x = 0, button sleeves printed on the underside."""
     pw, pd = P.PANEL_W, P.PANEL_D
@@ -155,6 +187,7 @@ def plates(s: Script) -> None:
               corner=[f"({c.xe}) - ({sleeve(P.BTN_IL_BODY[0])})/2", f"({c.ye}) - ({sleeve(P.BTN_IL_BODY[1])})/2",
                       f"{PLATE_BOTTOM} - SLEEVE_H"],
               operation="join", targets=[c.surface], name=f"Sleeve_{c.name}")
+    stiffeners(s)
     for c in L.cutouts():
         if c.surface == "housing":
             continue
@@ -302,7 +335,7 @@ def bottom(s: Script) -> None:
         join_box(s, f"TrayRibX{i}", body, rib_x0, f"{ye} - 1.5", sink, f"{inner_x} - TRAY_GRID_X/2", "3",
                  up("TRAY_BOSS_H - BOTTOM_T"))
     bx, by = L.BATTERY
-    hatch_screw_x = "BATT_HATCH_X/2 - 2.5"
+    hatch_screw_x = "BATT_HATCH_X/2 - 5"
     for i, sx in enumerate((1, -1)):
         join_cylinder(s, f"HatchBoss{i}", half_of(sx), f"{sx}*({hatch_screw_x})", by, 8, sink, up(6))
     motor = next(b for b in L.inner_parts() if b.name == "vib_motor")
@@ -310,7 +343,16 @@ def bottom(s: Script) -> None:
     join_cylinder(s, "MotorClip", half_of(L.ev(motor.xe)), motor.xe, motor.ye, "VIB_MOTOR_D + 4", sink, up("VIB_MOTOR_H"))
     join_cylinder(s, "SpeakerRing", half_of(L.ev(spk.xe)), spk.xe, spk.ye, "SPK_OD + 4", sink, up(3))
 
+    aw, ad, ah = P.ANCHOR
+    for a in L.cable_anchors():
+        join_box(s, f"Anchor_{a.name}", half_of(L.ev(a.xe)), f"({a.xe}) - {aw / 2}", f"({a.ye}) - {ad / 2}", sink,
+                 str(aw), str(ad), str(ah + 0.5))
+
     # --- cuts ---
+    sw, sh = P.ANCHOR_SLOT
+    for a in L.cable_anchors():
+        # slot for the cable tie, 0.3 into the bottom so its floor is not flush with the bottom's top face
+        cut_box(s, f"AnchorSlot_{a.name}", half_of(L.ev(a.xe)), a.xe, a.ye, sw, ad + 2, "BOTTOM_T - 0.3", str(sh + 0.3))
     pocket_top = f"CASE_H - PLATE_T - M3_POCKET_H"
     for sup in L.supports():
         if sup.carries == "plates":
@@ -360,9 +402,17 @@ def bottom(s: Script) -> None:
     s.cmd("solid.box", length="BATT_HATCH_X - 0.4", width="BATT_HATCH_Y - 0.4", height="HATCH_T",
           corner=[f"({bx}) - (BATT_HATCH_X - 0.4)/2", f"({by}) - (BATT_HATCH_Y - 0.4)/2", "0"], operation="new",
           name="Hatch", body_name="battery_hatch")
-    for i, sx in enumerate((1, -1)):
+    for i, sx in enumerate((1, -1)):   # countersunk M3 from below: the bottom stays flat
         cut_cylinder(s, f"HatchScrew{i}", "battery_hatch", f"{sx}*({hatch_screw_x})", by, "M3_CLEAR_D", "-1",
                      "HATCH_T + 2")
+        # the 90 deg countersink: a head-sized circle on the underside, cut upward narrowing at 45 deg
+        # (solid.hole from the underside did not reach through the hatch)
+        hx = L.ev(hatch_screw_x)
+        # starts 0.5 below the hatch (a cut flush with its face fails), 1 mm wider so it is M3_CSK_D at z = 0
+        s.circle(f"HatchCskSk{i}", "M3_CSK_D + 1", (sx * hx, L.ev(by)), x=hatch_screw_x, y=by, offset="-0.5")
+        # +0.8: ends inside the through hole (ending where its radius equals the hole's breaks the cut)
+        s.cmd("solid.extrude", distance="(M3_CSK_D - M3_CLEAR_D)/2 + 0.8", taper="-45 deg", operation="cut",
+              targets=["battery_hatch"], name=f"HatchCsk{i}")
 
 
 def main() -> None:

@@ -101,15 +101,15 @@ class Outline:
 
 
 # Cluster centres on the right plate.
-JOY = ("PANEL_W/2 - 37", "-PANEL_D/2 + 52")
+JOY = ("PANEL_W/4", "-PANEL_D/2 + 50")            # middle of each plate, across
 TOGGLE = ("PANEL_W/2 - 32", "PANEL_D/2 - 25")
-ILLUM = ("PANEL_W/2 - 37", "-PANEL_D/2 + 15")
-ENCODER = ("35", "-PANEL_D/2 + 22")
+ILLUM = ("PANEL_W/4", "-PANEL_D/2 + 87")           # row just above (behind) the stick, centred on it
+ENCODER = ("PANEL_W/2 - 25", "PANEL_D/2 - 60")     # beside the display housing, under the toggles
 
 FACE_LEN = "DISP_PCB_D + DISP_BEZEL + NAV_STRIP"
 HOUSING_Y1 = "PANEL_D/2 + HOUSING_OVERHANG"
 HOUSING_Y0 = f"{HOUSING_Y1} - ({FACE_LEN})*cos(TILT_DEG)"
-HOUSING_HALF_W = "DISP_PCB_W/2 + DISP_BEZEL"
+HOUSING_HALF_W = "DISP_PCB_W/2 + DISP_BEZEL + 3"
 NAV = ("0", f"{HOUSING_Y0} + NAV_ROW_FROM_FRONT*cos(TILT_DEG)")
 
 
@@ -186,7 +186,7 @@ def inner_parts():
         Box("battery", *BATTERY, "BOTTOM_T", *P.BATT),
         Box("main_pcb", "0", MAIN_Y, "BOTTOM_T + 17", P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
         Box("io_pcb", IO_X, IO_Y, "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
-        Box("speaker", "-35", "-PANEL_D/2 + 30", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
+        Box("speaker", "-75", "PANEL_D/2 - 22", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
         Box("vib_motor", "35", "-PANEL_D/2 + 30", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
         Box("usb_c", "-PANEL_W/2 + 7.5", "PANEL_D/2 - 40", "BOTTOM_T + 8", 15, 13, 8),
     ]
@@ -270,6 +270,67 @@ def cable_opening():
     return -30, 20, 30, 50
 
 
+@dataclass(frozen=True)
+class Pin:
+    """Alignment pin hole across a frame joint: centre (xe, ye, ze), along `axis`."""
+    joint: str
+    axis: str
+    xe: str
+    ye: str
+    ze: str
+
+    @property
+    def x(self):
+        return ev(self.xe)
+
+    @property
+    def y(self):
+        return ev(self.ye)
+
+
+PIN_Z = ("CASE_H - PLATE_T - LEDGE_T/2", "BOTTOM_T + LEDGE_T/2")   # middle of top and bottom ledge
+CAP_X = "(PANEL_W/2 + WALL_T - CAP_LEN)"
+CAP_Y = "(PANEL_D/2 + WALL_T - CAP_LEN)"
+
+
+def frame_pins():
+    """Two pins (top and bottom ledge) at each of the 10 frame joints."""
+    ledge_y = "PANEL_D/2 - LEDGE_W/2"
+    ledge_x = "PANEL_W/2 - LEDGE_W/2"
+    joints = [("seam_front", "X", "0", neg(ledge_y)), ("seam_rear", "X", "0", ledge_y)]
+    for sx, t in ((1, "r"), (-1, "l")):
+        x = CAP_X if sx > 0 else neg(CAP_X)
+        lx = ledge_x if sx > 0 else neg(ledge_x)
+        joints += [(f"front_{t}", "X", x, neg(ledge_y)), (f"rear_{t}", "X", x, ledge_y),
+                   (f"side_{t}f", "Y", lx, neg(CAP_Y)), (f"side_{t}r", "Y", lx, CAP_Y)]
+    return [Pin(j, a, x, y, z) for j, a, x, y in joints for z in PIN_Z]
+
+
+def cable_anchors():
+    w, d, h = P.ANCHOR
+    pts = [("-50", "-40"), ("50", "-40"), ("-50", "30"), ("50", "30"), ("-100", "20"), ("100", "20")]
+    return [Box(f"anchor{i}", x, y, "BOTTOM_T", w, d, h) for i, (x, y) in enumerate(pts)]
+
+
+def joystick_stiffeners():
+    """Per stick: the outer box of the ring around the joystick box, a rib to the front ledge and a
+    rib to the side ledge (all under the plate, STIFF_DEPTH deep)."""
+    out = []
+    ring = P.JS_BOX_POTS + 2 * (1 + P.STIFF_WALL)
+    for b in (b for b in control_bodies() if b.name.startswith("joystick")):
+        tag = b.name[-1]
+        sx = 1 if ev(b.xe) > 0 else -1
+        z = f"CASE_H - PLATE_T - STIFF_DEPTH"
+        out.append(Box(f"stiff_ring_{tag}", b.xe, b.ye, z, ring, ring, P.STIFF_DEPTH, f"plate_{tag}"))
+        front0, front1 = -(P.PANEL_D / 2 - P.LEDGE_W), ev(b.ye) - ring / 2
+        out.append(Box(f"stiff_front_{tag}", b.xe, f"{(front0 + front1) / 2}", z, P.STIFF_WALL,
+                       front1 - front0, P.STIFF_DEPTH, f"plate_{tag}"))
+        side0, side1 = abs(ev(b.xe)) + ring / 2, P.PANEL_W / 2 - P.LEDGE_W
+        out.append(Box(f"stiff_side_{tag}", f"{sx * (side0 + side1) / 2}", b.ye, z, side1 - side0, P.STIFF_WALL,
+                       P.STIFF_DEPTH, f"plate_{tag}"))
+    return out
+
+
 def fits_bed(*dims) -> bool:
     """A part fits when it lies flat in BED_USABLE x BED_USABLE, or stands within BED_Z."""
     from itertools import permutations
@@ -287,6 +348,6 @@ def printed_outlines():
     o += [Outline(f"profile_side_{s}", out_d - 2 * P.CAP_LEN, rail, P.CASE_H) for s in ("l", "r")]
     o += [Outline(f"plate_{s}", P.PANEL_W / 2, P.PANEL_D, P.PLATE_T) for s in ("l", "r")]
     o.append(Outline("housing", hx1 - hx0, hy1 - hy0, housing_face_len()))
-    o += [Outline(f"bottom_{s}", out_w / 2, out_d, P.BOTTOM_T) for s in ("l", "r")]
+    o += [Outline(f"bottom_{s}", P.PANEL_W / 2, P.PANEL_D, P.TRAY_BOSS_H) for s in ("l", "r")]  # inside the frame
     o.append(Outline("battery_hatch", *P.BATT_HATCH, P.BOTTOM_T))
     return o

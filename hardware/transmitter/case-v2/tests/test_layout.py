@@ -140,14 +140,14 @@ def test_printed_parts_fit_bed():
 
 
 def test_housing_footprint_follows_tilt():
-    flat = L.housing_footprint(tilt_deg=15)
-    steep = L.housing_footprint(tilt_deg=35)
+    flat = L.housing_footprint(tilt_deg=10)
+    steep = L.housing_footprint(tilt_deg=25)
     assert flat[1] < steep[1]           # a steeper face reaches less far toward the user
     assert flat[3] == steep[3] == P.PANEL_D / 2 + P.HOUSING_OVERHANG
 
 
 def test_housing_screws_inside_footprint_at_tilt_ends():
-    for tilt in (15, 35):
+    for tilt in (10, 25):
         hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=tilt)
         for s in L.housing_screws():
             x, y = L.ev(s.xe, TILT_DEG=tilt), L.ev(s.ye, TILT_DEG=tilt)
@@ -155,7 +155,7 @@ def test_housing_screws_inside_footprint_at_tilt_ends():
 
 
 def test_cable_opening_under_housing():
-    hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=35)
+    hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=25)
     x0, y0, x1, y1 = L.cable_opening()
     assert hx0 < x0 and x1 < hx1 and hy0 < y0 and y1 < P.PANEL_D / 2 - P.LEDGE_W
 
@@ -202,3 +202,72 @@ def test_supports_clear_ledges():
     ix, iy = P.PANEL_W / 2 - P.LEDGE_W, P.PANEL_D / 2 - P.LEDGE_W
     for b in L.supports():
         assert -ix < b.x0 and b.x1 < ix and -iy < b.y0 and b.y1 < iy, b.name
+
+
+def test_sticks_centred_on_their_plates():
+    # owner: the sticks belong in the middle of each plate (across), not out at the edges
+    for j in joysticks():
+        assert abs(abs(j.x) - P.PANEL_W / 4) < 1e-6, j.name
+
+
+def test_nothing_to_press_at_the_belly_edge():
+    # owner: buttons and encoders so far forward that you press against your belly
+    for c in L.cutouts():
+        if c.kind in ("illum", "encoder", "toggle"):
+            assert c.y >= -P.PANEL_D / 2 + 35, c.name
+
+
+def test_illum_buttons_above_the_stick():
+    # owner: let go of the stick and the fingers land on the buttons (not under the hand ball)
+    for side in ("l", "r"):
+        j = next(c for c in joysticks() if c.name.endswith(side))
+        row = sorted((c for c in L.cutouts() if c.kind == "illum" and c.surface == f"plate_{side}"),
+                     key=lambda c: c.x)
+        assert len({round(c.y, 6) for c in row}) == 1                       # one horizontal row
+        assert abs(sum(c.x for c in row) / 3 - j.x) < 1e-6                  # centred on the stick
+        assert row[0].y > j.y + P.JS_RING_D / 2                             # behind (above) the stick
+
+
+def test_housing_rear_flush_with_the_case():
+    # owner: flush with the back (no step behind it, nothing hanging over without a bottom)
+    _, _, _, y1 = L.housing_footprint()
+    assert abs(y1 - (P.PANEL_D / 2 + P.WALL_T)) < 1e-9
+
+
+def test_housing_rear_not_too_tall():
+    # owner: the angle was too steep and the back stood too high
+    from math import radians, sin
+    rear = P.HOUSING_FRONT_H + L.housing_face_len() * sin(radians(P.TILT_DEG))
+    assert P.TILT_DEG <= 15 and rear <= 40, rear
+
+
+def test_every_frame_joint_has_two_pins():
+    joints = {}
+    for p in L.frame_pins():
+        joints.setdefault(p.joint, []).append(p)
+    assert len(joints) == 10 and all(len(v) == 2 for v in joints.values()), sorted(joints)
+
+
+def test_pins_clear_of_insert_pockets():
+    from math import hypot
+    for p in L.frame_pins():
+        for s in L.plate_screws():
+            # a pin runs along its axis for PIN_LEN; the pockets sit at the screw positions
+            along = abs((s.x - p.x) if p.axis == "X" else (s.y - p.y))
+            across = abs((s.y - p.y) if p.axis == "X" else (s.x - p.x))
+            if across < P.M3_POCKET_D / 2 + P.PIN_D / 2 + 0.5:
+                assert along >= P.PIN_LEN / 2 + P.M3_POCKET_D / 2 + 0.5, (p, s)
+
+
+def test_cable_anchors_flat_and_clear_of_board_zones():
+    zones = [b for b in L.inner_parts() if b.name in ("io_pcb", "main_pcb", "battery")]
+    for a in L.cable_anchors():
+        assert a.h <= 3
+        for z in zones:
+            assert not (a.x0 < z.x1 and z.x0 < a.x1 and a.y0 < z.y1 and z.y0 < a.y1), (a.name, z.name)
+
+
+def test_joystick_stiffener_inside_plate():
+    for r in L.joystick_stiffeners():
+        assert -P.PANEL_W / 2 + P.LEDGE_W <= r.x0 and r.x1 <= P.PANEL_W / 2 - P.LEDGE_W, r.name
+        assert -P.PANEL_D / 2 + P.LEDGE_W <= r.y0 and r.y1 <= P.PANEL_D / 2 - P.LEDGE_W, r.name
