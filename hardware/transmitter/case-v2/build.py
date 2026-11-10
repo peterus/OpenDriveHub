@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path.home() / ".claude/skills/solidcraft-checking/scripts"))
 
 import case_params as P  # noqa: E402
+import fasteners as F  # noqa: E402
 import layout as L  # noqa: E402
 from scb import Script  # noqa: E402
 
@@ -415,6 +416,18 @@ def bottom(s: Script) -> None:
               targets=["battery_hatch"], name=f"HatchCsk{i}")
 
 
+def fastener_bodies(s: Script) -> None:
+    """Screws (shank + head), inserts and panel nuts as keep-out bodies named F_*."""
+    from fasteners import PAN_HEAD
+    for f in F.fasteners():
+        s.cmd("solid.cylinder", diameter=f.d, height=f.length, base=[f.xe, f.ye, f.z0], operation="new",
+              name=f.name, body_name=f.name)
+        if f.kind == "screw" and f.head == "pan":
+            hd, hh = PAN_HEAD[f.size]
+            s.cmd("solid.cylinder", diameter=hd, height=hh, base=[f.xe, f.ye, f.head_z0], operation="new",
+                  name=f"{f.name}h", body_name=f"{f.name}h")
+
+
 def main() -> None:
     s = Script()
     parameters(s)
@@ -423,6 +436,7 @@ def main() -> None:
     plates(s)
     housing(s)
     bottom(s)
+    fastener_bodies(s)
     s.save(HERE / "build.json")
 
 

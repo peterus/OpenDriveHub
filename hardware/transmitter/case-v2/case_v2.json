@@ -12282,9 +12282,4897 @@
       "targets": [
         "battery_hatch"
       ]
+    },
+    {
+      "id": 324,
+      "name": "F_plate0_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate0_s"
+      ],
+      "param_names": [
+        "d730",
+        "d731"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 325,
+      "name": "F_plate0_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate0_sh"
+      ],
+      "param_names": [
+        "d732",
+        "d733"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 326,
+      "name": "F_plate0_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate0_i"
+      ],
+      "param_names": [
+        "d734",
+        "d735"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 327,
+      "name": "F_plate1_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate1_s"
+      ],
+      "param_names": [
+        "d736",
+        "d737"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 328,
+      "name": "F_plate1_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate1_sh"
+      ],
+      "param_names": [
+        "d738",
+        "d739"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 329,
+      "name": "F_plate1_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate1_i"
+      ],
+      "param_names": [
+        "d740",
+        "d741"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 330,
+      "name": "F_plate2_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate2_s"
+      ],
+      "param_names": [
+        "d742",
+        "d743"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 331,
+      "name": "F_plate2_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate2_sh"
+      ],
+      "param_names": [
+        "d744",
+        "d745"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 332,
+      "name": "F_plate2_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate2_i"
+      ],
+      "param_names": [
+        "d746",
+        "d747"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 333,
+      "name": "F_plate3_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate3_s"
+      ],
+      "param_names": [
+        "d748",
+        "d749"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        60.0,
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 334,
+      "name": "F_plate3_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate3_sh"
+      ],
+      "param_names": [
+        "d750",
+        "d751"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        60.0,
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 335,
+      "name": "F_plate3_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate3_i"
+      ],
+      "param_names": [
+        "d752",
+        "d753"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        60.0,
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 336,
+      "name": "F_plate4_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate4_s"
+      ],
+      "param_names": [
+        "d754",
+        "d755"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 337,
+      "name": "F_plate4_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate4_sh"
+      ],
+      "param_names": [
+        "d756",
+        "d757"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 338,
+      "name": "F_plate4_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate4_i"
+      ],
+      "param_names": [
+        "d758",
+        "d759"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 339,
+      "name": "F_plate5_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate5_s"
+      ],
+      "param_names": [
+        "d760",
+        "d761"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 340,
+      "name": "F_plate5_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate5_sh"
+      ],
+      "param_names": [
+        "d762",
+        "d763"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 341,
+      "name": "F_plate5_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate5_i"
+      ],
+      "param_names": [
+        "d764",
+        "d765"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 342,
+      "name": "F_plate6_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate6_s"
+      ],
+      "param_names": [
+        "d766",
+        "d767"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 343,
+      "name": "F_plate6_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate6_sh"
+      ],
+      "param_names": [
+        "d768",
+        "d769"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 344,
+      "name": "F_plate6_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate6_i"
+      ],
+      "param_names": [
+        "d770",
+        "d771"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 345,
+      "name": "F_plate7_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate7_s"
+      ],
+      "param_names": [
+        "d772",
+        "d773"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 346,
+      "name": "F_plate7_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate7_sh"
+      ],
+      "param_names": [
+        "d774",
+        "d775"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 347,
+      "name": "F_plate7_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate7_i"
+      ],
+      "param_names": [
+        "d776",
+        "d777"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 348,
+      "name": "F_plate8_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate8_s"
+      ],
+      "param_names": [
+        "d778",
+        "d779"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 349,
+      "name": "F_plate8_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate8_sh"
+      ],
+      "param_names": [
+        "d780",
+        "d781"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 350,
+      "name": "F_plate8_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate8_i"
+      ],
+      "param_names": [
+        "d782",
+        "d783"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 351,
+      "name": "F_plate9_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate9_s"
+      ],
+      "param_names": [
+        "d784",
+        "d785"
+      ],
+      "type": "cylinder",
+      "base": [
+        6.0,
+        "-PANEL_D/2 + 15",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 352,
+      "name": "F_plate9_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate9_sh"
+      ],
+      "param_names": [
+        "d786",
+        "d787"
+      ],
+      "type": "cylinder",
+      "base": [
+        6.0,
+        "-PANEL_D/2 + 15",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 353,
+      "name": "F_plate9_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate9_i"
+      ],
+      "param_names": [
+        "d788",
+        "d789"
+      ],
+      "type": "cylinder",
+      "base": [
+        6.0,
+        "-PANEL_D/2 + 15",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 354,
+      "name": "F_plate10_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate10_s"
+      ],
+      "param_names": [
+        "d790",
+        "d791"
+      ],
+      "type": "cylinder",
+      "base": [
+        6.0,
+        "-PANEL_D/2 + 50",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 355,
+      "name": "F_plate10_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate10_sh"
+      ],
+      "param_names": [
+        "d792",
+        "d793"
+      ],
+      "type": "cylinder",
+      "base": [
+        6.0,
+        "-PANEL_D/2 + 50",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 356,
+      "name": "F_plate10_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate10_i"
+      ],
+      "param_names": [
+        "d794",
+        "d795"
+      ],
+      "type": "cylinder",
+      "base": [
+        6.0,
+        "-PANEL_D/2 + 50",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 357,
+      "name": "F_plate11_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate11_s"
+      ],
+      "param_names": [
+        "d796",
+        "d797"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -60.0,
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 358,
+      "name": "F_plate11_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate11_sh"
+      ],
+      "param_names": [
+        "d798",
+        "d799"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -60.0,
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 359,
+      "name": "F_plate11_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate11_i"
+      ],
+      "param_names": [
+        "d800",
+        "d801"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -60.0,
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 360,
+      "name": "F_plate12_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate12_s"
+      ],
+      "param_names": [
+        "d802",
+        "d803"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 361,
+      "name": "F_plate12_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate12_sh"
+      ],
+      "param_names": [
+        "d804",
+        "d805"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 362,
+      "name": "F_plate12_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate12_i"
+      ],
+      "param_names": [
+        "d806",
+        "d807"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 363,
+      "name": "F_plate13_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate13_s"
+      ],
+      "param_names": [
+        "d808",
+        "d809"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 364,
+      "name": "F_plate13_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate13_sh"
+      ],
+      "param_names": [
+        "d810",
+        "d811"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 365,
+      "name": "F_plate13_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate13_i"
+      ],
+      "param_names": [
+        "d812",
+        "d813"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 366,
+      "name": "F_plate14_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate14_s"
+      ],
+      "param_names": [
+        "d814",
+        "d815"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 367,
+      "name": "F_plate14_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate14_sh"
+      ],
+      "param_names": [
+        "d816",
+        "d817"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 368,
+      "name": "F_plate14_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate14_i"
+      ],
+      "param_names": [
+        "d818",
+        "d819"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 369,
+      "name": "F_plate15_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate15_s"
+      ],
+      "param_names": [
+        "d820",
+        "d821"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 370,
+      "name": "F_plate15_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate15_sh"
+      ],
+      "param_names": [
+        "d822",
+        "d823"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 371,
+      "name": "F_plate15_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate15_i"
+      ],
+      "param_names": [
+        "d824",
+        "d825"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 372,
+      "name": "F_plate16_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate16_s"
+      ],
+      "param_names": [
+        "d826",
+        "d827"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 373,
+      "name": "F_plate16_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate16_sh"
+      ],
+      "param_names": [
+        "d828",
+        "d829"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 374,
+      "name": "F_plate16_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate16_i"
+      ],
+      "param_names": [
+        "d830",
+        "d831"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 375,
+      "name": "F_plate17_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate17_s"
+      ],
+      "param_names": [
+        "d832",
+        "d833"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 376,
+      "name": "F_plate17_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate17_sh"
+      ],
+      "param_names": [
+        "d834",
+        "d835"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 377,
+      "name": "F_plate17_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate17_i"
+      ],
+      "param_names": [
+        "d836",
+        "d837"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 378,
+      "name": "F_plate18_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate18_s"
+      ],
+      "param_names": [
+        "d838",
+        "d839"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 379,
+      "name": "F_plate18_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate18_sh"
+      ],
+      "param_names": [
+        "d840",
+        "d841"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 380,
+      "name": "F_plate18_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate18_i"
+      ],
+      "param_names": [
+        "d842",
+        "d843"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 381,
+      "name": "F_plate19_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate19_s"
+      ],
+      "param_names": [
+        "d844",
+        "d845"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 382,
+      "name": "F_plate19_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate19_sh"
+      ],
+      "param_names": [
+        "d846",
+        "d847"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 383,
+      "name": "F_plate19_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate19_i"
+      ],
+      "param_names": [
+        "d848",
+        "d849"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 384,
+      "name": "F_plate20_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate20_s"
+      ],
+      "param_names": [
+        "d850",
+        "d851"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(6)",
+        "-PANEL_D/2 + 15",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 385,
+      "name": "F_plate20_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate20_sh"
+      ],
+      "param_names": [
+        "d852",
+        "d853"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(6)",
+        "-PANEL_D/2 + 15",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 386,
+      "name": "F_plate20_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate20_i"
+      ],
+      "param_names": [
+        "d854",
+        "d855"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(6)",
+        "-PANEL_D/2 + 15",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 387,
+      "name": "F_plate21_s",
+      "suppressed": false,
+      "body_names": [
+        "F_plate21_s"
+      ],
+      "param_names": [
+        "d856",
+        "d857"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(6)",
+        "-PANEL_D/2 + 50",
+        39.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 388,
+      "name": "F_plate21_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_plate21_sh"
+      ],
+      "param_names": [
+        "d858",
+        "d859"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(6)",
+        "-PANEL_D/2 + 50",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 389,
+      "name": "F_plate21_i",
+      "suppressed": false,
+      "body_names": [
+        "F_plate21_i"
+      ],
+      "param_names": [
+        "d860",
+        "d861"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(6)",
+        "-PANEL_D/2 + 50",
+        38.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 390,
+      "name": "F_bottom0_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom0_s"
+      ],
+      "param_names": [
+        "d862",
+        "d863"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 391,
+      "name": "F_bottom0_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom0_sh"
+      ],
+      "param_names": [
+        "d864",
+        "d865"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 392,
+      "name": "F_bottom0_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom0_i"
+      ],
+      "param_names": [
+        "d866",
+        "d867"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 393,
+      "name": "F_bottom1_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom1_s"
+      ],
+      "param_names": [
+        "d868",
+        "d869"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 394,
+      "name": "F_bottom1_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom1_sh"
+      ],
+      "param_names": [
+        "d870",
+        "d871"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 395,
+      "name": "F_bottom1_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom1_i"
+      ],
+      "param_names": [
+        "d872",
+        "d873"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 396,
+      "name": "F_bottom2_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom2_s"
+      ],
+      "param_names": [
+        "d874",
+        "d875"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 397,
+      "name": "F_bottom2_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom2_sh"
+      ],
+      "param_names": [
+        "d876",
+        "d877"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 398,
+      "name": "F_bottom2_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom2_i"
+      ],
+      "param_names": [
+        "d878",
+        "d879"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 399,
+      "name": "F_bottom3_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom3_s"
+      ],
+      "param_names": [
+        "d880",
+        "d881"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        60.0,
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 400,
+      "name": "F_bottom3_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom3_sh"
+      ],
+      "param_names": [
+        "d882",
+        "d883"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        60.0,
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 401,
+      "name": "F_bottom3_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom3_i"
+      ],
+      "param_names": [
+        "d884",
+        "d885"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        60.0,
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 402,
+      "name": "F_bottom4_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom4_s"
+      ],
+      "param_names": [
+        "d886",
+        "d887"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 403,
+      "name": "F_bottom4_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom4_sh"
+      ],
+      "param_names": [
+        "d888",
+        "d889"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 404,
+      "name": "F_bottom4_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom4_i"
+      ],
+      "param_names": [
+        "d890",
+        "d891"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 405,
+      "name": "F_bottom5_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom5_s"
+      ],
+      "param_names": [
+        "d892",
+        "d893"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 406,
+      "name": "F_bottom5_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom5_sh"
+      ],
+      "param_names": [
+        "d894",
+        "d895"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 407,
+      "name": "F_bottom5_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom5_i"
+      ],
+      "param_names": [
+        "d896",
+        "d897"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 408,
+      "name": "F_bottom6_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom6_s"
+      ],
+      "param_names": [
+        "d898",
+        "d899"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 409,
+      "name": "F_bottom6_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom6_sh"
+      ],
+      "param_names": [
+        "d900",
+        "d901"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 410,
+      "name": "F_bottom6_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom6_i"
+      ],
+      "param_names": [
+        "d902",
+        "d903"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 411,
+      "name": "F_bottom7_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom7_s"
+      ],
+      "param_names": [
+        "d904",
+        "d905"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 412,
+      "name": "F_bottom7_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom7_sh"
+      ],
+      "param_names": [
+        "d906",
+        "d907"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 413,
+      "name": "F_bottom7_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom7_i"
+      ],
+      "param_names": [
+        "d908",
+        "d909"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 414,
+      "name": "F_bottom8_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom8_s"
+      ],
+      "param_names": [
+        "d910",
+        "d911"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 415,
+      "name": "F_bottom8_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom8_sh"
+      ],
+      "param_names": [
+        "d912",
+        "d913"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 416,
+      "name": "F_bottom8_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom8_i"
+      ],
+      "param_names": [
+        "d914",
+        "d915"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 417,
+      "name": "F_bottom9_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom9_s"
+      ],
+      "param_names": [
+        "d916",
+        "d917"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -60.0,
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 418,
+      "name": "F_bottom9_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom9_sh"
+      ],
+      "param_names": [
+        "d918",
+        "d919"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -60.0,
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 419,
+      "name": "F_bottom9_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom9_i"
+      ],
+      "param_names": [
+        "d920",
+        "d921"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -60.0,
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 420,
+      "name": "F_bottom10_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom10_s"
+      ],
+      "param_names": [
+        "d922",
+        "d923"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 421,
+      "name": "F_bottom10_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom10_sh"
+      ],
+      "param_names": [
+        "d924",
+        "d925"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 422,
+      "name": "F_bottom10_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom10_i"
+      ],
+      "param_names": [
+        "d926",
+        "d927"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 423,
+      "name": "F_bottom11_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom11_s"
+      ],
+      "param_names": [
+        "d928",
+        "d929"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 424,
+      "name": "F_bottom11_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom11_sh"
+      ],
+      "param_names": [
+        "d930",
+        "d931"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 425,
+      "name": "F_bottom11_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom11_i"
+      ],
+      "param_names": [
+        "d932",
+        "d933"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 426,
+      "name": "F_bottom12_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom12_s"
+      ],
+      "param_names": [
+        "d934",
+        "d935"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 427,
+      "name": "F_bottom12_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom12_sh"
+      ],
+      "param_names": [
+        "d936",
+        "d937"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 428,
+      "name": "F_bottom12_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom12_i"
+      ],
+      "param_names": [
+        "d938",
+        "d939"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 429,
+      "name": "F_bottom13_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom13_s"
+      ],
+      "param_names": [
+        "d940",
+        "d941"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 430,
+      "name": "F_bottom13_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom13_sh"
+      ],
+      "param_names": [
+        "d942",
+        "d943"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 431,
+      "name": "F_bottom13_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom13_i"
+      ],
+      "param_names": [
+        "d944",
+        "d945"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 432,
+      "name": "F_bottom14_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom14_s"
+      ],
+      "param_names": [
+        "d946",
+        "d947"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 433,
+      "name": "F_bottom14_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom14_sh"
+      ],
+      "param_names": [
+        "d948",
+        "d949"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 434,
+      "name": "F_bottom14_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom14_i"
+      ],
+      "param_names": [
+        "d950",
+        "d951"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 435,
+      "name": "F_bottom15_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom15_s"
+      ],
+      "param_names": [
+        "d952",
+        "d953"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 436,
+      "name": "F_bottom15_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom15_sh"
+      ],
+      "param_names": [
+        "d954",
+        "d955"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 437,
+      "name": "F_bottom15_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom15_i"
+      ],
+      "param_names": [
+        "d956",
+        "d957"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 438,
+      "name": "F_bottom16_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom16_s"
+      ],
+      "param_names": [
+        "d958",
+        "d959"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 439,
+      "name": "F_bottom16_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom16_sh"
+      ],
+      "param_names": [
+        "d960",
+        "d961"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 440,
+      "name": "F_bottom16_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom16_i"
+      ],
+      "param_names": [
+        "d962",
+        "d963"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 441,
+      "name": "F_bottom17_s",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom17_s"
+      ],
+      "param_names": [
+        "d964",
+        "d965"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        2.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 442,
+      "name": "F_bottom17_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom17_sh"
+      ],
+      "param_names": [
+        "d966",
+        "d967"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        0.19000000000000017
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 443,
+      "name": "F_bottom17_i",
+      "suppressed": false,
+      "body_names": [
+        "F_bottom17_i"
+      ],
+      "param_names": [
+        "d968",
+        "d969"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        5.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 444,
+      "name": "F_housing0_s",
+      "suppressed": false,
+      "body_names": [
+        "F_housing0_s"
+      ],
+      "param_names": [
+        "d970",
+        "d971"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        42.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 445,
+      "name": "F_housing0_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_housing0_sh"
+      ],
+      "param_names": [
+        "d972",
+        "d973"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        39.59
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 446,
+      "name": "F_housing0_i",
+      "suppressed": false,
+      "body_names": [
+        "F_housing0_i"
+      ],
+      "param_names": [
+        "d974",
+        "d975"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        45.21
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 447,
+      "name": "F_housing1_s",
+      "suppressed": false,
+      "body_names": [
+        "F_housing1_s"
+      ],
+      "param_names": [
+        "d976",
+        "d977"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        42.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 448,
+      "name": "F_housing1_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_housing1_sh"
+      ],
+      "param_names": [
+        "d978",
+        "d979"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        39.59
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 449,
+      "name": "F_housing1_i",
+      "suppressed": false,
+      "body_names": [
+        "F_housing1_i"
+      ],
+      "param_names": [
+        "d980",
+        "d981"
+      ],
+      "type": "cylinder",
+      "base": [
+        "DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        45.21
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 450,
+      "name": "F_housing2_s",
+      "suppressed": false,
+      "body_names": [
+        "F_housing2_s"
+      ],
+      "param_names": [
+        "d982",
+        "d983"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        42.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 451,
+      "name": "F_housing2_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_housing2_sh"
+      ],
+      "param_names": [
+        "d984",
+        "d985"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        39.59
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 452,
+      "name": "F_housing2_i",
+      "suppressed": false,
+      "body_names": [
+        "F_housing2_i"
+      ],
+      "param_names": [
+        "d986",
+        "d987"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - (DISP_PCB_D + DISP_BEZEL + NAV_STRIP)*cos(TILT_DEG) + 30",
+        45.21
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 453,
+      "name": "F_housing3_s",
+      "suppressed": false,
+      "body_names": [
+        "F_housing3_s"
+      ],
+      "param_names": [
+        "d988",
+        "d989"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        42.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 454,
+      "name": "F_housing3_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_housing3_sh"
+      ],
+      "param_names": [
+        "d990",
+        "d991"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        39.59
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 455,
+      "name": "F_housing3_i",
+      "suppressed": false,
+      "body_names": [
+        "F_housing3_i"
+      ],
+      "param_names": [
+        "d992",
+        "d993"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(DISP_PCB_W/2 + DISP_BEZEL + 3 - HOUSING_WALL - 3)",
+        "PANEL_D/2 + HOUSING_OVERHANG - 20",
+        45.21
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 456,
+      "name": "F_board0_s",
+      "suppressed": false,
+      "body_names": [
+        "F_board0_s"
+      ],
+      "param_names": [
+        "d994",
+        "d995"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
+        17.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 457,
+      "name": "F_board0_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_board0_sh"
+      ],
+      "param_names": [
+        "d996",
+        "d997"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
+        23.610000000000003
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 458,
+      "name": "F_board0_i",
+      "suppressed": false,
+      "body_names": [
+        "F_board0_i"
+      ],
+      "param_names": [
+        "d998",
+        "d999"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
+        18.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 459,
+      "name": "F_board1_s",
+      "suppressed": false,
+      "body_names": [
+        "F_board1_s"
+      ],
+      "param_names": [
+        "d1000",
+        "d1001"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + 1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
+        3.5999999999999996
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 460,
+      "name": "F_board1_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_board1_sh"
+      ],
+      "param_names": [
+        "d1002",
+        "d1003"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + 1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
+        9.61
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 461,
+      "name": "F_board1_i",
+      "suppressed": false,
+      "body_names": [
+        "F_board1_i"
+      ],
+      "param_names": [
+        "d1004",
+        "d1005"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + 1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
+        4.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 462,
+      "name": "F_board2_s",
+      "suppressed": false,
+      "body_names": [
+        "F_board2_s"
+      ],
+      "param_names": [
+        "d1006",
+        "d1007"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
+        17.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 463,
+      "name": "F_board2_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_board2_sh"
+      ],
+      "param_names": [
+        "d1008",
+        "d1009"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
+        23.610000000000003
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 464,
+      "name": "F_board2_i",
+      "suppressed": false,
+      "body_names": [
+        "F_board2_i"
+      ],
+      "param_names": [
+        "d1010",
+        "d1011"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
+        18.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 465,
+      "name": "F_board3_s",
+      "suppressed": false,
+      "body_names": [
+        "F_board3_s"
+      ],
+      "param_names": [
+        "d1012",
+        "d1013"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + -1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
+        3.5999999999999996
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 466,
+      "name": "F_board3_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_board3_sh"
+      ],
+      "param_names": [
+        "d1014",
+        "d1015"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + -1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
+        9.61
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 467,
+      "name": "F_board3_i",
+      "suppressed": false,
+      "body_names": [
+        "F_board3_i"
+      ],
+      "param_names": [
+        "d1016",
+        "d1017"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + -1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
+        4.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 468,
+      "name": "F_board4_s",
+      "suppressed": false,
+      "body_names": [
+        "F_board4_s"
+      ],
+      "param_names": [
+        "d1018",
+        "d1019"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
+        17.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 469,
+      "name": "F_board4_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_board4_sh"
+      ],
+      "param_names": [
+        "d1020",
+        "d1021"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
+        23.610000000000003
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 470,
+      "name": "F_board4_i",
+      "suppressed": false,
+      "body_names": [
+        "F_board4_i"
+      ],
+      "param_names": [
+        "d1022",
+        "d1023"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
+        18.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 471,
+      "name": "F_board5_s",
+      "suppressed": false,
+      "body_names": [
+        "F_board5_s"
+      ],
+      "param_names": [
+        "d1024",
+        "d1025"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + 1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
+        3.5999999999999996
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 472,
+      "name": "F_board5_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_board5_sh"
+      ],
+      "param_names": [
+        "d1026",
+        "d1027"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + 1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
+        9.61
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 473,
+      "name": "F_board5_i",
+      "suppressed": false,
+      "body_names": [
+        "F_board5_i"
+      ],
+      "param_names": [
+        "d1028",
+        "d1029"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + 1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
+        4.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 474,
+      "name": "F_board6_s",
+      "suppressed": false,
+      "body_names": [
+        "F_board6_s"
+      ],
+      "param_names": [
+        "d1030",
+        "d1031"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
+        17.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 475,
+      "name": "F_board6_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_board6_sh"
+      ],
+      "param_names": [
+        "d1032",
+        "d1033"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
+        23.610000000000003
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 476,
+      "name": "F_board6_i",
+      "suppressed": false,
+      "body_names": [
+        "F_board6_i"
+      ],
+      "param_names": [
+        "d1034",
+        "d1035"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
+        18.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 477,
+      "name": "F_board7_s",
+      "suppressed": false,
+      "body_names": [
+        "F_board7_s"
+      ],
+      "param_names": [
+        "d1036",
+        "d1037"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + -1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
+        3.5999999999999996
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 478,
+      "name": "F_board7_sh",
+      "suppressed": false,
+      "body_names": [
+        "F_board7_sh"
+      ],
+      "param_names": [
+        "d1038",
+        "d1039"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + -1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
+        9.61
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.5 mm) / 2",
+      "height": "2.4",
+      "operation": "new_body"
+    },
+    {
+      "id": 479,
+      "name": "F_board7_i",
+      "suppressed": false,
+      "body_names": [
+        "F_board7_i"
+      ],
+      "param_names": [
+        "d1040",
+        "d1041"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(0) + -1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
+        4.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 480,
+      "name": "F_hatch0_s",
+      "suppressed": false,
+      "body_names": [
+        "F_hatch0_s"
+      ],
+      "param_names": [
+        "d1042",
+        "d1043"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*(BATT_HATCH_X/2 - 5)",
+        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        0.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 481,
+      "name": "F_hatch0_i",
+      "suppressed": false,
+      "body_names": [
+        "F_hatch0_i"
+      ],
+      "param_names": [
+        "d1044",
+        "d1045"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*(BATT_HATCH_X/2 - 5)",
+        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        3.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 482,
+      "name": "F_hatch1_s",
+      "suppressed": false,
+      "body_names": [
+        "F_hatch1_s"
+      ],
+      "param_names": [
+        "d1046",
+        "d1047"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*(BATT_HATCH_X/2 - 5)",
+        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        0.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3 mm) / 2",
+      "height": "6",
+      "operation": "new_body"
+    },
+    {
+      "id": 483,
+      "name": "F_hatch1_i",
+      "suppressed": false,
+      "body_names": [
+        "F_hatch1_i"
+      ],
+      "param_names": [
+        "d1048",
+        "d1049"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*(BATT_HATCH_X/2 - 5)",
+        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        3.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(3.8 mm) / 2",
+      "height": "3.98",
+      "operation": "new_body"
+    },
+    {
+      "id": 484,
+      "name": "F_js_joystick_l0",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_l0"
+      ],
+      "param_names": [
+        "d1050",
+        "d1051"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/4)) + 1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + 1*JS_MOUNT/2",
+        31.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(2.5 mm) / 2",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 485,
+      "name": "F_js_joystick_l0h",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_l0h"
+      ],
+      "param_names": [
+        "d1052",
+        "d1053"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/4)) + 1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + 1*JS_MOUNT/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(4.5 mm) / 2",
+      "height": "1.7",
+      "operation": "new_body"
+    },
+    {
+      "id": 486,
+      "name": "F_js_joystick_l1",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_l1"
+      ],
+      "param_names": [
+        "d1054",
+        "d1055"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/4)) + 1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + -1*JS_MOUNT/2",
+        31.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(2.5 mm) / 2",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 487,
+      "name": "F_js_joystick_l1h",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_l1h"
+      ],
+      "param_names": [
+        "d1056",
+        "d1057"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/4)) + 1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + -1*JS_MOUNT/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(4.5 mm) / 2",
+      "height": "1.7",
+      "operation": "new_body"
+    },
+    {
+      "id": 488,
+      "name": "F_js_joystick_l2",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_l2"
+      ],
+      "param_names": [
+        "d1058",
+        "d1059"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/4)) + -1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + 1*JS_MOUNT/2",
+        31.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(2.5 mm) / 2",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 489,
+      "name": "F_js_joystick_l2h",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_l2h"
+      ],
+      "param_names": [
+        "d1060",
+        "d1061"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/4)) + -1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + 1*JS_MOUNT/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(4.5 mm) / 2",
+      "height": "1.7",
+      "operation": "new_body"
+    },
+    {
+      "id": 490,
+      "name": "F_js_joystick_l3",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_l3"
+      ],
+      "param_names": [
+        "d1062",
+        "d1063"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/4)) + -1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + -1*JS_MOUNT/2",
+        31.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(2.5 mm) / 2",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 491,
+      "name": "F_js_joystick_l3h",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_l3h"
+      ],
+      "param_names": [
+        "d1064",
+        "d1065"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(-(PANEL_W/4)) + -1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + -1*JS_MOUNT/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(4.5 mm) / 2",
+      "height": "1.7",
+      "operation": "new_body"
+    },
+    {
+      "id": 492,
+      "name": "F_js_joystick_r0",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_r0"
+      ],
+      "param_names": [
+        "d1066",
+        "d1067"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/4) + 1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + 1*JS_MOUNT/2",
+        31.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(2.5 mm) / 2",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 493,
+      "name": "F_js_joystick_r0h",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_r0h"
+      ],
+      "param_names": [
+        "d1068",
+        "d1069"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/4) + 1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + 1*JS_MOUNT/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(4.5 mm) / 2",
+      "height": "1.7",
+      "operation": "new_body"
+    },
+    {
+      "id": 494,
+      "name": "F_js_joystick_r1",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_r1"
+      ],
+      "param_names": [
+        "d1070",
+        "d1071"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/4) + 1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + -1*JS_MOUNT/2",
+        31.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(2.5 mm) / 2",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 495,
+      "name": "F_js_joystick_r1h",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_r1h"
+      ],
+      "param_names": [
+        "d1072",
+        "d1073"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/4) + 1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + -1*JS_MOUNT/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(4.5 mm) / 2",
+      "height": "1.7",
+      "operation": "new_body"
+    },
+    {
+      "id": 496,
+      "name": "F_js_joystick_r2",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_r2"
+      ],
+      "param_names": [
+        "d1074",
+        "d1075"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/4) + -1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + 1*JS_MOUNT/2",
+        31.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(2.5 mm) / 2",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 497,
+      "name": "F_js_joystick_r2h",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_r2h"
+      ],
+      "param_names": [
+        "d1076",
+        "d1077"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/4) + -1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + 1*JS_MOUNT/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(4.5 mm) / 2",
+      "height": "1.7",
+      "operation": "new_body"
+    },
+    {
+      "id": 498,
+      "name": "F_js_joystick_r3",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_r3"
+      ],
+      "param_names": [
+        "d1078",
+        "d1079"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/4) + -1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + -1*JS_MOUNT/2",
+        31.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(2.5 mm) / 2",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 499,
+      "name": "F_js_joystick_r3h",
+      "suppressed": false,
+      "body_names": [
+        "F_js_joystick_r3h"
+      ],
+      "param_names": [
+        "d1080",
+        "d1081"
+      ],
+      "type": "cylinder",
+      "base": [
+        "(PANEL_W/4) + -1*JS_MOUNT/2",
+        "(-PANEL_D/2 + 50) + -1*JS_MOUNT/2",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(4.5 mm) / 2",
+      "height": "1.7",
+      "operation": "new_body"
+    },
+    {
+      "id": 500,
+      "name": "F_tray0_i",
+      "suppressed": false,
+      "body_names": [
+        "F_tray0_i"
+      ],
+      "param_names": [
+        "d1082",
+        "d1083"
+      ],
+      "type": "cylinder",
+      "base": [
+        "100.0",
+        "60.0",
+        0.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.3999999999999995 mm) / 2",
+      "height": "7.99",
+      "operation": "new_body"
+    },
+    {
+      "id": 501,
+      "name": "F_tray1_i",
+      "suppressed": false,
+      "body_names": [
+        "F_tray1_i"
+      ],
+      "param_names": [
+        "d1084",
+        "d1085"
+      ],
+      "type": "cylinder",
+      "base": [
+        "100.0",
+        "-60.0",
+        0.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.3999999999999995 mm) / 2",
+      "height": "7.99",
+      "operation": "new_body"
+    },
+    {
+      "id": 502,
+      "name": "F_tray2_i",
+      "suppressed": false,
+      "body_names": [
+        "F_tray2_i"
+      ],
+      "param_names": [
+        "d1086",
+        "d1087"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-100.0",
+        "60.0",
+        0.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.3999999999999995 mm) / 2",
+      "height": "7.99",
+      "operation": "new_body"
+    },
+    {
+      "id": 503,
+      "name": "F_tray3_i",
+      "suppressed": false,
+      "body_names": [
+        "F_tray3_i"
+      ],
+      "param_names": [
+        "d1088",
+        "d1089"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-100.0",
+        "-60.0",
+        0.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(5.3999999999999995 mm) / 2",
+      "height": "7.99",
+      "operation": "new_body"
+    },
+    {
+      "id": 504,
+      "name": "F_nut_encoder_l",
+      "suppressed": false,
+      "body_names": [
+        "F_nut_encoder_l"
+      ],
+      "param_names": [
+        "d1090",
+        "d1091"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 25)",
+        "PANEL_D/2 - 60",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(11.547344110854503 mm) / 2",
+      "height": "1.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 505,
+      "name": "F_nut_toggle_l1",
+      "suppressed": false,
+      "body_names": [
+        "F_nut_toggle_l1"
+      ],
+      "param_names": [
+        "d1092",
+        "d1093"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 32 + -1*TOGGLE_PITCH)",
+        "PANEL_D/2 - 25",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(10.392609699769054 mm) / 2",
+      "height": "2.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 506,
+      "name": "F_nut_toggle_l2",
+      "suppressed": false,
+      "body_names": [
+        "F_nut_toggle_l2"
+      ],
+      "param_names": [
+        "d1094",
+        "d1095"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 32)",
+        "PANEL_D/2 - 25",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(10.392609699769054 mm) / 2",
+      "height": "2.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 507,
+      "name": "F_nut_toggle_l3",
+      "suppressed": false,
+      "body_names": [
+        "F_nut_toggle_l3"
+      ],
+      "param_names": [
+        "d1096",
+        "d1097"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - 32 + 1*TOGGLE_PITCH)",
+        "PANEL_D/2 - 25",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(10.392609699769054 mm) / 2",
+      "height": "2.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 508,
+      "name": "F_nut_encoder_r",
+      "suppressed": false,
+      "body_names": [
+        "F_nut_encoder_r"
+      ],
+      "param_names": [
+        "d1098",
+        "d1099"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 25",
+        "PANEL_D/2 - 60",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(11.547344110854503 mm) / 2",
+      "height": "1.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 509,
+      "name": "F_nut_toggle_r1",
+      "suppressed": false,
+      "body_names": [
+        "F_nut_toggle_r1"
+      ],
+      "param_names": [
+        "d1100",
+        "d1101"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 32 + -1*TOGGLE_PITCH",
+        "PANEL_D/2 - 25",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(10.392609699769054 mm) / 2",
+      "height": "2.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 510,
+      "name": "F_nut_toggle_r2",
+      "suppressed": false,
+      "body_names": [
+        "F_nut_toggle_r2"
+      ],
+      "param_names": [
+        "d1102",
+        "d1103"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 32",
+        "PANEL_D/2 - 25",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(10.392609699769054 mm) / 2",
+      "height": "2.5",
+      "operation": "new_body"
+    },
+    {
+      "id": 511,
+      "name": "F_nut_toggle_r3",
+      "suppressed": false,
+      "body_names": [
+        "F_nut_toggle_r3"
+      ],
+      "param_names": [
+        "d1104",
+        "d1105"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - 32 + 1*TOGGLE_PITCH",
+        "PANEL_D/2 - 25",
+        45.01
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(10.392609699769054 mm) / 2",
+      "height": "2.5",
+      "operation": "new_body"
     }
   ],
-  "next_id": 324,
+  "next_id": 512,
   "next_component_color_index": 0,
   "favorites": [
     "CASE_H",

@@ -9,6 +9,7 @@ from math import radians, sin
 import pytest
 
 import case_params as P
+import fasteners as FA
 import layout as L
 from conftest import run_script
 
@@ -114,11 +115,34 @@ PROBES.update({
     "hatch_csk": (cyl_probes("hatch_csk", [(x, y, 0.2, P.M3_CSK_D - 2.2, 0.6, "Z") for x, y in hatch_screws()]),
                   ["battery_hatch"], False),
 })
+def fastener_names():
+    names = []
+    for f in FA.fasteners():
+        names.append(f.name)
+        if f.kind == "screw" and f.head == "pan":
+            names.append(f"{f.name}h")
+    return names
+
+
+def fastener_hit_allowed(a, b):
+    """Overlaps that are the point: a screw in its insert or in its head, an M2.5 screw in the joystick
+    box (its thread), a board screw inside the board's zone."""
+    if a.startswith("F_") and b.startswith("F_"):
+        return True
+    for f, other in ((a, b), (b, a)):
+        if f.startswith("F_js_") and other.startswith("V_joystick"):
+            return True
+        if f.startswith("F_board") and other in ("V_main_pcb", "V_io_pcb"):
+            return True
+    return False
+
+
 GROUPS = {   # key: bodies checked against each other
     "frame": FRAME,
     "plates_frame": PLATES + FRAME,
     "vitamins": all_vitamins(),
     "all": PRINTED + all_vitamins(),
+    "fasteners": fastener_names() + PRINTED + all_vitamins(),
 }
 
 
@@ -334,3 +358,16 @@ def test_improvements_present(checks, key):
 def test_battery_hatch_flush_and_thick(bodies):
     h = bodies["battery_hatch"]["bbox"]
     assert abs(h["min"][2]) < 0.01 and abs(h["max"][2] - P.HATCH_T) < 0.01
+
+
+def test_fasteners_present(bodies):
+    assert [n for n in fastener_names() if n not in bodies] == []
+
+
+def test_fasteners_hit_nothing_they_should_not(checks):
+    """Screw too long, head in the way, nut on top of a neighbour: any overlap other than the
+    intended ones (screw in insert / thread / board zone) and other than printed vs bought parts."""
+    printed = set(PRINTED)
+    bad = [(h["a"], h["b"]) for h in checks["fasteners"]
+           if (h["a"].startswith("F_") or h["b"].startswith("F_")) and not fastener_hit_allowed(h["a"], h["b"])]
+    assert bad == []
