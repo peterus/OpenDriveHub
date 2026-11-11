@@ -111,15 +111,25 @@ PROBES.update({
                                               for a in L.cable_anchors()]), BOTTOMS, False),
     "anchor_roof": (cyl_probes("anchor_roof", [(L.ev(a.xe), L.ev(a.ye), P.BOTTOM_T + P.ANCHOR_SLOT[1] + 0.3, 1,
                                                 0.8, "Z") for a in L.cable_anchors()]), BOTTOMS, True),
-    # 45 deg cone: at z = 0.8 it is M3_CSK_D - 1.6 wide; the probe stays inside it and wider than the hole
-    "hatch_csk": (cyl_probes("hatch_csk", [(x, y, 0.2, P.M3_CSK_D - 2.2, 0.6, "Z") for x, y in hatch_screws()]),
+    # counterbores: a probe narrower than the bore but wider than the screw hole stands free in each
+    "cbore_plate": (cyl_probes("cbore_plate", [(s.x, s.y, P.CASE_H - P.CBORE_DEPTH + 0.3, P.CBORE_D - 1, 2.5, "Z")
+                                               for s in L.plate_screws()]), PLATES, False),
+    "cbore_bottom": (cyl_probes("cbore_bottom", [(x, y, 0.3, P.CBORE_D - 1, 2.5, "Z") for x, y in frame_screws()]),
+                     BOTTOMS, False),
+    "hatch_csk": (cyl_probes("hatch_csk", [(x, y, 0.3, P.CBORE_D - 1, 2.5, "Z") for x, y in hatch_screws()]),
                   ["battery_hatch"], False),
+    # thin pockets under switches, encoders and joysticks: plate only THIN_T thick there
+    # joystick: diagonally into a pocket corner, outside the round hole
+    "thin": (cyl_probes("thin", [(c.x + (18 if c.kind == "joystick" else 5.5) * (1 if c.x > 0 else -1),
+                                  c.y + (18 if c.kind == "joystick" else 0),
+                                  P.CASE_H - P.PLATE_T + 0.5, 1.2, P.PLATE_T - P.THIN_T - 1, "Z")
+                                 for c in L.cutouts() if c.kind in ("toggle", "encoder", "joystick")]), PLATES, False),
 })
 def fastener_names():
     names = []
     for f in FA.fasteners():
         names.append(f.name)
-        if f.kind == "screw" and f.head == "pan":
+        if f.kind == "screw" and f.head:
             names.append(f"{f.name}h")
     return names
 
@@ -130,7 +140,7 @@ def fastener_hit_allowed(a, b):
     if a.startswith("F_") and b.startswith("F_"):
         return True
     for f, other in ((a, b), (b, a)):
-        if f.startswith("F_js_") and other.startswith("V_joystick"):
+        if f.startswith("F_js_") and other.startswith(("V_joystick", "V_jsflange")):
             return True
         if f.startswith("F_board") and other in ("V_main_pcb", "V_io_pcb"):
             return True
@@ -347,7 +357,8 @@ def test_vib_motor_sits_on_bottom(bodies):
     assert abs(bodies["V_vib_motor"]["bbox"]["min"][2] - P.BOTTOM_T) < 0.01
 
 
-@pytest.mark.parametrize("key", ["ring", "anchor_slot", "anchor_roof", "hatch_csk"])
+@pytest.mark.parametrize("key", ["ring", "anchor_slot", "anchor_roof", "hatch_csk", "cbore_plate", "cbore_bottom",
+                                 "thin"])
 def test_improvements_present(checks, key):
     """Stiffening ring under the plate, tie slots open under a roof,
     countersinks open in the battery hatch."""

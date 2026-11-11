@@ -32,7 +32,7 @@ def moves():
     screws = L.plate_screws()
     groups = {}
     for f in F.fasteners():
-        names = [f.name] + ([f"{f.name}h"] if f.kind == "screw" and f.head == "pan" else [])
+        names = [f.name] + ([f"{f.name}h"] if f.kind == "screw" and f.head else [])
         if f.name.startswith("F_plate"):
             seam = screws[int(f.name[7:].split("_")[0])].support == "seam_rib"
             key = "plate_screws" if f.kind == "screw" else ("bottom" if seam else "frame")
@@ -81,7 +81,7 @@ def script():
     shown = {n for bodies, _ in group_moves for n in bodies}
     hidden = [f"V_{b.name}" for b in L.control_bodies() + L.inner_parts() + L.housing_vitamins()]
     for f in F.fasteners():
-        for n in [f.name] + ([f"{f.name}h"] if f.kind == "screw" and f.head == "pan" else []):
+        for n in [f.name] + ([f"{f.name}h"] if f.kind == "screw" and f.head else []):
             if n not in shown:
                 hidden.append(n)
     cmds.append({"command": "browser.visibility", "params": {"visible": False, "items": hidden}})
@@ -95,7 +95,7 @@ def script():
     paint.setdefault(COLOURS["plate"], []).extend(["plate_l", "plate_r", "housing"])
     paint.setdefault(COLOURS["bottom"], []).extend(["bottom_l", "bottom_r", "battery_hatch"])
     for f in F.fasteners():
-        names = [f.name] + ([f"{f.name}h"] if f.kind == "screw" and f.head == "pan" else [])
+        names = [f.name] + ([f"{f.name}h"] if f.kind == "screw" and f.head else [])
         if f.kind in ("screw", "insert") and f.name in shown:
             paint.setdefault(COLOURS[f.kind], []).extend(names)
     for colour, bodies in paint.items():

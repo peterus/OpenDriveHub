@@ -8,10 +8,10 @@ display), Z up, z = 0 the bottom face, origin at the centre of the case footprin
 # --- Case (driving parameters carry their allowed range) ---
 PANEL_W = 250          # top-plate area width, 240–280
 PANEL_D = 190          # top-plate area depth, 180–195 (owner: closer to square, not a long box)
-PLATE_T = 3            # top plate thickness
-CASE_H = 45            # bottom face to plate top, without the display housing
+PLATE_T = 6            # top plate thickness (owner: heads sunk flush, stiffer)
+CASE_H = 49            # bottom face to plate top, without the display housing
 WALL_T = 3             # frame wall thickness
-BOTTOM_T = 5           # bottom plate thickness (room for counterbored screw heads)
+BOTTOM_T = 6           # bottom plate thickness (heads sunk flush)
 CORNER_R = 18          # corner cap radius in plan view (outer)
 PROFILE_FR_LEN = 194   # front and rear profile, one piece across the seam (fits the 195 bed)
 CAP_LEN = (PANEL_W + 2 * WALL_T - PROFILE_FR_LEN) / 2   # corner cap leg; derived (31 at PANEL_W 250)
@@ -23,6 +23,9 @@ SLEEVE_WALL = 1.6
 SLEEVE_FIT = 0.15      # sleeve inner clearance per side around a button body
 STIFF_DEPTH = 6        # stiffening ring + ribs under the plate around each joystick
 STIFF_WALL = 3
+THIN_T = 2             # plate thickness left under switches, encoders, buttons, joysticks (their bushings)
+CBORE_D = 6.0          # counterbore for M3 socket head cap screws (head 5.5 x 3)
+CBORE_DEPTH = 3.2
 
 # --- Layout rules ---
 SEAM_CLEAR = 4         # nothing within this distance of x = 0
@@ -63,9 +66,7 @@ BATT_HATCH_Y = 45
 BATT_HATCH = (BATT_HATCH_X, BATT_HATCH_Y)
 BATT_HOLE_X = 84            # opening the battery passes through
 BATT_HOLE_Y = 39
-HATCH_T = 3                 # room for countersunk M3 heads (flat bottom)
-M3_CSK_D = 6.5
-M3_HEAD_H = 2.6             # counterbore depth for pan heads in the bottom
+HATCH_T = 5                 # sunk socket heads (owner: no countersunk screws)
 VIB_MOTOR_D = 10            # coin motor placeholder
 VIB_MOTOR_H = 3
 ANCHOR = (10, 6, 3)         # cable-tie anchor on the bottom: x, y, height
@@ -81,7 +82,6 @@ M3_POCKET_H = 4.5
 M2_POCKET_D = 2.9
 M2_POCKET_H = 4.5
 M3_CLEAR_D = 3.4
-M3_HEAD_D = 6.5        # pan head (no countersinks: they cost 3.5 s each to rebuild)
 
 # --- Bought parts ---
 # JH-D400X-R4 manufacturer drawing (parts/joystick.scad models a different, small stick)
@@ -91,7 +91,7 @@ JS_MOUNT = 32.5        # 4 x M2.5 on this square
 JS_MOUNT_D = 2.7       # M2.5 clearance
 JS_BOX = 40.4          # control box
 JS_BOX_POTS = 49.6     # box with the X/Y pots on two adjacent sides
-JS_BELOW = 35          # plate top to box bottom (33.5 on a 1.5 mm panel)
+JS_BELOW = 34          # plate top to box bottom: 33.5 on a 1.5 mm panel, the plate is THIN_T there
 JS_SWEEP_R = 42        # handle edge reach from the axis at 25 deg
 # toggle_switch.scad
 SW_CUT_D = 6.5

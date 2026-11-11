@@ -14,7 +14,7 @@ import layout as L
 STANDARD = (4, 5, 6, 8, 10, 12, 14, 16, 20)
 INSERT_LEN = {"M3": 4.0, "M2": 4.0, "M4": P.M4_INSERT_LEN}
 SHANK_D = {"M3": 3.0, "M2.5": 2.5, "M4": 4.0}
-PAN_HEAD = {"M3": (5.5, 2.4), "M2.5": (4.5, 1.7)}   # diameter, height
+HEAD = {"M3": (5.5, 3.0), "M2.5": (4.5, 2.5)}   # socket head cap screw (ISO 4762): diameter, height
 EPS = 0.01
 
 
@@ -28,7 +28,7 @@ class Fastener:
     z0: float           # lowest point of the shank / insert / nut
     length: float
     d: float
-    head: str = ""      # pan | flat
+    head: str = ""      # shcs
     head_z0: float = 0.0
     direction: str = ""  # down: driven from above, up: from below
     mate: str = ""      # the insert (or bought part) the screw threads into
@@ -39,17 +39,18 @@ def longest(clamp: float, pocket: float) -> int:
     return max(n for n in STANDARD if n <= clamp + pocket)
 
 
-def _pair(name, xe, ye, surface, clamp, insert_z0, direction, size="M3", head="pan"):
-    """A screw through `clamp` mm of material from `surface`, into an insert starting at insert_z0."""
+def _pair(name, xe, ye, seat, clamp, insert_z0, direction, size="M3"):
+    """A screw whose head rests on `seat` (z of the face under the head), through `clamp` mm of material
+    into an insert starting at insert_z0."""
     insert = Fastener(f"{name}_i", "insert", size, xe, ye, insert_z0 + EPS, INSERT_LEN[size] - 2 * EPS,
                       P.M3_POCKET_D - 0.1)
     n = longest(clamp, P.M3_POCKET_H)
-    hd, hh = PAN_HEAD[size]
+    hd, hh = HEAD[size]
     if direction == "down":
-        screw = Fastener(f"{name}_s", "screw", size, xe, ye, surface - n, n, SHANK_D[size], head, surface + EPS,
+        screw = Fastener(f"{name}_s", "screw", size, xe, ye, seat - n, n, SHANK_D[size], "shcs", seat + EPS,
                          "down", insert.name)
     else:
-        screw = Fastener(f"{name}_s", "screw", size, xe, ye, surface, n, SHANK_D[size], head, surface - hh - EPS,
+        screw = Fastener(f"{name}_s", "screw", size, xe, ye, seat, n, SHANK_D[size], "shcs", seat - hh - EPS,
                          "up", insert.name)
     return [screw, insert]
 
@@ -57,26 +58,25 @@ def _pair(name, xe, ye, surface, clamp, insert_z0, direction, size="M3", head="p
 def fasteners():
     out = []
     plate_top, plate_bottom = P.CASE_H, P.CASE_H - P.PLATE_T
+    seat_top = plate_top - P.CBORE_DEPTH                  # counterbore floor in the plate
     for i, s in enumerate(L.plate_screws()):               # top plates into frame ledges and seam posts
-        out += _pair(f"F_plate{i}", s.xe, s.ye, plate_top, P.PLATE_T, plate_bottom - INSERT_LEN["M3"], "down")
+        out += _pair(f"F_plate{i}", s.xe, s.ye, seat_top, P.PLATE_T - P.CBORE_DEPTH,
+                     plate_bottom - INSERT_LEN["M3"], "down")
     for i, s in enumerate(x for x in L.plate_screws() if x.support == "frame"):   # bottom into frame ledges
-        out += _pair(f"F_bottom{i}", s.xe, s.ye, P.M3_HEAD_H, P.BOTTOM_T - P.M3_HEAD_H, P.BOTTOM_T, "up")
+        out += _pair(f"F_bottom{i}", s.xe, s.ye, P.CBORE_DEPTH, P.BOTTOM_T - P.CBORE_DEPTH, P.BOTTOM_T, "up")
     for i, s in enumerate(L.housing_screws()):             # from below through the plate into the housing
         out += _pair(f"F_housing{i}", s.xe, s.ye, plate_bottom, P.PLATE_T + 0.2, P.CASE_H + 0.2, "up")
     for i, s in enumerate(x for x in L.supports() if x.carries in ("main_pcb", "io_pcb")):
         top = P.BOTTOM_T + s.h                             # through the board (1.6) into the standoff
         out += _pair(f"F_board{i}", s.xe, s.ye, top + 1.6, 1.6, top - INSERT_LEN["M3"], "down")
     by = L.BATTERY[1]
-    for i, sx in enumerate((1, -1)):                       # countersunk, flush with the bottom
-        x = f"{sx}*(BATT_HATCH_X/2 - 5)"
-        pair = _pair(f"F_hatch{i}", x, by, 0.0, P.HATCH_T, P.HATCH_T, "up", head="flat")
-        screw = pair[0]
-        out += [Fastener(screw.name, "screw", "M3", x, by, EPS, screw.length, SHANK_D["M3"], "flat", EPS, "up",
-                         pair[1].name), pair[1]]
+    for i, sx in enumerate((1, -1)):                       # hatch: sunk from below like the bottom
+        out += _pair(f"F_hatch{i}", f"{sx}*(BATT_HATCH_X/2 - 5)", by, P.CBORE_DEPTH, P.HATCH_T - P.CBORE_DEPTH,
+                     P.HATCH_T, "up")
     for c in (c for c in L.cutouts() if c.kind == "joystick"):   # M2.5 x 14 into the joystick box (datasheet)
         for k, (dx, dy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
             out.append(Fastener(f"F_js_{c.name}{k}", "screw", "M2.5", f"({c.xe}) + {dx}*JS_MOUNT/2",
-                                f"({c.ye}) + {dy}*JS_MOUNT/2", plate_top - 14, 14, SHANK_D["M2.5"], "pan",
+                                f"({c.ye}) + {dy}*JS_MOUNT/2", plate_top - 14, 14, SHANK_D["M2.5"], "shcs",
                                 plate_top + EPS, "down", f"V_{c.name}"))
     for i, (x, y) in enumerate(L.tray_points()):          # tray interface, no screw in phase 1
         out.append(Fastener(f"F_tray{i}_i", "insert", "M4", str(x), str(y), EPS, P.M4_INSERT_LEN - EPS,

@@ -197,9 +197,13 @@ def plates(s: Script) -> None:
             cut_box(s, f"Cut_{c.name}", c.surface, c.xe, c.ye, c.w, c.d, *thru)
             inner = lambda n: f"{n} + 2*SLEEVE_FIT"  # noqa: E731
             cut_box(s, f"SleeveBore_{c.name}", c.surface, c.xe, c.ye, inner(P.BTN_IL_BODY[0]),
-                    inner(P.BTN_IL_BODY[1]), f"{PLATE_BOTTOM} - SLEEVE_H - 1", "SLEEVE_H + 1")
+                    inner(P.BTN_IL_BODY[1]), f"{PLATE_BOTTOM} - SLEEVE_H - 1", "SLEEVE_H + PLATE_T - THIN_T + 1")
         else:
             cut_cylinder(s, f"Cut_{c.name}", c.surface, c.xe, c.ye, c.w, *thru)
+            # pocket from below: the bushing (and the joystick flange) sees a THIN_T panel, as designed
+            pw, pd = {"toggle": (P.SW_BODY[0] + 2, P.SW_BODY[1] + 2), "encoder": (15, 15),
+                      "joystick": (P.JS_BOX + 1.6, P.JS_BOX + 1.6)}[c.kind]
+            cut_box(s, f"Thin_{c.name}", c.surface, c.xe, c.ye, pw, pd, f"{PLATE_BOTTOM} - 1", "PLATE_T - THIN_T + 1")
         if c.kind == "joystick":
             for i, (dx, dy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
                 cut_cylinder(s, f"JsHole_{c.name}{i}", c.surface, f"({c.xe}) + {dx}*JS_MOUNT/2",
@@ -207,6 +211,7 @@ def plates(s: Script) -> None:
     for i, sc in enumerate(L.plate_screws()):
         body = plate_of(sc.x)
         cut_cylinder(s, f"ScrewHole{i}", body, sc.xe, sc.ye, "M3_CLEAR_D", f"{PLATE_BOTTOM} - 1", "PLATE_T + 2")
+        cut_cylinder(s, f"ScrewCbore{i}", body, sc.xe, sc.ye, "CBORE_D", "CASE_H - CBORE_DEPTH", "CBORE_DEPTH + 1")
     for i, sc in enumerate(L.housing_screws()):
         cut_cylinder(s, f"HousingScrew{i}", plate_of(sc.x), sc.xe, sc.ye, "M3_CLEAR_D",
                      f"{PLATE_BOTTOM} - 1", "PLATE_T + 2")
@@ -372,7 +377,7 @@ def bottom(s: Script) -> None:
     for i, sc in enumerate(frame_screws):
         body = half_of(sc.x)
         cut_cylinder(s, f"BottomScrew{i}", body, sc.xe, sc.ye, "M3_CLEAR_D", "-1", "BOTTOM_T + 2")
-        cut_cylinder(s, f"BottomHead{i}", body, sc.xe, sc.ye, "M3_HEAD_D + 0.4", "-1", "M3_HEAD_H + 1")
+        cut_cylinder(s, f"BottomHead{i}", body, sc.xe, sc.ye, "CBORE_D", "-1", "CBORE_DEPTH + 1")
         s.cmd("solid.cylinder", diameter="M3_POCKET_D", height="M3_POCKET_H + 1", base=[sc.xe, sc.ye, "BOTTOM_T - 1"],
               operation="cut", targets=FRAME, name=f"FrameBottomInsert{i}")
     # battery hatch: through opening, rebate for the hatch, inserts in the bosses
@@ -403,27 +408,21 @@ def bottom(s: Script) -> None:
     s.cmd("solid.box", length="BATT_HATCH_X - 0.4", width="BATT_HATCH_Y - 0.4", height="HATCH_T",
           corner=[f"({bx}) - (BATT_HATCH_X - 0.4)/2", f"({by}) - (BATT_HATCH_Y - 0.4)/2", "0"], operation="new",
           name="Hatch", body_name="battery_hatch")
-    for i, sx in enumerate((1, -1)):   # countersunk M3 from below: the bottom stays flat
+    for i, sx in enumerate((1, -1)):   # socket heads sunk from below: the bottom stays flat
         cut_cylinder(s, f"HatchScrew{i}", "battery_hatch", f"{sx}*({hatch_screw_x})", by, "M3_CLEAR_D", "-1",
                      "HATCH_T + 2")
-        # the 90 deg countersink: a head-sized circle on the underside, cut upward narrowing at 45 deg
-        # (solid.hole from the underside did not reach through the hatch)
-        hx = L.ev(hatch_screw_x)
-        # starts 0.5 below the hatch (a cut flush with its face fails), 1 mm wider so it is M3_CSK_D at z = 0
-        s.circle(f"HatchCskSk{i}", "M3_CSK_D + 1", (sx * hx, L.ev(by)), x=hatch_screw_x, y=by, offset="-0.5")
-        # +0.8: ends inside the through hole (ending where its radius equals the hole's breaks the cut)
-        s.cmd("solid.extrude", distance="(M3_CSK_D - M3_CLEAR_D)/2 + 0.8", taper="-45 deg", operation="cut",
-              targets=["battery_hatch"], name=f"HatchCsk{i}")
+        cut_cylinder(s, f"HatchCbore{i}", "battery_hatch", f"{sx}*({hatch_screw_x})", by, "CBORE_D", "-1",
+                     "CBORE_DEPTH + 1")
 
 
 def fastener_bodies(s: Script) -> None:
     """Screws (shank + head), inserts and panel nuts as keep-out bodies named F_*."""
-    from fasteners import PAN_HEAD
+    from fasteners import HEAD
     for f in F.fasteners():
         s.cmd("solid.cylinder", diameter=f.d, height=f.length, base=[f.xe, f.ye, f.z0], operation="new",
               name=f.name, body_name=f.name)
-        if f.kind == "screw" and f.head == "pan":
-            hd, hh = PAN_HEAD[f.size]
+        if f.kind == "screw" and f.head:
+            hd, hh = HEAD[f.size]
             s.cmd("solid.cylinder", diameter=hd, height=hh, base=[f.xe, f.ye, f.head_z0], operation="new",
                   name=f"{f.name}h", body_name=f"{f.name}h")
 

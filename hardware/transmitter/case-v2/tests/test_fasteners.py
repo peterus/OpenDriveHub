@@ -38,8 +38,18 @@ def test_bom_counts():
     bom = F.bom()
     plate = len(L.plate_screws())                       # frame + seam posts, from above
     frame = len([s for s in L.plate_screws() if s.support == "frame"])
-    assert bom[("screw", "M3", 6, "pan")] == plate + frame + len(L.housing_screws()) + 8
-    assert bom[("screw", "M3", 6, "flat")] == 2
-    assert bom[("screw", "M2.5", 14, "pan")] == 8
+    assert bom[("screw", "M3", 6, "shcs")] == plate + frame + 8 + 2      # + board screws + hatch
+    assert bom[("screw", "M3", 10, "shcs")] == len(L.housing_screws())
+    assert bom[("screw", "M2.5", 14, "shcs")] == 8
     assert bom[("insert", "M4", 8, "")] == 4
     assert bom[("nut", "toggle", 0, "")] == 6 and bom[("nut", "encoder", 0, "")] == 2
+
+
+def test_visible_heads_are_flush():
+    """Owner: no heads standing proud, socket head cap screws sunk in counterbores (top and bottom)."""
+    for s in screws():
+        assert s.head == "shcs", s.name
+        if s.name.startswith("F_plate"):
+            assert s.head_z0 + F.HEAD["M3"][1] <= P.CASE_H + 1e-9, s.name
+        if s.name.startswith(("F_bottom", "F_hatch")):
+            assert s.head_z0 >= -1e-9, s.name

@@ -159,15 +159,19 @@ def cutouts():
 def control_bodies():
     """Bodies of the plate-mounted controls below the plate (ze = bottom)."""
     out = []
-    below = "CASE_H - PLATE_T"
+    below = "CASE_H - THIN_T"          # the plate is only THIN_T thick over each control (pockets)
     for c in cutouts():
         if c.surface == "housing":
             continue
         if c.kind == "joystick":
             shift = (P.JS_BOX_POTS - P.JS_BOX) / 2           # pots on the outer and the front side
             x = f"({c.xe}) + {shift}" if c.x > 0 else f"({c.xe}) - {shift}"
+            # box with the pots up to the plate underside; only the 40.4 box top (flange) reaches into
+            # the thin pocket over it
             out.append(Box(c.name, x, f"({c.ye}) - {shift}", f"CASE_H - JS_BELOW", P.JS_BOX_POTS,
                            P.JS_BOX_POTS, P.JS_BELOW - P.PLATE_T, c.surface))
+            out.append(Box(f"jsflange_{c.name[-1]}", c.xe, c.ye, f"CASE_H - PLATE_T", P.JS_BOX, P.JS_BOX,
+                           P.PLATE_T - P.THIN_T, c.surface))
         else:
             w, d, h = {"toggle": P.SW_BODY, "illum": P.BTN_IL_BODY, "encoder": P.EC_BODY}[c.kind]
             out.append(Box(c.name, c.xe, c.ye, f"{below} - {h}", w, d, h, c.surface))
@@ -217,7 +221,7 @@ def tray_points():
 
 
 def plate_screws():
-    head = P.M3_HEAD_D
+    head = P.CBORE_D
     ex = "PANEL_W/2 - LEDGE_W/2"
     ey = "PANEL_D/2 - LEDGE_W/2"
     right = ([Screw(ex, y, head, "frame") for y in ("-60", "-20", "20", "60")]
@@ -261,7 +265,7 @@ def housing_vitamins():
 def housing_screws():
     """M3 from below through the plates into inserts in the housing."""
     x = f"{HOUSING_HALF_W} - HOUSING_WALL - 3"     # boss (Ø7) merges into the side wall
-    out = [Screw(x, y, P.M3_HEAD_D, "housing") for y in (f"{HOUSING_Y0} + 30", f"{HOUSING_Y1} - 20")]
+    out = [Screw(x, y, P.CBORE_D, "housing") for y in (f"{HOUSING_Y0} + 30", f"{HOUSING_Y1} - 20")]
     return out + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in out]
 
 
