@@ -307,6 +307,42 @@ def join_box(s: Script, name: str, body: str, x0: str, y0: str, z0: str, w: str,
     s.cmd("solid.box", length=w, width=d, height=h, corner=[x0, y0, z0], operation="join", targets=[body], name=name)
 
 
+def battery_box(s: Script, sink: str) -> None:
+    """Walls around the battery pack (it rests on the hatch), an inward lip on top, and the opening for
+    its XH plug in the +x end wall. Joined to the bottom halves; walls across the seam are split there."""
+    by = L.BATTERY[1]
+    hx = "(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)"
+    hy = L.BATT_BOX_HALF_D
+    top = L.BATT_BOX_TOP
+    h = f"({top}) - ({sink})"
+    w = "BATT_BOX_WALL"
+    # (name, x0, x1, y0, depth, z0, height) -- x ranges never cross the seam
+    pieces = []
+    for side, (x0, x1) in (("r", ("PLATE_GAP", hx)), ("l", (f"-{hx}", "-PLATE_GAP"))):
+        pieces += [(f"BattWallS_{side}", x0, x1, f"({by}) - {hy}", w, sink, h),
+                   (f"BattWallN_{side}", x0, x1, f"({by}) + {hy} - {w}", w, sink, h),
+                   (f"BattLipS_{side}", x0, x1, f"({by}) - {hy}", f"{w} + BATT_LIP", f"({top}) - BATT_LIP_T", "BATT_LIP_T"),
+                   (f"BattLipN_{side}", x0, x1, f"({by}) + {hy} - {w} - BATT_LIP", f"{w} + BATT_LIP",
+                    f"({top}) - BATT_LIP_T", "BATT_LIP_T")]
+    for side, x0 in (("r", f"{hx} - {w}"), ("l", f"-{hx}")):
+        pieces += [(f"BattWallE_{side}", x0, f"{x0} + {w}", f"({by}) - {hy}", f"2*{hy}", sink, h)]
+    for side, x0 in (("r", f"{hx} - {w} - BATT_LIP"), ("l", f"-{hx} + {w}")):
+        pieces += [(f"BattLipE_{side}", x0, f"{x0} + BATT_LIP", f"({by}) - {hy}", f"2*{hy}", f"({top}) - BATT_LIP_T",
+                    "BATT_LIP_T")]
+    for name, x0, x1, y0, d, z0, hh in pieces:
+        body = "bottom_r" if name.endswith("_r") else "bottom_l"
+        join_box(s, name, body, x0, y0, z0, f"({x1}) - ({x0})", d, hh)
+
+
+def battery_plug_hole(s: Script) -> None:
+    hx = "(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)"
+    hole_y, hole_z = P.BATT_PLUG_HOLE
+    s.cmd("solid.box", length="BATT_BOX_WALL + 2", width=hole_y, height=hole_z,
+          corner=[f"{hx} - BATT_BOX_WALL - 1", f"({L.BATTERY[1]}) - {hole_y / 2}",
+                  f"({L.BATT_BOX_TOP}) - BATT_LIP_T - {hole_z}"],
+          operation="cut", targets=["bottom_r"], name="BattPlugHole")
+
+
 def bottom(s: Script) -> None:
     """Two flat bottom halves in the frame's bottom pocket with the tray bosses, standoffs, seam posts,
     battery hatch, motor and speaker mounts; USB-C opening and bottom insert pockets in the frame."""
@@ -354,7 +390,10 @@ def bottom(s: Script) -> None:
         join_box(s, f"Anchor_{a.name}", half_of(L.ev(a.xe)), f"({a.xe}) - {aw / 2}", f"({a.ye}) - {ad / 2}", sink,
                  str(aw), str(ad), str(ah + 0.5))
 
+    battery_box(s, sink)
+
     # --- cuts ---
+    battery_plug_hole(s)
     sw, sh = P.ANCHOR_SLOT
     for a in L.cable_anchors():
         # slot for the cable tie, 0.3 into the bottom so its floor is not flush with the bottom's top face

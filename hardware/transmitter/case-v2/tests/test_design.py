@@ -147,6 +147,22 @@ def fastener_hit_allowed(a, b):
     return False
 
 
+def battery_box_probes():
+    box = L.battery_box()
+    bx, by = (box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2
+    top, w = L.battery_box_top(), P.BATT_BOX_WALL
+    walls = [(box.x0 + w / 2, by, P.BOTTOM_T + 3, 1, 6, "Z"), (bx - 15, box.y1 - w / 2, P.BOTTOM_T + 3, 1, 6, "Z"),
+             (bx + 15, box.y0 + w / 2, P.BOTTOM_T + 3, 1, 6, "Z")]
+    lip = [(box.x0 + w + P.BATT_LIP / 2, by, top - P.BATT_LIP_T + 0.5, 1, 1, "Z")]
+    hz, hy = top - P.BATT_LIP_T - P.BATT_PLUG_HOLE[1] / 2, P.BATT_PLUG_HOLE[0]
+    plug = [(box.x1 - w - 1, by, hz, hy - 3, w + 2, "X")]
+    return walls + lip, plug
+
+
+PROBES.update({
+    "batt_walls": (cyl_probes("batt_walls", battery_box_probes()[0]), BOTTOMS, True),
+    "batt_plug": (cyl_probes("batt_plug", battery_box_probes()[1]), BOTTOMS, False),
+})
 GROUPS = {   # key: bodies checked against each other
     "frame": FRAME,
     "plates_frame": PLATES + FRAME,
@@ -358,7 +374,7 @@ def test_vib_motor_sits_on_bottom(bodies):
 
 
 @pytest.mark.parametrize("key", ["ring", "anchor_slot", "anchor_roof", "hatch_csk", "cbore_plate", "cbore_bottom",
-                                 "thin"])
+                                 "thin", "batt_walls", "batt_plug"])
 def test_improvements_present(checks, key):
     """Stiffening ring under the plate, tie slots open under a roof,
     countersinks open in the battery hatch."""

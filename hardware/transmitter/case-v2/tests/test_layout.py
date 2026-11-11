@@ -259,3 +259,21 @@ def test_front_rear_profiles_fit_the_bed_in_one_piece():
     o = {x.name: x for x in L.printed_outlines()}
     assert "profile_front" in o and "profile_rear" in o and "profile_front_l" not in o
     assert L.fits_bed(o["profile_front"].w, o["profile_front"].d, o["profile_front"].h)
+
+
+def test_battery_box_holds_the_pack():
+    box = L.battery_box()
+    batt = next(b for b in L.inner_parts() if b.name == "battery")
+    gap = P.BATT_BOX_GAP
+    assert abs((box.x1 - box.x0) - (P.BATT[0] + 2 * (gap + P.BATT_BOX_WALL))) < 1e-6
+    assert box.x0 + P.BATT_BOX_WALL + gap <= batt.x0 + 1e-6 and batt.x1 <= box.x1 - P.BATT_BOX_WALL - gap + 1e-6
+    assert box.y0 + P.BATT_BOX_WALL + gap <= batt.y0 + 1e-6 and batt.y1 <= box.y1 - P.BATT_BOX_WALL - gap + 1e-6
+    # inside the ledges, the hatch opening lets the pack through
+    assert box.y1 <= P.PANEL_D / 2 - P.LEDGE_W - 0.5
+    assert P.BATT_HOLE_X >= P.BATT[0] + 2 and P.BATT_HOLE_Y >= P.BATT[1] + 2 * gap
+
+
+def test_battery_box_clears_main_board():
+    main = next(b for b in L.inner_parts() if b.name == "main_pcb")
+    assert L.ev(main.ze) >= L.battery_box_top() + 1
+    assert L.ev(main.ze) + main.h <= P.CASE_H - P.PLATE_T - 0.5

@@ -108,12 +108,20 @@ EC_NUT_AF = 10
 # button_tact.scad
 TACT_CUT_D = 6.8
 TACT_BODY = (6, 6, 3.5)
-# battery.scad / parameters.scad
-BATT = (80, 35, 15)
+# battery: 1S2P 18650 pack, 3.7 V 5200 mAh (DY01 / Mspalocell), JST-XH 2-pin lead
+BATT_L = 68
+BATT_W = 37
+BATT_H = 19
+BATT = (BATT_L, BATT_W, BATT_H)
+BATT_BOX_WALL = 2           # box around the pack, printed with the bottom
+BATT_BOX_GAP = 1            # clearance around the pack
+BATT_LIP = 3                # inward lip on top of the box walls (keeps the pack down)
+BATT_LIP_T = 2
+BATT_PLUG_HOLE = (10, 9)    # opening in the +x end wall for the XH plug (y, z)
 # main and IO PCB: not designed yet, zones kept free (board + parts + connectors)
 MAIN_PCB_W = 100
 MAIN_PCB_D = 45
-MAIN_PCB_H = 15
+MAIN_PCB_H = 13
 IO_PCB_W = 76
 IO_PCB_D = 65
 IO_PCB_H = 12

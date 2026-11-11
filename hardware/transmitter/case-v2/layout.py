@@ -178,7 +178,10 @@ def control_bodies():
     return out
 
 
-BATTERY = ("0", "PANEL_D/2 - LEDGE_W - 2 - 17.5")
+BATT_BOX_HALF_D = "(BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)"
+BATTERY = ("0", f"PANEL_D/2 - LEDGE_W - 1 - {BATT_BOX_HALF_D}")
+BATT_BOX_TOP = "HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T"     # the pack rests on the hatch
+MAIN_Z = f"{BATT_BOX_TOP} + 2"
 MAIN_Y = "PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2"
 IO_X = "0"
 IO_Y = "-PANEL_D/2 + 60 + IO_PCB_D/2"
@@ -187,8 +190,8 @@ IO_Y = "-PANEL_D/2 + 60 + IO_PCB_D/2"
 def inner_parts():
     """Battery, main and IO PCB zones, speaker, vibration motor, USB-C pigtail."""
     return [
-        Box("battery", *BATTERY, "BOTTOM_T", *P.BATT),
-        Box("main_pcb", "0", MAIN_Y, "BOTTOM_T + 17", P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
+        Box("battery", *BATTERY, "HATCH_T", *P.BATT),
+        Box("main_pcb", "0", MAIN_Y, MAIN_Z, P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
         Box("io_pcb", IO_X, IO_Y, "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
         Box("speaker", "-75", "PANEL_D/2 - 22", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
         Box("vib_motor", "35", "-PANEL_D/2 + 30", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
@@ -201,13 +204,25 @@ class Support(Box):
     carries: str = ""
 
 
+def battery_box_top() -> float:
+    return ev(BATT_BOX_TOP)
+
+
+def battery_box():
+    """Outer box of the battery compartment walls (from the bottom's top face up to the lip)."""
+    w = P.BATT_L + 2 * (P.BATT_BOX_GAP + P.BATT_BOX_WALL)
+    d = P.BATT_W + 2 * (P.BATT_BOX_GAP + P.BATT_BOX_WALL)
+    return Box("battery_box", *BATTERY, "BOTTOM_T", w, d, battery_box_top() - P.BOTTOM_T)
+
+
 def supports():
     """Standoffs from the bottom (main and IO PCB) and the posts under the plate seam.
     Each spans ze..ze+h; `carries` names what sits on it."""
     out = []
     for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
         out.append(Support(f"main_standoff{i}", f"{sx}*(MAIN_PCB_W/2 - 4)", f"({MAIN_Y}) + {sy}*(MAIN_PCB_D/2 - 4)",
-                           "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, 17, carries="main_pcb"))
+                           "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, ev(MAIN_Z) - P.BOTTOM_T,
+                           carries="main_pcb"))
         out.append(Support(f"io_standoff{i}", f"({IO_X}) + {sx}*(IO_PCB_W/2 - 4)", f"({IO_Y}) + {sy}*(IO_PCB_D/2 - 4)",
                            "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, 3, carries="io_pcb"))
     for y in ("-PANEL_D/2 + 15", "-PANEL_D/2 + 50"):

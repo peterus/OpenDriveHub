@@ -442,6 +442,48 @@
       "model": false
     },
     {
+      "name": "BATT_L",
+      "expr": "68 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BATT_W",
+      "expr": "37 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BATT_H",
+      "expr": "19 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BATT_BOX_WALL",
+      "expr": "2 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BATT_BOX_GAP",
+      "expr": "1 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BATT_LIP",
+      "expr": "3 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BATT_LIP_T",
+      "expr": "2 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
       "name": "MAIN_PCB_W",
       "expr": "100 mm",
       "unit": "mm",
@@ -455,7 +497,7 @@
     },
     {
       "name": "MAIN_PCB_H",
-      "expr": "15 mm",
+      "expr": "13 mm",
       "unit": "mm",
       "model": false
     },
@@ -1153,13 +1195,13 @@
       ],
       "type": "box",
       "corner": [
-        "(0) - 40.0",
-        "(PANEL_D/2 - LEDGE_W - 2 - 17.5) - 17.5",
-        "BOTTOM_T"
+        "(0) - 34.0",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - 18.5",
+        "HATCH_T"
       ],
-      "length": "80",
-      "width": "35",
-      "height": "15",
+      "length": "68",
+      "width": "37",
+      "height": "19",
       "operation": "new_body"
     },
     {
@@ -1178,11 +1220,11 @@
       "corner": [
         "(0) - 50.0",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) - 22.5",
-        "BOTTOM_T + 17"
+        "HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T + 2"
       ],
       "length": "100",
       "width": "45",
-      "height": "15",
+      "height": "13",
       "operation": "new_body"
     },
     {
@@ -9478,7 +9520,7 @@
         1.0
       ],
       "radius": "(STANDOFF_D) / 2",
-      "height": "(17) + 0.5",
+      "height": "(23.0) + 0.5",
       "operation": "join"
     },
     {
@@ -9530,7 +9572,7 @@
         1.0
       ],
       "radius": "(STANDOFF_D) / 2",
-      "height": "(17) + 0.5",
+      "height": "(23.0) + 0.5",
       "operation": "join"
     },
     {
@@ -9582,7 +9624,7 @@
         1.0
       ],
       "radius": "(STANDOFF_D) / 2",
-      "height": "(17) + 0.5",
+      "height": "(23.0) + 0.5",
       "operation": "join"
     },
     {
@@ -9634,7 +9676,7 @@
         1.0
       ],
       "radius": "(STANDOFF_D) / 2",
-      "height": "(17) + 0.5",
+      "height": "(23.0) + 0.5",
       "operation": "join"
     },
     {
@@ -10057,7 +10099,7 @@
       "type": "cylinder",
       "base": [
         "1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         "BOTTOM_T - 0.5"
       ],
       "axis": [
@@ -10083,7 +10125,7 @@
       "type": "cylinder",
       "base": [
         "-1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         "BOTTOM_T - 0.5"
       ],
       "axis": [
@@ -10287,7 +10329,7 @@
     },
     {
       "id": 257,
-      "name": "AnchorSlot_anchor0",
+      "name": "BattWallS_r",
       "suppressed": false,
       "param_names": [
         "d592",
@@ -10295,22 +10337,22 @@
         "d594"
       ],
       "participants": [
-        "bottom_l"
+        "bottom_r"
       ],
       "type": "box",
       "corner": [
-        "(-50) - (4.5)/2",
-        "(-40) - (8)/2",
-        "BOTTOM_T - 0.3"
+        "PLATE_GAP",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "BOTTOM_T - 0.5"
       ],
-      "length": "4.5",
-      "width": "8",
-      "height": "1.9000000000000001",
-      "operation": "cut"
+      "length": "((BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (PLATE_GAP)",
+      "width": "BATT_BOX_WALL",
+      "height": "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - (BOTTOM_T - 0.5)",
+      "operation": "join"
     },
     {
       "id": 258,
-      "name": "AnchorSlot_anchor1",
+      "name": "BattWallN_r",
       "suppressed": false,
       "param_names": [
         "d595",
@@ -10322,6 +10364,305 @@
       ],
       "type": "box",
       "corner": [
+        "PLATE_GAP",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) + (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL",
+        "BOTTOM_T - 0.5"
+      ],
+      "length": "((BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (PLATE_GAP)",
+      "width": "BATT_BOX_WALL",
+      "height": "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - (BOTTOM_T - 0.5)",
+      "operation": "join"
+    },
+    {
+      "id": 259,
+      "name": "BattLipS_r",
+      "suppressed": false,
+      "param_names": [
+        "d598",
+        "d599",
+        "d600"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "box",
+      "corner": [
+        "PLATE_GAP",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - BATT_LIP_T"
+      ],
+      "length": "((BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (PLATE_GAP)",
+      "width": "BATT_BOX_WALL + BATT_LIP",
+      "height": "BATT_LIP_T",
+      "operation": "join"
+    },
+    {
+      "id": 260,
+      "name": "BattLipN_r",
+      "suppressed": false,
+      "param_names": [
+        "d601",
+        "d602",
+        "d603"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "box",
+      "corner": [
+        "PLATE_GAP",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) + (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL - BATT_LIP",
+        "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - BATT_LIP_T"
+      ],
+      "length": "((BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (PLATE_GAP)",
+      "width": "BATT_BOX_WALL + BATT_LIP",
+      "height": "BATT_LIP_T",
+      "operation": "join"
+    },
+    {
+      "id": 261,
+      "name": "BattWallS_l",
+      "suppressed": false,
+      "param_names": [
+        "d604",
+        "d605",
+        "d606"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "BOTTOM_T - 0.5"
+      ],
+      "length": "(-PLATE_GAP) - (-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL))",
+      "width": "BATT_BOX_WALL",
+      "height": "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - (BOTTOM_T - 0.5)",
+      "operation": "join"
+    },
+    {
+      "id": 262,
+      "name": "BattWallN_l",
+      "suppressed": false,
+      "param_names": [
+        "d607",
+        "d608",
+        "d609"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) + (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL",
+        "BOTTOM_T - 0.5"
+      ],
+      "length": "(-PLATE_GAP) - (-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL))",
+      "width": "BATT_BOX_WALL",
+      "height": "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - (BOTTOM_T - 0.5)",
+      "operation": "join"
+    },
+    {
+      "id": 263,
+      "name": "BattLipS_l",
+      "suppressed": false,
+      "param_names": [
+        "d610",
+        "d611",
+        "d612"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - BATT_LIP_T"
+      ],
+      "length": "(-PLATE_GAP) - (-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL))",
+      "width": "BATT_BOX_WALL + BATT_LIP",
+      "height": "BATT_LIP_T",
+      "operation": "join"
+    },
+    {
+      "id": 264,
+      "name": "BattLipN_l",
+      "suppressed": false,
+      "param_names": [
+        "d613",
+        "d614",
+        "d615"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) + (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL - BATT_LIP",
+        "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - BATT_LIP_T"
+      ],
+      "length": "(-PLATE_GAP) - (-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL))",
+      "width": "BATT_BOX_WALL + BATT_LIP",
+      "height": "BATT_LIP_T",
+      "operation": "join"
+    },
+    {
+      "id": 265,
+      "name": "BattWallE_r",
+      "suppressed": false,
+      "param_names": [
+        "d616",
+        "d617",
+        "d618"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "BOTTOM_T - 0.5"
+      ],
+      "length": "((BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL + BATT_BOX_WALL) - ((BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL)",
+      "width": "2*(BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+      "height": "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - (BOTTOM_T - 0.5)",
+      "operation": "join"
+    },
+    {
+      "id": 266,
+      "name": "BattWallE_l",
+      "suppressed": false,
+      "param_names": [
+        "d619",
+        "d620",
+        "d621"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "BOTTOM_T - 0.5"
+      ],
+      "length": "(-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) + BATT_BOX_WALL) - (-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL))",
+      "width": "2*(BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+      "height": "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - (BOTTOM_T - 0.5)",
+      "operation": "join"
+    },
+    {
+      "id": 267,
+      "name": "BattLipE_r",
+      "suppressed": false,
+      "param_names": [
+        "d622",
+        "d623",
+        "d624"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL - BATT_LIP",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - BATT_LIP_T"
+      ],
+      "length": "((BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL - BATT_LIP + BATT_LIP) - ((BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL - BATT_LIP)",
+      "width": "2*(BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+      "height": "BATT_LIP_T",
+      "operation": "join"
+    },
+    {
+      "id": 268,
+      "name": "BattLipE_l",
+      "suppressed": false,
+      "param_names": [
+        "d625",
+        "d626",
+        "d627"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) + BATT_BOX_WALL",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+        "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - BATT_LIP_T"
+      ],
+      "length": "(-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) + BATT_BOX_WALL + BATT_LIP) - (-(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) + BATT_BOX_WALL)",
+      "width": "2*(BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
+      "height": "BATT_LIP_T",
+      "operation": "join"
+    },
+    {
+      "id": 269,
+      "name": "BattPlugHole",
+      "suppressed": false,
+      "param_names": [
+        "d628",
+        "d629",
+        "d630"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "box",
+      "corner": [
+        "(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL) - BATT_BOX_WALL - 1",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - 5.0",
+        "(HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T) - BATT_LIP_T - 9"
+      ],
+      "length": "BATT_BOX_WALL + 2",
+      "width": "10",
+      "height": "9",
+      "operation": "cut"
+    },
+    {
+      "id": 270,
+      "name": "AnchorSlot_anchor0",
+      "suppressed": false,
+      "param_names": [
+        "d631",
+        "d632",
+        "d633"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(-50) - (4.5)/2",
+        "(-40) - (8)/2",
+        "BOTTOM_T - 0.3"
+      ],
+      "length": "4.5",
+      "width": "8",
+      "height": "1.9000000000000001",
+      "operation": "cut"
+    },
+    {
+      "id": 271,
+      "name": "AnchorSlot_anchor1",
+      "suppressed": false,
+      "param_names": [
+        "d634",
+        "d635",
+        "d636"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "box",
+      "corner": [
         "(50) - (4.5)/2",
         "(-40) - (8)/2",
         "BOTTOM_T - 0.3"
@@ -10332,13 +10673,13 @@
       "operation": "cut"
     },
     {
-      "id": 259,
+      "id": 272,
       "name": "AnchorSlot_anchor2",
       "suppressed": false,
       "param_names": [
-        "d598",
-        "d599",
-        "d600"
+        "d637",
+        "d638",
+        "d639"
       ],
       "participants": [
         "bottom_l"
@@ -10355,13 +10696,13 @@
       "operation": "cut"
     },
     {
-      "id": 260,
+      "id": 273,
       "name": "AnchorSlot_anchor3",
       "suppressed": false,
       "param_names": [
-        "d601",
-        "d602",
-        "d603"
+        "d640",
+        "d641",
+        "d642"
       ],
       "participants": [
         "bottom_r"
@@ -10378,13 +10719,13 @@
       "operation": "cut"
     },
     {
-      "id": 261,
+      "id": 274,
       "name": "AnchorSlot_anchor4",
       "suppressed": false,
       "param_names": [
-        "d604",
-        "d605",
-        "d606"
+        "d643",
+        "d644",
+        "d645"
       ],
       "participants": [
         "bottom_l"
@@ -10401,13 +10742,13 @@
       "operation": "cut"
     },
     {
-      "id": 262,
+      "id": 275,
       "name": "AnchorSlot_anchor5",
       "suppressed": false,
       "param_names": [
-        "d607",
-        "d608",
-        "d609"
+        "d646",
+        "d647",
+        "d648"
       ],
       "participants": [
         "bottom_r"
@@ -10424,12 +10765,12 @@
       "operation": "cut"
     },
     {
-      "id": 263,
+      "id": 276,
       "name": "StandoffInsert_main_standoff0",
       "suppressed": false,
       "param_names": [
-        "d610",
-        "d611"
+        "d649",
+        "d650"
       ],
       "participants": [
         "bottom_r"
@@ -10438,7 +10779,7 @@
       "base": [
         "1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
-        "(BOTTOM_T) + 17 - M3_POCKET_H"
+        "(BOTTOM_T) + 23.0 - M3_POCKET_H"
       ],
       "axis": [
         0.0,
@@ -10447,473 +10788,128 @@
       ],
       "radius": "(M3_POCKET_D) / 2",
       "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 264,
-      "name": "StandoffInsert_io_standoff0",
-      "suppressed": false,
-      "param_names": [
-        "d612",
-        "d613"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "(0) + 1*(IO_PCB_W/2 - 4)",
-        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
-        "(BOTTOM_T) + 3 - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 265,
-      "name": "StandoffInsert_main_standoff1",
-      "suppressed": false,
-      "param_names": [
-        "d614",
-        "d615"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-1*(MAIN_PCB_W/2 - 4)",
-        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
-        "(BOTTOM_T) + 17 - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 266,
-      "name": "StandoffInsert_io_standoff1",
-      "suppressed": false,
-      "param_names": [
-        "d616",
-        "d617"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "(0) + -1*(IO_PCB_W/2 - 4)",
-        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
-        "(BOTTOM_T) + 3 - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 267,
-      "name": "StandoffInsert_main_standoff2",
-      "suppressed": false,
-      "param_names": [
-        "d618",
-        "d619"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "1*(MAIN_PCB_W/2 - 4)",
-        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
-        "(BOTTOM_T) + 17 - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 268,
-      "name": "StandoffInsert_io_standoff2",
-      "suppressed": false,
-      "param_names": [
-        "d620",
-        "d621"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "(0) + 1*(IO_PCB_W/2 - 4)",
-        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
-        "(BOTTOM_T) + 3 - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 269,
-      "name": "StandoffInsert_main_standoff3",
-      "suppressed": false,
-      "param_names": [
-        "d622",
-        "d623"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-1*(MAIN_PCB_W/2 - 4)",
-        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
-        "(BOTTOM_T) + 17 - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 270,
-      "name": "StandoffInsert_io_standoff3",
-      "suppressed": false,
-      "param_names": [
-        "d624",
-        "d625"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "(0) + -1*(IO_PCB_W/2 - 4)",
-        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
-        "(BOTTOM_T) + 3 - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 271,
-      "name": "SeamInsert-PANEL_D/2 + 15_bottom_r",
-      "suppressed": false,
-      "param_names": [
-        "d626",
-        "d627"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "1*6",
-        "-PANEL_D/2 + 15",
-        "CASE_H - PLATE_T - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 272,
-      "name": "SeamInsert-PANEL_D/2 + 15_bottom_l",
-      "suppressed": false,
-      "param_names": [
-        "d628",
-        "d629"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-1*6",
-        "-PANEL_D/2 + 15",
-        "CASE_H - PLATE_T - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 273,
-      "name": "SeamInsert-PANEL_D/2 + 50_bottom_r",
-      "suppressed": false,
-      "param_names": [
-        "d630",
-        "d631"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "1*6",
-        "-PANEL_D/2 + 50",
-        "CASE_H - PLATE_T - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 274,
-      "name": "SeamInsert-PANEL_D/2 + 50_bottom_l",
-      "suppressed": false,
-      "param_names": [
-        "d632",
-        "d633"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-1*6",
-        "-PANEL_D/2 + 50",
-        "CASE_H - PLATE_T - M3_POCKET_H"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 275,
-      "name": "TrayInsert0",
-      "suppressed": false,
-      "param_names": [
-        "d634",
-        "d635"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "1*TRAY_GRID_X/2",
-        "1*TRAY_GRID_Y/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M4_INSERT_OD - 0.1) / 2",
-      "height": "M4_INSERT_LEN + 1.5",
-      "operation": "cut"
-    },
-    {
-      "id": 276,
-      "name": "TrayInsert1",
-      "suppressed": false,
-      "param_names": [
-        "d636",
-        "d637"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "1*TRAY_GRID_X/2",
-        "-1*TRAY_GRID_Y/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M4_INSERT_OD - 0.1) / 2",
-      "height": "M4_INSERT_LEN + 1.5",
       "operation": "cut"
     },
     {
       "id": 277,
-      "name": "TrayInsert2",
+      "name": "StandoffInsert_io_standoff0",
       "suppressed": false,
       "param_names": [
-        "d638",
-        "d639"
+        "d651",
+        "d652"
       ],
       "participants": [
-        "bottom_l"
+        "bottom_r"
       ],
       "type": "cylinder",
       "base": [
-        "-1*TRAY_GRID_X/2",
-        "1*TRAY_GRID_Y/2",
-        -1.0
+        "(0) + 1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
+        "(BOTTOM_T) + 3 - M3_POCKET_H"
       ],
       "axis": [
         0.0,
         0.0,
         1.0
       ],
-      "radius": "(M4_INSERT_OD - 0.1) / 2",
-      "height": "M4_INSERT_LEN + 1.5",
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
       "operation": "cut"
     },
     {
       "id": 278,
-      "name": "TrayInsert3",
+      "name": "StandoffInsert_main_standoff1",
       "suppressed": false,
       "param_names": [
-        "d640",
-        "d641"
+        "d653",
+        "d654"
       ],
       "participants": [
         "bottom_l"
       ],
       "type": "cylinder",
       "base": [
-        "-1*TRAY_GRID_X/2",
-        "-1*TRAY_GRID_Y/2",
-        -1.0
+        "-1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
+        "(BOTTOM_T) + 23.0 - M3_POCKET_H"
       ],
       "axis": [
         0.0,
         0.0,
         1.0
       ],
-      "radius": "(M4_INSERT_OD - 0.1) / 2",
-      "height": "M4_INSERT_LEN + 1.5",
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
       "operation": "cut"
     },
     {
       "id": 279,
-      "name": "BottomScrew0",
+      "name": "StandoffInsert_io_standoff1",
       "suppressed": false,
       "param_names": [
-        "d642",
-        "d643"
+        "d655",
+        "d656"
       ],
       "participants": [
-        "bottom_r"
+        "bottom_l"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        -60.0,
-        -1.0
+        "(0) + -1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + 1*(IO_PCB_D/2 - 4)",
+        "(BOTTOM_T) + 3 - M3_POCKET_H"
       ],
       "axis": [
         0.0,
         0.0,
         1.0
       ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
       "operation": "cut"
     },
     {
       "id": 280,
-      "name": "BottomHead0",
+      "name": "StandoffInsert_main_standoff2",
       "suppressed": false,
       "param_names": [
-        "d644",
-        "d645"
+        "d657",
+        "d658"
       ],
       "participants": [
         "bottom_r"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        -60.0,
-        -1.0
+        "1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
+        "(BOTTOM_T) + 23.0 - M3_POCKET_H"
       ],
       "axis": [
         0.0,
         0.0,
         1.0
       ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
       "operation": "cut"
     },
     {
       "id": 281,
-      "name": "FrameBottomInsert0",
+      "name": "StandoffInsert_io_standoff2",
       "suppressed": false,
       "param_names": [
-        "d646",
-        "d647"
+        "d659",
+        "d660"
       ],
       "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
+        "bottom_r"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        -60.0,
-        "BOTTOM_T - 1"
+        "(0) + 1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
+        "(BOTTOM_T) + 3 - M3_POCKET_H"
       ],
       "axis": [
         0.0,
@@ -10926,79 +10922,72 @@
     },
     {
       "id": 282,
-      "name": "BottomScrew1",
+      "name": "StandoffInsert_main_standoff3",
       "suppressed": false,
       "param_names": [
-        "d648",
-        "d649"
+        "d661",
+        "d662"
       ],
       "participants": [
-        "bottom_r"
+        "bottom_l"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        -20.0,
-        -1.0
+        "-1*(MAIN_PCB_W/2 - 4)",
+        "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
+        "(BOTTOM_T) + 23.0 - M3_POCKET_H"
       ],
       "axis": [
         0.0,
         0.0,
         1.0
       ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
       "operation": "cut"
     },
     {
       "id": 283,
-      "name": "BottomHead1",
+      "name": "StandoffInsert_io_standoff3",
       "suppressed": false,
       "param_names": [
-        "d650",
-        "d651"
+        "d663",
+        "d664"
       ],
       "participants": [
-        "bottom_r"
+        "bottom_l"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        -20.0,
-        -1.0
+        "(0) + -1*(IO_PCB_W/2 - 4)",
+        "(-PANEL_D/2 + 60 + IO_PCB_D/2) + -1*(IO_PCB_D/2 - 4)",
+        "(BOTTOM_T) + 3 - M3_POCKET_H"
       ],
       "axis": [
         0.0,
         0.0,
         1.0
       ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
       "operation": "cut"
     },
     {
       "id": 284,
-      "name": "FrameBottomInsert1",
+      "name": "SeamInsert-PANEL_D/2 + 15_bottom_r",
       "suppressed": false,
       "param_names": [
-        "d652",
-        "d653"
+        "d665",
+        "d666"
       ],
       "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
+        "bottom_r"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        -20.0,
-        "BOTTOM_T - 1"
+        "1*6",
+        "-PANEL_D/2 + 15",
+        "CASE_H - PLATE_T - M3_POCKET_H"
       ],
       "axis": [
         0.0,
@@ -11011,79 +11000,72 @@
     },
     {
       "id": 285,
-      "name": "BottomScrew2",
+      "name": "SeamInsert-PANEL_D/2 + 15_bottom_l",
       "suppressed": false,
       "param_names": [
-        "d654",
-        "d655"
+        "d667",
+        "d668"
       ],
       "participants": [
-        "bottom_r"
+        "bottom_l"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        20.0,
-        -1.0
+        "-1*6",
+        "-PANEL_D/2 + 15",
+        "CASE_H - PLATE_T - M3_POCKET_H"
       ],
       "axis": [
         0.0,
         0.0,
         1.0
       ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
       "operation": "cut"
     },
     {
       "id": 286,
-      "name": "BottomHead2",
+      "name": "SeamInsert-PANEL_D/2 + 50_bottom_r",
       "suppressed": false,
       "param_names": [
-        "d656",
-        "d657"
+        "d669",
+        "d670"
       ],
       "participants": [
         "bottom_r"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        20.0,
-        -1.0
+        "1*6",
+        "-PANEL_D/2 + 50",
+        "CASE_H - PLATE_T - M3_POCKET_H"
       ],
       "axis": [
         0.0,
         0.0,
         1.0
       ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
       "operation": "cut"
     },
     {
       "id": 287,
-      "name": "FrameBottomInsert2",
+      "name": "SeamInsert-PANEL_D/2 + 50_bottom_l",
       "suppressed": false,
       "param_names": [
-        "d658",
-        "d659"
+        "d671",
+        "d672"
       ],
       "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
+        "bottom_l"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        20.0,
-        "BOTTOM_T - 1"
+        "-1*6",
+        "-PANEL_D/2 + 50",
+        "CASE_H - PLATE_T - M3_POCKET_H"
       ],
       "axis": [
         0.0,
@@ -11096,19 +11078,19 @@
     },
     {
       "id": 288,
-      "name": "BottomScrew3",
+      "name": "TrayInsert0",
       "suppressed": false,
       "param_names": [
-        "d660",
-        "d661"
+        "d673",
+        "d674"
       ],
       "participants": [
         "bottom_r"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        60.0,
+        "1*TRAY_GRID_X/2",
+        "1*TRAY_GRID_Y/2",
         -1.0
       ],
       "axis": [
@@ -11116,25 +11098,25 @@
         0.0,
         1.0
       ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
+      "radius": "(M4_INSERT_OD - 0.1) / 2",
+      "height": "M4_INSERT_LEN + 1.5",
       "operation": "cut"
     },
     {
       "id": 289,
-      "name": "BottomHead3",
+      "name": "TrayInsert1",
       "suppressed": false,
       "param_names": [
-        "d662",
-        "d663"
+        "d675",
+        "d676"
       ],
       "participants": [
         "bottom_r"
       ],
       "type": "cylinder",
       "base": [
-        "PANEL_W/2 - LEDGE_W/2",
-        60.0,
+        "1*TRAY_GRID_X/2",
+        "-1*TRAY_GRID_Y/2",
         -1.0
       ],
       "axis": [
@@ -11142,17 +11124,376 @@
         0.0,
         1.0
       ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
+      "radius": "(M4_INSERT_OD - 0.1) / 2",
+      "height": "M4_INSERT_LEN + 1.5",
       "operation": "cut"
     },
     {
       "id": 290,
+      "name": "TrayInsert2",
+      "suppressed": false,
+      "param_names": [
+        "d677",
+        "d678"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*TRAY_GRID_X/2",
+        "1*TRAY_GRID_Y/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M4_INSERT_OD - 0.1) / 2",
+      "height": "M4_INSERT_LEN + 1.5",
+      "operation": "cut"
+    },
+    {
+      "id": 291,
+      "name": "TrayInsert3",
+      "suppressed": false,
+      "param_names": [
+        "d679",
+        "d680"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*TRAY_GRID_X/2",
+        "-1*TRAY_GRID_Y/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M4_INSERT_OD - 0.1) / 2",
+      "height": "M4_INSERT_LEN + 1.5",
+      "operation": "cut"
+    },
+    {
+      "id": 292,
+      "name": "BottomScrew0",
+      "suppressed": false,
+      "param_names": [
+        "d681",
+        "d682"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 293,
+      "name": "BottomHead0",
+      "suppressed": false,
+      "param_names": [
+        "d683",
+        "d684"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 294,
+      "name": "FrameBottomInsert0",
+      "suppressed": false,
+      "param_names": [
+        "d685",
+        "d686"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -60.0,
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 295,
+      "name": "BottomScrew1",
+      "suppressed": false,
+      "param_names": [
+        "d687",
+        "d688"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 296,
+      "name": "BottomHead1",
+      "suppressed": false,
+      "param_names": [
+        "d689",
+        "d690"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 297,
+      "name": "FrameBottomInsert1",
+      "suppressed": false,
+      "param_names": [
+        "d691",
+        "d692"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        -20.0,
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 298,
+      "name": "BottomScrew2",
+      "suppressed": false,
+      "param_names": [
+        "d693",
+        "d694"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 299,
+      "name": "BottomHead2",
+      "suppressed": false,
+      "param_names": [
+        "d695",
+        "d696"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 300,
+      "name": "FrameBottomInsert2",
+      "suppressed": false,
+      "param_names": [
+        "d697",
+        "d698"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        20.0,
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 301,
+      "name": "BottomScrew3",
+      "suppressed": false,
+      "param_names": [
+        "d699",
+        "d700"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        60.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 302,
+      "name": "BottomHead3",
+      "suppressed": false,
+      "param_names": [
+        "d701",
+        "d702"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "PANEL_W/2 - LEDGE_W/2",
+        60.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 303,
       "name": "FrameBottomInsert3",
       "suppressed": false,
       "param_names": [
-        "d664",
-        "d665"
+        "d703",
+        "d704"
       ],
       "participants": [
         "cap_fl",
@@ -11180,12 +11521,12 @@
       "operation": "cut"
     },
     {
-      "id": 291,
+      "id": 304,
       "name": "BottomScrew4",
       "suppressed": false,
       "param_names": [
-        "d666",
-        "d667"
+        "d705",
+        "d706"
       ],
       "participants": [
         "bottom_r"
@@ -11203,381 +11544,381 @@
       ],
       "radius": "(M3_CLEAR_D) / 2",
       "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 292,
-      "name": "BottomHead4",
-      "suppressed": false,
-      "param_names": [
-        "d668",
-        "d669"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        30.0,
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 293,
-      "name": "FrameBottomInsert4",
-      "suppressed": false,
-      "param_names": [
-        "d670",
-        "d671"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        30.0,
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 294,
-      "name": "BottomScrew5",
-      "suppressed": false,
-      "param_names": [
-        "d672",
-        "d673"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        70.0,
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 295,
-      "name": "BottomHead5",
-      "suppressed": false,
-      "param_names": [
-        "d674",
-        "d675"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        70.0,
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 296,
-      "name": "FrameBottomInsert5",
-      "suppressed": false,
-      "param_names": [
-        "d676",
-        "d677"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        70.0,
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 297,
-      "name": "BottomScrew6",
-      "suppressed": false,
-      "param_names": [
-        "d678",
-        "d679"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        110.0,
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 298,
-      "name": "BottomHead6",
-      "suppressed": false,
-      "param_names": [
-        "d680",
-        "d681"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        110.0,
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 299,
-      "name": "FrameBottomInsert6",
-      "suppressed": false,
-      "param_names": [
-        "d682",
-        "d683"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        110.0,
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 300,
-      "name": "BottomScrew7",
-      "suppressed": false,
-      "param_names": [
-        "d684",
-        "d685"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        80.0,
-        "PANEL_D/2 - LEDGE_W/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 301,
-      "name": "BottomHead7",
-      "suppressed": false,
-      "param_names": [
-        "d686",
-        "d687"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        80.0,
-        "PANEL_D/2 - LEDGE_W/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 302,
-      "name": "FrameBottomInsert7",
-      "suppressed": false,
-      "param_names": [
-        "d688",
-        "d689"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        80.0,
-        "PANEL_D/2 - LEDGE_W/2",
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 303,
-      "name": "BottomScrew8",
-      "suppressed": false,
-      "param_names": [
-        "d690",
-        "d691"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        110.0,
-        "PANEL_D/2 - LEDGE_W/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 304,
-      "name": "BottomHead8",
-      "suppressed": false,
-      "param_names": [
-        "d692",
-        "d693"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        110.0,
-        "PANEL_D/2 - LEDGE_W/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
       "operation": "cut"
     },
     {
       "id": 305,
+      "name": "BottomHead4",
+      "suppressed": false,
+      "param_names": [
+        "d707",
+        "d708"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 306,
+      "name": "FrameBottomInsert4",
+      "suppressed": false,
+      "param_names": [
+        "d709",
+        "d710"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        30.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 307,
+      "name": "BottomScrew5",
+      "suppressed": false,
+      "param_names": [
+        "d711",
+        "d712"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 308,
+      "name": "BottomHead5",
+      "suppressed": false,
+      "param_names": [
+        "d713",
+        "d714"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 309,
+      "name": "FrameBottomInsert5",
+      "suppressed": false,
+      "param_names": [
+        "d715",
+        "d716"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        70.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 310,
+      "name": "BottomScrew6",
+      "suppressed": false,
+      "param_names": [
+        "d717",
+        "d718"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 311,
+      "name": "BottomHead6",
+      "suppressed": false,
+      "param_names": [
+        "d719",
+        "d720"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 312,
+      "name": "FrameBottomInsert6",
+      "suppressed": false,
+      "param_names": [
+        "d721",
+        "d722"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 313,
+      "name": "BottomScrew7",
+      "suppressed": false,
+      "param_names": [
+        "d723",
+        "d724"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 314,
+      "name": "BottomHead7",
+      "suppressed": false,
+      "param_names": [
+        "d725",
+        "d726"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 315,
+      "name": "FrameBottomInsert7",
+      "suppressed": false,
+      "param_names": [
+        "d727",
+        "d728"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        80.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 316,
+      "name": "BottomScrew8",
+      "suppressed": false,
+      "param_names": [
+        "d729",
+        "d730"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 317,
+      "name": "BottomHead8",
+      "suppressed": false,
+      "param_names": [
+        "d731",
+        "d732"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        110.0,
+        "PANEL_D/2 - LEDGE_W/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 318,
       "name": "FrameBottomInsert8",
       "suppressed": false,
       "param_names": [
-        "d694",
-        "d695"
+        "d733",
+        "d734"
       ],
       "participants": [
         "cap_fl",
@@ -11605,12 +11946,12 @@
       "operation": "cut"
     },
     {
-      "id": 306,
+      "id": 319,
       "name": "BottomScrew9",
       "suppressed": false,
       "param_names": [
-        "d696",
-        "d697"
+        "d735",
+        "d736"
       ],
       "participants": [
         "bottom_l"
@@ -11628,381 +11969,381 @@
       ],
       "radius": "(M3_CLEAR_D) / 2",
       "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 307,
-      "name": "BottomHead9",
-      "suppressed": false,
-      "param_names": [
-        "d698",
-        "d699"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        -60.0,
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 308,
-      "name": "FrameBottomInsert9",
-      "suppressed": false,
-      "param_names": [
-        "d700",
-        "d701"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        -60.0,
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 309,
-      "name": "BottomScrew10",
-      "suppressed": false,
-      "param_names": [
-        "d702",
-        "d703"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        -20.0,
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 310,
-      "name": "BottomHead10",
-      "suppressed": false,
-      "param_names": [
-        "d704",
-        "d705"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        -20.0,
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 311,
-      "name": "FrameBottomInsert10",
-      "suppressed": false,
-      "param_names": [
-        "d706",
-        "d707"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        -20.0,
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 312,
-      "name": "BottomScrew11",
-      "suppressed": false,
-      "param_names": [
-        "d708",
-        "d709"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        20.0,
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 313,
-      "name": "BottomHead11",
-      "suppressed": false,
-      "param_names": [
-        "d710",
-        "d711"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        20.0,
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 314,
-      "name": "FrameBottomInsert11",
-      "suppressed": false,
-      "param_names": [
-        "d712",
-        "d713"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        20.0,
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 315,
-      "name": "BottomScrew12",
-      "suppressed": false,
-      "param_names": [
-        "d714",
-        "d715"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        60.0,
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 316,
-      "name": "BottomHead12",
-      "suppressed": false,
-      "param_names": [
-        "d716",
-        "d717"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        60.0,
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 317,
-      "name": "FrameBottomInsert12",
-      "suppressed": false,
-      "param_names": [
-        "d718",
-        "d719"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(PANEL_W/2 - LEDGE_W/2)",
-        60.0,
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 318,
-      "name": "BottomScrew13",
-      "suppressed": false,
-      "param_names": [
-        "d720",
-        "d721"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(30)",
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 319,
-      "name": "BottomHead13",
-      "suppressed": false,
-      "param_names": [
-        "d722",
-        "d723"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(30)",
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
       "operation": "cut"
     },
     {
       "id": 320,
+      "name": "BottomHead9",
+      "suppressed": false,
+      "param_names": [
+        "d737",
+        "d738"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -60.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 321,
+      "name": "FrameBottomInsert9",
+      "suppressed": false,
+      "param_names": [
+        "d739",
+        "d740"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -60.0,
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 322,
+      "name": "BottomScrew10",
+      "suppressed": false,
+      "param_names": [
+        "d741",
+        "d742"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 323,
+      "name": "BottomHead10",
+      "suppressed": false,
+      "param_names": [
+        "d743",
+        "d744"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 324,
+      "name": "FrameBottomInsert10",
+      "suppressed": false,
+      "param_names": [
+        "d745",
+        "d746"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        -20.0,
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 325,
+      "name": "BottomScrew11",
+      "suppressed": false,
+      "param_names": [
+        "d747",
+        "d748"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 326,
+      "name": "BottomHead11",
+      "suppressed": false,
+      "param_names": [
+        "d749",
+        "d750"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 327,
+      "name": "FrameBottomInsert11",
+      "suppressed": false,
+      "param_names": [
+        "d751",
+        "d752"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        20.0,
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 328,
+      "name": "BottomScrew12",
+      "suppressed": false,
+      "param_names": [
+        "d753",
+        "d754"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 329,
+      "name": "BottomHead12",
+      "suppressed": false,
+      "param_names": [
+        "d755",
+        "d756"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 330,
+      "name": "FrameBottomInsert12",
+      "suppressed": false,
+      "param_names": [
+        "d757",
+        "d758"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(PANEL_W/2 - LEDGE_W/2)",
+        60.0,
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 331,
+      "name": "BottomScrew13",
+      "suppressed": false,
+      "param_names": [
+        "d759",
+        "d760"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 332,
+      "name": "BottomHead13",
+      "suppressed": false,
+      "param_names": [
+        "d761",
+        "d762"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(30)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 333,
       "name": "FrameBottomInsert13",
       "suppressed": false,
       "param_names": [
-        "d724",
-        "d725"
+        "d763",
+        "d764"
       ],
       "participants": [
         "cap_fl",
@@ -12030,12 +12371,12 @@
       "operation": "cut"
     },
     {
-      "id": 321,
+      "id": 334,
       "name": "BottomScrew14",
       "suppressed": false,
       "param_names": [
-        "d726",
-        "d727"
+        "d765",
+        "d766"
       ],
       "participants": [
         "bottom_l"
@@ -12053,384 +12394,338 @@
       ],
       "radius": "(M3_CLEAR_D) / 2",
       "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 322,
-      "name": "BottomHead14",
-      "suppressed": false,
-      "param_names": [
-        "d728",
-        "d729"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(70)",
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 323,
-      "name": "FrameBottomInsert14",
-      "suppressed": false,
-      "param_names": [
-        "d730",
-        "d731"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(70)",
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 324,
-      "name": "BottomScrew15",
-      "suppressed": false,
-      "param_names": [
-        "d732",
-        "d733"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(110)",
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 325,
-      "name": "BottomHead15",
-      "suppressed": false,
-      "param_names": [
-        "d734",
-        "d735"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(110)",
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 326,
-      "name": "FrameBottomInsert15",
-      "suppressed": false,
-      "param_names": [
-        "d736",
-        "d737"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(110)",
-        "-(PANEL_D/2 - LEDGE_W/2)",
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 327,
-      "name": "BottomScrew16",
-      "suppressed": false,
-      "param_names": [
-        "d738",
-        "d739"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(80)",
-        "PANEL_D/2 - LEDGE_W/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 328,
-      "name": "BottomHead16",
-      "suppressed": false,
-      "param_names": [
-        "d740",
-        "d741"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(80)",
-        "PANEL_D/2 - LEDGE_W/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 329,
-      "name": "FrameBottomInsert16",
-      "suppressed": false,
-      "param_names": [
-        "d742",
-        "d743"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(80)",
-        "PANEL_D/2 - LEDGE_W/2",
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 330,
-      "name": "BottomScrew17",
-      "suppressed": false,
-      "param_names": [
-        "d744",
-        "d745"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(110)",
-        "PANEL_D/2 - LEDGE_W/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_CLEAR_D) / 2",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 331,
-      "name": "BottomHead17",
-      "suppressed": false,
-      "param_names": [
-        "d746",
-        "d747"
-      ],
-      "participants": [
-        "bottom_l"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(110)",
-        "PANEL_D/2 - LEDGE_W/2",
-        -1.0
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(CBORE_D) / 2",
-      "height": "CBORE_DEPTH + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 332,
-      "name": "FrameBottomInsert17",
-      "suppressed": false,
-      "param_names": [
-        "d748",
-        "d749"
-      ],
-      "participants": [
-        "cap_fl",
-        "cap_fr",
-        "cap_rl",
-        "cap_rr",
-        "profile_front",
-        "profile_rear",
-        "profile_side_l",
-        "profile_side_r"
-      ],
-      "type": "cylinder",
-      "base": [
-        "-(110)",
-        "PANEL_D/2 - LEDGE_W/2",
-        "BOTTOM_T - 1"
-      ],
-      "axis": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "radius": "(M3_POCKET_D) / 2",
-      "height": "M3_POCKET_H + 1",
-      "operation": "cut"
-    },
-    {
-      "id": 333,
-      "name": "BattHole_bottom_r",
-      "suppressed": false,
-      "param_names": [
-        "d750",
-        "d751",
-        "d752"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "box",
-      "corner": [
-        "(0) - (BATT_HOLE_X)/2",
-        "(PANEL_D/2 - LEDGE_W - 2 - 17.5) - (BATT_HOLE_Y)/2",
-        -1.0
-      ],
-      "length": "BATT_HOLE_X",
-      "width": "BATT_HOLE_Y",
-      "height": "BOTTOM_T + 2",
-      "operation": "cut"
-    },
-    {
-      "id": 334,
-      "name": "BattRebate_bottom_r",
-      "suppressed": false,
-      "param_names": [
-        "d753",
-        "d754",
-        "d755"
-      ],
-      "participants": [
-        "bottom_r"
-      ],
-      "type": "box",
-      "corner": [
-        "(0) - (BATT_HATCH_X)/2",
-        "(PANEL_D/2 - LEDGE_W - 2 - 17.5) - (BATT_HATCH_Y)/2",
-        -1.0
-      ],
-      "length": "BATT_HATCH_X",
-      "width": "BATT_HATCH_Y",
-      "height": "HATCH_T + 1",
       "operation": "cut"
     },
     {
       "id": 335,
-      "name": "BattHole_bottom_l",
+      "name": "BottomHead14",
       "suppressed": false,
       "param_names": [
-        "d756",
-        "d757",
-        "d758"
+        "d767",
+        "d768"
       ],
       "participants": [
         "bottom_l"
       ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 336,
+      "name": "FrameBottomInsert14",
+      "suppressed": false,
+      "param_names": [
+        "d769",
+        "d770"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(70)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 337,
+      "name": "BottomScrew15",
+      "suppressed": false,
+      "param_names": [
+        "d771",
+        "d772"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 338,
+      "name": "BottomHead15",
+      "suppressed": false,
+      "param_names": [
+        "d773",
+        "d774"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 339,
+      "name": "FrameBottomInsert15",
+      "suppressed": false,
+      "param_names": [
+        "d775",
+        "d776"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "-(PANEL_D/2 - LEDGE_W/2)",
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 340,
+      "name": "BottomScrew16",
+      "suppressed": false,
+      "param_names": [
+        "d777",
+        "d778"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 341,
+      "name": "BottomHead16",
+      "suppressed": false,
+      "param_names": [
+        "d779",
+        "d780"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 342,
+      "name": "FrameBottomInsert16",
+      "suppressed": false,
+      "param_names": [
+        "d781",
+        "d782"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(80)",
+        "PANEL_D/2 - LEDGE_W/2",
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 343,
+      "name": "BottomScrew17",
+      "suppressed": false,
+      "param_names": [
+        "d783",
+        "d784"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_CLEAR_D) / 2",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 344,
+      "name": "BottomHead17",
+      "suppressed": false,
+      "param_names": [
+        "d785",
+        "d786"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        -1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(CBORE_D) / 2",
+      "height": "CBORE_DEPTH + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 345,
+      "name": "FrameBottomInsert17",
+      "suppressed": false,
+      "param_names": [
+        "d787",
+        "d788"
+      ],
+      "participants": [
+        "cap_fl",
+        "cap_fr",
+        "cap_rl",
+        "cap_rr",
+        "profile_front",
+        "profile_rear",
+        "profile_side_l",
+        "profile_side_r"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-(110)",
+        "PANEL_D/2 - LEDGE_W/2",
+        "BOTTOM_T - 1"
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "(M3_POCKET_D) / 2",
+      "height": "M3_POCKET_H + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 346,
+      "name": "BattHole_bottom_r",
+      "suppressed": false,
+      "param_names": [
+        "d789",
+        "d790",
+        "d791"
+      ],
+      "participants": [
+        "bottom_r"
+      ],
       "type": "box",
       "corner": [
         "(0) - (BATT_HOLE_X)/2",
-        "(PANEL_D/2 - LEDGE_W - 2 - 17.5) - (BATT_HOLE_Y)/2",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_HOLE_Y)/2",
         -1.0
       ],
       "length": "BATT_HOLE_X",
@@ -12439,21 +12734,21 @@
       "operation": "cut"
     },
     {
-      "id": 336,
-      "name": "BattRebate_bottom_l",
+      "id": 347,
+      "name": "BattRebate_bottom_r",
       "suppressed": false,
       "param_names": [
-        "d759",
-        "d760",
-        "d761"
+        "d792",
+        "d793",
+        "d794"
       ],
       "participants": [
-        "bottom_l"
+        "bottom_r"
       ],
       "type": "box",
       "corner": [
         "(0) - (BATT_HATCH_X)/2",
-        "(PANEL_D/2 - LEDGE_W - 2 - 17.5) - (BATT_HATCH_Y)/2",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_HATCH_Y)/2",
         -1.0
       ],
       "length": "BATT_HATCH_X",
@@ -12462,12 +12757,58 @@
       "operation": "cut"
     },
     {
-      "id": 337,
+      "id": 348,
+      "name": "BattHole_bottom_l",
+      "suppressed": false,
+      "param_names": [
+        "d795",
+        "d796",
+        "d797"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - (BATT_HOLE_X)/2",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_HOLE_Y)/2",
+        -1.0
+      ],
+      "length": "BATT_HOLE_X",
+      "width": "BATT_HOLE_Y",
+      "height": "BOTTOM_T + 2",
+      "operation": "cut"
+    },
+    {
+      "id": 349,
+      "name": "BattRebate_bottom_l",
+      "suppressed": false,
+      "param_names": [
+        "d798",
+        "d799",
+        "d800"
+      ],
+      "participants": [
+        "bottom_l"
+      ],
+      "type": "box",
+      "corner": [
+        "(0) - (BATT_HATCH_X)/2",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_HATCH_Y)/2",
+        -1.0
+      ],
+      "length": "BATT_HATCH_X",
+      "width": "BATT_HATCH_Y",
+      "height": "HATCH_T + 1",
+      "operation": "cut"
+    },
+    {
+      "id": 350,
       "name": "HatchInsert0",
       "suppressed": false,
       "param_names": [
-        "d762",
-        "d763"
+        "d801",
+        "d802"
       ],
       "participants": [
         "bottom_r"
@@ -12475,7 +12816,7 @@
       "type": "cylinder",
       "base": [
         "1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         "HATCH_T - 0.01"
       ],
       "axis": [
@@ -12488,12 +12829,12 @@
       "operation": "cut"
     },
     {
-      "id": 338,
+      "id": 351,
       "name": "HatchInsert1",
       "suppressed": false,
       "param_names": [
-        "d764",
-        "d765"
+        "d803",
+        "d804"
       ],
       "participants": [
         "bottom_l"
@@ -12501,7 +12842,7 @@
       "type": "cylinder",
       "base": [
         "-1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         "HATCH_T - 0.01"
       ],
       "axis": [
@@ -12514,12 +12855,12 @@
       "operation": "cut"
     },
     {
-      "id": 339,
+      "id": 352,
       "name": "MotorBore",
       "suppressed": false,
       "param_names": [
-        "d766",
-        "d767"
+        "d805",
+        "d806"
       ],
       "participants": [
         "bottom_r"
@@ -12540,12 +12881,12 @@
       "operation": "cut"
     },
     {
-      "id": 340,
+      "id": 353,
       "name": "SpeakerBore",
       "suppressed": false,
       "param_names": [
-        "d768",
-        "d769"
+        "d807",
+        "d808"
       ],
       "participants": [
         "bottom_l"
@@ -12566,12 +12907,12 @@
       "operation": "cut"
     },
     {
-      "id": 341,
+      "id": 354,
       "name": "Grille0",
       "suppressed": false,
       "param_names": [
-        "d770",
-        "d771"
+        "d809",
+        "d810"
       ],
       "participants": [
         "bottom_l"
@@ -12592,12 +12933,12 @@
       "operation": "cut"
     },
     {
-      "id": 342,
+      "id": 355,
       "name": "Grille1",
       "suppressed": false,
       "param_names": [
-        "d772",
-        "d773"
+        "d811",
+        "d812"
       ],
       "participants": [
         "bottom_l"
@@ -12618,12 +12959,12 @@
       "operation": "cut"
     },
     {
-      "id": 343,
+      "id": 356,
       "name": "Grille2",
       "suppressed": false,
       "param_names": [
-        "d774",
-        "d775"
+        "d813",
+        "d814"
       ],
       "participants": [
         "bottom_l"
@@ -12644,12 +12985,12 @@
       "operation": "cut"
     },
     {
-      "id": 344,
+      "id": 357,
       "name": "Grille3",
       "suppressed": false,
       "param_names": [
-        "d776",
-        "d777"
+        "d815",
+        "d816"
       ],
       "participants": [
         "bottom_l"
@@ -12670,12 +13011,12 @@
       "operation": "cut"
     },
     {
-      "id": 345,
+      "id": 358,
       "name": "Grille4",
       "suppressed": false,
       "param_names": [
-        "d778",
-        "d779"
+        "d817",
+        "d818"
       ],
       "participants": [
         "bottom_l"
@@ -12696,12 +13037,12 @@
       "operation": "cut"
     },
     {
-      "id": 346,
+      "id": 359,
       "name": "Grille5",
       "suppressed": false,
       "param_names": [
-        "d780",
-        "d781"
+        "d819",
+        "d820"
       ],
       "participants": [
         "bottom_l"
@@ -12722,12 +13063,12 @@
       "operation": "cut"
     },
     {
-      "id": 347,
+      "id": 360,
       "name": "Grille6",
       "suppressed": false,
       "param_names": [
-        "d782",
-        "d783"
+        "d821",
+        "d822"
       ],
       "participants": [
         "bottom_l"
@@ -12748,13 +13089,13 @@
       "operation": "cut"
     },
     {
-      "id": 348,
+      "id": 361,
       "name": "UsbOpening",
       "suppressed": false,
       "param_names": [
-        "d784",
-        "d785",
-        "d786"
+        "d823",
+        "d824",
+        "d825"
       ],
       "participants": [
         "profile_side_l"
@@ -12771,12 +13112,12 @@
       "operation": "cut"
     },
     {
-      "id": 349,
+      "id": 362,
       "name": "UsbScrew0",
       "suppressed": false,
       "param_names": [
-        "d787",
-        "d788"
+        "d826",
+        "d827"
       ],
       "participants": [
         "profile_side_l"
@@ -12797,12 +13138,12 @@
       "operation": "cut"
     },
     {
-      "id": 350,
+      "id": 363,
       "name": "UsbScrew1",
       "suppressed": false,
       "param_names": [
-        "d789",
-        "d790"
+        "d828",
+        "d829"
       ],
       "participants": [
         "profile_side_l"
@@ -12823,21 +13164,21 @@
       "operation": "cut"
     },
     {
-      "id": 351,
+      "id": 364,
       "name": "Hatch",
       "suppressed": false,
       "body_names": [
         "battery_hatch"
       ],
       "param_names": [
-        "d791",
-        "d792",
-        "d793"
+        "d830",
+        "d831",
+        "d832"
       ],
       "type": "box",
       "corner": [
         "(0) - (BATT_HATCH_X - 0.4)/2",
-        "(PANEL_D/2 - LEDGE_W - 2 - 17.5) - (BATT_HATCH_Y - 0.4)/2",
+        "(PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)) - (BATT_HATCH_Y - 0.4)/2",
         0.0
       ],
       "length": "BATT_HATCH_X - 0.4",
@@ -12846,12 +13187,12 @@
       "operation": "new_body"
     },
     {
-      "id": 352,
+      "id": 365,
       "name": "HatchScrew0",
       "suppressed": false,
       "param_names": [
-        "d794",
-        "d795"
+        "d833",
+        "d834"
       ],
       "participants": [
         "battery_hatch"
@@ -12859,7 +13200,7 @@
       "type": "cylinder",
       "base": [
         "1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         -1.0
       ],
       "axis": [
@@ -12872,12 +13213,12 @@
       "operation": "cut"
     },
     {
-      "id": 353,
+      "id": 366,
       "name": "HatchCbore0",
       "suppressed": false,
       "param_names": [
-        "d796",
-        "d797"
+        "d835",
+        "d836"
       ],
       "participants": [
         "battery_hatch"
@@ -12885,7 +13226,7 @@
       "type": "cylinder",
       "base": [
         "1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         -1.0
       ],
       "axis": [
@@ -12898,12 +13239,12 @@
       "operation": "cut"
     },
     {
-      "id": 354,
+      "id": 367,
       "name": "HatchScrew1",
       "suppressed": false,
       "param_names": [
-        "d798",
-        "d799"
+        "d837",
+        "d838"
       ],
       "participants": [
         "battery_hatch"
@@ -12911,7 +13252,7 @@
       "type": "cylinder",
       "base": [
         "-1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         -1.0
       ],
       "axis": [
@@ -12924,12 +13265,12 @@
       "operation": "cut"
     },
     {
-      "id": 355,
+      "id": 368,
       "name": "HatchCbore1",
       "suppressed": false,
       "param_names": [
-        "d800",
-        "d801"
+        "d839",
+        "d840"
       ],
       "participants": [
         "battery_hatch"
@@ -12937,7 +13278,7 @@
       "type": "cylinder",
       "base": [
         "-1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         -1.0
       ],
       "axis": [
@@ -12950,15 +13291,15 @@
       "operation": "cut"
     },
     {
-      "id": 356,
+      "id": 369,
       "name": "F_plate0_s",
       "suppressed": false,
       "body_names": [
         "F_plate0_s"
       ],
       "param_names": [
-        "d802",
-        "d803"
+        "d841",
+        "d842"
       ],
       "type": "cylinder",
       "base": [
@@ -12976,15 +13317,15 @@
       "operation": "new_body"
     },
     {
-      "id": 357,
+      "id": 370,
       "name": "F_plate0_sh",
       "suppressed": false,
       "body_names": [
         "F_plate0_sh"
       ],
       "param_names": [
-        "d804",
-        "d805"
+        "d843",
+        "d844"
       ],
       "type": "cylinder",
       "base": [
@@ -13002,15 +13343,15 @@
       "operation": "new_body"
     },
     {
-      "id": 358,
+      "id": 371,
       "name": "F_plate0_i",
       "suppressed": false,
       "body_names": [
         "F_plate0_i"
       ],
       "param_names": [
-        "d806",
-        "d807"
+        "d845",
+        "d846"
       ],
       "type": "cylinder",
       "base": [
@@ -13028,15 +13369,15 @@
       "operation": "new_body"
     },
     {
-      "id": 359,
+      "id": 372,
       "name": "F_plate1_s",
       "suppressed": false,
       "body_names": [
         "F_plate1_s"
       ],
       "param_names": [
-        "d808",
-        "d809"
+        "d847",
+        "d848"
       ],
       "type": "cylinder",
       "base": [
@@ -13054,15 +13395,15 @@
       "operation": "new_body"
     },
     {
-      "id": 360,
+      "id": 373,
       "name": "F_plate1_sh",
       "suppressed": false,
       "body_names": [
         "F_plate1_sh"
       ],
       "param_names": [
-        "d810",
-        "d811"
+        "d849",
+        "d850"
       ],
       "type": "cylinder",
       "base": [
@@ -13080,15 +13421,15 @@
       "operation": "new_body"
     },
     {
-      "id": 361,
+      "id": 374,
       "name": "F_plate1_i",
       "suppressed": false,
       "body_names": [
         "F_plate1_i"
       ],
       "param_names": [
-        "d812",
-        "d813"
+        "d851",
+        "d852"
       ],
       "type": "cylinder",
       "base": [
@@ -13106,15 +13447,15 @@
       "operation": "new_body"
     },
     {
-      "id": 362,
+      "id": 375,
       "name": "F_plate2_s",
       "suppressed": false,
       "body_names": [
         "F_plate2_s"
       ],
       "param_names": [
-        "d814",
-        "d815"
+        "d853",
+        "d854"
       ],
       "type": "cylinder",
       "base": [
@@ -13132,15 +13473,15 @@
       "operation": "new_body"
     },
     {
-      "id": 363,
+      "id": 376,
       "name": "F_plate2_sh",
       "suppressed": false,
       "body_names": [
         "F_plate2_sh"
       ],
       "param_names": [
-        "d816",
-        "d817"
+        "d855",
+        "d856"
       ],
       "type": "cylinder",
       "base": [
@@ -13158,15 +13499,15 @@
       "operation": "new_body"
     },
     {
-      "id": 364,
+      "id": 377,
       "name": "F_plate2_i",
       "suppressed": false,
       "body_names": [
         "F_plate2_i"
       ],
       "param_names": [
-        "d818",
-        "d819"
+        "d857",
+        "d858"
       ],
       "type": "cylinder",
       "base": [
@@ -13184,15 +13525,15 @@
       "operation": "new_body"
     },
     {
-      "id": 365,
+      "id": 378,
       "name": "F_plate3_s",
       "suppressed": false,
       "body_names": [
         "F_plate3_s"
       ],
       "param_names": [
-        "d820",
-        "d821"
+        "d859",
+        "d860"
       ],
       "type": "cylinder",
       "base": [
@@ -13210,15 +13551,15 @@
       "operation": "new_body"
     },
     {
-      "id": 366,
+      "id": 379,
       "name": "F_plate3_sh",
       "suppressed": false,
       "body_names": [
         "F_plate3_sh"
       ],
       "param_names": [
-        "d822",
-        "d823"
+        "d861",
+        "d862"
       ],
       "type": "cylinder",
       "base": [
@@ -13236,15 +13577,15 @@
       "operation": "new_body"
     },
     {
-      "id": 367,
+      "id": 380,
       "name": "F_plate3_i",
       "suppressed": false,
       "body_names": [
         "F_plate3_i"
       ],
       "param_names": [
-        "d824",
-        "d825"
+        "d863",
+        "d864"
       ],
       "type": "cylinder",
       "base": [
@@ -13262,15 +13603,15 @@
       "operation": "new_body"
     },
     {
-      "id": 368,
+      "id": 381,
       "name": "F_plate4_s",
       "suppressed": false,
       "body_names": [
         "F_plate4_s"
       ],
       "param_names": [
-        "d826",
-        "d827"
+        "d865",
+        "d866"
       ],
       "type": "cylinder",
       "base": [
@@ -13288,15 +13629,15 @@
       "operation": "new_body"
     },
     {
-      "id": 369,
+      "id": 382,
       "name": "F_plate4_sh",
       "suppressed": false,
       "body_names": [
         "F_plate4_sh"
       ],
       "param_names": [
-        "d828",
-        "d829"
+        "d867",
+        "d868"
       ],
       "type": "cylinder",
       "base": [
@@ -13314,15 +13655,15 @@
       "operation": "new_body"
     },
     {
-      "id": 370,
+      "id": 383,
       "name": "F_plate4_i",
       "suppressed": false,
       "body_names": [
         "F_plate4_i"
       ],
       "param_names": [
-        "d830",
-        "d831"
+        "d869",
+        "d870"
       ],
       "type": "cylinder",
       "base": [
@@ -13340,15 +13681,15 @@
       "operation": "new_body"
     },
     {
-      "id": 371,
+      "id": 384,
       "name": "F_plate5_s",
       "suppressed": false,
       "body_names": [
         "F_plate5_s"
       ],
       "param_names": [
-        "d832",
-        "d833"
+        "d871",
+        "d872"
       ],
       "type": "cylinder",
       "base": [
@@ -13366,15 +13707,15 @@
       "operation": "new_body"
     },
     {
-      "id": 372,
+      "id": 385,
       "name": "F_plate5_sh",
       "suppressed": false,
       "body_names": [
         "F_plate5_sh"
       ],
       "param_names": [
-        "d834",
-        "d835"
+        "d873",
+        "d874"
       ],
       "type": "cylinder",
       "base": [
@@ -13392,15 +13733,15 @@
       "operation": "new_body"
     },
     {
-      "id": 373,
+      "id": 386,
       "name": "F_plate5_i",
       "suppressed": false,
       "body_names": [
         "F_plate5_i"
       ],
       "param_names": [
-        "d836",
-        "d837"
+        "d875",
+        "d876"
       ],
       "type": "cylinder",
       "base": [
@@ -13418,15 +13759,15 @@
       "operation": "new_body"
     },
     {
-      "id": 374,
+      "id": 387,
       "name": "F_plate6_s",
       "suppressed": false,
       "body_names": [
         "F_plate6_s"
       ],
       "param_names": [
-        "d838",
-        "d839"
+        "d877",
+        "d878"
       ],
       "type": "cylinder",
       "base": [
@@ -13444,15 +13785,15 @@
       "operation": "new_body"
     },
     {
-      "id": 375,
+      "id": 388,
       "name": "F_plate6_sh",
       "suppressed": false,
       "body_names": [
         "F_plate6_sh"
       ],
       "param_names": [
-        "d840",
-        "d841"
+        "d879",
+        "d880"
       ],
       "type": "cylinder",
       "base": [
@@ -13470,15 +13811,15 @@
       "operation": "new_body"
     },
     {
-      "id": 376,
+      "id": 389,
       "name": "F_plate6_i",
       "suppressed": false,
       "body_names": [
         "F_plate6_i"
       ],
       "param_names": [
-        "d842",
-        "d843"
+        "d881",
+        "d882"
       ],
       "type": "cylinder",
       "base": [
@@ -13496,15 +13837,15 @@
       "operation": "new_body"
     },
     {
-      "id": 377,
+      "id": 390,
       "name": "F_plate7_s",
       "suppressed": false,
       "body_names": [
         "F_plate7_s"
       ],
       "param_names": [
-        "d844",
-        "d845"
+        "d883",
+        "d884"
       ],
       "type": "cylinder",
       "base": [
@@ -13522,15 +13863,15 @@
       "operation": "new_body"
     },
     {
-      "id": 378,
+      "id": 391,
       "name": "F_plate7_sh",
       "suppressed": false,
       "body_names": [
         "F_plate7_sh"
       ],
       "param_names": [
-        "d846",
-        "d847"
+        "d885",
+        "d886"
       ],
       "type": "cylinder",
       "base": [
@@ -13548,15 +13889,15 @@
       "operation": "new_body"
     },
     {
-      "id": 379,
+      "id": 392,
       "name": "F_plate7_i",
       "suppressed": false,
       "body_names": [
         "F_plate7_i"
       ],
       "param_names": [
-        "d848",
-        "d849"
+        "d887",
+        "d888"
       ],
       "type": "cylinder",
       "base": [
@@ -13574,15 +13915,15 @@
       "operation": "new_body"
     },
     {
-      "id": 380,
+      "id": 393,
       "name": "F_plate8_s",
       "suppressed": false,
       "body_names": [
         "F_plate8_s"
       ],
       "param_names": [
-        "d850",
-        "d851"
+        "d889",
+        "d890"
       ],
       "type": "cylinder",
       "base": [
@@ -13600,15 +13941,15 @@
       "operation": "new_body"
     },
     {
-      "id": 381,
+      "id": 394,
       "name": "F_plate8_sh",
       "suppressed": false,
       "body_names": [
         "F_plate8_sh"
       ],
       "param_names": [
-        "d852",
-        "d853"
+        "d891",
+        "d892"
       ],
       "type": "cylinder",
       "base": [
@@ -13626,15 +13967,15 @@
       "operation": "new_body"
     },
     {
-      "id": 382,
+      "id": 395,
       "name": "F_plate8_i",
       "suppressed": false,
       "body_names": [
         "F_plate8_i"
       ],
       "param_names": [
-        "d854",
-        "d855"
+        "d893",
+        "d894"
       ],
       "type": "cylinder",
       "base": [
@@ -13652,15 +13993,15 @@
       "operation": "new_body"
     },
     {
-      "id": 383,
+      "id": 396,
       "name": "F_plate9_s",
       "suppressed": false,
       "body_names": [
         "F_plate9_s"
       ],
       "param_names": [
-        "d856",
-        "d857"
+        "d895",
+        "d896"
       ],
       "type": "cylinder",
       "base": [
@@ -13678,15 +14019,15 @@
       "operation": "new_body"
     },
     {
-      "id": 384,
+      "id": 397,
       "name": "F_plate9_sh",
       "suppressed": false,
       "body_names": [
         "F_plate9_sh"
       ],
       "param_names": [
-        "d858",
-        "d859"
+        "d897",
+        "d898"
       ],
       "type": "cylinder",
       "base": [
@@ -13704,15 +14045,15 @@
       "operation": "new_body"
     },
     {
-      "id": 385,
+      "id": 398,
       "name": "F_plate9_i",
       "suppressed": false,
       "body_names": [
         "F_plate9_i"
       ],
       "param_names": [
-        "d860",
-        "d861"
+        "d899",
+        "d900"
       ],
       "type": "cylinder",
       "base": [
@@ -13730,15 +14071,15 @@
       "operation": "new_body"
     },
     {
-      "id": 386,
+      "id": 399,
       "name": "F_plate10_s",
       "suppressed": false,
       "body_names": [
         "F_plate10_s"
       ],
       "param_names": [
-        "d862",
-        "d863"
+        "d901",
+        "d902"
       ],
       "type": "cylinder",
       "base": [
@@ -13756,15 +14097,15 @@
       "operation": "new_body"
     },
     {
-      "id": 387,
+      "id": 400,
       "name": "F_plate10_sh",
       "suppressed": false,
       "body_names": [
         "F_plate10_sh"
       ],
       "param_names": [
-        "d864",
-        "d865"
+        "d903",
+        "d904"
       ],
       "type": "cylinder",
       "base": [
@@ -13782,15 +14123,15 @@
       "operation": "new_body"
     },
     {
-      "id": 388,
+      "id": 401,
       "name": "F_plate10_i",
       "suppressed": false,
       "body_names": [
         "F_plate10_i"
       ],
       "param_names": [
-        "d866",
-        "d867"
+        "d905",
+        "d906"
       ],
       "type": "cylinder",
       "base": [
@@ -13808,15 +14149,15 @@
       "operation": "new_body"
     },
     {
-      "id": 389,
+      "id": 402,
       "name": "F_plate11_s",
       "suppressed": false,
       "body_names": [
         "F_plate11_s"
       ],
       "param_names": [
-        "d868",
-        "d869"
+        "d907",
+        "d908"
       ],
       "type": "cylinder",
       "base": [
@@ -13834,15 +14175,15 @@
       "operation": "new_body"
     },
     {
-      "id": 390,
+      "id": 403,
       "name": "F_plate11_sh",
       "suppressed": false,
       "body_names": [
         "F_plate11_sh"
       ],
       "param_names": [
-        "d870",
-        "d871"
+        "d909",
+        "d910"
       ],
       "type": "cylinder",
       "base": [
@@ -13860,15 +14201,15 @@
       "operation": "new_body"
     },
     {
-      "id": 391,
+      "id": 404,
       "name": "F_plate11_i",
       "suppressed": false,
       "body_names": [
         "F_plate11_i"
       ],
       "param_names": [
-        "d872",
-        "d873"
+        "d911",
+        "d912"
       ],
       "type": "cylinder",
       "base": [
@@ -13886,15 +14227,15 @@
       "operation": "new_body"
     },
     {
-      "id": 392,
+      "id": 405,
       "name": "F_plate12_s",
       "suppressed": false,
       "body_names": [
         "F_plate12_s"
       ],
       "param_names": [
-        "d874",
-        "d875"
+        "d913",
+        "d914"
       ],
       "type": "cylinder",
       "base": [
@@ -13912,15 +14253,15 @@
       "operation": "new_body"
     },
     {
-      "id": 393,
+      "id": 406,
       "name": "F_plate12_sh",
       "suppressed": false,
       "body_names": [
         "F_plate12_sh"
       ],
       "param_names": [
-        "d876",
-        "d877"
+        "d915",
+        "d916"
       ],
       "type": "cylinder",
       "base": [
@@ -13938,15 +14279,15 @@
       "operation": "new_body"
     },
     {
-      "id": 394,
+      "id": 407,
       "name": "F_plate12_i",
       "suppressed": false,
       "body_names": [
         "F_plate12_i"
       ],
       "param_names": [
-        "d878",
-        "d879"
+        "d917",
+        "d918"
       ],
       "type": "cylinder",
       "base": [
@@ -13964,15 +14305,15 @@
       "operation": "new_body"
     },
     {
-      "id": 395,
+      "id": 408,
       "name": "F_plate13_s",
       "suppressed": false,
       "body_names": [
         "F_plate13_s"
       ],
       "param_names": [
-        "d880",
-        "d881"
+        "d919",
+        "d920"
       ],
       "type": "cylinder",
       "base": [
@@ -13990,15 +14331,15 @@
       "operation": "new_body"
     },
     {
-      "id": 396,
+      "id": 409,
       "name": "F_plate13_sh",
       "suppressed": false,
       "body_names": [
         "F_plate13_sh"
       ],
       "param_names": [
-        "d882",
-        "d883"
+        "d921",
+        "d922"
       ],
       "type": "cylinder",
       "base": [
@@ -14016,15 +14357,15 @@
       "operation": "new_body"
     },
     {
-      "id": 397,
+      "id": 410,
       "name": "F_plate13_i",
       "suppressed": false,
       "body_names": [
         "F_plate13_i"
       ],
       "param_names": [
-        "d884",
-        "d885"
+        "d923",
+        "d924"
       ],
       "type": "cylinder",
       "base": [
@@ -14042,15 +14383,15 @@
       "operation": "new_body"
     },
     {
-      "id": 398,
+      "id": 411,
       "name": "F_plate14_s",
       "suppressed": false,
       "body_names": [
         "F_plate14_s"
       ],
       "param_names": [
-        "d886",
-        "d887"
+        "d925",
+        "d926"
       ],
       "type": "cylinder",
       "base": [
@@ -14068,15 +14409,15 @@
       "operation": "new_body"
     },
     {
-      "id": 399,
+      "id": 412,
       "name": "F_plate14_sh",
       "suppressed": false,
       "body_names": [
         "F_plate14_sh"
       ],
       "param_names": [
-        "d888",
-        "d889"
+        "d927",
+        "d928"
       ],
       "type": "cylinder",
       "base": [
@@ -14094,15 +14435,15 @@
       "operation": "new_body"
     },
     {
-      "id": 400,
+      "id": 413,
       "name": "F_plate14_i",
       "suppressed": false,
       "body_names": [
         "F_plate14_i"
       ],
       "param_names": [
-        "d890",
-        "d891"
+        "d929",
+        "d930"
       ],
       "type": "cylinder",
       "base": [
@@ -14120,15 +14461,15 @@
       "operation": "new_body"
     },
     {
-      "id": 401,
+      "id": 414,
       "name": "F_plate15_s",
       "suppressed": false,
       "body_names": [
         "F_plate15_s"
       ],
       "param_names": [
-        "d892",
-        "d893"
+        "d931",
+        "d932"
       ],
       "type": "cylinder",
       "base": [
@@ -14146,15 +14487,15 @@
       "operation": "new_body"
     },
     {
-      "id": 402,
+      "id": 415,
       "name": "F_plate15_sh",
       "suppressed": false,
       "body_names": [
         "F_plate15_sh"
       ],
       "param_names": [
-        "d894",
-        "d895"
+        "d933",
+        "d934"
       ],
       "type": "cylinder",
       "base": [
@@ -14172,15 +14513,15 @@
       "operation": "new_body"
     },
     {
-      "id": 403,
+      "id": 416,
       "name": "F_plate15_i",
       "suppressed": false,
       "body_names": [
         "F_plate15_i"
       ],
       "param_names": [
-        "d896",
-        "d897"
+        "d935",
+        "d936"
       ],
       "type": "cylinder",
       "base": [
@@ -14198,15 +14539,15 @@
       "operation": "new_body"
     },
     {
-      "id": 404,
+      "id": 417,
       "name": "F_plate16_s",
       "suppressed": false,
       "body_names": [
         "F_plate16_s"
       ],
       "param_names": [
-        "d898",
-        "d899"
+        "d937",
+        "d938"
       ],
       "type": "cylinder",
       "base": [
@@ -14224,15 +14565,15 @@
       "operation": "new_body"
     },
     {
-      "id": 405,
+      "id": 418,
       "name": "F_plate16_sh",
       "suppressed": false,
       "body_names": [
         "F_plate16_sh"
       ],
       "param_names": [
-        "d900",
-        "d901"
+        "d939",
+        "d940"
       ],
       "type": "cylinder",
       "base": [
@@ -14250,15 +14591,15 @@
       "operation": "new_body"
     },
     {
-      "id": 406,
+      "id": 419,
       "name": "F_plate16_i",
       "suppressed": false,
       "body_names": [
         "F_plate16_i"
       ],
       "param_names": [
-        "d902",
-        "d903"
+        "d941",
+        "d942"
       ],
       "type": "cylinder",
       "base": [
@@ -14276,15 +14617,15 @@
       "operation": "new_body"
     },
     {
-      "id": 407,
+      "id": 420,
       "name": "F_plate17_s",
       "suppressed": false,
       "body_names": [
         "F_plate17_s"
       ],
       "param_names": [
-        "d904",
-        "d905"
+        "d943",
+        "d944"
       ],
       "type": "cylinder",
       "base": [
@@ -14302,15 +14643,15 @@
       "operation": "new_body"
     },
     {
-      "id": 408,
+      "id": 421,
       "name": "F_plate17_sh",
       "suppressed": false,
       "body_names": [
         "F_plate17_sh"
       ],
       "param_names": [
-        "d906",
-        "d907"
+        "d945",
+        "d946"
       ],
       "type": "cylinder",
       "base": [
@@ -14328,15 +14669,15 @@
       "operation": "new_body"
     },
     {
-      "id": 409,
+      "id": 422,
       "name": "F_plate17_i",
       "suppressed": false,
       "body_names": [
         "F_plate17_i"
       ],
       "param_names": [
-        "d908",
-        "d909"
+        "d947",
+        "d948"
       ],
       "type": "cylinder",
       "base": [
@@ -14354,15 +14695,15 @@
       "operation": "new_body"
     },
     {
-      "id": 410,
+      "id": 423,
       "name": "F_plate18_s",
       "suppressed": false,
       "body_names": [
         "F_plate18_s"
       ],
       "param_names": [
-        "d910",
-        "d911"
+        "d949",
+        "d950"
       ],
       "type": "cylinder",
       "base": [
@@ -14380,15 +14721,15 @@
       "operation": "new_body"
     },
     {
-      "id": 411,
+      "id": 424,
       "name": "F_plate18_sh",
       "suppressed": false,
       "body_names": [
         "F_plate18_sh"
       ],
       "param_names": [
-        "d912",
-        "d913"
+        "d951",
+        "d952"
       ],
       "type": "cylinder",
       "base": [
@@ -14406,15 +14747,15 @@
       "operation": "new_body"
     },
     {
-      "id": 412,
+      "id": 425,
       "name": "F_plate18_i",
       "suppressed": false,
       "body_names": [
         "F_plate18_i"
       ],
       "param_names": [
-        "d914",
-        "d915"
+        "d953",
+        "d954"
       ],
       "type": "cylinder",
       "base": [
@@ -14432,15 +14773,15 @@
       "operation": "new_body"
     },
     {
-      "id": 413,
+      "id": 426,
       "name": "F_plate19_s",
       "suppressed": false,
       "body_names": [
         "F_plate19_s"
       ],
       "param_names": [
-        "d916",
-        "d917"
+        "d955",
+        "d956"
       ],
       "type": "cylinder",
       "base": [
@@ -14458,15 +14799,15 @@
       "operation": "new_body"
     },
     {
-      "id": 414,
+      "id": 427,
       "name": "F_plate19_sh",
       "suppressed": false,
       "body_names": [
         "F_plate19_sh"
       ],
       "param_names": [
-        "d918",
-        "d919"
+        "d957",
+        "d958"
       ],
       "type": "cylinder",
       "base": [
@@ -14484,15 +14825,15 @@
       "operation": "new_body"
     },
     {
-      "id": 415,
+      "id": 428,
       "name": "F_plate19_i",
       "suppressed": false,
       "body_names": [
         "F_plate19_i"
       ],
       "param_names": [
-        "d920",
-        "d921"
+        "d959",
+        "d960"
       ],
       "type": "cylinder",
       "base": [
@@ -14510,15 +14851,15 @@
       "operation": "new_body"
     },
     {
-      "id": 416,
+      "id": 429,
       "name": "F_plate20_s",
       "suppressed": false,
       "body_names": [
         "F_plate20_s"
       ],
       "param_names": [
-        "d922",
-        "d923"
+        "d961",
+        "d962"
       ],
       "type": "cylinder",
       "base": [
@@ -14536,15 +14877,15 @@
       "operation": "new_body"
     },
     {
-      "id": 417,
+      "id": 430,
       "name": "F_plate20_sh",
       "suppressed": false,
       "body_names": [
         "F_plate20_sh"
       ],
       "param_names": [
-        "d924",
-        "d925"
+        "d963",
+        "d964"
       ],
       "type": "cylinder",
       "base": [
@@ -14562,15 +14903,15 @@
       "operation": "new_body"
     },
     {
-      "id": 418,
+      "id": 431,
       "name": "F_plate20_i",
       "suppressed": false,
       "body_names": [
         "F_plate20_i"
       ],
       "param_names": [
-        "d926",
-        "d927"
+        "d965",
+        "d966"
       ],
       "type": "cylinder",
       "base": [
@@ -14588,15 +14929,15 @@
       "operation": "new_body"
     },
     {
-      "id": 419,
+      "id": 432,
       "name": "F_plate21_s",
       "suppressed": false,
       "body_names": [
         "F_plate21_s"
       ],
       "param_names": [
-        "d928",
-        "d929"
+        "d967",
+        "d968"
       ],
       "type": "cylinder",
       "base": [
@@ -14614,15 +14955,15 @@
       "operation": "new_body"
     },
     {
-      "id": 420,
+      "id": 433,
       "name": "F_plate21_sh",
       "suppressed": false,
       "body_names": [
         "F_plate21_sh"
       ],
       "param_names": [
-        "d930",
-        "d931"
+        "d969",
+        "d970"
       ],
       "type": "cylinder",
       "base": [
@@ -14640,15 +14981,15 @@
       "operation": "new_body"
     },
     {
-      "id": 421,
+      "id": 434,
       "name": "F_plate21_i",
       "suppressed": false,
       "body_names": [
         "F_plate21_i"
       ],
       "param_names": [
-        "d932",
-        "d933"
+        "d971",
+        "d972"
       ],
       "type": "cylinder",
       "base": [
@@ -14666,15 +15007,15 @@
       "operation": "new_body"
     },
     {
-      "id": 422,
+      "id": 435,
       "name": "F_bottom0_s",
       "suppressed": false,
       "body_names": [
         "F_bottom0_s"
       ],
       "param_names": [
-        "d934",
-        "d935"
+        "d973",
+        "d974"
       ],
       "type": "cylinder",
       "base": [
@@ -14692,15 +15033,15 @@
       "operation": "new_body"
     },
     {
-      "id": 423,
+      "id": 436,
       "name": "F_bottom0_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom0_sh"
       ],
       "param_names": [
-        "d936",
-        "d937"
+        "d975",
+        "d976"
       ],
       "type": "cylinder",
       "base": [
@@ -14718,15 +15059,15 @@
       "operation": "new_body"
     },
     {
-      "id": 424,
+      "id": 437,
       "name": "F_bottom0_i",
       "suppressed": false,
       "body_names": [
         "F_bottom0_i"
       ],
       "param_names": [
-        "d938",
-        "d939"
+        "d977",
+        "d978"
       ],
       "type": "cylinder",
       "base": [
@@ -14744,15 +15085,15 @@
       "operation": "new_body"
     },
     {
-      "id": 425,
+      "id": 438,
       "name": "F_bottom1_s",
       "suppressed": false,
       "body_names": [
         "F_bottom1_s"
       ],
       "param_names": [
-        "d940",
-        "d941"
+        "d979",
+        "d980"
       ],
       "type": "cylinder",
       "base": [
@@ -14770,15 +15111,15 @@
       "operation": "new_body"
     },
     {
-      "id": 426,
+      "id": 439,
       "name": "F_bottom1_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom1_sh"
       ],
       "param_names": [
-        "d942",
-        "d943"
+        "d981",
+        "d982"
       ],
       "type": "cylinder",
       "base": [
@@ -14796,15 +15137,15 @@
       "operation": "new_body"
     },
     {
-      "id": 427,
+      "id": 440,
       "name": "F_bottom1_i",
       "suppressed": false,
       "body_names": [
         "F_bottom1_i"
       ],
       "param_names": [
-        "d944",
-        "d945"
+        "d983",
+        "d984"
       ],
       "type": "cylinder",
       "base": [
@@ -14822,15 +15163,15 @@
       "operation": "new_body"
     },
     {
-      "id": 428,
+      "id": 441,
       "name": "F_bottom2_s",
       "suppressed": false,
       "body_names": [
         "F_bottom2_s"
       ],
       "param_names": [
-        "d946",
-        "d947"
+        "d985",
+        "d986"
       ],
       "type": "cylinder",
       "base": [
@@ -14848,15 +15189,15 @@
       "operation": "new_body"
     },
     {
-      "id": 429,
+      "id": 442,
       "name": "F_bottom2_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom2_sh"
       ],
       "param_names": [
-        "d948",
-        "d949"
+        "d987",
+        "d988"
       ],
       "type": "cylinder",
       "base": [
@@ -14874,15 +15215,15 @@
       "operation": "new_body"
     },
     {
-      "id": 430,
+      "id": 443,
       "name": "F_bottom2_i",
       "suppressed": false,
       "body_names": [
         "F_bottom2_i"
       ],
       "param_names": [
-        "d950",
-        "d951"
+        "d989",
+        "d990"
       ],
       "type": "cylinder",
       "base": [
@@ -14900,15 +15241,15 @@
       "operation": "new_body"
     },
     {
-      "id": 431,
+      "id": 444,
       "name": "F_bottom3_s",
       "suppressed": false,
       "body_names": [
         "F_bottom3_s"
       ],
       "param_names": [
-        "d952",
-        "d953"
+        "d991",
+        "d992"
       ],
       "type": "cylinder",
       "base": [
@@ -14926,15 +15267,15 @@
       "operation": "new_body"
     },
     {
-      "id": 432,
+      "id": 445,
       "name": "F_bottom3_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom3_sh"
       ],
       "param_names": [
-        "d954",
-        "d955"
+        "d993",
+        "d994"
       ],
       "type": "cylinder",
       "base": [
@@ -14952,15 +15293,15 @@
       "operation": "new_body"
     },
     {
-      "id": 433,
+      "id": 446,
       "name": "F_bottom3_i",
       "suppressed": false,
       "body_names": [
         "F_bottom3_i"
       ],
       "param_names": [
-        "d956",
-        "d957"
+        "d995",
+        "d996"
       ],
       "type": "cylinder",
       "base": [
@@ -14978,15 +15319,15 @@
       "operation": "new_body"
     },
     {
-      "id": 434,
+      "id": 447,
       "name": "F_bottom4_s",
       "suppressed": false,
       "body_names": [
         "F_bottom4_s"
       ],
       "param_names": [
-        "d958",
-        "d959"
+        "d997",
+        "d998"
       ],
       "type": "cylinder",
       "base": [
@@ -15004,15 +15345,15 @@
       "operation": "new_body"
     },
     {
-      "id": 435,
+      "id": 448,
       "name": "F_bottom4_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom4_sh"
       ],
       "param_names": [
-        "d960",
-        "d961"
+        "d999",
+        "d1000"
       ],
       "type": "cylinder",
       "base": [
@@ -15030,15 +15371,15 @@
       "operation": "new_body"
     },
     {
-      "id": 436,
+      "id": 449,
       "name": "F_bottom4_i",
       "suppressed": false,
       "body_names": [
         "F_bottom4_i"
       ],
       "param_names": [
-        "d962",
-        "d963"
+        "d1001",
+        "d1002"
       ],
       "type": "cylinder",
       "base": [
@@ -15056,15 +15397,15 @@
       "operation": "new_body"
     },
     {
-      "id": 437,
+      "id": 450,
       "name": "F_bottom5_s",
       "suppressed": false,
       "body_names": [
         "F_bottom5_s"
       ],
       "param_names": [
-        "d964",
-        "d965"
+        "d1003",
+        "d1004"
       ],
       "type": "cylinder",
       "base": [
@@ -15082,15 +15423,15 @@
       "operation": "new_body"
     },
     {
-      "id": 438,
+      "id": 451,
       "name": "F_bottom5_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom5_sh"
       ],
       "param_names": [
-        "d966",
-        "d967"
+        "d1005",
+        "d1006"
       ],
       "type": "cylinder",
       "base": [
@@ -15108,15 +15449,15 @@
       "operation": "new_body"
     },
     {
-      "id": 439,
+      "id": 452,
       "name": "F_bottom5_i",
       "suppressed": false,
       "body_names": [
         "F_bottom5_i"
       ],
       "param_names": [
-        "d968",
-        "d969"
+        "d1007",
+        "d1008"
       ],
       "type": "cylinder",
       "base": [
@@ -15134,15 +15475,15 @@
       "operation": "new_body"
     },
     {
-      "id": 440,
+      "id": 453,
       "name": "F_bottom6_s",
       "suppressed": false,
       "body_names": [
         "F_bottom6_s"
       ],
       "param_names": [
-        "d970",
-        "d971"
+        "d1009",
+        "d1010"
       ],
       "type": "cylinder",
       "base": [
@@ -15160,15 +15501,15 @@
       "operation": "new_body"
     },
     {
-      "id": 441,
+      "id": 454,
       "name": "F_bottom6_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom6_sh"
       ],
       "param_names": [
-        "d972",
-        "d973"
+        "d1011",
+        "d1012"
       ],
       "type": "cylinder",
       "base": [
@@ -15186,15 +15527,15 @@
       "operation": "new_body"
     },
     {
-      "id": 442,
+      "id": 455,
       "name": "F_bottom6_i",
       "suppressed": false,
       "body_names": [
         "F_bottom6_i"
       ],
       "param_names": [
-        "d974",
-        "d975"
+        "d1013",
+        "d1014"
       ],
       "type": "cylinder",
       "base": [
@@ -15212,15 +15553,15 @@
       "operation": "new_body"
     },
     {
-      "id": 443,
+      "id": 456,
       "name": "F_bottom7_s",
       "suppressed": false,
       "body_names": [
         "F_bottom7_s"
       ],
       "param_names": [
-        "d976",
-        "d977"
+        "d1015",
+        "d1016"
       ],
       "type": "cylinder",
       "base": [
@@ -15238,15 +15579,15 @@
       "operation": "new_body"
     },
     {
-      "id": 444,
+      "id": 457,
       "name": "F_bottom7_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom7_sh"
       ],
       "param_names": [
-        "d978",
-        "d979"
+        "d1017",
+        "d1018"
       ],
       "type": "cylinder",
       "base": [
@@ -15264,15 +15605,15 @@
       "operation": "new_body"
     },
     {
-      "id": 445,
+      "id": 458,
       "name": "F_bottom7_i",
       "suppressed": false,
       "body_names": [
         "F_bottom7_i"
       ],
       "param_names": [
-        "d980",
-        "d981"
+        "d1019",
+        "d1020"
       ],
       "type": "cylinder",
       "base": [
@@ -15290,15 +15631,15 @@
       "operation": "new_body"
     },
     {
-      "id": 446,
+      "id": 459,
       "name": "F_bottom8_s",
       "suppressed": false,
       "body_names": [
         "F_bottom8_s"
       ],
       "param_names": [
-        "d982",
-        "d983"
+        "d1021",
+        "d1022"
       ],
       "type": "cylinder",
       "base": [
@@ -15316,15 +15657,15 @@
       "operation": "new_body"
     },
     {
-      "id": 447,
+      "id": 460,
       "name": "F_bottom8_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom8_sh"
       ],
       "param_names": [
-        "d984",
-        "d985"
+        "d1023",
+        "d1024"
       ],
       "type": "cylinder",
       "base": [
@@ -15342,15 +15683,15 @@
       "operation": "new_body"
     },
     {
-      "id": 448,
+      "id": 461,
       "name": "F_bottom8_i",
       "suppressed": false,
       "body_names": [
         "F_bottom8_i"
       ],
       "param_names": [
-        "d986",
-        "d987"
+        "d1025",
+        "d1026"
       ],
       "type": "cylinder",
       "base": [
@@ -15368,15 +15709,15 @@
       "operation": "new_body"
     },
     {
-      "id": 449,
+      "id": 462,
       "name": "F_bottom9_s",
       "suppressed": false,
       "body_names": [
         "F_bottom9_s"
       ],
       "param_names": [
-        "d988",
-        "d989"
+        "d1027",
+        "d1028"
       ],
       "type": "cylinder",
       "base": [
@@ -15394,15 +15735,15 @@
       "operation": "new_body"
     },
     {
-      "id": 450,
+      "id": 463,
       "name": "F_bottom9_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom9_sh"
       ],
       "param_names": [
-        "d990",
-        "d991"
+        "d1029",
+        "d1030"
       ],
       "type": "cylinder",
       "base": [
@@ -15420,15 +15761,15 @@
       "operation": "new_body"
     },
     {
-      "id": 451,
+      "id": 464,
       "name": "F_bottom9_i",
       "suppressed": false,
       "body_names": [
         "F_bottom9_i"
       ],
       "param_names": [
-        "d992",
-        "d993"
+        "d1031",
+        "d1032"
       ],
       "type": "cylinder",
       "base": [
@@ -15446,15 +15787,15 @@
       "operation": "new_body"
     },
     {
-      "id": 452,
+      "id": 465,
       "name": "F_bottom10_s",
       "suppressed": false,
       "body_names": [
         "F_bottom10_s"
       ],
       "param_names": [
-        "d994",
-        "d995"
+        "d1033",
+        "d1034"
       ],
       "type": "cylinder",
       "base": [
@@ -15472,15 +15813,15 @@
       "operation": "new_body"
     },
     {
-      "id": 453,
+      "id": 466,
       "name": "F_bottom10_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom10_sh"
       ],
       "param_names": [
-        "d996",
-        "d997"
+        "d1035",
+        "d1036"
       ],
       "type": "cylinder",
       "base": [
@@ -15498,15 +15839,15 @@
       "operation": "new_body"
     },
     {
-      "id": 454,
+      "id": 467,
       "name": "F_bottom10_i",
       "suppressed": false,
       "body_names": [
         "F_bottom10_i"
       ],
       "param_names": [
-        "d998",
-        "d999"
+        "d1037",
+        "d1038"
       ],
       "type": "cylinder",
       "base": [
@@ -15524,15 +15865,15 @@
       "operation": "new_body"
     },
     {
-      "id": 455,
+      "id": 468,
       "name": "F_bottom11_s",
       "suppressed": false,
       "body_names": [
         "F_bottom11_s"
       ],
       "param_names": [
-        "d1000",
-        "d1001"
+        "d1039",
+        "d1040"
       ],
       "type": "cylinder",
       "base": [
@@ -15550,15 +15891,15 @@
       "operation": "new_body"
     },
     {
-      "id": 456,
+      "id": 469,
       "name": "F_bottom11_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom11_sh"
       ],
       "param_names": [
-        "d1002",
-        "d1003"
+        "d1041",
+        "d1042"
       ],
       "type": "cylinder",
       "base": [
@@ -15576,15 +15917,15 @@
       "operation": "new_body"
     },
     {
-      "id": 457,
+      "id": 470,
       "name": "F_bottom11_i",
       "suppressed": false,
       "body_names": [
         "F_bottom11_i"
       ],
       "param_names": [
-        "d1004",
-        "d1005"
+        "d1043",
+        "d1044"
       ],
       "type": "cylinder",
       "base": [
@@ -15602,15 +15943,15 @@
       "operation": "new_body"
     },
     {
-      "id": 458,
+      "id": 471,
       "name": "F_bottom12_s",
       "suppressed": false,
       "body_names": [
         "F_bottom12_s"
       ],
       "param_names": [
-        "d1006",
-        "d1007"
+        "d1045",
+        "d1046"
       ],
       "type": "cylinder",
       "base": [
@@ -15628,15 +15969,15 @@
       "operation": "new_body"
     },
     {
-      "id": 459,
+      "id": 472,
       "name": "F_bottom12_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom12_sh"
       ],
       "param_names": [
-        "d1008",
-        "d1009"
+        "d1047",
+        "d1048"
       ],
       "type": "cylinder",
       "base": [
@@ -15654,15 +15995,15 @@
       "operation": "new_body"
     },
     {
-      "id": 460,
+      "id": 473,
       "name": "F_bottom12_i",
       "suppressed": false,
       "body_names": [
         "F_bottom12_i"
       ],
       "param_names": [
-        "d1010",
-        "d1011"
+        "d1049",
+        "d1050"
       ],
       "type": "cylinder",
       "base": [
@@ -15680,15 +16021,15 @@
       "operation": "new_body"
     },
     {
-      "id": 461,
+      "id": 474,
       "name": "F_bottom13_s",
       "suppressed": false,
       "body_names": [
         "F_bottom13_s"
       ],
       "param_names": [
-        "d1012",
-        "d1013"
+        "d1051",
+        "d1052"
       ],
       "type": "cylinder",
       "base": [
@@ -15706,15 +16047,15 @@
       "operation": "new_body"
     },
     {
-      "id": 462,
+      "id": 475,
       "name": "F_bottom13_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom13_sh"
       ],
       "param_names": [
-        "d1014",
-        "d1015"
+        "d1053",
+        "d1054"
       ],
       "type": "cylinder",
       "base": [
@@ -15732,15 +16073,15 @@
       "operation": "new_body"
     },
     {
-      "id": 463,
+      "id": 476,
       "name": "F_bottom13_i",
       "suppressed": false,
       "body_names": [
         "F_bottom13_i"
       ],
       "param_names": [
-        "d1016",
-        "d1017"
+        "d1055",
+        "d1056"
       ],
       "type": "cylinder",
       "base": [
@@ -15758,15 +16099,15 @@
       "operation": "new_body"
     },
     {
-      "id": 464,
+      "id": 477,
       "name": "F_bottom14_s",
       "suppressed": false,
       "body_names": [
         "F_bottom14_s"
       ],
       "param_names": [
-        "d1018",
-        "d1019"
+        "d1057",
+        "d1058"
       ],
       "type": "cylinder",
       "base": [
@@ -15784,15 +16125,15 @@
       "operation": "new_body"
     },
     {
-      "id": 465,
+      "id": 478,
       "name": "F_bottom14_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom14_sh"
       ],
       "param_names": [
-        "d1020",
-        "d1021"
+        "d1059",
+        "d1060"
       ],
       "type": "cylinder",
       "base": [
@@ -15810,15 +16151,15 @@
       "operation": "new_body"
     },
     {
-      "id": 466,
+      "id": 479,
       "name": "F_bottom14_i",
       "suppressed": false,
       "body_names": [
         "F_bottom14_i"
       ],
       "param_names": [
-        "d1022",
-        "d1023"
+        "d1061",
+        "d1062"
       ],
       "type": "cylinder",
       "base": [
@@ -15836,15 +16177,15 @@
       "operation": "new_body"
     },
     {
-      "id": 467,
+      "id": 480,
       "name": "F_bottom15_s",
       "suppressed": false,
       "body_names": [
         "F_bottom15_s"
       ],
       "param_names": [
-        "d1024",
-        "d1025"
+        "d1063",
+        "d1064"
       ],
       "type": "cylinder",
       "base": [
@@ -15862,15 +16203,15 @@
       "operation": "new_body"
     },
     {
-      "id": 468,
+      "id": 481,
       "name": "F_bottom15_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom15_sh"
       ],
       "param_names": [
-        "d1026",
-        "d1027"
+        "d1065",
+        "d1066"
       ],
       "type": "cylinder",
       "base": [
@@ -15888,15 +16229,15 @@
       "operation": "new_body"
     },
     {
-      "id": 469,
+      "id": 482,
       "name": "F_bottom15_i",
       "suppressed": false,
       "body_names": [
         "F_bottom15_i"
       ],
       "param_names": [
-        "d1028",
-        "d1029"
+        "d1067",
+        "d1068"
       ],
       "type": "cylinder",
       "base": [
@@ -15914,15 +16255,15 @@
       "operation": "new_body"
     },
     {
-      "id": 470,
+      "id": 483,
       "name": "F_bottom16_s",
       "suppressed": false,
       "body_names": [
         "F_bottom16_s"
       ],
       "param_names": [
-        "d1030",
-        "d1031"
+        "d1069",
+        "d1070"
       ],
       "type": "cylinder",
       "base": [
@@ -15940,15 +16281,15 @@
       "operation": "new_body"
     },
     {
-      "id": 471,
+      "id": 484,
       "name": "F_bottom16_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom16_sh"
       ],
       "param_names": [
-        "d1032",
-        "d1033"
+        "d1071",
+        "d1072"
       ],
       "type": "cylinder",
       "base": [
@@ -15966,15 +16307,15 @@
       "operation": "new_body"
     },
     {
-      "id": 472,
+      "id": 485,
       "name": "F_bottom16_i",
       "suppressed": false,
       "body_names": [
         "F_bottom16_i"
       ],
       "param_names": [
-        "d1034",
-        "d1035"
+        "d1073",
+        "d1074"
       ],
       "type": "cylinder",
       "base": [
@@ -15992,15 +16333,15 @@
       "operation": "new_body"
     },
     {
-      "id": 473,
+      "id": 486,
       "name": "F_bottom17_s",
       "suppressed": false,
       "body_names": [
         "F_bottom17_s"
       ],
       "param_names": [
-        "d1036",
-        "d1037"
+        "d1075",
+        "d1076"
       ],
       "type": "cylinder",
       "base": [
@@ -16018,15 +16359,15 @@
       "operation": "new_body"
     },
     {
-      "id": 474,
+      "id": 487,
       "name": "F_bottom17_sh",
       "suppressed": false,
       "body_names": [
         "F_bottom17_sh"
       ],
       "param_names": [
-        "d1038",
-        "d1039"
+        "d1077",
+        "d1078"
       ],
       "type": "cylinder",
       "base": [
@@ -16044,15 +16385,15 @@
       "operation": "new_body"
     },
     {
-      "id": 475,
+      "id": 488,
       "name": "F_bottom17_i",
       "suppressed": false,
       "body_names": [
         "F_bottom17_i"
       ],
       "param_names": [
-        "d1040",
-        "d1041"
+        "d1079",
+        "d1080"
       ],
       "type": "cylinder",
       "base": [
@@ -16070,15 +16411,15 @@
       "operation": "new_body"
     },
     {
-      "id": 476,
+      "id": 489,
       "name": "F_housing0_s",
       "suppressed": false,
       "body_names": [
         "F_housing0_s"
       ],
       "param_names": [
-        "d1042",
-        "d1043"
+        "d1081",
+        "d1082"
       ],
       "type": "cylinder",
       "base": [
@@ -16096,15 +16437,15 @@
       "operation": "new_body"
     },
     {
-      "id": 477,
+      "id": 490,
       "name": "F_housing0_sh",
       "suppressed": false,
       "body_names": [
         "F_housing0_sh"
       ],
       "param_names": [
-        "d1044",
-        "d1045"
+        "d1083",
+        "d1084"
       ],
       "type": "cylinder",
       "base": [
@@ -16122,15 +16463,15 @@
       "operation": "new_body"
     },
     {
-      "id": 478,
+      "id": 491,
       "name": "F_housing0_i",
       "suppressed": false,
       "body_names": [
         "F_housing0_i"
       ],
       "param_names": [
-        "d1046",
-        "d1047"
+        "d1085",
+        "d1086"
       ],
       "type": "cylinder",
       "base": [
@@ -16148,15 +16489,15 @@
       "operation": "new_body"
     },
     {
-      "id": 479,
+      "id": 492,
       "name": "F_housing1_s",
       "suppressed": false,
       "body_names": [
         "F_housing1_s"
       ],
       "param_names": [
-        "d1048",
-        "d1049"
+        "d1087",
+        "d1088"
       ],
       "type": "cylinder",
       "base": [
@@ -16174,15 +16515,15 @@
       "operation": "new_body"
     },
     {
-      "id": 480,
+      "id": 493,
       "name": "F_housing1_sh",
       "suppressed": false,
       "body_names": [
         "F_housing1_sh"
       ],
       "param_names": [
-        "d1050",
-        "d1051"
+        "d1089",
+        "d1090"
       ],
       "type": "cylinder",
       "base": [
@@ -16200,15 +16541,15 @@
       "operation": "new_body"
     },
     {
-      "id": 481,
+      "id": 494,
       "name": "F_housing1_i",
       "suppressed": false,
       "body_names": [
         "F_housing1_i"
       ],
       "param_names": [
-        "d1052",
-        "d1053"
+        "d1091",
+        "d1092"
       ],
       "type": "cylinder",
       "base": [
@@ -16226,15 +16567,15 @@
       "operation": "new_body"
     },
     {
-      "id": 482,
+      "id": 495,
       "name": "F_housing2_s",
       "suppressed": false,
       "body_names": [
         "F_housing2_s"
       ],
       "param_names": [
-        "d1054",
-        "d1055"
+        "d1093",
+        "d1094"
       ],
       "type": "cylinder",
       "base": [
@@ -16252,15 +16593,15 @@
       "operation": "new_body"
     },
     {
-      "id": 483,
+      "id": 496,
       "name": "F_housing2_sh",
       "suppressed": false,
       "body_names": [
         "F_housing2_sh"
       ],
       "param_names": [
-        "d1056",
-        "d1057"
+        "d1095",
+        "d1096"
       ],
       "type": "cylinder",
       "base": [
@@ -16278,15 +16619,15 @@
       "operation": "new_body"
     },
     {
-      "id": 484,
+      "id": 497,
       "name": "F_housing2_i",
       "suppressed": false,
       "body_names": [
         "F_housing2_i"
       ],
       "param_names": [
-        "d1058",
-        "d1059"
+        "d1097",
+        "d1098"
       ],
       "type": "cylinder",
       "base": [
@@ -16304,15 +16645,15 @@
       "operation": "new_body"
     },
     {
-      "id": 485,
+      "id": 498,
       "name": "F_housing3_s",
       "suppressed": false,
       "body_names": [
         "F_housing3_s"
       ],
       "param_names": [
-        "d1060",
-        "d1061"
+        "d1099",
+        "d1100"
       ],
       "type": "cylinder",
       "base": [
@@ -16330,15 +16671,15 @@
       "operation": "new_body"
     },
     {
-      "id": 486,
+      "id": 499,
       "name": "F_housing3_sh",
       "suppressed": false,
       "body_names": [
         "F_housing3_sh"
       ],
       "param_names": [
-        "d1062",
-        "d1063"
+        "d1101",
+        "d1102"
       ],
       "type": "cylinder",
       "base": [
@@ -16356,15 +16697,15 @@
       "operation": "new_body"
     },
     {
-      "id": 487,
+      "id": 500,
       "name": "F_housing3_i",
       "suppressed": false,
       "body_names": [
         "F_housing3_i"
       ],
       "param_names": [
-        "d1064",
-        "d1065"
+        "d1103",
+        "d1104"
       ],
       "type": "cylinder",
       "base": [
@@ -16382,21 +16723,21 @@
       "operation": "new_body"
     },
     {
-      "id": 488,
+      "id": 501,
       "name": "F_board0_s",
       "suppressed": false,
       "body_names": [
         "F_board0_s"
       ],
       "param_names": [
-        "d1066",
-        "d1067"
+        "d1105",
+        "d1106"
       ],
       "type": "cylinder",
       "base": [
         "1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
-        18.6
+        24.6
       ],
       "axis": [
         0.0,
@@ -16408,21 +16749,21 @@
       "operation": "new_body"
     },
     {
-      "id": 489,
+      "id": 502,
       "name": "F_board0_sh",
       "suppressed": false,
       "body_names": [
         "F_board0_sh"
       ],
       "param_names": [
-        "d1068",
-        "d1069"
+        "d1107",
+        "d1108"
       ],
       "type": "cylinder",
       "base": [
         "1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
-        24.610000000000003
+        30.610000000000003
       ],
       "axis": [
         0.0,
@@ -16434,21 +16775,21 @@
       "operation": "new_body"
     },
     {
-      "id": 490,
+      "id": 503,
       "name": "F_board0_i",
       "suppressed": false,
       "body_names": [
         "F_board0_i"
       ],
       "param_names": [
-        "d1070",
-        "d1071"
+        "d1109",
+        "d1110"
       ],
       "type": "cylinder",
       "base": [
         "1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
-        19.01
+        25.01
       ],
       "axis": [
         0.0,
@@ -16460,15 +16801,15 @@
       "operation": "new_body"
     },
     {
-      "id": 491,
+      "id": 504,
       "name": "F_board1_s",
       "suppressed": false,
       "body_names": [
         "F_board1_s"
       ],
       "param_names": [
-        "d1072",
-        "d1073"
+        "d1111",
+        "d1112"
       ],
       "type": "cylinder",
       "base": [
@@ -16486,15 +16827,15 @@
       "operation": "new_body"
     },
     {
-      "id": 492,
+      "id": 505,
       "name": "F_board1_sh",
       "suppressed": false,
       "body_names": [
         "F_board1_sh"
       ],
       "param_names": [
-        "d1074",
-        "d1075"
+        "d1113",
+        "d1114"
       ],
       "type": "cylinder",
       "base": [
@@ -16512,15 +16853,15 @@
       "operation": "new_body"
     },
     {
-      "id": 493,
+      "id": 506,
       "name": "F_board1_i",
       "suppressed": false,
       "body_names": [
         "F_board1_i"
       ],
       "param_names": [
-        "d1076",
-        "d1077"
+        "d1115",
+        "d1116"
       ],
       "type": "cylinder",
       "base": [
@@ -16538,21 +16879,21 @@
       "operation": "new_body"
     },
     {
-      "id": 494,
+      "id": 507,
       "name": "F_board2_s",
       "suppressed": false,
       "body_names": [
         "F_board2_s"
       ],
       "param_names": [
-        "d1078",
-        "d1079"
+        "d1117",
+        "d1118"
       ],
       "type": "cylinder",
       "base": [
         "-1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
-        18.6
+        24.6
       ],
       "axis": [
         0.0,
@@ -16564,21 +16905,21 @@
       "operation": "new_body"
     },
     {
-      "id": 495,
+      "id": 508,
       "name": "F_board2_sh",
       "suppressed": false,
       "body_names": [
         "F_board2_sh"
       ],
       "param_names": [
-        "d1080",
-        "d1081"
+        "d1119",
+        "d1120"
       ],
       "type": "cylinder",
       "base": [
         "-1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
-        24.610000000000003
+        30.610000000000003
       ],
       "axis": [
         0.0,
@@ -16590,21 +16931,21 @@
       "operation": "new_body"
     },
     {
-      "id": 496,
+      "id": 509,
       "name": "F_board2_i",
       "suppressed": false,
       "body_names": [
         "F_board2_i"
       ],
       "param_names": [
-        "d1082",
-        "d1083"
+        "d1121",
+        "d1122"
       ],
       "type": "cylinder",
       "base": [
         "-1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + 1*(MAIN_PCB_D/2 - 4)",
-        19.01
+        25.01
       ],
       "axis": [
         0.0,
@@ -16616,15 +16957,15 @@
       "operation": "new_body"
     },
     {
-      "id": 497,
+      "id": 510,
       "name": "F_board3_s",
       "suppressed": false,
       "body_names": [
         "F_board3_s"
       ],
       "param_names": [
-        "d1084",
-        "d1085"
+        "d1123",
+        "d1124"
       ],
       "type": "cylinder",
       "base": [
@@ -16642,15 +16983,15 @@
       "operation": "new_body"
     },
     {
-      "id": 498,
+      "id": 511,
       "name": "F_board3_sh",
       "suppressed": false,
       "body_names": [
         "F_board3_sh"
       ],
       "param_names": [
-        "d1086",
-        "d1087"
+        "d1125",
+        "d1126"
       ],
       "type": "cylinder",
       "base": [
@@ -16668,15 +17009,15 @@
       "operation": "new_body"
     },
     {
-      "id": 499,
+      "id": 512,
       "name": "F_board3_i",
       "suppressed": false,
       "body_names": [
         "F_board3_i"
       ],
       "param_names": [
-        "d1088",
-        "d1089"
+        "d1127",
+        "d1128"
       ],
       "type": "cylinder",
       "base": [
@@ -16694,21 +17035,21 @@
       "operation": "new_body"
     },
     {
-      "id": 500,
+      "id": 513,
       "name": "F_board4_s",
       "suppressed": false,
       "body_names": [
         "F_board4_s"
       ],
       "param_names": [
-        "d1090",
-        "d1091"
+        "d1129",
+        "d1130"
       ],
       "type": "cylinder",
       "base": [
         "1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
-        18.6
+        24.6
       ],
       "axis": [
         0.0,
@@ -16720,21 +17061,21 @@
       "operation": "new_body"
     },
     {
-      "id": 501,
+      "id": 514,
       "name": "F_board4_sh",
       "suppressed": false,
       "body_names": [
         "F_board4_sh"
       ],
       "param_names": [
-        "d1092",
-        "d1093"
+        "d1131",
+        "d1132"
       ],
       "type": "cylinder",
       "base": [
         "1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
-        24.610000000000003
+        30.610000000000003
       ],
       "axis": [
         0.0,
@@ -16746,21 +17087,21 @@
       "operation": "new_body"
     },
     {
-      "id": 502,
+      "id": 515,
       "name": "F_board4_i",
       "suppressed": false,
       "body_names": [
         "F_board4_i"
       ],
       "param_names": [
-        "d1094",
-        "d1095"
+        "d1133",
+        "d1134"
       ],
       "type": "cylinder",
       "base": [
         "1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
-        19.01
+        25.01
       ],
       "axis": [
         0.0,
@@ -16772,15 +17113,15 @@
       "operation": "new_body"
     },
     {
-      "id": 503,
+      "id": 516,
       "name": "F_board5_s",
       "suppressed": false,
       "body_names": [
         "F_board5_s"
       ],
       "param_names": [
-        "d1096",
-        "d1097"
+        "d1135",
+        "d1136"
       ],
       "type": "cylinder",
       "base": [
@@ -16798,15 +17139,15 @@
       "operation": "new_body"
     },
     {
-      "id": 504,
+      "id": 517,
       "name": "F_board5_sh",
       "suppressed": false,
       "body_names": [
         "F_board5_sh"
       ],
       "param_names": [
-        "d1098",
-        "d1099"
+        "d1137",
+        "d1138"
       ],
       "type": "cylinder",
       "base": [
@@ -16824,15 +17165,15 @@
       "operation": "new_body"
     },
     {
-      "id": 505,
+      "id": 518,
       "name": "F_board5_i",
       "suppressed": false,
       "body_names": [
         "F_board5_i"
       ],
       "param_names": [
-        "d1100",
-        "d1101"
+        "d1139",
+        "d1140"
       ],
       "type": "cylinder",
       "base": [
@@ -16850,21 +17191,21 @@
       "operation": "new_body"
     },
     {
-      "id": 506,
+      "id": 519,
       "name": "F_board6_s",
       "suppressed": false,
       "body_names": [
         "F_board6_s"
       ],
       "param_names": [
-        "d1102",
-        "d1103"
+        "d1141",
+        "d1142"
       ],
       "type": "cylinder",
       "base": [
         "-1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
-        18.6
+        24.6
       ],
       "axis": [
         0.0,
@@ -16876,21 +17217,21 @@
       "operation": "new_body"
     },
     {
-      "id": 507,
+      "id": 520,
       "name": "F_board6_sh",
       "suppressed": false,
       "body_names": [
         "F_board6_sh"
       ],
       "param_names": [
-        "d1104",
-        "d1105"
+        "d1143",
+        "d1144"
       ],
       "type": "cylinder",
       "base": [
         "-1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
-        24.610000000000003
+        30.610000000000003
       ],
       "axis": [
         0.0,
@@ -16902,21 +17243,21 @@
       "operation": "new_body"
     },
     {
-      "id": 508,
+      "id": 521,
       "name": "F_board6_i",
       "suppressed": false,
       "body_names": [
         "F_board6_i"
       ],
       "param_names": [
-        "d1106",
-        "d1107"
+        "d1145",
+        "d1146"
       ],
       "type": "cylinder",
       "base": [
         "-1*(MAIN_PCB_W/2 - 4)",
         "(PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2) + -1*(MAIN_PCB_D/2 - 4)",
-        19.01
+        25.01
       ],
       "axis": [
         0.0,
@@ -16928,15 +17269,15 @@
       "operation": "new_body"
     },
     {
-      "id": 509,
+      "id": 522,
       "name": "F_board7_s",
       "suppressed": false,
       "body_names": [
         "F_board7_s"
       ],
       "param_names": [
-        "d1108",
-        "d1109"
+        "d1147",
+        "d1148"
       ],
       "type": "cylinder",
       "base": [
@@ -16954,15 +17295,15 @@
       "operation": "new_body"
     },
     {
-      "id": 510,
+      "id": 523,
       "name": "F_board7_sh",
       "suppressed": false,
       "body_names": [
         "F_board7_sh"
       ],
       "param_names": [
-        "d1110",
-        "d1111"
+        "d1149",
+        "d1150"
       ],
       "type": "cylinder",
       "base": [
@@ -16980,15 +17321,15 @@
       "operation": "new_body"
     },
     {
-      "id": 511,
+      "id": 524,
       "name": "F_board7_i",
       "suppressed": false,
       "body_names": [
         "F_board7_i"
       ],
       "param_names": [
-        "d1112",
-        "d1113"
+        "d1151",
+        "d1152"
       ],
       "type": "cylinder",
       "base": [
@@ -17006,20 +17347,20 @@
       "operation": "new_body"
     },
     {
-      "id": 512,
+      "id": 525,
       "name": "F_hatch0_s",
       "suppressed": false,
       "body_names": [
         "F_hatch0_s"
       ],
       "param_names": [
-        "d1114",
-        "d1115"
+        "d1153",
+        "d1154"
       ],
       "type": "cylinder",
       "base": [
         "1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         3.2
       ],
       "axis": [
@@ -17032,20 +17373,20 @@
       "operation": "new_body"
     },
     {
-      "id": 513,
+      "id": 526,
       "name": "F_hatch0_sh",
       "suppressed": false,
       "body_names": [
         "F_hatch0_sh"
       ],
       "param_names": [
-        "d1116",
-        "d1117"
+        "d1155",
+        "d1156"
       ],
       "type": "cylinder",
       "base": [
         "1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         0.19000000000000017
       ],
       "axis": [
@@ -17058,20 +17399,20 @@
       "operation": "new_body"
     },
     {
-      "id": 514,
+      "id": 527,
       "name": "F_hatch0_i",
       "suppressed": false,
       "body_names": [
         "F_hatch0_i"
       ],
       "param_names": [
-        "d1118",
-        "d1119"
+        "d1157",
+        "d1158"
       ],
       "type": "cylinder",
       "base": [
         "1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         5.01
       ],
       "axis": [
@@ -17084,20 +17425,20 @@
       "operation": "new_body"
     },
     {
-      "id": 515,
+      "id": 528,
       "name": "F_hatch1_s",
       "suppressed": false,
       "body_names": [
         "F_hatch1_s"
       ],
       "param_names": [
-        "d1120",
-        "d1121"
+        "d1159",
+        "d1160"
       ],
       "type": "cylinder",
       "base": [
         "-1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         3.2
       ],
       "axis": [
@@ -17110,20 +17451,20 @@
       "operation": "new_body"
     },
     {
-      "id": 516,
+      "id": 529,
       "name": "F_hatch1_sh",
       "suppressed": false,
       "body_names": [
         "F_hatch1_sh"
       ],
       "param_names": [
-        "d1122",
-        "d1123"
+        "d1161",
+        "d1162"
       ],
       "type": "cylinder",
       "base": [
         "-1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         0.19000000000000017
       ],
       "axis": [
@@ -17136,20 +17477,20 @@
       "operation": "new_body"
     },
     {
-      "id": 517,
+      "id": 530,
       "name": "F_hatch1_i",
       "suppressed": false,
       "body_names": [
         "F_hatch1_i"
       ],
       "param_names": [
-        "d1124",
-        "d1125"
+        "d1163",
+        "d1164"
       ],
       "type": "cylinder",
       "base": [
         "-1*(BATT_HATCH_X/2 - 5)",
-        "PANEL_D/2 - LEDGE_W - 2 - 17.5",
+        "PANEL_D/2 - LEDGE_W - 1 - (BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)",
         5.01
       ],
       "axis": [
@@ -17162,15 +17503,15 @@
       "operation": "new_body"
     },
     {
-      "id": 518,
+      "id": 531,
       "name": "F_js_joystick_l0",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_l0"
       ],
       "param_names": [
-        "d1126",
-        "d1127"
+        "d1165",
+        "d1166"
       ],
       "type": "cylinder",
       "base": [
@@ -17188,15 +17529,15 @@
       "operation": "new_body"
     },
     {
-      "id": 519,
+      "id": 532,
       "name": "F_js_joystick_l0h",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_l0h"
       ],
       "param_names": [
-        "d1128",
-        "d1129"
+        "d1167",
+        "d1168"
       ],
       "type": "cylinder",
       "base": [
@@ -17214,15 +17555,15 @@
       "operation": "new_body"
     },
     {
-      "id": 520,
+      "id": 533,
       "name": "F_js_joystick_l1",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_l1"
       ],
       "param_names": [
-        "d1130",
-        "d1131"
+        "d1169",
+        "d1170"
       ],
       "type": "cylinder",
       "base": [
@@ -17240,15 +17581,15 @@
       "operation": "new_body"
     },
     {
-      "id": 521,
+      "id": 534,
       "name": "F_js_joystick_l1h",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_l1h"
       ],
       "param_names": [
-        "d1132",
-        "d1133"
+        "d1171",
+        "d1172"
       ],
       "type": "cylinder",
       "base": [
@@ -17266,15 +17607,15 @@
       "operation": "new_body"
     },
     {
-      "id": 522,
+      "id": 535,
       "name": "F_js_joystick_l2",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_l2"
       ],
       "param_names": [
-        "d1134",
-        "d1135"
+        "d1173",
+        "d1174"
       ],
       "type": "cylinder",
       "base": [
@@ -17292,15 +17633,15 @@
       "operation": "new_body"
     },
     {
-      "id": 523,
+      "id": 536,
       "name": "F_js_joystick_l2h",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_l2h"
       ],
       "param_names": [
-        "d1136",
-        "d1137"
+        "d1175",
+        "d1176"
       ],
       "type": "cylinder",
       "base": [
@@ -17318,15 +17659,15 @@
       "operation": "new_body"
     },
     {
-      "id": 524,
+      "id": 537,
       "name": "F_js_joystick_l3",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_l3"
       ],
       "param_names": [
-        "d1138",
-        "d1139"
+        "d1177",
+        "d1178"
       ],
       "type": "cylinder",
       "base": [
@@ -17344,15 +17685,15 @@
       "operation": "new_body"
     },
     {
-      "id": 525,
+      "id": 538,
       "name": "F_js_joystick_l3h",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_l3h"
       ],
       "param_names": [
-        "d1140",
-        "d1141"
+        "d1179",
+        "d1180"
       ],
       "type": "cylinder",
       "base": [
@@ -17370,15 +17711,15 @@
       "operation": "new_body"
     },
     {
-      "id": 526,
+      "id": 539,
       "name": "F_js_joystick_r0",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_r0"
       ],
       "param_names": [
-        "d1142",
-        "d1143"
+        "d1181",
+        "d1182"
       ],
       "type": "cylinder",
       "base": [
@@ -17396,15 +17737,15 @@
       "operation": "new_body"
     },
     {
-      "id": 527,
+      "id": 540,
       "name": "F_js_joystick_r0h",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_r0h"
       ],
       "param_names": [
-        "d1144",
-        "d1145"
+        "d1183",
+        "d1184"
       ],
       "type": "cylinder",
       "base": [
@@ -17422,15 +17763,15 @@
       "operation": "new_body"
     },
     {
-      "id": 528,
+      "id": 541,
       "name": "F_js_joystick_r1",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_r1"
       ],
       "param_names": [
-        "d1146",
-        "d1147"
+        "d1185",
+        "d1186"
       ],
       "type": "cylinder",
       "base": [
@@ -17448,15 +17789,15 @@
       "operation": "new_body"
     },
     {
-      "id": 529,
+      "id": 542,
       "name": "F_js_joystick_r1h",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_r1h"
       ],
       "param_names": [
-        "d1148",
-        "d1149"
+        "d1187",
+        "d1188"
       ],
       "type": "cylinder",
       "base": [
@@ -17474,15 +17815,15 @@
       "operation": "new_body"
     },
     {
-      "id": 530,
+      "id": 543,
       "name": "F_js_joystick_r2",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_r2"
       ],
       "param_names": [
-        "d1150",
-        "d1151"
+        "d1189",
+        "d1190"
       ],
       "type": "cylinder",
       "base": [
@@ -17500,15 +17841,15 @@
       "operation": "new_body"
     },
     {
-      "id": 531,
+      "id": 544,
       "name": "F_js_joystick_r2h",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_r2h"
       ],
       "param_names": [
-        "d1152",
-        "d1153"
+        "d1191",
+        "d1192"
       ],
       "type": "cylinder",
       "base": [
@@ -17526,15 +17867,15 @@
       "operation": "new_body"
     },
     {
-      "id": 532,
+      "id": 545,
       "name": "F_js_joystick_r3",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_r3"
       ],
       "param_names": [
-        "d1154",
-        "d1155"
+        "d1193",
+        "d1194"
       ],
       "type": "cylinder",
       "base": [
@@ -17552,15 +17893,15 @@
       "operation": "new_body"
     },
     {
-      "id": 533,
+      "id": 546,
       "name": "F_js_joystick_r3h",
       "suppressed": false,
       "body_names": [
         "F_js_joystick_r3h"
       ],
       "param_names": [
-        "d1156",
-        "d1157"
+        "d1195",
+        "d1196"
       ],
       "type": "cylinder",
       "base": [
@@ -17578,15 +17919,15 @@
       "operation": "new_body"
     },
     {
-      "id": 534,
+      "id": 547,
       "name": "F_tray0_i",
       "suppressed": false,
       "body_names": [
         "F_tray0_i"
       ],
       "param_names": [
-        "d1158",
-        "d1159"
+        "d1197",
+        "d1198"
       ],
       "type": "cylinder",
       "base": [
@@ -17604,15 +17945,15 @@
       "operation": "new_body"
     },
     {
-      "id": 535,
+      "id": 548,
       "name": "F_tray1_i",
       "suppressed": false,
       "body_names": [
         "F_tray1_i"
       ],
       "param_names": [
-        "d1160",
-        "d1161"
+        "d1199",
+        "d1200"
       ],
       "type": "cylinder",
       "base": [
@@ -17630,15 +17971,15 @@
       "operation": "new_body"
     },
     {
-      "id": 536,
+      "id": 549,
       "name": "F_tray2_i",
       "suppressed": false,
       "body_names": [
         "F_tray2_i"
       ],
       "param_names": [
-        "d1162",
-        "d1163"
+        "d1201",
+        "d1202"
       ],
       "type": "cylinder",
       "base": [
@@ -17656,15 +17997,15 @@
       "operation": "new_body"
     },
     {
-      "id": 537,
+      "id": 550,
       "name": "F_tray3_i",
       "suppressed": false,
       "body_names": [
         "F_tray3_i"
       ],
       "param_names": [
-        "d1164",
-        "d1165"
+        "d1203",
+        "d1204"
       ],
       "type": "cylinder",
       "base": [
@@ -17682,15 +18023,15 @@
       "operation": "new_body"
     },
     {
-      "id": 538,
+      "id": 551,
       "name": "F_nut_encoder_l",
       "suppressed": false,
       "body_names": [
         "F_nut_encoder_l"
       ],
       "param_names": [
-        "d1166",
-        "d1167"
+        "d1205",
+        "d1206"
       ],
       "type": "cylinder",
       "base": [
@@ -17708,15 +18049,15 @@
       "operation": "new_body"
     },
     {
-      "id": 539,
+      "id": 552,
       "name": "F_nut_toggle_l1",
       "suppressed": false,
       "body_names": [
         "F_nut_toggle_l1"
       ],
       "param_names": [
-        "d1168",
-        "d1169"
+        "d1207",
+        "d1208"
       ],
       "type": "cylinder",
       "base": [
@@ -17734,15 +18075,15 @@
       "operation": "new_body"
     },
     {
-      "id": 540,
+      "id": 553,
       "name": "F_nut_toggle_l2",
       "suppressed": false,
       "body_names": [
         "F_nut_toggle_l2"
       ],
       "param_names": [
-        "d1170",
-        "d1171"
+        "d1209",
+        "d1210"
       ],
       "type": "cylinder",
       "base": [
@@ -17760,15 +18101,15 @@
       "operation": "new_body"
     },
     {
-      "id": 541,
+      "id": 554,
       "name": "F_nut_toggle_l3",
       "suppressed": false,
       "body_names": [
         "F_nut_toggle_l3"
       ],
       "param_names": [
-        "d1172",
-        "d1173"
+        "d1211",
+        "d1212"
       ],
       "type": "cylinder",
       "base": [
@@ -17786,15 +18127,15 @@
       "operation": "new_body"
     },
     {
-      "id": 542,
+      "id": 555,
       "name": "F_nut_encoder_r",
       "suppressed": false,
       "body_names": [
         "F_nut_encoder_r"
       ],
       "param_names": [
-        "d1174",
-        "d1175"
+        "d1213",
+        "d1214"
       ],
       "type": "cylinder",
       "base": [
@@ -17812,15 +18153,15 @@
       "operation": "new_body"
     },
     {
-      "id": 543,
+      "id": 556,
       "name": "F_nut_toggle_r1",
       "suppressed": false,
       "body_names": [
         "F_nut_toggle_r1"
       ],
       "param_names": [
-        "d1176",
-        "d1177"
+        "d1215",
+        "d1216"
       ],
       "type": "cylinder",
       "base": [
@@ -17838,15 +18179,15 @@
       "operation": "new_body"
     },
     {
-      "id": 544,
+      "id": 557,
       "name": "F_nut_toggle_r2",
       "suppressed": false,
       "body_names": [
         "F_nut_toggle_r2"
       ],
       "param_names": [
-        "d1178",
-        "d1179"
+        "d1217",
+        "d1218"
       ],
       "type": "cylinder",
       "base": [
@@ -17864,15 +18205,15 @@
       "operation": "new_body"
     },
     {
-      "id": 545,
+      "id": 558,
       "name": "F_nut_toggle_r3",
       "suppressed": false,
       "body_names": [
         "F_nut_toggle_r3"
       ],
       "param_names": [
-        "d1180",
-        "d1181"
+        "d1219",
+        "d1220"
       ],
       "type": "cylinder",
       "base": [
@@ -17890,7 +18231,7 @@
       "operation": "new_body"
     }
   ],
-  "next_id": 546,
+  "next_id": 559,
   "next_component_color_index": 0,
   "favorites": [
     "CASE_H",
