@@ -2660,7 +2660,8 @@
 	)
 	(symbol
 		(lib_id "Device:D_Zener")
-		(at 110.49 77.47 270)
+		(at 110.49 77.47 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2670,7 +2671,7 @@
 		(dnp no)
 		(uuid "00d80cde-ffce-426e-aa1b-adfe0b7ecd39")
 		(property "Reference" "D203"
-			(at 113.919 76.2 90)
+			(at 114.8207 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2680,7 +2681,7 @@
 			)
 		)
 		(property "Value" "SMF5.0A"
-			(at 115.062 78.74 90)
+			(at 116.5924 78.74 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3148,7 +3149,7 @@
 				)
 			)
 		)
-		(property "Value" "Schalter"
+		(property "Value" "Switch"
 			(at 41.275 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3347,7 +3348,7 @@
 				)
 			)
 		)
-		(property "Value" "XT30 Akku"
+		(property "Value" "XT30"
 			(at 41.275 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3945,12 +3946,22 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "Taiwan Semiconductor"
 			(at 125.73 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "43ea80e9-100d-454c-ad43-8ad702350c24")
@@ -4113,12 +4124,22 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "Bourns"
 			(at 220.98 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "32fed84d-41d9-4dec-b082-2045022069c8")
@@ -5011,12 +5032,22 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "Taiwan Semiconductor"
 			(at 125.73 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "c61a39b9-80ed-4e6b-a1ea-b90a0136d9a1")
@@ -5504,6 +5535,7 @@
 	(symbol
 		(lib_id "power:GND")
 		(at 110.49 83.82 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5513,7 +5545,7 @@
 		(dnp no)
 		(uuid "d3192b2b-aa76-43f2-ae01-d8ac6eb031bb")
 		(property "Reference" "#PWR01"
-			(at 110.49 90.17 0)
+			(at 110.49 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5524,7 +5556,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 110.49 87.63 0)
+			(at 110.49 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

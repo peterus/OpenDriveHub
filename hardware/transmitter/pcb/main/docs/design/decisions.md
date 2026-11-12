@@ -181,3 +181,11 @@ Entscheidung: (1) Q201 ist jetzt SI2369BDS-T1-GE3 (Vishay) statt AO3401A. Grund:
 (5) Mouser-Stand: SRP7028A-4R7M 1326 auf Lager, ab 0,946 €; PCF85263AT/AJ 154761 auf Lager, ab 1,30 €; USBLC6-2SC6 168029 auf Lager, ab 0,464 €; SS24 (Taiwan Semiconductor) 19696 auf Lager; ESP32-S3-WROOM-1U-N16R2 727 auf Lager, ab 5,40 €; TPS62933FDRLR nur 1 auf Lager (8000 erwartet am 2026-12-03), der Nutzer hat den Baustein vorrätig.
 
 *Session: Schenatic (#2, schematic)*
+
+## 2026-11-05 — GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-11-05)
+Entscheidung: Die Pinmap im Schaltplan ist gegen das Espressif-Datenblatt v1.8 geprüft (Recherche-Agent) und ohne Konflikt. Sie ersetzt die Tabelle in architecture.md (dort noch alt, ein Bus an IO4/IO5; der Abschnitt liegt außerhalb des Schreibbereichs der Schaltplan-Session und muss in einer Architektur-Session angepasst werden).
+Belegung (Funktion / GPIO / Modulpin): BOOT IO0 / 27; Akku-ADC (ADC1_CH0) IO1 / 39; I²C Link SDA/SCL IO4/IO5 / 4/5; /INT von der IO-PCB IO6 / 6 (10 kΩ Pull-up); Touch-INT IO7 / 7; Display DC IO9 / 17; Display CS IO10 / 18; SPI2 MOSI/SCK/MISO IO11/IO12/IO13 / 19/20/21; SD CS IO14 / 22; I²C lokal SDA/SCL IO15/IO16 / 8/9 (Touch 0x38, RTC 0x51); Display RST und Touch-RST IO21 / 23; Backlight IO38 / 31; USB D−/D+ IO19/IO20 / 13/14; UART0 TX/RX IO43/IO44 / 37/36. Frei mit No-Connect: IO2, IO3, IO8, IO17, IO18, IO35–37, IO39–42, IO45–48.
+Prüfergebnis: Alle Pins sind am N16R2 frei nutzbar (IO35–37 bei Quad-PSRAM, IO26–32 nicht herausgeführt). Strapping (IO0 mit internem Pull-up und Taster; IO3, IO45, IO46 offen) ist unkritisch. SPI2 läuft über IO-MUX (FSPIHD IO9, FSPICS0 IO10, FSPID IO11, FSPICLK IO12, FSPIQ IO13, FSPIWP IO14), keine GPIO-Matrix nötig; DC (IO9) und SD_CS (IO14) sind in der Software normale GPIOs. USB braucht laut Datenblatt keine Serienwiderstände.
+Bedenken: ADC2 (IO11–IO20) kollidiert mit Wi-Fi, die Akku-Messung liegt deshalb auf ADC1 (IO1). IO39–42 sind JTAG-Pins, als No-Connect unkritisch. Auf IO45 und IO46 darf beim Reset nichts High treiben. Interne Pull-ups (etwa 45 kΩ) sind zu schwach, externe Pull-ups sind vorhanden. VBUS-Erkennung am ESP32 fehlt (nicht nötig für USB-Serial-JTAG laut Annahme, nicht geprüft). Das Modul hat laut Notizen keinen 32k-Quarz an IO15/IO16 (keine Datenblattaussage).
+
+*Session: Schenatic (#2, schematic)*

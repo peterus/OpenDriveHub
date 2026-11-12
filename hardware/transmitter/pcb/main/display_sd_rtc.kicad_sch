@@ -2207,7 +2207,7 @@
 		)
 	)
 	(no_connect
-		(at 208.28 107.95)
+		(at 182.88 107.95)
 		(uuid "2d2c7497-2df5-4d82-8831-fcd8bcef12f1")
 	)
 	(no_connect
@@ -2260,7 +2260,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 115.57) (xy 180.34 115.57)
+			(xy 208.28 115.57) (xy 210.82 115.57)
 		)
 		(stroke
 			(width 0)
@@ -2310,7 +2310,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 113.03) (xy 180.34 113.03)
+			(xy 208.28 113.03) (xy 210.82 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2370,16 +2370,6 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 83.82) (xy 77.47 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "442e5a90-d771-4960-a986-a6b5f78710e1")
-	)
-	(wire
-		(pts
 			(xy 74.93 76.2) (xy 80.01 76.2)
 		)
 		(stroke
@@ -2430,7 +2420,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 105.41) (xy 180.34 105.41)
+			(xy 208.28 105.41) (xy 210.82 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2580,7 +2570,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 107.95) (xy 180.34 107.95)
+			(xy 208.28 107.95) (xy 210.82 107.95)
 		)
 		(stroke
 			(width 0)
@@ -2630,7 +2620,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 100.33) (xy 193.04 97.79)
+			(xy 198.12 100.33) (xy 198.12 97.79)
 		)
 		(stroke
 			(width 0)
@@ -2647,6 +2637,16 @@
 			(type default)
 		)
 		(uuid "c3cc81c5-9729-459d-9f65-d6685f36e8d4")
+	)
+	(wire
+		(pts
+			(xy 74.93 83.82) (xy 80.01 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c47bfb12-3799-4c21-a702-4829c3f65498")
 	)
 	(wire
 		(pts
@@ -2729,12 +2729,12 @@
 		(uuid "1de02726-0297-49e9-9e1e-7bf936be0739")
 	)
 	(label "I2C_LOC_SCL"
-		(at 180.34 105.41 180)
+		(at 210.82 105.41 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "21d9c05d-8b47-411d-8207-1f0d375004b1")
 	)
@@ -2749,12 +2749,12 @@
 		(uuid "24748e96-e0c6-444f-8aea-56bbdfca3ead")
 	)
 	(label "I2C_LOC_SDA"
-		(at 180.34 107.95 180)
+		(at 210.82 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "41cbfaf2-1216-4477-8a8d-5f1c9730ccd5")
 	)
@@ -2769,12 +2769,12 @@
 		(uuid "6da4560a-4ef0-4f51-895d-00ef6f345dd3")
 	)
 	(label "XTAL_I"
-		(at 180.34 113.03 180)
+		(at 210.82 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "8ae889f0-5b45-42e6-8f0d-4443b19e3dc3")
 	)
@@ -2798,16 +2798,6 @@
 		)
 		(uuid "8e8fb05e-9a5a-4bd6-be48-94d9ec1ae246")
 	)
-	(label "TFT_RST"
-		(at 77.47 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "962fe7fe-54ea-48ba-94b5-670739cc3351")
-	)
 	(label "XTAL_I"
 		(at 170.18 118.11 90)
 		(effects
@@ -2819,12 +2809,12 @@
 		(uuid "a9733597-3401-4154-9dea-87aa846e905b")
 	)
 	(label "XTAL_O"
-		(at 180.34 115.57 180)
+		(at 210.82 115.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "aee58e1f-7133-4bd2-a590-de1bbb0ec58f")
 	)
@@ -2933,6 +2923,17 @@
 			(justify right)
 		)
 		(uuid "86ed4b58-27b0-467c-9955-4ec4f14c7e4b")
+	)
+	(hierarchical_label "TFT_RST"
+		(shape passive)
+		(at 74.93 83.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9682b055-6442-45e8-9eda-f9452cc203f1")
 	)
 	(hierarchical_label "TFT_RST"
 		(shape passive)
@@ -3460,6 +3461,7 @@
 	(symbol
 		(lib_id "Timer_RTC:PCF85263AT")
 		(at 195.58 110.49 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4465,7 +4467,8 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 193.04 97.79 0)
+		(at 198.12 97.79 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4475,7 +4478,7 @@
 		(dnp no)
 		(uuid "b8b03872-edff-4296-8762-de2ef9b1a633")
 		(property "Reference" "#PWR40"
-			(at 193.04 101.6 0)
+			(at 203.1238 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4486,7 +4489,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 193.04 94.234 0)
+			(at 201.9427 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4496,7 +4499,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 193.04 97.79 0)
+			(at 198.12 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4507,7 +4510,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 97.79 0)
+			(at 198.12 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4518,7 +4521,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 193.04 97.79 0)
+			(at 198.12 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4719,12 +4722,22 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "Keystone"
 			(at 175.26 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "3fb890aa-24e3-459c-9563-e5372e87b893")
@@ -4921,6 +4934,7 @@
 	(symbol
 		(lib_id "power:GND")
 		(at 195.58 123.19 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4930,7 +4944,7 @@
 		(dnp no)
 		(uuid "d574ad0f-6a15-4622-a06c-c591ecd4903b")
 		(property "Reference" "#PWR45"
-			(at 195.58 129.54 0)
+			(at 201.0918 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4941,7 +4955,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 195.58 127 0)
+			(at 199.3201 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5143,12 +5157,22 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "IQD"
 			(at 170.18 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "25bbe3fe-78c8-4127-b309-d698e6be4e61")

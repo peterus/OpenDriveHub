@@ -2,7 +2,7 @@
 doc: requirements
 status: approved
 user_edited: false
-approved_at: 2026-10-22T19:35:09.028Z
+approved_at: 2026-11-12T21:07:36.111Z
 ---
 # Requirements
 
@@ -27,13 +27,13 @@ Die Bedienelemente selbst sind **nicht** auf einer Platine montiert (Panel-Monta
   - CC1 (A5) und CC2 (B5): je eigener 5,1 kΩ 1 % nach GND (Sink).
   - D+: A6 und B6 zu einem Netz, D−: A7 und B7 zu einem Netz, an IO20 / IO19.
   - SBU1/SBU2 offen. Schirm an GND.
-  - ESD-Schutz an D+/D− (z. B. USBLC6-2SC6, Annahme) und eine TVS auf VBUS.
+  - ESD-Schutz an D+/D−: USBLC6-2SC6 (ST) ist verbaut (Pin 5 an VBUS); TVS SMF5.0A auf VBUS. Die Werte stammen aus einem Slkor-Datenblatt, das ST-Datenblatt ist nicht geprüft.
   - Nur Programmieren und Debuggen, auch ohne Akku. Kein Laden.
-  - Die Pad-Nummerierung und die Mechanik stammen aus dem USB-Standard, **nicht** aus dem G-Switch-Datenblatt (kein Zugriff). Vor dem Layout den KiCad-Footprint `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV` gegen die Herstellerzeichnung prüfen.
+  - Der KiCad-Footprint `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV` ist vom Nutzer bestätigt (passt).
 - UART0-Header 1x4 (3V3, TX43, RX44, GND), Taster BOOT (GPIO0) und RESET (EN) auf der Platine.
-- RTC **DS3231MZ+** (SO-8, ±5 ppm, 0x68) mit CR1220.
+- RTC **PCF85263AT** (NXP, SO-8, I²C 0x51, Batterie-Umschaltung eingebaut) mit Quarz 32,768 kHz (IQD LFXTAL084885, 6 pF; CL im Chip auf 6 pF stellen, Standard 7 pF) und CR1220 (Keystone 500). Grund: DS3231MZ+ kostet bei Mouser etwa 13 €, für Zeitstempel reichen etwa ±20 ppm.
 - Akku-Eingang XT30. Ein/Aus: Schiebeschalter am Gehäuse (2-poliger XH).
-- Link zur IO-PCB: 5-poliger JST-XH (3V3, GND, SDA, SCL, /INT).
+- **I²C: zwei Busse** (Entscheidung des Nutzers). Link zur IO-PCB: 5-poliger JST-XH (3V3, GND, SDA, SCL, /INT); der Bus liegt an IO4/IO5, /INT an IO6. Zusätzlich ein lokaler Bus an IO15/IO16 für Touch (0x38) und RTC (0x51). Pull-ups 4,7 kΩ je Bus auf der Main-PCB.
 - **Entfällt in V1:** Audio, Balancer-Anschluss, Charger.
 
 ### IO-PCB
@@ -65,13 +65,14 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 
 - Quelle: 2S-LiPo (6,0–8,4 V, 2000 mAh nominal, 80 × 35 × 15 mm) über XT30. Der Akku wird **nicht** auf der Platine geladen (extern oder Austausch). Das spart Zeit und Geld in V1.
 - Entfällt: IP5389 aus dem Brief und BQ25798 aus dem Handoff.
-- Ein/Aus über Schiebeschalter am Gehäuse (Kabel, 2-poliger XH) im Akkupfad. Danach Verpolschutz (P-FET, z. B. AO3401A).
+- Ein/Aus über Schiebeschalter am Gehäuse (Kabel, 2-poliger XH) im Akkupfad. Danach Verpolschutz (P-FET Q201): SI2369BDS-T1-GE3 (Vishay), da AO3401A bei Mouser nicht gelistet ist.
 - **USB-Versorgung** (bestätigt): VBUS vom USB-C-Stecker auf der Platine speist die Schiene auch ohne Akku und bei ausgeschaltetem Schalter, damit Programmieren möglich ist.
   - Oder-Verknüpfung per Schottky-Diode (oder Ideal-Diode, Strom ≥ 1,5 A) vom Akkupfad und von VBUS auf VIN des Bucks. Die Diode im Akkupfad verhindert, dass VBUS in den Akku zurückspeist (der P-FET leitet in beide Richtungen).
   - VIN liegt bei USB nur bei etwa 4,4–4,5 V.
-- **Akku-Spannungsmessung** über einen Teiler an einen ADC1-Eingang des ESP32 (IO1). Die Firmware schaltet bei Unterspannung ab (Vorschlag: unter etwa 6,4 V, d. h. 3,2 V je Zelle), damit der Akku nicht tiefentladen wird.
+- **Akku-Spannungsmessung** über einen Teiler an einen ADC1-Eingang des ESP32 (IO1): 100 kΩ / 33 kΩ mit 100 nF am Knoten, 2,08 V am ADC bei 8,4 V, 12 dB Dämpfung. Die Firmware schaltet bei Unterspannung ab (Schwelle etwa 6,4 V, d. h. 3,2 V je Zelle; Vbat = Vadc × 133/33), damit der Akku nicht tiefentladen wird.
+- **Hardware-Unterspannungsschutz:** V1 nur Firmware. Für V2 vorgemerkt: Spannungswächter mit Hysterese, der Q201 sperrt (Details in decisions.md, Eintrag 2026-11-04).
 - **3,3-V-Schiene: TPS62933FDRLR** (FCCM-Variante, 3,8–30 V, 3 A, SOT-583-8; der Nutzer hat das Teil vorrätig). Keine 5-V-Schiene.
-  - Auslegung für 3,3 V bei 1 A, 500 kHz (gleich wie bei der PFM-Variante): Feedback 31,6 kΩ (oben) / 10 kΩ (unten), Induktivität 4,7 µH (Sättigungsstrom ≥ 5,8 A empfohlen), Ausgang 2 × 22 µF X7R ≥ 10 V, Eingang 2 × 10 µF X7R ≥ 25 V + 100 nF am Pin, Bootstrap 100 nF, Soft-Start 33 nF (≈ 4,8 ms; SS darf nicht offen bleiben).
+  - Auslegung für 3,3 V bei 1 A, 500 kHz (gleich wie bei der PFM-Variante): Feedback 31,6 kΩ (oben) / 10 kΩ (unten), Induktivität 4,7 µH: gewählt Bourns SRP7028A-4R7M (Isat 10 A, Irms 5,5 A), Ausgang 2 × 22 µF X7R ≥ 10 V, Eingang 2 × 10 µF X7R ≥ 25 V + 100 nF am Pin, Bootstrap 100 nF, Soft-Start 33 nF (≈ 4,8 ms; SS darf nicht offen bleiben).
   - **EN-Teiler ohne 6-V-UVLO** (damit USB allein startet): 187 kΩ von VIN nach EN, 76,8 kΩ von EN nach GND. Start bei ca. 4,0 V, Stopp bei ca. 3,6 V, bei 8,4 V liegen 2,45 V an EN (Limit 5,5 V). Der Schutz des Akkus bleibt in der Firmware.
   - Minimale Eingangsspannung für 3,3 V bei 1 A: rechnerisch ca. 3,7 V, Anlauf erst ab ca. 3,8 V. Bei USB mit Diode (ca. 4,4 V) bleibt etwa 0,6 V Reserve.
   - Die F-Variante hat festen Takt: Ruhestrom ca. 125 µA statt 12 µA, geringere Welligkeit, schlechterer Wirkungsgrad bei Leichtlast. Der Induktorstrom darf negativ werden, die Dioden am Eingang blockieren die Rückspeisung.
@@ -117,15 +118,19 @@ Nicht festgelegt.
 - **Joystick-Belegung** wird später gemessen; die Stecker pro Achse sind gleich belegt.
 - **USB-C** direkt auf der Main-PCB (GT-USB-7010ASV), Dioden-Oder mit dem Akkupfad.
 - **Display:** Platzhalter-Header (ST7796 + FT6236), endgültig mit dem gewählten Modul.
-- **RTC:** DS3231MZ+ (SO-8). **Buck:** TPS62933FDRLR (der Nutzer hat ihn).
+- **RTC:** PCF85263AT (NXP, SO-8, 0x51) mit Quarz LFXTAL084885 (6 pF) und CR1220 (Keystone 500). **Buck:** TPS62933FDRLR (der Nutzer hat ihn).
 
 ### Offen
-- **GT-USB-7010ASV:** nicht bei Mouser gefunden (nur LCSC/JLCPCB C2988369). Das Datenblatt konnte nicht geladen werden, Mechanik (Überstand über Kante, Raster) ist unverifiziert. Bestellweg bestätigen.
+- **GT-USB-7010ASV:** Footprint vom Nutzer bestätigt. Offen bleibt nur der Bestellweg (LCSC/JLCPCB C2988369, nicht bei Mouser gefunden).
 - **Display-Modul** auswählen, danach Header-Belegung anpassen.
 - **Analoge Eingänge** laufen über I²C-ADCs. Wenn die Latenz stört, gehen sie direkt an die Main-PCB.
 - **Größe der IO-PCB und Position** im Gehäuse (25 Stecker). Klären, sobald das Gehäusemodell vorliegt.
 - **Entprellung** von Tastern und Drehgebern (RC oder Firmware); externe Pull-ups bei langen Kabeln.
-- **Hardware-Unterspannungsschutz:** in V1 nur Firmware-Abschaltung.
+- **Hardware-Unterspannungsschutz:** V1 nur Firmware-Abschaltung (etwa 6,4 V). V2: Spannungswächter mit Hysterese, der Q201 sperrt; ein Wächter-Typ (MPN, Datenblatt) ist noch nicht ausgesucht.
+- **Touch-RST** (J401 Pin 13) teilt sich IO21 mit TFT_RST (Annahme, keine eigene Pinmap-Zuordnung).
+- **Quarz Y401:** Lastkapazität 6 pF; die Firmware muss CL im PCF85263A auf 6 pF stellen (Standard 7 pF).
+- **CR1220 im Keystone-500-Halter:** Passform offen (Keystone nennt BR1212, CR1216, CL1220, CR1225). Pad 1 = Plus ist nicht belegt.
+- **VBUS-Erkennung am ESP32** fehlt (nicht geprüft, ob nötig).
 - **Beleuchtete Taster:** Mouser-MPN fehlt.
 - Umgebung, EMV, Zertifizierung.
 - Strombudget und Laufzeit.
