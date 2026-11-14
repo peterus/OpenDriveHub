@@ -141,6 +141,17 @@ Check pad count (41), pitch 1.27 mm and EPAD array against Fig. 11-2 [D1 p.46]; 
 - IO47/IO48 would run at 1.8 V only on R16V variants, not on R2 [D1 p.12].
 - Certified antenna gain ≤ 2.33 dBi; other antennas may require new testing [D1 p.44].
 
+## GPIO17 / GPIO18 as power-hold output / input (researched 2026-11-14)
+
+- GPIO17 (pin 10) and GPIO18 (pin 11) are RTC GPIOs (RTC_GPIO17 / RTC_GPIO18, ADC2_CH6/7, U1TXD/U1RXD) [D1 p.11]; ESP-IDF GPIO page lists RTC GPIO0–21 [D4].
+- Not strapping pins (only GPIO0, 3, 45, 46) [D1 p.13]. Not used by the N16R2 flash/PSRAM: Quad PSRAM, only IO35–37 are Octal-PSRAM-reserved [D1 p.12 fn b]. Module-internal flash/PSRAM use dedicated SPI pins not exposed (IO26–32).
+- Deep sleep hold: `gpio_hold_en()` alone cannot hold a digital GPIO in deep sleep on ESP32-S3; use `gpio_hold_en(pin)` + `gpio_deep_sleep_hold_en()`, or the RTC route `rtc_gpio_hold_en()` (RTC pads) [D4]. Hold must be released (`gpio_hold_dis`/`rtc_gpio_hold_dis`) after wake before reconfiguring [D5].
+- Light sleep: digital pad state is preserved ("internal states preserved") [D5]; explicit hold is only required if the peripheral domain is powered down. Not explicitly stated for output level; add `gpio_hold_en` to be safe (assumption).
+- Reset: a pin hold is released by chip reset / ROM boot ("hold state of all pads will be cancelled during ROM boot") [D4]. So hold does NOT survive a watchdog reset; the pin returns to its reset default (input, hi-Z / pull per IO MUX table — exact reset column for GPIO17/18 NOT verified). TRM defaults may also be changed by the bootloader/app startup before app_main [D4]. Do not rely on the pin staying high through reset: add an external pull-up (to the EN-side rail only while powered) or design the latch so a reset glitch is harmless; R pull-down to GND at the EN node keeps the converter off at power-up.
+- ROM/bootloader: ROM reads only GPIO_STRAP_REG; no documented use of GPIO17/18 [D6]. Strapping sample window 3 ms after EN high [D1 p.14]. Typical time to app_main: not specified in the docs read (bootloader log level and image verification affect it; assumption: roughly 300–500 ms, measure it). Chip power must already be held by the user's button until the app sets GPIO17 high.
+- GPIO18 as input with external pull-up: no restriction found; default input and internal ~45 kΩ pulls [D1 p.27]; fine as a normal input after boot.
+- Not verified: reset-state column for GPIO17/18 in the ESP32-S3 Series Datasheet (IO MUX table) and the TRM; boot-time figure.
+
 ## Pin map proposal (project use; assumption — not from the datasheet)
 
 | Function | GPIO | Pin |
@@ -169,4 +180,7 @@ Avoid IO3, IO45, IO46 (strapping). SPI2 pins can be mapped to any GPIO through t
 
 - [D1] Espressif ESP32-S3-WROOM-1 & ESP32-S3-WROOM-1U Datasheet v1.8, https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf, accessed 2026-10-22
 - [D2] ESP-IDF v4.4.4 ESP32-S3 ADC API page, https://docs.espressif.com/projects/esp-idf/en/v4.4.4/esp32s3/api-reference/peripherals/adc.html, accessed 2026-11-04
+- [D4] ESP-IDF GPIO & RTC GPIO, https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html, accessed 2026-11-14
+- [D5] ESP-IDF Sleep Modes, https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/sleep_modes.html, accessed 2026-11-14
+- [D6] ESP-IDF Startup / Bootloader guides, https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/startup.html, accessed 2026-11-14
 - [D3] ESP-IDF ADC overview / ADC calibration pages (esp32s3, latest), https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc/adc_calibration.html, accessed 2026-11-04

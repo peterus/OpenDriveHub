@@ -189,3 +189,44 @@ Prüfergebnis: Alle Pins sind am N16R2 frei nutzbar (IO35–37 bei Quad-PSRAM, I
 Bedenken: ADC2 (IO11–IO20) kollidiert mit Wi-Fi, die Akku-Messung liegt deshalb auf ADC1 (IO1). IO39–42 sind JTAG-Pins, als No-Connect unkritisch. Auf IO45 und IO46 darf beim Reset nichts High treiben. Interne Pull-ups (etwa 45 kΩ) sind zu schwach, externe Pull-ups sind vorhanden. VBUS-Erkennung am ESP32 fehlt (nicht nötig für USB-Serial-JTAG laut Annahme, nicht geprüft). Das Modul hat laut Notizen keinen 32k-Quarz an IO15/IO16 (keine Datenblattaussage).
 
 *Session: Schenatic (#2, schematic)*
+
+## 2026-11-14 — Stromversorgung auf 1S2P-Pack, USB-C-Laden (BQ24074), Buck-Boost (TPS63000), Soft-Latch
+**Entscheidung (Nutzer, 2026-11-14):** Ein 18650-Pack 1S2P (PALO 3,7 V, 5200 mAh, XH2.54-2P, 68 × 37 × 19 mm, nach Händlerangabe mit Schutzschaltung) statt 2S-LiPo mit XT30. Laden über USB-C ist in V1 dabei, der Sender läuft beim Laden weiter (Power-Path), Buck-Boost für 3,3 V. Ein/Aus über Taster mit Soft-Latch statt Schiebeschalter. Beim Einstecken von USB schaltet der Sender nicht automatisch ein (nur Laden).
+
+**Umsetzung im Schaltplan (Power-Sheet, Sheets MCU und Root angepasst):**
+- Akku (J201 XH-2) → Q201 DMP2035U-7 (P-FET, Drain an Akku+, Source VBAT_PROT, Gate GND; Rds(on) max 45 mΩ bei −2,5 V, SI2369BDS wegen fehlender Spezifikation bei −3 V verworfen) → BQ24074RGTR U201 (BAT).
+- U201: IN = VBUS (1 µF, PWR_FLAG), OUT = VSYS (4,7 µF), BAT 4,7 µF, ISET 887 Ω (etwa 1,0 A), ILIM 1,15 kΩ mit EN2 = VSYS und EN1 = GND (Eingangsstrom etwa 1,3 A), TMR 68,1 kΩ (etwa 9,1 h, nötig weil der Standard von 5 h für 1 A auf 5,2 Ah zu kurz ist), TS 10 kΩ fest (kein NTC im Pack), ITERM offen (10 % von ICHG), CE GND, CHG und PGOOD mit 100 kΩ Pull-up nach +3V3.
+- U202 TPS63000DRCR (Buck-Boost, 3,3 V): VIN = VSYS (10 µF), VINA über 100 Ω und 100 nF, PS/SYNC GND (Power-Save), L201 2,2 µH (Bourns SRN3015BTA-2R2M), FB-Teiler 1,0 MΩ / 178 kΩ mit 2,2 pF (3,31 V), Ausgang 2 × 10 µF. TPS63802 hat in KiCad kein Symbol. D201/D202 (SS24), TPS62933F und L201 SRP7028A wurden entfernt.
+- Soft-Latch: J202 (XH-2, Taster ohne Polarität) legt VSYS über BTN und D201 (NSR0530HT3G) auf PWR_EN (EN des TPS63000, 100 kΩ nach GND, 2,2 µF); ESP32 hält über IO17 (PWR_HOLD) und D202 (EN muss innerhalb etwa 0,4 s nach dem Einschalten gesetzt sein). Tasterstatus: Q202 2N7002 (Gate BTN, Drain BTN_N mit 100 kΩ Pull-up nach +3V3) an IO18. Pegelwandlung, weil VSYS bis 4,4 V hat.
+- Akku-Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF (2,10 V bei 4,2 V; Vbat = Vadc × 2), ADC1 an IO1. Laufender Strom etwa 21 µA bei 4,2 V.
+- Neue Signale (Sheet-Pins, Root verdrahtet): CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig), PWR_HOLD (IO17, Ausgang), BTN_N (IO18, Eingang, low = gedrückt).
+
+**Firmware-Anforderungen:** PWR_HOLD sofort nach dem Booten auf high setzen; langer Tastendruck schaltet aus (PWR_HOLD low); Akku-Spannung (IO1, gefiltert, Hysterese) kontrollieren und bei etwa 3,3 V herunterfahren; beim Einschalten ohne USB und mit zu niedriger Spannung sofort wieder aus. Offen: Halten von IO17 im Deep-Sleep (RTC-Hold) im Datenblatt prüfen.
+
+**Annahmen und offene Punkte:**
+- Pack-Angaben (Kapazität, Schutzschaltung, Abschaltspannungen, Polung des XH-Steckers) sind unverifiziert: Leerlaufspannung und Verhalten am Labornetzteil messen, Polung mit Multimeter prüfen. Ob der BQ24074 einen tiefentladenen Pack (Schutz ausgelöst, 0 V) wieder anlädt, ist nicht geprüft.
+- Der BQ24074 hat keine Tiefentladungsabschaltung, der TPS63000 schützt den Akku nicht (UVLO 1,5–1,8 V); der Schutz liegt in der Firmware und in der Schutzplatine des Packs.
+- ILIM-Modus: etwa 1,3 A Eingangsstrom, ohne PD-Controller (USB-C mit 5,1 kΩ an CC liefert nur 0,5/1,5 A laut Quelle); CC-Widerstände unverändert.
+- Induktivität: Isat 2,1 A typ (Agent, Bourns-Datenblatt) liegt nur knapp über der Stromgrenze des TPS63000 (1,8 A typ, 2,0 A max); Footprint vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx` (Land pattern des Bourns-Teils prüfen oder eigenen Footprint). Alternative SRN3012BTA-2R2M.
+- Layout-Randbedingungen (Nutzer): Der Akku-Stecker J201 schaut in die Akkubox (PCB-Kante dort). An dieser Kante liegt kein weiterer Anschluss, auch keine Buchsen von USB-C, microSD, Display, Link, UART oder Taster. Q201 und Lader nahe am J201 platzieren, Leitung zwischen J201 und Q201 kurz (ungeschützt).
+- Layoutregeln TPS63000: PGND und GND an einem Punkt nahe dem GND-Pin verbinden, Thermal pad an PGND; BQ24074: Thermal pad an GND mit Vias, Kondensatoren dicht am IC.
+- Q201: Gate an GND (Dauer-Ein); wegen Vgs −3 V bei leerem Akku nur Typen mit Rds(on) spezifiziert bei −2,5 V verwenden.
+- Doku: requirements.md (freigegeben) und architecture.md (Power tree, Blocks) nennen noch 2S-LiPo, XT30, TPS62933F und kein Laden; sie müssen in einer eigenen Session angepasst werden (bei requirements.md mit erneuter Freigabe).
+- Die Verwechslung der beiden XH-2-Stecker (Akku und Taster) bleibt möglich; J201 und J202 liegen auf verschiedenen Kanten.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-11-14 — IO17-Prüfung (PWR_HOLD) und Soft-Latch-Überbrückung C210 auf 10 µF
+**Prüfung (Agent, Modul-Datenblatt p.11–14, ESP-IDF-Doku; Notizen in docs/parts/ESP32-S3-WROOM-1U-N16R2/notes.md):**
+- IO17 und IO18 sind RTC-GPIOs (RTC_GPIO17/18), keine Strapping-Pins (nur IO0, IO3, IO45, IO46) und beim Quad-Flash/-PSRAM des N16R2 nicht belegt (nur IO35–37 bei Octal-Modulen).
+- Halten im Deep-Sleep geht mit `rtc_gpio_hold_en()` oder `gpio_hold_en()` zusammen mit `gpio_deep_sleep_hold_en()`; Hold nach dem Aufwachen vor dem Umkonfigurieren lösen. Light-Sleep: Pegel in der Doku nicht ausdrücklich genannt, zusätzlich `gpio_hold_en` setzen (Annahme).
+- Nach jedem Reset (auch Watchdog) werden alle Pad-Holds beim ROM-Boot aufgehoben: IO17 fällt auf den Reset-Standard zurück (Pull-Zustand laut Datenblatt-Tabelle nicht geprüft). Die Selbsthaltung bricht dadurch kurz weg.
+- Bootzeit bis `app_main` ist nirgends angegeben (Schätzung einige hundert ms): messen.
+
+**Folge:** C210 am Netz PWR_EN von 2,2 µF auf 10 µF (mit 100 kΩ: τ = 1 s). EN (Schwelle 1,2 V) bleibt nach dem Loslassen oder einem Reset etwa 1 s oben, beim Ausschalten fällt EN auf unter 0,4 V in etwa 2 s. Das überbrückt Boot und Watchdog-Reset; ein Aus-Tastendruck wirkt mit etwa 1 bis 2 s Verzögerung.
+
+**Firmware-Hinweis:** Beim Start im Deep-Sleep-Fall Hold lösen, danach IO17 sofort auf high setzen; IO18 als Eingang ohne internen Pull (externer 100 kΩ Pull-up ist da).
+
+**Nutzer-Entscheidungen zu den offenen Punkten (2026-11-14):** Pack-Daten sind nicht streng (mit den vorhandenen Angaben arbeiten); das Wiederanladen eines tiefentladenen Packs muss der BQ24074 nicht können (die Firmware soll Tiefentladung vermeiden, bei Bedarf externer Teiler/Vorladung); der Akkuschutz liegt in der Firmware.
+
+*Session: Schenatic (#2, schematic)*

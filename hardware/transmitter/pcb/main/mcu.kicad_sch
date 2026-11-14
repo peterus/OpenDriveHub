@@ -3006,10 +3006,6 @@
 		(uuid "1e7c168c-4c9f-4163-81e5-0c485ecac721")
 	)
 	(no_connect
-		(at 149.86 54.61)
-		(uuid "1fb94e56-c132-440b-a846-4fed67ecdadc")
-	)
-	(no_connect
 		(at 180.34 85.09)
 		(uuid "2af83d8a-b3b3-474d-8498-929fe6032ded")
 	)
@@ -3018,24 +3014,12 @@
 		(uuid "314f0ebc-db4b-49c5-a8cf-a8cbca5def8c")
 	)
 	(no_connect
-		(at 149.86 69.85)
-		(uuid "383d2171-2899-464b-9237-62174f31b14d")
-	)
-	(no_connect
 		(at 149.86 57.15)
 		(uuid "58769c25-e88f-45cc-9cb8-de38d4e1481d")
 	)
 	(no_connect
 		(at 180.34 67.31)
 		(uuid "678db620-75d1-42ba-bcf9-93d503d3c49a")
-	)
-	(no_connect
-		(at 180.34 52.07)
-		(uuid "67e12ca1-9f42-47c9-a8b1-1b351ee3ba43")
-	)
-	(no_connect
-		(at 180.34 49.53)
-		(uuid "695457d3-aeee-4601-ae73-13942767cf9c")
 	)
 	(no_connect
 		(at 180.34 77.47)
@@ -3087,6 +3071,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 69.85) (xy 147.32 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0bed9168-6495-42ef-a740-23988c869dbf")
+	)
+	(wire
+		(pts
 			(xy 114.3 77.47) (xy 114.3 80.01)
 		)
 		(stroke
@@ -3124,6 +3118,16 @@
 			(type default)
 		)
 		(uuid "300ce181-a9ac-48bf-97d7-1d3d9f54ed86")
+	)
+	(wire
+		(pts
+			(xy 149.86 54.61) (xy 147.32 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31c9b0b2-623f-40ff-907e-dacee7a1ed13")
 	)
 	(wire
 		(pts
@@ -3297,6 +3301,16 @@
 	)
 	(wire
 		(pts
+			(xy 180.34 49.53) (xy 182.88 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fa635ae-29bc-4edf-935a-a7ccc29bb3dd")
+	)
+	(wire
+		(pts
 			(xy 123.19 55.88) (xy 123.19 58.42)
 		)
 		(stroke
@@ -3394,6 +3408,16 @@
 			(type default)
 		)
 		(uuid "79ec7ea3-f092-4152-8b11-cbba6f773158")
+	)
+	(wire
+		(pts
+			(xy 180.34 52.07) (xy 182.88 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a859447-93f3-4bdb-aca7-3856f928cb24")
 	)
 	(wire
 		(pts
@@ -3907,6 +3931,17 @@
 		)
 		(uuid "1ab8749f-1c83-4537-9d30-d55de651c38a")
 	)
+	(hierarchical_label "CHG_N"
+		(shape passive)
+		(at 147.32 69.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "20d0b436-61a8-4847-bac8-9f2cbd18b712")
+	)
 	(hierarchical_label "SPI_MOSI"
 		(shape passive)
 		(at 144.78 77.47 180)
@@ -3940,6 +3975,17 @@
 		)
 		(uuid "330bdfab-5d90-47d9-bad4-a51ff6bd629e")
 	)
+	(hierarchical_label "PWR_HOLD"
+		(shape passive)
+		(at 182.88 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3cce6bc9-1c67-4895-90b3-26c71d6d4b41")
+	)
 	(hierarchical_label "SPI_MISO"
 		(shape passive)
 		(at 144.78 82.55 180)
@@ -3961,6 +4007,17 @@
 			(justify right)
 		)
 		(uuid "94ca5482-ecd4-48da-abbd-14bca08f8108")
+	)
+	(hierarchical_label "PGOOD_N"
+		(shape passive)
+		(at 147.32 54.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a596dfe4-5725-46b6-a15d-f5a0c7995a26")
 	)
 	(hierarchical_label "I2C_IO_SDA"
 		(shape passive)
@@ -4016,6 +4073,17 @@
 			(justify right)
 		)
 		(uuid "df319ec9-5279-4218-9d94-b9c3566cf90b")
+	)
+	(hierarchical_label "BTN_N"
+		(shape passive)
+		(at 182.88 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e53a38d4-ccf8-4152-8e25-1bf2ff76254d")
 	)
 	(hierarchical_label "I2C_LOC_SDA"
 		(shape passive)

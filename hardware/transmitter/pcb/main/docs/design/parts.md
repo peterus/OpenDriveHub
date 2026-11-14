@@ -8,20 +8,23 @@ approved_at:
 
 ## Key parts
 
-Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu bestätigt. Mouser-Daten (Preise in EUR, Stand 2026-11-05) über die Mouser-API.
+Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu bestätigt. Mouser-Daten (Preise in EUR, Stand 2026-11-05 bis 2026-11-14) über die Mouser-API. Stand 2026-11-14: Stromversorgung auf einen 1S2P-18650-Pack (3,7 V, 5200 mAh) umgestellt, Laden über USB-C.
 
 | Role | MPN | Rationale | Status | Notes |
 |---|---|---|---|---|
 | MCU (Main) | ESP32-S3-WROOM-1U-N16R2 | U.FL-Antenne; Quad-PSRAM, GPIO35–37 bleiben frei | placed | U301; Mouser 356-ESP32S3WM1UN16R2, 727 auf Lager, ab 5,40 €; Symbol `RF_Module:ESP32-S3-WROOM-1`, Footprint `RF_Module:ESP32-S3-WROOM-1U`; [Notizen](../parts/ESP32-S3-WROOM-1U-N16R2/notes.md) |
-| 3,3-V-Buck (Main) | TPS62933FDRLR | FCCM-Variante, hat der Nutzer vorrätig | placed | U201; Mouser 595-TPS62933FDRLR, nur 1 auf Lager (8000 am 2026-12-03 erwartet), ab 1,46 €; Symbol `Regulator_Switching:TPS62933F`, `Package_TO_SOT_SMD:SOT-583-8`; [Notizen](../parts/TPS62933FDRLR/notes.md) und [PFM-Notizen](../parts/TPS62933/notes.md) |
-| Induktivität Buck | SRP7028A-4R7M (Bourns) | 4,7 µH, Isat 10 A, Irms 5,5 A, DCR 37 mΩ, 7,3 × 6,6 × 2,8 mm | placed | L201; Mouser 652-SRP7028A-4R7M, 1326 auf Lager, ab 0,946 €; Footprint `Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm` (Pads 2,95 mm, Datenblatt 2,5 mm empfohlen); Alternative bei Platzmangel: Coilcraft XAL5030-472MEC (nicht verifiziert); [Notizen](../parts/SRP7028A-4R7M/notes.md) |
+| Akku-Pack | PALO 18650 1S2P, 3,7 V, 5200 mAh (Amazon) | ein Pack, XH2.54-2P, 68 × 37 × 19 mm, nach Händlerangabe mit Schutzschaltung | chosen | keine MPN; Angaben unverifiziert (Kapazität, Schutz-Abschaltspannungen, Polung des Steckers mit Multimeter prüfen) |
+| Lader mit Power-Path | BQ24074RGTR (TI) | USB-C-Laden bei laufendem Sender, OUT 4,4 V bei USB, sonst Akku | placed | U201; Mouser 595-BQ24074RGTR, 5196 auf Lager, ab 2,08 €; ISET 887 Ω (etwa 1,0 A), ILIM 1,15 kΩ (etwa 1,3 A, EN2 = VSYS, EN1 = GND), TMR 68,1 kΩ (etwa 9,1 h), TS 10 kΩ fest, ITERM offen, CE an GND, CHG/PGOOD 100 kΩ Pull-up; Symbol `Battery_Management:BQ24074RGT`, Footprint `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm`; [Notizen](../parts/BQ24074RGTR/notes.md) |
+| 3,3-V-Buck-Boost (Main) | TPS63000DRCR (TI) | VIN 1,8–5,5 V, 3,3 V über FB-Teiler 1,0 MΩ / 178 kΩ, 1,8 A Schalter | placed | U202; Mouser 595-TPS63000DRCR, 7766 auf Lager, ab 2,30 €; Symbol `Regulator_Switching:TPS63000`, Footprint `Package_SON:Texas_DRC0010J_ThermalVias`; TPS63802 hat in KiCad kein Symbol; [Notizen](../parts/TPS63000DRCR/notes.md) |
+| Induktivität Buck-Boost | SRN3015BTA-2R2M (Bourns) | 2,2 µH, 3 × 3 × 1,3 mm; Isat 2,1 A typ (Agent, aus Datenblatt, knapp über 2,0 A Grenzstrom), Irms 2,5 A, DCR 72 mΩ max | placed | L201; Mouser 652-SRN3015BTA-2R2M, 13671 auf Lager, ab 0,355 €; Footprint vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx` (Land pattern 0,9 × 3,5 mm nach Datenblatt, vor dem Layout prüfen); Alternative Isat-stärker: SRN3012BTA-2R2M (2,9 A laut Mouser, nicht geprüft); [Notizen](../parts/SRN3015BTA-2R2M/notes.md) |
+| Verpolschutz (Main) | DMP2035U-7 (Diodes) | P-FET im Akkupfad, Rds(on) max 45 mΩ bei −2,5 V (Vgs −3 V bei leerem Akku) | placed | Q201; Mouser 621-DMP2035U-7, 1905 auf Lager, ab 0,613 €; Vgs max ±10 V, Vds −20 V; Symbol `Transistor_FET:AO3401A` (Pins G=1, S=2, D=3), Footprint `Package_TO_SOT_SMD:SOT-23`; Gate an GND; [Notizen](../parts/DMP2035U-7/notes.md) |
+| Soft-Latch Ein/Aus | NSR0530HT3G (onsemi), 2N7002-7-F (Diodes) | Taster auf EN des TPS63000, Halten über IO17 (PWR_HOLD), Tasterstatus an IO18 (BTN_N) | placed | D201/D202 (SOD-323, 30 V, 0,5 A; BAT54J ist bei Mouser nicht lieferbar), Q202; Mouser 863-NSR0530HT3G, 40847 auf Lager, 0,151 €; Mouser 621-2N7002-F, 198045 auf Lager, 0,186 €; R212 100 kΩ und C210 2,2 µF an PWR_EN (etwa 0,4 s Überbrückung beim Booten), R213 100 kΩ an BTN, R214 100 kΩ Pull-up |
+| Akku-Stecker | B2B-XH-A(LF)(SN) (JST) | XH 2-polig, Pack mit XH2.54-2P | placed | J201; Mouser 306-B2BXHALFSNP, 151154 auf Lager, ab 0,089 €; Footprint `Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical`; Buchse muss in die Akkubox schauen, an dieser Kante keine weiteren Anschlüsse |
+| Taster-Stecker | B2B-XH-A(LF)(SN) (JST) | Taster extern per Kabel (Soft-Latch), ohne Polarität | placed | J202; liegt an einer anderen Kante als J201 |
+| USB-C (Main) | GT-USB-7010ASV (G-Switch) | Nutzerwahl, 16P, SMD, Right-Angle | placed | J302; Symbol `Connector:USB_C_Receptacle_USB2.0_16P`, Footprint `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV` (vom Nutzer bestätigt, passt); LCSC/JLCPCB C2988369, nicht bei Mouser gefunden; [Notizen](../parts/GT-USB-7010ASV/notes.md); TVS D203 SMF5.0A (SOD-123F) auf VBUS |
 | RTC (Main) | PCF85263AT/AJ (NXP) | SO-8, Quarz 32,768 kHz (Last intern 6/7/12,5 pF wählbar), Batterie-Umschaltung eingebaut, 0x51, 320 nA | placed | U401; Mouser 771-PCF85263AT/AJ, 154761 auf Lager, ab 1,30 €; Symbol `Timer_RTC:PCF85263AT`, Footprint `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm`; C401/C403 100 nF; INTA unbenutzt (Standard nach Reset: 32,768 kHz); [Notizen](../parts/PCF85263AT/notes.md); Alternative MCP7940N-I/SN (Mouser 579-MCP7940N-I/SN, ab 0,731 €, [Notizen](../parts/MCP7940N/notes.md)) |
 | Quarz RTC | LFXTAL084885 (IQD) | 32,768 kHz, 6 pF, 3,2 × 1,5 mm | placed | Y401; Mouser 449-LFXTAL084885, 32845 auf Lager, ab 0,783 €; Footprint `Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm`; Firmware muss CL im PCF85263A auf 6 pF stellen (Standard 7 pF) |
 | Batteriehalter RTC | Keystone 500 (12 mm, THT) | CR1220 | placed | BT401; Mouser 534-500, 33911 auf Lager, ab 1,27 €; Footprint `Battery:BatteryHolder_Keystone_500` passt bei Abstand (9,98 mm) und Bohrung (1,0 mm); Keystone nennt als Zellen BR1212, CR1216, CL1220 und CR1225 (CR1220 nicht ausdrücklich, Passform prüfen); Pad 1 = Plus nicht belegt |
-| Verpolschutz (Main) | SI2369BDS-T1-GE3 (Vishay) | P-FET im VBAT-Pfad | placed | Q201; AO3401A ist bei Mouser nicht gelistet. Mouser 78-SI2369BDS-T1-GE3, 312431 auf Lager, ab 0,636 €; Rds(on) max. 39 mΩ bei −4,5 V, Vgs −20/+16 V; Symbol `Transistor_FET:AO3401A` (Pins G=1, S=2, D=3 stimmen), Footprint `Package_TO_SOT_SMD:SOT-23`; Gate an GND; [Notizen](../parts/SI2343CDS-T1-BE3/notes.md) (Vergleich) |
-| Speisedioden (Main) | SS24 (Taiwan Semiconductor) | Oder-Verknüpfung Akku/VBUS | placed | D201 (Akku), D202 (VBUS); Mouser 821-SS24, 19696 auf Lager, ab 0,413 €; TVS D203 SMF5.0A (SOD-123F) auf VBUS |
-| Akku-Stecker | XT30PW-M | 2S-LiPo | placed | J201, Footprint `Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal`; Schalter-XH J202 |
-| USB-C (Main) | GT-USB-7010ASV (G-Switch) | Nutzerwahl, 16P, SMD, Right-Angle | placed | J302; Symbol `Connector:USB_C_Receptacle_USB2.0_16P`, Footprint `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV` (vom Nutzer bestätigt, passt); LCSC/JLCPCB C2988369, nicht bei Mouser gefunden; [Notizen](../parts/GT-USB-7010ASV/notes.md) |
 | USB-ESD | USBLC6-2SC6 (ST) | Schutz D+/D−, Pin 5 an VBUS | placed | U302; Mouser 511-USBLC6-2SC6, 168029 auf Lager, ab 0,464 €; SOT-23-6; Werte aus Slkor-Datenblatt (Rev.1), ST-Datenblatt nicht geprüft; [Notizen](../parts/USBLC6-2SC6/notes.md) |
 | Antenne | U.FL | 2,4 GHz extern | candidate | am Modul integriert (-1U), kein eigenes Symbol |
 | Display / Touch | ST7796 / FT6236 | Platzhalter-Header | placed | J401 1x14; Pin 13 (Touch-RST) teilt sich TFT_RST (IO21); Pin 14 = GND (Platzhalter) |
@@ -32,7 +35,13 @@ Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu best�
 | ADC (IO) | ADS1115IDGSR | 4 Kanäle, 16 Bit; 2 Stück für 6 Achsen | candidate | [Notizen](../parts/ADS1115/notes.md); `Analog_ADC:ADS1115IDGS`, `Package_SO:TSSOP-10_3x3mm_P0.5mm`; Mouser 595-ADS1115IDGSR (nicht geprüft) |
 | Joystick | JH-D400X-R4 | Vorgabe, Poti 10 kΩ, mit Taster | chosen | [Notizen](../parts/JH-D400X-R4/notes.md); kein Footprint nötig |
 | Bedienelemente | Kippschalter, beleuchtete Taster, Tact, EC11 | Panel-Montage, per Kabel | chosen | kein Footprint; Details im Brief (§4) |
-| Charger | BQ25798RQMR / IP5389 | Laden in V1 gestrichen | rejected | |
+| 3,3-V-Buck | TPS62933FDRLR | 2S-Konzept, durch TPS63000 ersetzt (1S-Pack braucht Buck-Boost) | rejected | war U201, hat der Nutzer vorrätig; [Notizen](../parts/TPS62933FDRLR/notes.md) |
+| Induktivität Buck | SRP7028A-4R7M | gehörte zum TPS62933F | rejected | [Notizen](../parts/SRP7028A-4R7M/notes.md) |
+| Speisedioden | SS24 | Power-Path-Lader mischt USB und Akku selbst | rejected | waren D201/D202 |
+| Akku-Stecker XT30 | XT30PW-M | 2S-LiPo entfällt, Pack hat XH | rejected | |
+| P-FET SI2369BDS | SI2369BDS-T1-GE3 | Rds(on) nur bei −4,5/−10 V spezifiziert, bei −3 V etwa 0,2 Ω (Schätzung) | rejected | ersetzt durch DMP2035U-7; [Notizen](../parts/SI2369BDS-T1-GE3/notes.md) |
+| Charger BQ25798/IP5389 | BQ25798RQMR / IP5389 | zu komplex, durch BQ24074 ersetzt | rejected | |
+| Schottky BAT54J | BAT54J,115 | bei Mouser nicht lieferbar (Lieferzeit 365 Tage) | rejected | ersetzt durch NSR0530HT3G |
 | Audio | MAX98357AETE+T | in V1 weggelassen | rejected | evtl. später |
 | Balancer-Anschluss | JST-XH 3-polig | wird nicht gebraucht | rejected | |
 | I²C-Mux | TCA9548APWR | Module entfallen | rejected | |
@@ -40,8 +49,8 @@ Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu best�
 | Modul-Sockets | JST-XH 5-polig ×8 | Module entfallen | rejected | |
 | RTC DS3231SN | DS3231SN# | kein eigenes KiCad-Symbol | rejected | |
 | RTC DS3231MZ+ | DS3231MZ+ | ±5 ppm | rejected | etwa 13 € bei Mouser, durch PCF85263AT ersetzt |
-| P-FET AO3401A | AO3401A | Verpolschutz | rejected | bei Mouser nicht gelistet, durch SI2369BDS-T1-GE3 ersetzt |
-| Buck PFM | TPS62933DRLR | hat der Nutzer nicht | rejected | durch die F-Variante ersetzt |
+| P-FET AO3401A | AO3401A | Verpolschutz | rejected | bei Mouser nicht gelistet |
+| Buck PFM | TPS62933DRLR | hat der Nutzer nicht | rejected | |
 
 ## Open points
 
