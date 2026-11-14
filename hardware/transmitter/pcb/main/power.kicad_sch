@@ -5,9 +5,9 @@
 	(uuid "519b26f7-df87-4f0b-ac89-bb458a4b5dc9")
 	(paper "A4")
 	(title_block
-		(title "Main-PCB - Power (XT30, Verpolschutz, USB-Oder, Buck 3,3 V)")
-		(date "2026-11-05")
-		(rev "0.1")
+		(title "Main-PCB - Power (Akku 1S2P, Lader BQ24074, Buck-Boost 3,3 V, Soft-Latch)")
+		(date "2026-11-14")
+		(rev "0.2")
 		(company "OpenDriveHub")
 		(comment 1 "Schaltplan V1, Entwurf")
 	)
@@ -8509,7 +8509,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT54J.pdf"
+		(property "Datasheet" ""
 			(at 63.5 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -8767,7 +8767,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+		(property "Datasheet" ""
 			(at 100.33 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -9688,7 +9688,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT54J.pdf"
+		(property "Datasheet" ""
 			(at 63.5 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -10378,7 +10378,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+		(property "Datasheet" ""
 			(at 81.28 85.09 0)
 			(hide yes)
 			(show_name no)

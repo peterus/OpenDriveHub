@@ -359,3 +359,26 @@ Folge: Bei Standard-USB kann die Ladung in den Timeout laufen (CHG_N blinkt mit 
 Verworfen: TMR auf 71,5 kΩ oder 72 kΩ (zu geringer Gewinn).
 
 *Session: Session 6 (#6, free)*
+
+## 2026-11-14 — MCP6562: Datenblatt geprüft (DS20002139E), Werte bestätigt
+Das Datenblatt DS20002139E (Microchip) wurde geladen; Notizen und PDF liegen unter docs/parts/MCP6562T-E_SN/. Damit sind die bisher als unverifiziert markierten Werte bestätigt (Seiten = PDF-Seiten):
+- Pinbelegung SOIC-8 [p.15]: 1 OUTA, 2 −INA, 3 +INA, 4 VSS, 5 +INB, 6 −INB, 7 OUTB, 8 VDD; entspricht der Belegung des KiCad-Symbols `Comparator:MCP6562` (Symbol selbst nicht geöffnet).
+- Versorgung 1,8–5,5 V, 6,5 V absolut max [p.3]. Eingangsbereich VSS−0,3 V bis VDD+0,3 V (Rail-to-Rail), 0,4–2,2 V am CC also unkritisch [p.3]. Bias 1 pA typ (5 nA max bei 125 °C), Offset ±3 mV typ / ±10 mV max, Hysterese 1–5 mV (Kurven etwa 3,5 mV bei 25 °C) [p.3, p.7–9].
+- Versorgungsstrom 100 µA typ je Komparator [p.3]. Laufzeit 34/47 ns typ, 80 ns max [p.4]. Ausgang push-pull, VOH min VDD−0,7 V bei −8 mA, VOL max 0,6 V bei 8 mA [p.3].
+- Eingänge dürfen VSS−1 V bis VDD+1 V, max ±2 mA Eingangsstrom [p.3, p.17]. Die 100 kΩ in Reihe an CC1/CC2 begrenzen einen 20-V-Fehler auf etwa 0,14 mA. Abblockung 0,01–0,1 µF nahe VDD [p.19]; C213 100 nF ist vorhanden.
+- Nicht im Datenblatt: Ausgangszustand beim Hochfahren (Versorgungsstrom steigt erst ab etwa 1,2–1,5 V VDD [p.9]); unterhalb ist der Ausgang undefiniert. Folge: Beim Einstecken kann ILIM_HI kurz zufällig sein, der BQ24074 startet ohnehin mit 100 mA und begrenzt am Eingang (VIN-DPM).
+- Fehlertoleranz der Schwelle: 0,68 V Referenz ±10 mV Offset ±etwa 3,5 mV Hysterese gegenüber ±34 mV Schwankung der VBUS-Referenz; unkritisch für reale Quellen (0,41 V / 0,92 V).
+Offen: Eingangspegel des 74LVC1G32 bei 5 V (VIH) gegen VOH des MCP6562 (min VDD−0,7 V bei −8 mA, unbelastet etwa VDD) nicht gegen das 74LVC1G32-Datenblatt geprüft.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-11-14 — 74LVC1G32: Datenblatt geprüft, Pegel zum MCP6562 passen
+Datenblatt Nexperia 74LVC1G32 Rev. 11 (2016, Spiegel; Rev. 12 von 2018 nicht gelesen), Notizen und PDF in docs/parts/74LVC1G32GW/. Seiten = PDF-Seiten.
+- Pinbelegung SOT353 [p.3]: 1 = B, 2 = A, 3 = GND, 4 = Y, 5 = VCC (nicht "1 A, 2 B"); die ODER-Funktion ist symmetrisch, das KiCad-Symbol `74xGxx:74LVC1G32` passt. Footprint `Package_TO_SOT_SMD:SOT-353_SC-70-5` ist in der Bibliothek vorhanden.
+- VCC 1,65–5,5 V, absolut max 6,5 V [p.4–5]. Bei VCC 4,5–5,5 V: VIH ≥ 0,7 × VCC (3,5 V bei 5 V), VIL ≤ 0,3 × VCC [p.5]. Eingänge 5,5-V-tolerant, Leckstrom ±0,1 µA typ [p.1, 4–5]. Ausgang VOH ≥ 3,8 V bei −32 mA, VOL ≤ 0,55 V bei 32 mA (VCC 4,5 V) [p.5].
+- Pegel zum MCP6562 (VOH ≥ VDD−0,7 V, VOL ≤ 0,6 V): bei 5 V mindestens 0,8 V (high) und 0,9 V (low) Reserve. Bei VCC = 4,35 V gibt es keine Tabellenzeile; extrapoliert (0,7/0,3 × VCC) bleiben etwa 0,6 V und 0,7 V Reserve (Extrapolation, nicht aus dem Datenblatt).
+- Q205/2N7002: Y liefert ≥ VCC−0,1 V (etwa 4,25 V bei 4,35 V VCC) gegen Vgs(th) max 2,5 V, im Low-Zustand ≤ 0,1 V; Gate zieht keinen Gleichstrom (2N7002-Datenblatt nicht geprüft).
+- Keine Abblockempfehlung im Datenblatt; C212 100 nF ist Annahme (gute Praxis).
+Damit ist der offene Punkt aus dem MCP6562-Eintrag erledigt.
+
+*Session: Schenatic (#2, schematic)*
