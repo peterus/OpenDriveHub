@@ -309,3 +309,23 @@ Prüfung (Papier, Schaltplan und BQ24074-Notizen): Ohne Akku kein Laden. Ohne Ak
 Verworfen: Jumper oder Lötbrücke, die PWR_EN dauerhaft auf VSYS legt (kein Schaltplanwechsel nötig).
 
 *Session: Session 5 (#5, free)*
+
+## 2026-11-14 — USB-C-Stromerkennung (Rp am CC) schaltet den ILIM des BQ24074; schaltbarer Akku-Teiler
+**Entscheidung (Nutzer, 2026-11-14):** Variante A für den Eingangsstrom des Laders und ein schaltbarer Akku-Teiler.
+
+**1. Eingangsstrom nach Quelle (Power-Sheet, hardware, ohne ESP32):**
+- Die Quelle meldet ihre Stromstärke am CC-Pin über Rp gegen den 5,1 kΩ Rd (R302/R303 auf dem MCU-Sheet): etwa 0,4 V Standard-USB, 0,9 V bei 1,5 A, 1,7 V bei 3 A.
+- U203 MCP6562 (Dual-Komparator, aus VBUS versorgt, 100 nF): + Eingänge an CC1 und CC2 über je 100 kΩ (R219, R220, Schutz gegen CC-Fehler), − Eingänge an VREF_CC (VBUS über R217 100 kΩ / R218 15,8 kΩ, 100 nF, etwa 0,68 V bei 5 V). Ausgänge (push-pull) an U204 74LVC1G32 (ODER, aus VBUS, 100 nF); Ausgang ILIM_HI.
+- ILIM-Kette am BQ24074: R203 1,15 kΩ in Reihe mit R222 2,21 kΩ nach GND, Q205 (2N7002) überbrückt R222, Gate ILIM_HI (R221 100 kΩ nach GND). ILIM_HI high (CC über etwa 0,68 V): 1,15 kΩ, etwa 1,3 A. ILIM_HI low (Standard-USB, A-auf-C-Kabel, auch ohne VBUS-Versorgung der Komparatoren): 3,36 kΩ, etwa 0,45 A (KILIM 1525 AΩ typ.). Beide Werte nach Datenblatt-Formel IIN = KILIM / RILIM berechnet, nicht gemessen.
+- Das funktioniert auch bei ausgeschaltetem Sender. Ein USB-A-Netzteil am A-auf-C-Kabel meldet Standard-Strom und lädt deshalb nur mit etwa 0,45 A (länger als der Timer von etwa 9,1 h möglich, CHG blinkt dann bei Timeout).
+- Schwelle: VBUS-Referenz schwankt bei 4,75–5,25 V um etwa ±34 mV. Reale Quellen liegen bei 0,41 V und 0,92 V, also etwa 0,25 V von der Schwelle; an der Spezifikationsgrenze (0,66 V / 0,70 V) ist die Trennung nicht zuverlässig. Bei Bedarf feste Referenz nachrüsten.
+- MCP6562: Das Datenblatt konnte nicht geladen werden (403/Timeouts). Eingangsbereich (Rail-to-Rail), Bias (etwa 1 pA), Hysterese (etwa 3 mV), Eingangsschutz und Pinbelegung (SOIC-8: 1 OUTA, 2 INA−, 3 INA+, 4 VSS, 5 INB+, 6 INB−, 7 OUTB, 8 VDD) sind Gedächtnis-/Händlerwerte und müssen geprüft werden. Notizen docs/parts/MCP6562 fehlen.
+- Neue Sheet-Pins CC1 und CC2 (Power ↔ MCU, passiv). Teile: U203 (MCP6562T-E/SN, Mouser 579-MCP6562T-E/SN, 10812 auf Lager, 0,666 €), U204 (74LVC1G32GW,125 Nexperia, Mouser 771-74LVC1G32GW-G, 160858 auf Lager, 0,089 €), Q205 2N7002-7-F, R217–R222.
+
+**2. Schaltbarer Akku-Teiler (VBAT_MEAS_EN, IO47):**
+- Q203 (P-FET DMP2035U-7, Source VBAT_PROT) schaltet R201 oben; Gate über R215 100 kΩ nach VBAT_PROT (aus) und Q204 (2N7002, Gate VBAT_MEAS_EN, R216 100 kΩ nach GND) nach GND (an). Aus: R202 hält den ADC-Knoten (IO1) auf GND, kein Strom aus dem Akku, keine Rückspeisung über den IO1 auf die 3V3-Schiene bei ausgeschaltetem Sender.
+- IO47 (Ausgang, high = Messung an). Firmware: vor der Messung IO47 high, etwa 5 ms warten (100 nF am Knoten), messen, danach low.
+
+**Offen:** MCP6562-Datenblatt prüfen (siehe oben); Ladezeit mit Standard-USB (0,45 A) und TMR 68,1 kΩ (9,1 h) abstimmen; Firmware kann VBAT_MEAS_EN nutzen, IO47 ist bisher nicht in der Pinmap von architecture.md.
+
+*Session: Schenatic (#2, schematic)*

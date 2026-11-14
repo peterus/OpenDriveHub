@@ -105,17 +105,21 @@ Hinweise:
 ## Open points
 
 - Erledigt: Zwei I²C-Busse (Nutzer). Link-Bus IO4/IO5 mit /INT an IO6; lokaler Bus (Touch 0x38, RTC PCF85263AT 0x51) an IO15/IO16. Pull-ups 4,7 kΩ je Bus auf der Main-PCB.
-- Erledigt: Der Abschnitt "GPIO-Pinmap der Main-PCB (Vorschlag)" war veraltet. Er enthält jetzt die geprüfte Pinmap (Funktion, GPIO, Modulpin, Anmerkung) aus decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-11-05)". Neu seit 2026-11-14: IO2 PGOOD_N, IO8 CHG_N, IO17 PWR_HOLD, IO18 BTN_N (siehe decisions.md, Eintrag zur Stromversorgung).
+- Erledigt: Geprüfte GPIO-Pinmap als Tabelle (Funktion, GPIO, Modulpin, Anmerkung); seit 2026-11-14 mit IO2 PGOOD_N, IO8 CHG_N, IO17 PWR_HOLD, IO18 BTN_N (decisions.md, Eintrag zur Stromversorgung).
 - Erledigt: Sheets Power, MCU, Display_SD_RTC, Link und die Verbindungen auf dem Root-Sheet sind im Schaltplan angelegt, Titelblöcke gesetzt (Rev. 0.1, 2026-11-05).
-- Erledigt (2026-11-14, Blocks, Power tree, Sheets, Interfaces und Pinmap angepasst): Der Abschnitt Blocks und Power tree nennt noch 2S-LiPo, XT30, Schiebeschalter, TPS62933F und kein Laden. Stand im Schaltplan seit 2026-11-14: ein 1S2P-18650-Pack (XH-2) → Q201 DMP2035U-7 → BQ24074 (USB-C-Laden, Power-Path, VSYS) → TPS63000 Buck-Boost (3,3 V); Ein/Aus über Taster mit Soft-Latch (J202, IO17 hält, IO18 liest). Anpassung in einer eigenen Session, requirements.md braucht erneute Freigabe.
+- Erledigt (2026-11-14): Blocks, Power tree, Sheets, Interfaces und Pinmap sind an den Schaltplan mit 1S2P-Pack, BQ24074, TPS63000 und Soft-Latch angepasst.
+- Erledigt: Akku-Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF (2,10 V bei 4,2 V), ADC1 an IO1, 12 dB, Vbat = Vadc × 2.
+- Erledigt (2026-11-14): Eingangsstrom des Laders nach Quelle: CC-Komparator U203 (MCP6562) und ODER-Gatter U204 schalten ILIM zwischen etwa 0,45 A (Standard-USB) und etwa 1,3 A (Quelle bietet 1,5 A oder mehr); funktioniert ohne ESP32 (decisions.md).
+- Erledigt (2026-11-14): Akku-Teiler schaltbar: Q203/Q204, GPIO IO47 (VBAT_MEAS_EN, high = Messung an); kein Teilerstrom und keine Rückspeisung über IO1 bei ausgeschaltetem Sender.
+- Offen: Pinmap und Power tree in architecture.md nennen IO47 (VBAT_MEAS_EN) und die CC-Erkennung noch nicht; Anpassung in einer eigenen Session (außerhalb des Schreibbereichs der Schaltplan-Session).
+- Offen: MCP6562-Datenblatt nicht geladen: Eingangsbereich (Rail-to-Rail), Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen docs/parts/MCP6562T-E_SN fehlen).
+- Offen: Ladezeit mit Standard-USB (etwa 0,45 A Eingangsstrom) und TMR 68,1 kΩ (etwa 9,1 h) abstimmen; Timeout-Verhalten (CHG blinkt) in der Firmware beachten. Schwelle des CC-Komparators (0,68 V aus VBUS) hat an der Spezifikationsgrenze (0,66 V / 0,70 V) keine sichere Trennung; reale Quellen liegen bei 0,41 V und 0,92 V.
 - Offen: Touch-RST (Display-Header) teilt sich IO21 mit TFT_RST; die Pinmap hat keinen eigenen Pin. Bestätigen oder eigenen Pin zuweisen.
 - Offen: Display-Header J401 ist ein Platzhalter (Pin 14 = GND). Belegung und Backlight-Treiber hängen vom gewählten Modul ab.
-- Erledigt: Akku-Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF (2,10 V bei 4,2 V), ADC1 an IO1, 12 dB. Umrechnung Vbat = Vadc × 2.
-- Offen: Kein Hardware-Unterspannungsschutz in V1: Die Firmware schaltet bei etwa 3,3 V über PWR_HOLD ab; zusätzlich schützt die Schutzplatine im Pack (unverifiziert). Der BQ24074 hat keine Tiefentladungsabschaltung.
-- Offen: Pack-Daten (Kapazität, Schutz, Steckerpolung) und das Wiederanladen eines tiefentladenen Packs durch den BQ24074 sind nicht geprüft.
+- Offen: Kein Hardware-Unterspannungsschutz in V1: Die Firmware schaltet bei etwa 3,3 V über PWR_HOLD ab; zusätzlich schützt die Schutzplatine im Pack (unverifiziert). Der BQ24074 hat keine Tiefentladungsabschaltung und muss einen tiefentladenen Pack nicht wieder anladen (Nutzer).
+- Offen: Pack-Daten (Kapazität, Schutz, Steckerpolung) sind nur Händlerangaben; Nutzer: nicht streng, mit den vorhandenen Daten arbeiten.
 - Offen: Layout-Randbedingung: An der PCB-Kante mit dem Akku-Stecker J201 liegt kein weiterer Anschluss; J202 (Taster) liegt an einer anderen Kante.
 - Offen: Kabellänge zum Link, ESD-Schutz und Serienwiderstände am Link-Stecker.
-- Offen: Strombudget je Schiene (Buck-Boost, ESP32, Display-Hintergrundbeleuchtung, IO-PCB); Eingangsstrom des Laders etwa 1,3 A (ILIM).
-- Offen: VBUS-Erkennung am ESP32: PGOOD_N (IO2) zeigt jetzt an, ob USB-Eingang gültig ist; USB-Serial-JTAG-Nutzung nicht geprüft.
+- Offen: Strombudget je Schiene (Buck-Boost, ESP32, Display-Hintergrundbeleuchtung, IO-PCB); Eingangsstrom des Laders etwa 0,45 A oder 1,3 A (ILIM, nach Quelle).
+- Offen: VBUS-Erkennung am ESP32: PGOOD_N (IO2) zeigt an, ob der USB-Eingang gültig ist; USB-Serial-JTAG-Nutzung nicht geprüft.
 - Offen: Das IO-PCB-Projekt ist noch nicht angelegt (neuer Ordner unter hardware/transmitter/pcb/).
-- Erledigt: Blocks, Power tree und Interfaces an den Schaltplan angepasst (2026-11-05, Stand vor 1S2P).

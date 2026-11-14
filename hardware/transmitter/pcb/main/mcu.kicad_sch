@@ -2998,10 +2998,6 @@
 		(uuid "0066d2e6-a074-44c1-91e1-9e97402e932e")
 	)
 	(no_connect
-		(at 180.34 87.63)
-		(uuid "01de7fb5-33c9-4cf8-99ee-b6d473572c37")
-	)
-	(no_connect
 		(at 180.34 82.55)
 		(uuid "1e7c168c-4c9f-4163-81e5-0c485ecac721")
 	)
@@ -3078,6 +3074,16 @@
 			(type default)
 		)
 		(uuid "0bed9168-6495-42ef-a740-23988c869dbf")
+	)
+	(wire
+		(pts
+			(xy 180.34 87.63) (xy 182.88 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "157d6cee-bec3-4999-aa75-f4998b354f9b")
 	)
 	(wire
 		(pts
@@ -3830,16 +3836,6 @@
 		(uuid "8189327f-4693-4543-aee2-dc3e6ac3fd93")
 	)
 	(label "CC2"
-		(at 99.06 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8296e054-6b46-4e44-a46e-d82dedef0f3e")
-	)
-	(label "CC2"
 		(at 121.92 110.49 90)
 		(effects
 			(font
@@ -3898,16 +3894,6 @@
 			(justify left bottom)
 		)
 		(uuid "f7d19541-9f1e-4942-aba1-99a77af2b341")
-	)
-	(label "CC1"
-		(at 99.06 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fe7c42ec-d9b5-4b81-9bc1-2e477f5f075b")
 	)
 	(hierarchical_label "TFT_DC"
 		(shape passive)
@@ -3986,6 +3972,17 @@
 		)
 		(uuid "3cce6bc9-1c67-4895-90b3-26c71d6d4b41")
 	)
+	(hierarchical_label "VBAT_MEAS_EN"
+		(shape passive)
+		(at 182.88 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8a4326b5-f555-4a34-9685-fd02504fe289")
+	)
 	(hierarchical_label "SPI_MISO"
 		(shape passive)
 		(at 144.78 82.55 180)
@@ -4051,6 +4048,17 @@
 			(justify left)
 		)
 		(uuid "b2295118-c084-465f-a742-65c295539da8")
+	)
+	(hierarchical_label "CC1"
+		(shape passive)
+		(at 99.06 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c50aff33-7303-4343-b5a4-eb0da6c647c4")
 	)
 	(hierarchical_label "IO_INT"
 		(shape input)
@@ -4128,6 +4136,17 @@
 			(justify right)
 		)
 		(uuid "f3fcf8d5-3bff-4d6e-8081-cd5748a06dbe")
+	)
+	(hierarchical_label "CC2"
+		(shape passive)
+		(at 99.06 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f4119d09-f2ee-407a-929f-dcbdb371590b")
 	)
 	(symbol
 		(lib_id "power:GND")
