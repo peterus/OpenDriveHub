@@ -18,7 +18,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu best�
 | 3,3-V-Buck-Boost (Main) | TPS63000DRCR (TI) | VIN 1,8–5,5 V, 3,3 V über FB-Teiler 1,0 MΩ / 178 kΩ, 1,8 A Schalter | placed | U202; Mouser 595-TPS63000DRCR, 7766 auf Lager, ab 2,30 €; Symbol `Regulator_Switching:TPS63000`, Footprint `Package_SON:Texas_DRC0010J_ThermalVias`; TPS63802 hat in KiCad kein Symbol; [Notizen](../parts/TPS63000DRCR/notes.md) |
 | Induktivität Buck-Boost | SRN3015BTA-2R2M (Bourns) | 2,2 µH, 3 × 3 × 1,3 mm; Isat 2,1 A typ (Agent, aus Datenblatt, knapp über 2,0 A Grenzstrom), Irms 2,5 A, DCR 72 mΩ max | placed | L201; Mouser 652-SRN3015BTA-2R2M, 13671 auf Lager, ab 0,355 €; Footprint vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx` (Land pattern 0,9 × 3,5 mm nach Datenblatt, vor dem Layout prüfen); Alternative Isat-stärker: SRN3012BTA-2R2M (2,9 A laut Mouser, nicht geprüft); [Notizen](../parts/SRN3015BTA-2R2M/notes.md) |
 | Verpolschutz (Main) | DMP2035U-7 (Diodes) | P-FET im Akkupfad, Rds(on) max 45 mΩ bei −2,5 V (Vgs −3 V bei leerem Akku) | placed | Q201; Mouser 621-DMP2035U-7, 1905 auf Lager, ab 0,613 €; Vgs max ±10 V, Vds −20 V; Symbol `Transistor_FET:AO3401A` (Pins G=1, S=2, D=3), Footprint `Package_TO_SOT_SMD:SOT-23`; Gate an GND; [Notizen](../parts/DMP2035U-7/notes.md) |
-| Soft-Latch Ein/Aus | NSR0530HT3G (onsemi), 2N7002-7-F (Diodes) | Taster auf EN des TPS63000, Halten über IO17 (PWR_HOLD), Tasterstatus an IO18 (BTN_N) | placed | D201/D202 (SOD-323, 30 V, 0,5 A; BAT54J ist bei Mouser nicht lieferbar), Q202; Mouser 863-NSR0530HT3G, 40847 auf Lager, 0,151 €; Mouser 621-2N7002-F, 198045 auf Lager, 0,186 €; R212 100 kΩ und C210 2,2 µF an PWR_EN (etwa 0,4 s Überbrückung beim Booten), R213 100 kΩ an BTN, R214 100 kΩ Pull-up |
+| Soft-Latch Ein/Aus | NSR0530HT3G (onsemi), 2N7002-7-F (Diodes) | Taster auf EN des TPS63000, Halten über IO17 (PWR_HOLD), Tasterstatus an IO18 (BTN_N) | placed | D201/D202 (SOD-323, 30 V, 0,5 A; BAT54J ist bei Mouser nicht lieferbar), Q202; Mouser 863-NSR0530HT3G, 40847 auf Lager, 0,151 €; Mouser 621-2N7002-F, 198045 auf Lager, 0,186 €; R212 100 kΩ und C210 10 µF an PWR_EN (τ etwa 1 s, etwa 1 s Überbrückung für Boot und Watchdog-Reset, Aus-Tastendruck wirkt nach etwa 1–2 s), R213 100 kΩ an BTN, R214 100 kΩ Pull-up |
 | Akku-Stecker | B2B-XH-A(LF)(SN) (JST) | XH 2-polig, Pack mit XH2.54-2P | placed | J201; Mouser 306-B2BXHALFSNP, 151154 auf Lager, ab 0,089 €; Footprint `Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical`; Buchse muss in die Akkubox schauen, an dieser Kante keine weiteren Anschlüsse |
 | Taster-Stecker | B2B-XH-A(LF)(SN) (JST) | Taster extern per Kabel (Soft-Latch), ohne Polarität | placed | J202; liegt an einer anderen Kante als J201 |
 | USB-C (Main) | GT-USB-7010ASV (G-Switch) | Nutzerwahl, 16P, SMD, Right-Angle | placed | J302; Symbol `Connector:USB_C_Receptacle_USB2.0_16P`, Footprint `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV` (vom Nutzer bestätigt, passt); LCSC/JLCPCB C2988369, nicht bei Mouser gefunden; [Notizen](../parts/GT-USB-7010ASV/notes.md); TVS D203 SMF5.0A (SOD-123F) auf VBUS |
@@ -55,22 +55,22 @@ Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu best�
 ## Open points
 
 ### Recherchiert (Notizen vorhanden)
-ESP32-S3-WROOM-1U-N16R2, TPS62933, DS3231SN, ADS1115, MCP23017, JH-D400X-R4 (unter `docs/parts/<MPN>/notes.md`).
+ESP32-S3-WROOM-1U-N16R2, BQ24074RGTR, TPS63000DRCR, DMP2035U-7, SRN3015BTA-2R2M, PCF85263AT, USBLC6-2SC6, GT-USB-7010ASV, ADS1115, MCP23017, JH-D400X-R4 (unter `docs/parts/<MPN>/notes.md`). Verworfene Teile mit Notizen: TPS62933FDRLR, SRP7028A-4R7M, SI2369BDS-T1-GE3, DS3231SN.
 
 ### KiCad-Bibliothek geprüft
 - ESP32: Symbol `RF_Module:ESP32-S3-WROOM-1`, Footprint `RF_Module:ESP32-S3-WROOM-1U` (41 Pads) vorhanden.
-- TPS62933: `Regulator_Switching:TPS62933` mit `Package_TO_SOT_SMD:SOT-583-8` vorhanden.
+- BQ24074: `Battery_Management:BQ24074RGT` mit `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm`.
+- TPS63000: `Regulator_Switching:TPS63000` mit `Package_SON:Texas_DRC0010J_ThermalVias`. TPS63802 hat kein KiCad-Symbol.
+- DMP2035U-7: Symbol `Transistor_FET:AO3401A` (G=1, S=2, D=3), `Package_TO_SOT_SMD:SOT-23`.
+- L201 SRN3015BTA-2R2M: Footprint vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx`, Land pattern vor dem Layout prüfen.
 - MCP23017: `Interface_Expansion:MCP23017x-x-SO` mit `Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm` vorhanden.
 - ADS1115: `Analog_ADC:ADS1115IDGS` mit `Package_SO:TSSOP-10_3x3mm_P0.5mm` (der KiCad-Footprint verweist auf das ADS1115-Datenblatt).
-- DS3231: `Timer_RTC:DS3231M` (SOIC-16W) und `Timer_RTC:DS3231MZ` (SOIC-8) vorhanden; für den DS3231SN gibt es kein eigenes Symbol, Pinbelegung gegen das Datenblatt prüfen.
-- XT30: `Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal` oder `AMASS_XT30UPB-M_1x02_P5.0mm_Vertical` vorhanden, kein lokaler Footprint nötig.
-- USB-C: `Connector:USB_C_Receptacle_USB2.0_16P`, Footprints z. B. `Connector_USB:USB_C_Receptacle_GCT_USB4110`.
+- USB-C: `Connector:USB_C_Receptacle_USB2.0_16P` mit `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV` (vom Nutzer bestätigt).
 
 ### Offen
-- USB-C-Buchse wählen (MPN), Schottky-Dioden für den Speisepfad auswählen (Strom ≥ 1,5 A).
-- RTC-Variante (SN oder MZ).
-- Induktivität 4,7 µH (Sättigung ≥ 5,8 A empfohlen) und Kondensatoren für den Buck als Mouser-MPN.
-- Ein/Aus-Schiebeschalter am Gehäuse: Typ, Stromfestigkeit.
+- Induktivität L201: Isat 2,1 A typ. knapp über der Stromgrenze des TPS63000 (1,8 A typ., 2,0 A max.); Alternative SRN3012BTA-2R2M; Footprint und Land pattern prüfen.
+- Taster für J202 (Ein/Aus, extern): Typ und MPN offen, nur Gehäuseseite.
+- Akku-Pack: Kapazität, Schutz, Polung des XH-Steckers unverifiziert; Passform in der Akkubox prüfen.
 - Joystick-Aderzahl und Stecker; Display-Modul und Header.
 - LED-Typ der beleuchteten Taster.
 - MPN der Taster, Schalter, Drehgeber (nur für die Gehäuseseite, kein Footprint nötig).

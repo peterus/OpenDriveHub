@@ -230,3 +230,82 @@ Bedenken: ADC2 (IO11–IO20) kollidiert mit Wi-Fi, die Akku-Messung liegt deshal
 **Nutzer-Entscheidungen zu den offenen Punkten (2026-11-14):** Pack-Daten sind nicht streng (mit den vorhandenen Angaben arbeiten); das Wiederanladen eines tiefentladenen Packs muss der BQ24074 nicht können (die Firmware soll Tiefentladung vermeiden, bei Bedarf externer Teiler/Vorladung); der Akkuschutz liegt in der Firmware.
 
 *Session: Schenatic (#2, schematic)*
+
+## 2026-11-14 — Dokumente an die Stromversorgung 1S2P angepasst, Konsistenzprüfung
+Entscheidung: requirements.md, architecture.md und parts.md sind an den Schaltplan vom 2026-11-14 (Commit fa60c8a9) angepasst. Requirements ist damit wieder Entwurf und braucht erneute Freigabe durch den Nutzer.
+Berichtigungen zu älteren Einträgen (die Einträge selbst bleiben stehen):
+- Der Eintrag \"Stromversorgung auf 1S2P-Pack ...\" nennt C210 mit 2,2 µF und EN-Überbrückung von etwa 0,4 s. Es gilt der Folgeeintrag \"IO17-Prüfung ...\": C210 10 µF, τ etwa 1 s.
+- Die Einträge vom 2026-10-22 (Zwei I²C-Busse) nennen die RTC auf 0x68; es gilt PCF85263AT mit 0x51 (Eintrag 2026-11-04).
+- Die Einträge \"LiPo-Laden in Version 1 gestrichen\", \"Versorgung bleibt 2S-LiPo\", \"USB-C-Stecker ... kein Laden\", \"Unterspannungsschutz: V1 nur Firmware, Hardware-Wächter für V2\" (Schwelle 6,4 V, V2-Wächter) und \"Mouser-Prüfung: Q201 auf SI2369BDS\" sind überholt: Laden mit BQ24074 ist in V1 dabei, Q201 ist DMP2035U-7, Firmware-Abschaltung bei etwa 3,3 V, die V2-Wächter-Idee entfällt.
+Offene Widersprüche: parts.md, Abschnitt Open points, nennt noch Schottky-Dioden für den Speisepfad, Schiebeschalter, Induktivität 4,7 µH und den TPS62933 in der Bibliotheksliste (veraltet, in dieser Session nicht geändert).
+
+*Session: Session 5 (#5, free)*
+
+## 2026-11-14 — architecture.md: Pinmap-Tabelle und Angleichung an Schaltplan 2026-11-05 (überholt durch 1S2P)
+Entscheidung: Die Pinmap-Tabelle in architecture.md (Funktion, GPIO, Modulpin, Anmerkung) folgt der geprüften Belegung vom 2026-11-05; die Überschrift behält "(Vorschlag)", bis die Pinmap freigegeben ist. Blocks, Power tree und Interfaces wurden an den Schaltplan vom 2026-11-05 angepasst (zwei I²C-Busse, RTC PCF85263AT 0x51, Adressliste je Bus).
+Folge: Der Stand 2026-11-05 (2S-LiPo, XT30, Schiebeschalter, TPS62933F) ist durch den Eintrag zur Stromversorgung 1S2P vom 2026-11-14 überholt; architecture.md enthält inzwischen den 1S2P-Stand.
+Hinweis: Beim Ersetzen eines Abschnitts mit Unterabschnitt löscht doc_patch_section den Unterabschnitt mit; er wurde wiederhergestellt. In der Quellenzeile der Pinmap stehen noch maskierte Anführungszeichen (\"), rein kosmetisch.
+Offen: Die EN-Teilerwerte 187 k / 76,8 k des TPS62933 waren nur Nutzervorgabe und sind mit dem Wechsel auf den TPS63000 gegenstandslos.
+
+*Session: Session 3 (#3, free)*
+
+## 2026-11-14 — Session 3 closed
+**Übergabe**
+
+**Erledigt:**
+- `architecture.md` enthält die geprüfte GPIO-Pinmap als Tabelle (Funktion, GPIO, Modulpin, Anmerkung) mit den Hinweisen aus `decisions.md`.
+- Der Open-points-Eintrag zur veralteten Pinmap ist als erledigt markiert.
+- Blocks, Power tree und Interfaces wurden an den Schaltplan vom 2026-11-05 angepasst. Session 5 hat sie danach auf den 1S2P-Stand mit BQ24074 und TPS63000 umgestellt.
+- In `decisions.md` steht ein Eintrag zu diesen Änderungen. `parts.md` und `requirements.md` habe ich nicht angefasst.
+
+**Offen:**
+- In der Quellenzeile der Pinmap stehen noch maskierte Anführungszeichen (`\"`). Das ist nur kosmetisch.
+- Die Pinmap ist nicht freigegeben, und Touch-RST teilt sich weiter IO21 mit TFT_RST.
+- `requirements.md` ist seit Session 5 geändert und braucht erneute Freigabe.
+- Die IO-PCB, das Display-Modul, das Strombudget und die Pack-Daten sind weiter offen.
+
+**Nächste Session:** Den Schaltplan gegen die Doku prüfen und `requirements.md` zur Freigabe vorlegen. Danach die Pinmap freigeben lassen und das Layout (`board.md`) beginnen.
+
+*Session: Session 3 (#3, free)*
+
+## 2026-11-14 — requirements.md an Schaltplan-Stand 2026-11-05 nachgezogen (später durch Power-Umbau überholt)
+Entscheidung: requirements.md wurde auf den Schaltplan-Stand 2026-11-05 gebracht, nur an den vom Nutzer genannten Stellen: USB-C-Footprint GT-USB-7010ASV vom Nutzer bestätigt; USBLC6-2SC6 (ST, Pin 5 an VBUS) und TVS SMF5.0A verbaut (Werte aus Slkor-Datenblatt, ST nicht geprüft); RTC PCF85263AT (0x51) mit Quarz LFXTAL084885 (6 pF, CL in der Firmware auf 6 pF) und CR1220/Keystone 500; zwei I²C-Busse (IO4/IO5 + IO6 für den Link, IO15/IO16 lokal für Touch 0x38 und RTC 0x51, 4,7 kΩ Pull-ups je Bus); Q201 SI2369BDS-T1-GE3, Akku-Teiler 100 kΩ/33 kΩ, L201 SRP7028A-4R7M, Unterspannungsschutz V1 Firmware / V2 Wächter.
+Neue offene Punkte: Touch-RST an IO21 (Annahme), Quarz-CL, Passform CR1220 im Keystone-Halter, Pad 1 = Plus, VBUS-Erkennung.
+Hinweis: Die Power-Aussagen (Q201, Teiler, Induktivität, V2-Wächter) wurden danach durch den Umbau auf 1S2P-Pack, BQ24074 und TPS63000 (Session 5, 2026-11-14) überholt; dort gilt der neue Stand. Die übrigen Änderungen (USB-C, ESD, RTC, I²C) sind im aktuellen Dokument erhalten.
+Der Nutzer wurde gefragt, ob die Fassung erneut freigegeben werden soll; die Freigabe steht aus.
+
+*Session: Session 4 (#4, free)*
+
+## 2026-11-14 — Session 4 closed
+**Übergabe**
+
+**Erledigt:** `requirements.md` ist an den Schaltplan-Stand 2026-11-05 angepasst:
+- USB-C-Footprint bestätigt
+- ESD-Schutz USBLC6-2SC6 und TVS SMF5.0A
+- RTC PCF85263AT mit Quarz 6 pF und CR1220
+- zwei I²C-Busse
+- neue offene Punkte
+
+Die Power-Änderungen aus dieser Session (SI2369BDS, Teiler 100 kΩ/33 kΩ, SRP7028A, V2-Wächter) hat Session 5 danach durch den Umbau auf 1S2P-Pack, BQ24074 und TPS63000 überholt. Im aktuellen Dokument gilt der neue Power-Stand. Den habe ich nicht angefasst. Die übrigen Änderungen sind im aktuellen Dokument erhalten. Der Vorgang steht als Eintrag in `decisions.md`.
+
+**Offen:**
+- Freigabe von `requirements.md`: Das Dokument ist Entwurf, nur du kannst es im Docs-Panel erneut freigeben.
+- Bestellweg GT-USB-7010ASV (LCSC/JLCPCB C2988369).
+- Touch-RST an IO21 (Annahme).
+- CL des Quarzes auf 6 pF in der Firmware stellen.
+- Passform CR1220 im Keystone-500-Halter und Pad 1 = Plus.
+- Nutzung von PGOOD_N (IO2) als USB-Erkennung.
+
+**Nächste Session:**
+- Prüfen, ob `requirements.md` und `architecture.md` zum aktuellen Schaltplan passen.
+- Danach die Freigabe einholen.
+
+*Session: Session 4 (#4, free)*
+
+## 2026-11-14 — Betrieb mit USB ohne Akku: Taster halten statt Jumper
+Entscheidung (Nutzer): Kein Jumper für PWR_EN. Beim ersten Flashen, im Download-Modus und als Recovery wird der Taster J202 während des Vorgangs gedrückt gehalten. Spätere Updates laufen per OTA, dort setzt die Firmware PWR_HOLD (IO17).
+Grund: Mit USB allein liegt VSYS bei 4,4 V und der Taster startet den TPS63000. Der ROM-Bootloader setzt IO17 nicht, EN fällt nach etwa 1 bis 1,2 s ab (Schätzung aus R212 100 kΩ und C210 10 µF, nicht gemessen). Der Tasterhalt ist für diesen Fall ohne Hardwareänderung ausreichend und dient zugleich als Recovery.
+Prüfung (Papier, Schaltplan und BQ24074-Notizen): Ohne Akku kein Laden. Ohne Akku fehlt ein Puffer für Lastspitzen; das Strombudget ist offen. Beim ersten Aufbau messen: USB-Strom und VSYS bei WLAN-Last, CHG_N ohne Akku (nur zur Information, kein bekannter Nachteil).
+Verworfen: Jumper oder Lötbrücke, die PWR_EN dauerhaft auf VSYS legt (kein Schaltplanwechsel nötig).
+
+*Session: Session 5 (#5, free)*

@@ -9,12 +9,13 @@ approved_at:
 ## Blocks
 
 - Main-PCB
-  - XT30 (Akku, J201), Verpolschutz: P-FET SI2369BDS-T1-GE3 (Q201, Gate an GND), Ein/Aus-Schiebeschalter am Gehäuse (Anschluss 2-poliger XH, J202)
-  - Akku-Spannungsteiler zum ADC
-  - USB-Speisepfad: VBUS über Schottky SS24 (D202) auf VIN, TVS SMF5.0A (D203) auf VBUS; Akkupfad über Schottky SS24 (D201)
-  - 3,3-V-Buck (TPS62933)
-  - ESP32-S3-WROOM-1U, U.FL-Antenne
-  - USB-C-Buchse GT-USB-7010ASV direkt auf der Platine (CC1/CC2 je 5,1 kΩ, ESD USBLC6-2SC6, nur Programmieren und Debuggen, kein Laden), UART0-Header, BOOT/RESET
+  - Akku-Stecker JST-XH 2-polig (J201) für den 1S2P-18650-Pack (3,7 V, 5200 mAh), Verpolschutz: P-FET DMP2035U-7 (Q201, Gate an GND)
+  - Lader mit Power-Path BQ24074RGTR (U201): IN = VBUS, BAT = Akku (hinter Q201), OUT = VSYS; ISET 887 Ω (etwa 1,0 A), ILIM 1,15 kΩ (etwa 1,3 A), TMR 68,1 kΩ (etwa 9,1 h), TS 10 kΩ fest; CHG_N und PGOOD_N an den ESP32
+  - 3,3-V-Buck-Boost TPS63000DRCR (U202) an VSYS, Induktivität L201 SRN3015BTA-2R2M (2,2 µH)
+  - Ein/Aus: Taster extern per Kabel (J202, XH 2-polig) mit Soft-Latch: Dioden D201/D202 (NSR0530HT3G), Q202 (2N7002) für BTN_N, R212 100 kΩ und C210 10 µF am EN-Knoten PWR_EN
+  - Akku-Spannungsteiler R201/R202 100 kΩ / 100 kΩ zum ADC
+  - ESP32-S3-WROOM-1U-N16R2, U.FL-Antenne
+  - USB-C-Buchse GT-USB-7010ASV direkt auf der Platine (CC1/CC2 je 5,1 kΩ, ESD USBLC6-2SC6, TVS SMF5.0A D203 auf VBUS; Programmieren, Debuggen und Laden), UART0-Header, BOOT/RESET
   - Display-Header 1x14 (ST7796 + FT6236)
   - microSD
   - RTC PCF85263AT (NXP, I²C 0x51) mit Quarz 32,768 kHz (IQD LFXTAL084885, 6 pF) und CR1220 (Keystone 500)
@@ -25,25 +26,28 @@ approved_at:
   - 2 × ADS1115 (6 analoge Eingänge)
   - 25 JST-XH-Stecker: 6 Kippschalter (3-polig), 6 beleuchtete Taster (4-polig), 3 Nav (2-polig), 2 Drehgeber (5-polig), 2 Joysticks mit je 3 × 3-polig (Achsen) + 1 × 2-polig (Taster)
   - LED-Vorwiderstände
-- Nicht in V1: Audio, Charger, Balancer.
+- Nicht in V1: Audio, Balancer, Hardware-Unterspannungswächter.
+- Layout: An der PCB-Kante mit J201 liegt kein weiterer Anschluss; J202 liegt an einer anderen Kante.
 
 ## Power tree
 
-- 2S-LiPo (6,0–8,4 V) → XT30 → Schiebeschalter (Gehäuse, 2-poliger XH) → P-FET Q201 → Netz VBAT_SW → Schottky D201 → VIN
-- VBUS (USB-C) → TVS D203 und Schottky D202 → VIN
-- VIN → Buck TPS62933F (EN-Teiler 187 k / 76,8 k, kein 6-V-UVLO) → 3V3: ESP32, Display, SD, RTC, IO-PCB (Link)
-- VBAT_SW → Teiler 100 k / 33 k (+100 nF) → ADC1 (IO1)
-- Kein Laden auf der Platine. Strombudget je Schiene: offen. Hardware-Unterspannungsschutz entfällt in V1 (Firmware-Schwelle etwa 6,4 V), für V2 vorgemerkt (siehe decisions.md).
+- Akku 1S2P (3,0–4,2 V) → J201 (XH-2) → P-FET Q201 DMP2035U-7 → VBAT_PROT → BQ24074 (BAT)
+- USB-C VBUS → TVS D203 → BQ24074 (IN)
+- BQ24074 (OUT) → VSYS (4,4 V bei USB, sonst Akku) → Buck-Boost TPS63000 (VIN 1,8–5,5 V) → 3V3: ESP32, Display, SD, RTC, IO-PCB (Link)
+- Soft-Latch: Taster J202 legt VSYS über D201 auf PWR_EN (EN des TPS63000); ESP32 hält über IO17 (PWR_HOLD) und D202; C210 10 µF und R212 100 kΩ (τ etwa 1 s) überbrücken Boot und Watchdog-Reset. USB-Einstecken schaltet nicht ein.
+- VBAT_PROT → Teiler 100 k / 100 k (+100 nF) → ADC1 (IO1), Vbat = Vadc × 2
+- Laden bei laufendem Sender (Power-Path): Ladestrom etwa 1,0 A, Eingangsstrom etwa 1,3 A, Timer etwa 9,1 h.
+- Unterspannungsschutz: Firmware schaltet bei etwa 3,3 V über PWR_HOLD ab, dazu die Schutzplatine im Pack (unverifiziert). Kein Hardware-Wächter. Strombudget je Schiene: offen.
 
 ## Sheets
 
-Main-PCB (hierarchisch):
-1. Power: Akku, Schutz, Schalteranschluss, Buck, Messung
+Main-PCB (hierarchisch, Sheets Power, MCU, Display_SD_RTC, Link):
+1. Power: Akku-Stecker J201, Verpolschutz Q201, Lader BQ24074, Buck-Boost TPS63000 mit L201, Taster-Anschluss J202 mit Soft-Latch, Akku-Messung; Sheet-Pins CHG_N, PGOOD_N, PWR_HOLD, BTN_N zum MCU-Sheet
 2. MCU: ESP32-S3, USB-C, Debug, Taster
 3. Display, SD, RTC
 4. Link zur IO-PCB
 
-IO-PCB (eigenes KiCad-Projekt, eigener Ordner unter `hardware/transmitter/pcb/`):
+IO-PCB (eigenes KiCad-Projekt, eigener Ordner unter `hardware/transmitter/pcb/`, noch nicht angelegt):
 1. Link und I²C-Pull-ups
 2. Expander
 3. ADC
@@ -56,17 +60,22 @@ IO-PCB (eigenes KiCad-Projekt, eigener Ordner unter `hardware/transmitter/pcb/`)
 - ESP32 ↔ Display/SD: SPI2; Touch (0x38) am lokalen Bus.
 - ESP32 ↔ RTC: I²C 0x51 am lokalen Bus.
 - I²C-Adressen: MCP23017 0x20/0x21/0x22 und ADS1115 0x48/0x49 (IO-PCB, Link-Bus); Touch 0x38 und RTC 0x51 (lokaler Bus). Keine Kollision.
+- Power-Sheet ↔ ESP32: CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig), PWR_HOLD (IO17, Ausgang, hält den Wandler an), BTN_N (IO18, Eingang, low = Taster gedrückt, 100 kΩ Pull-up nach 3V3), VBAT_ADC (IO1).
+- USB-C VBUS → BQ24074 IN (Laden); D+/D− an IO20/IO19.
+
 ### GPIO-Pinmap der Main-PCB (Vorschlag)
-Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-11-05)"; gegen das Espressif-Datenblatt v1.8 geprüft, ohne Konflikt. Modul: ESP32-S3-WROOM-1U-N16R2. Noch nicht freigegeben.
+Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-11-05)"; gegen das Espressif-Datenblatt v1.8 geprüft, ohne Konflikt. Ergänzt am 2026-11-14 um IO2, IO8, IO17, IO18 (Stromversorgung; Modulpins gegen den Schaltplan, U301, geprüft). Modul: ESP32-S3-WROOM-1U-N16R2. Noch nicht freigegeben.
 
 | Funktion | GPIO | Modulpin | Anmerkung |
 |---|---|---|---|
 | BOOT | IO0 | 27 | Strapping; interner Pull-up und Taster |
-| Akku-ADC (ADC1_CH0) | IO1 | 39 | ADC1, da ADC2 mit Wi-Fi kollidiert |
+| Akku-ADC (ADC1_CH0) | IO1 | 39 | ADC1, da ADC2 mit Wi-Fi kollidiert; Teiler 100 k / 100 k, Vbat = Vadc × 2 |
+| PGOOD_N (BQ24074) | IO2 | 38 | Eingang, low = USB-Eingang gültig; 100 kΩ Pull-up nach 3V3 |
 | I²C Link SDA | IO4 | 4 | Bus zur IO-PCB (Pull-up 4,7 kΩ) |
 | I²C Link SCL | IO5 | 5 | Bus zur IO-PCB (Pull-up 4,7 kΩ) |
 | /INT von der IO-PCB | IO6 | 6 | 10 kΩ Pull-up |
 | Touch-INT | IO7 | 7 | |
+| CHG_N (BQ24074) | IO8 | 12 | Eingang, low = lädt; 100 kΩ Pull-up nach 3V3 |
 | Display DC | IO9 | 17 | SPI2 FSPIHD; in der Software normaler GPIO |
 | Display CS | IO10 | 18 | SPI2 FSPICS0 |
 | SPI2 MOSI | IO11 | 19 | IO-MUX FSPID |
@@ -75,6 +84,8 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | SD CS | IO14 | 22 | FSPIWP; in der Software normaler GPIO |
 | I²C lokal SDA | IO15 | 8 | Touch 0x38, RTC 0x51 |
 | I²C lokal SCL | IO16 | 9 | Touch 0x38, RTC 0x51 |
+| PWR_HOLD | IO17 | 10 | Ausgang, high = Sender bleibt an (Soft-Latch); RTC-GPIO, kein Strapping-Pin |
+| BTN_N | IO18 | 11 | Eingang, low = Taster gedrückt; externer 100 kΩ Pull-up, kein interner Pull; RTC-GPIO |
 | Display RST und Touch-RST | IO21 | 23 | geteilt (Annahme, offen) |
 | Backlight | IO38 | 31 | |
 | USB D− | IO19 | 13 | keine Serienwiderstände nötig |
@@ -83,8 +94,9 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | UART0 RX | IO44 | 36 | |
 
 Hinweise:
-- Frei, mit No-Connect markiert: IO2, IO3, IO8, IO17, IO18, IO35–37, IO39–42, IO45–48. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
+- Frei, mit No-Connect markiert: IO3, IO35–37, IO39–42, IO45–48. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
 - Strapping-Pins: IO0, IO3, IO45, IO46. IO0 hat internen Pull-up und den BOOT-Taster; IO3, IO45, IO46 bleiben offen. Auf IO45 und IO46 darf beim Reset nichts High treiben.
+- IO17 hält im Deep-Sleep nur mit Pad-Hold (`rtc_gpio_hold_en()` bzw. `gpio_hold_en()` + `gpio_deep_sleep_hold_en()`); nach jedem Reset fällt der Hold weg, C210 10 µF am EN-Knoten überbrückt etwa 1 s (decisions.md, 2026-11-14).
 - ADC2 (IO11–IO20) kollidiert mit Wi-Fi; die Akku-Messung liegt deshalb auf ADC1 (IO1).
 - IO39–42 sind JTAG-Pins; als No-Connect unkritisch.
 - Interne Pull-ups (etwa 45 kΩ) sind zu schwach, die Schaltung hat externe Pull-ups.
@@ -95,7 +107,7 @@ Hinweise:
 - Erledigt: Zwei I²C-Busse (Nutzer). Link-Bus IO4/IO5 mit /INT an IO6; lokaler Bus (Touch 0x38, RTC PCF85263AT 0x51) an IO15/IO16. Pull-ups 4,7 kΩ je Bus auf der Main-PCB.
 - Erledigt: Der Abschnitt "GPIO-Pinmap der Main-PCB (Vorschlag)" war veraltet. Er enthält jetzt die geprüfte Pinmap (Funktion, GPIO, Modulpin, Anmerkung) aus decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-11-05)". Neu seit 2026-11-14: IO2 PGOOD_N, IO8 CHG_N, IO17 PWR_HOLD, IO18 BTN_N (siehe decisions.md, Eintrag zur Stromversorgung).
 - Erledigt: Sheets Power, MCU, Display_SD_RTC, Link und die Verbindungen auf dem Root-Sheet sind im Schaltplan angelegt, Titelblöcke gesetzt (Rev. 0.1, 2026-11-05).
-- Offen: Der Abschnitt Blocks und Power tree nennt noch 2S-LiPo, XT30, Schiebeschalter, TPS62933F und kein Laden. Stand im Schaltplan seit 2026-11-14: ein 1S2P-18650-Pack (XH-2) → Q201 DMP2035U-7 → BQ24074 (USB-C-Laden, Power-Path, VSYS) → TPS63000 Buck-Boost (3,3 V); Ein/Aus über Taster mit Soft-Latch (J202, IO17 hält, IO18 liest). Anpassung in einer eigenen Session, requirements.md braucht erneute Freigabe.
+- Erledigt (2026-11-14, Blocks, Power tree, Sheets, Interfaces und Pinmap angepasst): Der Abschnitt Blocks und Power tree nennt noch 2S-LiPo, XT30, Schiebeschalter, TPS62933F und kein Laden. Stand im Schaltplan seit 2026-11-14: ein 1S2P-18650-Pack (XH-2) → Q201 DMP2035U-7 → BQ24074 (USB-C-Laden, Power-Path, VSYS) → TPS63000 Buck-Boost (3,3 V); Ein/Aus über Taster mit Soft-Latch (J202, IO17 hält, IO18 liest). Anpassung in einer eigenen Session, requirements.md braucht erneute Freigabe.
 - Offen: Touch-RST (Display-Header) teilt sich IO21 mit TFT_RST; die Pinmap hat keinen eigenen Pin. Bestätigen oder eigenen Pin zuweisen.
 - Offen: Display-Header J401 ist ein Platzhalter (Pin 14 = GND). Belegung und Backlight-Treiber hängen vom gewählten Modul ab.
 - Erledigt: Akku-Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF (2,10 V bei 4,2 V), ADC1 an IO1, 12 dB. Umrechnung Vbat = Vadc × 2.
