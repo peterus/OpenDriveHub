@@ -14,9 +14,9 @@ Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu best�
 |---|---|---|---|---|
 | MCU (Main) | ESP32-S3-WROOM-1U-N16R2 | U.FL-Antenne; Quad-PSRAM, GPIO35–37 bleiben frei | placed | U301; Mouser 356-ESP32S3WM1UN16R2, 727 auf Lager, ab 5,40 €; Symbol `RF_Module:ESP32-S3-WROOM-1`, Footprint `RF_Module:ESP32-S3-WROOM-1U`; [Notizen](../parts/ESP32-S3-WROOM-1U-N16R2/notes.md) |
 | Akku-Pack | PALO 18650 1S2P, 3,7 V, 5200 mAh (Amazon) | ein Pack, XH2.54-2P, 68 × 37 × 19 mm, nach Händlerangabe mit Schutzschaltung | chosen | keine MPN; Angaben unverifiziert (Kapazität, Schutz-Abschaltspannungen, Polung des Steckers mit Multimeter prüfen) |
-| Lader mit Power-Path | BQ24074RGTR (TI) | USB-C-Laden bei laufendem Sender, OUT 4,4 V bei USB, sonst Akku | placed | U201; Mouser 595-BQ24074RGTR, 5196 auf Lager, ab 2,08 €; ISET 887 Ω (etwa 1,0 A), ILIM 1,15 kΩ (etwa 1,3 A, EN2 = VSYS, EN1 = GND), TMR 68,1 kΩ (etwa 9,1 h), TS 10 kΩ fest, ITERM offen, CE an GND, CHG/PGOOD 100 kΩ Pull-up; Symbol `Battery_Management:BQ24074RGT`, Footprint `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm`; [Notizen](../parts/BQ24074RGTR/notes.md) |
+| Lader mit Power-Path | BQ24074RGTR (TI) | USB-C-Laden bei laufendem Sender, OUT 4,4 V bei USB, sonst Akku | placed | U201; Mouser 595-BQ24074RGTR, 5196 auf Lager, ab 2,08 €; ISET 887 Ω (etwa 1,0 A), TMR 68,1 kΩ (etwa 9,1 h), TS 10 kΩ fest, ITERM offen, CE an GND, EN1 = GND, EN2 = VSYS, CHG/PGOOD 100 kΩ Pull-up; **ILIM umschaltbar nach Quelle** (siehe Zeile USB-C-Stromerkennung): R203 1,15 kΩ in Reihe mit R222 2,21 kΩ, Q205 überbrückt R222; Quelle 1,5 A oder mehr: 1,15 kΩ (etwa 1,3 A), Standard-USB: 3,36 kΩ (etwa 0,45 A); Symbol `Battery_Management:BQ24074RGT`, Footprint `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm`; [Notizen](../parts/BQ24074RGTR/notes.md) |
 | 3,3-V-Buck-Boost (Main) | TPS63000DRCR (TI) | VIN 1,8–5,5 V, 3,3 V über FB-Teiler 1,0 MΩ / 178 kΩ, 1,8 A Schalter | placed | U202; Mouser 595-TPS63000DRCR, 7766 auf Lager, ab 2,30 €; Symbol `Regulator_Switching:TPS63000`, Footprint `Package_SON:Texas_DRC0010J_ThermalVias`; TPS63802 hat in KiCad kein Symbol; [Notizen](../parts/TPS63000DRCR/notes.md) |
-| Induktivität Buck-Boost | SRN3015BTA-2R2M (Bourns) | 2,2 µH, 3 × 3 × 1,3 mm; Isat 2,1 A typ (Agent, aus Datenblatt, knapp über 2,0 A Grenzstrom), Irms 2,5 A, DCR 72 mΩ max | placed | L201; Mouser 652-SRN3015BTA-2R2M, 13671 auf Lager, ab 0,355 €; Footprint vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx` (Land pattern 0,9 × 3,5 mm nach Datenblatt, vor dem Layout prüfen); Alternative Isat-stärker: SRN3012BTA-2R2M (2,9 A laut Mouser, nicht geprüft); [Notizen](../parts/SRN3015BTA-2R2M/notes.md) |
+| Induktivität Buck-Boost | SRN3012BTA-2R2M (Bourns) | 2,2 µH, 3,0 × 3,0 × 1,0 mm; Isat 2,4 A typ (Reserve etwa 20 % über der 2,0-A-Stromgrenze des TPS63000), Irms 2,9 A typ, DCR 75 mΩ typ / 90 mΩ max | placed | L201; Mouser 652-SRN3012BTA-2R2M, 13712 auf Lager, ab 0,258 €; Footprint vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx` (Pads 0,8 × 2,7 mm; Bourns empfiehlt etwa 1,3 × 3,5 mm bei ±1,1 mm), **eigener Footprint nötig** vor dem Layout; [Notizen](../parts/SRN3012BTA-2R2M/notes.md) |
 | Verpolschutz (Main) | DMP2035U-7 (Diodes) | P-FET im Akkupfad, Rds(on) max 45 mΩ bei −2,5 V (Vgs −3 V bei leerem Akku) | placed | Q201; Mouser 621-DMP2035U-7, 1905 auf Lager, ab 0,613 €; Vgs max ±10 V, Vds −20 V; Symbol `Transistor_FET:AO3401A` (Pins G=1, S=2, D=3), Footprint `Package_TO_SOT_SMD:SOT-23`; Gate an GND; [Notizen](../parts/DMP2035U-7/notes.md) |
 | Soft-Latch Ein/Aus | NSR0530HT3G (onsemi), 2N7002-7-F (Diodes) | Taster auf EN des TPS63000, Halten über IO17 (PWR_HOLD), Tasterstatus an IO18 (BTN_N) | placed | D201/D202 (SOD-323, 30 V, 0,5 A; BAT54J ist bei Mouser nicht lieferbar), Q202; Mouser 863-NSR0530HT3G, 40847 auf Lager, 0,151 €; Mouser 621-2N7002-F, 198045 auf Lager, 0,186 €; R212 100 kΩ und C210 10 µF an PWR_EN (τ etwa 1 s, etwa 1 s Überbrückung für Boot und Watchdog-Reset, Aus-Tastendruck wirkt nach etwa 1–2 s), R213 100 kΩ an BTN, R214 100 kΩ Pull-up |
 | Akku-Stecker | B2B-XH-A(LF)(SN) (JST) | XH 2-polig, Pack mit XH2.54-2P | placed | J201; Mouser 306-B2BXHALFSNP, 151154 auf Lager, ab 0,089 €; Footprint `Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical`; Buchse muss in die Akkubox schauen, an dieser Kante keine weiteren Anschlüsse |
@@ -37,6 +37,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu best�
 | Bedienelemente | Kippschalter, beleuchtete Taster, Tact, EC11 | Panel-Montage, per Kabel | chosen | kein Footprint; Details im Brief (§4) |
 | 3,3-V-Buck | TPS62933FDRLR | 2S-Konzept, durch TPS63000 ersetzt (1S-Pack braucht Buck-Boost) | rejected | war U201, hat der Nutzer vorrätig; [Notizen](../parts/TPS62933FDRLR/notes.md) |
 | Induktivität Buck | SRP7028A-4R7M | gehörte zum TPS62933F | rejected | [Notizen](../parts/SRP7028A-4R7M/notes.md) |
+| Induktivität Buck-Boost (alt) | SRN3015BTA-2R2M (Bourns) | Isat nur 2,1 A typ, knapp über der 2,0-A-Stromgrenze des TPS63000; ersetzt durch SRN3012BTA-2R2M | rejected | war L201; Mouser 652-SRN3015BTA-2R2M, 13671 auf Lager, ab 0,355 €; 3 × 3 × 1,3 mm, Irms 2,5 A, DCR 72 mΩ max; [Notizen](../parts/SRN3015BTA-2R2M/notes.md) |
 | Speisedioden | SS24 | Power-Path-Lader mischt USB und Akku selbst | rejected | waren D201/D202 |
 | Akku-Stecker XT30 | XT30PW-M | 2S-LiPo entfällt, Pack hat XH | rejected | |
 | P-FET SI2369BDS | SI2369BDS-T1-GE3 | Rds(on) nur bei −4,5/−10 V spezifiziert, bei −3 V etwa 0,2 Ω (Schätzung) | rejected | ersetzt durch DMP2035U-7; [Notizen](../parts/SI2369BDS-T1-GE3/notes.md) |
@@ -57,20 +58,21 @@ Quelle der Baseline: BOM.md vom 2026-08-08 und Brief. Gilt nur, soweit neu best�
 ## Open points
 
 ### Recherchiert (Notizen vorhanden)
-ESP32-S3-WROOM-1U-N16R2, BQ24074RGTR, TPS63000DRCR, DMP2035U-7, SRN3015BTA-2R2M, PCF85263AT, USBLC6-2SC6, GT-USB-7010ASV, ADS1115, MCP23017, JH-D400X-R4 (unter `docs/parts/<MPN>/notes.md`). Verworfene Teile mit Notizen: TPS62933FDRLR, SRP7028A-4R7M, SI2369BDS-T1-GE3, DS3231SN.
+ESP32-S3-WROOM-1U-N16R2, BQ24074RGTR, TPS63000DRCR, DMP2035U-7, SRN3012BTA-2R2M, PCF85263AT, USBLC6-2SC6, GT-USB-7010ASV, ADS1115, MCP23017, JH-D400X-R4 (unter `docs/parts/<MPN>/notes.md`). Verworfene Teile mit Notizen: SRN3015BTA-2R2M, TPS62933FDRLR, SRP7028A-4R7M, SI2369BDS-T1-GE3, DS3231SN.
 
 ### KiCad-Bibliothek geprüft
 - ESP32: Symbol `RF_Module:ESP32-S3-WROOM-1`, Footprint `RF_Module:ESP32-S3-WROOM-1U` (41 Pads) vorhanden.
 - BQ24074: `Battery_Management:BQ24074RGT` mit `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm`.
 - TPS63000: `Regulator_Switching:TPS63000` mit `Package_SON:Texas_DRC0010J_ThermalVias`. TPS63802 hat kein KiCad-Symbol.
 - DMP2035U-7: Symbol `Transistor_FET:AO3401A` (G=1, S=2, D=3), `Package_TO_SOT_SMD:SOT-23`.
-- L201 SRN3015BTA-2R2M: Footprint vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx`, Land pattern vor dem Layout prüfen.
+- L201 SRN3012BTA-2R2M: kein passender KiCad-Footprint; vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx`, eigener Footprint nach dem Bourns-Land-pattern vor dem Layout.
 - MCP23017: `Interface_Expansion:MCP23017x-x-SO` mit `Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm` vorhanden.
 - ADS1115: `Analog_ADC:ADS1115IDGS` mit `Package_SO:TSSOP-10_3x3mm_P0.5mm` (der KiCad-Footprint verweist auf das ADS1115-Datenblatt).
 - USB-C: `Connector:USB_C_Receptacle_USB2.0_16P` mit `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV` (vom Nutzer bestätigt).
 
 ### Offen
-- Induktivität L201: Isat 2,1 A typ. knapp über der Stromgrenze des TPS63000 (1,8 A typ., 2,0 A max.); Alternative SRN3012BTA-2R2M; Footprint und Land pattern prüfen.
+- Induktivität L201 SRN3012BTA-2R2M: Isat 2,4 A typ. (nur typisch angegeben) hat etwa 20 % Reserve über der Stromgrenze des TPS63000 (2,0 A max.); eigenen Footprint nach dem Bourns-Land-pattern (etwa 1,3 × 3,5 mm Pads bei ±1,1 mm, aus der Zeichnung gelesen, prüfen) vor dem Layout anlegen; bis dahin NR-30xx. Alternative mit mehr Reserve: SRP3012TA-2R2M (Isat 3,4 A, Land pattern unklar, kein KiCad-Footprint).
+- MCP6562 (U203): Datenblatt nicht geladen, keine Notizen; Eingangsbereich, Hysterese, Eingangsschutz und Pinbelegung prüfen.
 - Taster für J202 (Ein/Aus, extern): Typ und MPN offen, nur Gehäuseseite.
 - Akku-Pack: Kapazität, Schutz, Polung des XH-Steckers unverifiziert; Passform in der Akkubox prüfen.
 - Joystick-Aderzahl und Stecker; Display-Modul und Header.

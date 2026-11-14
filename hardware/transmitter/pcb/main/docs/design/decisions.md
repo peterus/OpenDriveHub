@@ -329,3 +329,33 @@ Verworfen: Jumper oder Lötbrücke, die PWR_EN dauerhaft auf VSYS legt (kein Sch
 **Offen:** MCP6562-Datenblatt prüfen (siehe oben); Ladezeit mit Standard-USB (0,45 A) und TMR 68,1 kΩ (9,1 h) abstimmen; Firmware kann VBAT_MEAS_EN nutzen, IO47 ist bisher nicht in der Pinmap von architecture.md.
 
 *Session: Schenatic (#2, schematic)*
+
+## 2026-11-14 — Induktivität L201: SRN3012BTA-2R2M statt SRN3015BTA-2R2M
+**Entscheidung:** L201 (2,2 µH am TPS63000) ist jetzt Bourns SRN3012BTA-2R2M statt SRN3015BTA-2R2M. Der SRN3015BTA hat Isat nur 2,1 A typ, knapp über der Stromgrenze des TPS63000 (1,8 A typ, 2,0 A max).
+
+**Daten (Bourns-Datenblatt SRN3012BTA, Rev. 08/23, Kopie von hestore.hu; Mouser-PDF war nicht ladbar; Notizen docs/parts/SRN3012BTA-2R2M/notes.md):** Isat 2,4 A typ (30 % Abfall), Irms 2,9 A typ, DCR 75 mΩ typ / 90 mΩ max, 3,0 × 3,0 × 1,0 mm. Isat ist nur typisch, die Reserve über 2,0 A beträgt etwa 20 %. Mouser 652-SRN3012BTA-2R2M, aktiv, 13712 auf Lager, ab 0,258 €.
+
+**Footprint:** Kein passender KiCad-Footprint. Das empfohlene Land Pattern ist 3,5 × 3,5 mm gesamt mit 0,9 mm Abstand (zwei Pads etwa 1,3 × 3,5 mm bei x = ±1,1 mm, aus der Zeichnung gelesen). Im Schaltplan bleibt vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx` (Pads 0,8 × 2,7 mm bei ±1,1 mm, gleiche Mitten, schmalere Pads); vor dem Layout durch einen eigenen Footprint ersetzen (vom Nutzer oder aus dem Land Pattern).
+
+**Alternative bei mehr Reserve:** Bourns SRP3012TA-2R2M (Isat 3,4 A, DCR 98/115 mΩ, 3,5 × 3,2 × 1,0 mm, Mouser 3974 auf Lager, ab 0,835 €); Land Pattern uneindeutig, kein KiCad-Footprint gefunden. Verworfen: SRN3015C-2R2M (Isat 2,1 A), NRS3015T2R2MNGH (1,7 A), VLS3015CX-2R2M-H (1,48 A), LQH3NPZ2R2MMEL (laut Händlern 1,8 A, nicht geprüft). TDK VLS3012HBX-2R2M-N (3,1 A laut Mouser, Isat/Irms unklar, 38 auf Lager) nicht bestätigt.
+
+**Folge für die Doku:** parts.md (Zeile Induktivität Buck-Boost), requirements.md (3,3-V-Schiene, Constraints, Open points) und architecture.md (Blocks) nennen noch den SRN3015BTA-2R2M.
+
+*Session: Schenatic (#2, schematic)*
+
+## 2026-11-14 — Dokumente an Schaltplan-Stand 2026-11-14 (zweite Runde) angepasst
+Entscheidung: requirements.md, architecture.md und parts.md sind an den Schaltplan (zweite Runde 2026-11-14) angepasst: ILIM-Umschaltung nach Quelle (R203 1,15 kΩ + R222 2,21 kΩ, Q205, U203 MCP6562, U204 74LVC1G32; etwa 1,3 A bei Quelle mit 1,5 A oder mehr, etwa 0,45 A bei Standard-USB), schaltbarer Akku-Teiler (Q203/Q204, VBAT_MEAS_EN an IO47, Modulpin 24), Sheet-Pins CC1, CC2, VBAT_MEAS_EN, L201 SRN3012BTA-2R2M statt SRN3015BTA-2R2M. requirements.md ist dadurch wieder Entwurf und braucht erneute Freigabe durch den Nutzer.
+Berichtigung: Der Festwert "ILIM 1,15 kΩ, etwa 1,3 A" im Eintrag zur Stromversorgung 1S2P (und in älteren Fassungen der Dokumente) gilt nicht mehr überall; es gilt die Umschaltung. Der Eintrag zu L201 SRN3015BTA ist durch den Eintrag zu SRN3012BTA überholt.
+Hinweise: Ladezeit mit Standard-USB (0,45 A) kann den Timer von etwa 9,1 h überschreiten (CHG_N blinkt bei Timeout). IO47 ist in architecture.md in der Pinmap mit Modulpin 24 eingetragen (Angabe aus der Aufgabe, nicht erneut gegen das Modul-Datenblatt geprüft).
+Offene Widersprüche: (1) requirements.md, Interfaces/Main-PCB, Zeile "Power-Signale am ESP32" nennt IO47 (VBAT_MEAS_EN) noch nicht; der Abschnitt lag außerhalb des angepassten Bereichs. (2) Reserve von L201: decisions.md und Notizen nennen "etwa 20 %" (2,4 A gegenüber 2,0 A, bezogen auf die Stromgrenze) bzw. "etwa 17 %" (bezogen auf Isat); beides rechnerisch richtig, Bezugsgröße unterschiedlich. (3) requirements.md hat im Kopf noch die Zeile "Stand 2026-11-14 ..." ohne Hinweis auf die zweite Runde.
+Verworfen: SRN3015BTA-2R2M (Isat nur 2,1 A).
+
+*Session: Session 6 (#6, free)*
+
+## 2026-11-14 — Sicherheits-Timer TMR bleibt bei 68,1 kΩ (etwa 9,1 h)
+Entscheidung (Nutzer): Der Timer-Widerstand am TMR-Pin des BQ24074 bleibt bei 68,1 kΩ (tMAXCHG etwa 9,1 h). Keine Schaltplanänderung.
+Rationale: Das Maximum (72 kΩ, etwa 9,6 h; E96: 71,5 kΩ, etwa 9,5 h) brächte nur etwa 5 % mehr Zeit und löst das Timeout-Problem bei Standard-USB (Eingangsstrom etwa 0,45 A) nicht. Die Timer laufen bei reduziertem Ladestrom langsamer; ob 5200 mAh in der Zeit reichen, ist nicht berechnet.
+Folge: Bei Standard-USB kann die Ladung in den Timeout laufen (CHG_N blinkt mit 2 Hz). Die Firmware soll das als normalen Fall bei langsamer Ladung behandeln. Nach der ersten Messung mit Standard-USB neu bewerten und bei Bedarf zusammen mit einer anderen Schaltplanänderung anpassen.
+Verworfen: TMR auf 71,5 kΩ oder 72 kΩ (zu geringer Gewinn).
+
+*Session: Session 6 (#6, free)*

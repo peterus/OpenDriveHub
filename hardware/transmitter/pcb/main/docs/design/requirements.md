@@ -2,11 +2,11 @@
 doc: requirements
 status: approved
 user_edited: false
-approved_at: 2026-11-14T20:18:05.971Z
+approved_at: 2026-11-14T22:03:27.869Z
 ---
 # Requirements
 
-> Stand 2026-11-14 (Stromversorgung auf 1S2P-Pack, USB-C-Laden, TPS63000 und Soft-Latch umgestellt, siehe Power). Basis: Handoff vom 2026-08-08, BOM.md und `hardware/transmitter/PCB_DESIGN_BRIEF.md`. Wo das Konzept geändert wurde, gilt dieses Dokument.
+> Stand 2026-11-14 (Stromversorgung auf 1S2P-Pack, USB-C-Laden, TPS63000 und Soft-Latch umgestellt, siehe Power). Zweite Runde 2026-11-14 (Schaltplan-Stand): Eingangsstrom des Laders nach Quelle (CC-Erkennung, ILIM-Umschaltung), schaltbarer Akku-Teiler (VBAT_MEAS_EN an IO47), L201 jetzt SRN3012BTA-2R2M. Basis: Handoff vom 2026-08-08, BOM.md und `hardware/transmitter/PCB_DESIGN_BRIEF.md`. Wo das Konzept geändert wurde, gilt dieses Dokument.
 
 ## Function
 
@@ -24,7 +24,7 @@ Die Bedienelemente selbst sind **nicht** auf einer Platine montiert (Panel-Monta
 - microSD am SPI2 des Displays, eigene CS.
 - **USB-C-Buchse direkt auf der Platine: G-Switch GT-USB-7010ASV** (16 Kontakte, USB 2.0, SMD, Right-Angle, 3 A, Länge 7,35 mm; erhältlich bei LCSC/JLCPCB C2988369). Bei Mouser nicht gefunden, die Bauteile-Regel "Mouser" wird hier durchbrochen (Bestellung über JLCPCB/LCSC).
   - GND: A1B12 und B1A12; VBUS: A4B9 und B4A9.
-  - CC1 (A5) und CC2 (B5): je eigener 5,1 kΩ 1 % nach GND (Sink).
+  - CC1 (A5) und CC2 (B5): je eigener 5,1 kΩ 1 % nach GND (Sink). Beide Leitungen gehen zusätzlich über die Sheet-Pins CC1 und CC2 an den CC-Komparator auf dem Power-Sheet (Stromerkennung, siehe Power); nicht an den ESP32.
   - D+: A6 und B6 zu einem Netz, D−: A7 und B7 zu einem Netz, an IO20 / IO19.
   - SBU1/SBU2 offen. Schirm an GND.
   - ESD-Schutz an D+/D−: USBLC6-2SC6 (ST) ist verbaut (Pin 5 an VBUS); TVS SMF5.0A auf VBUS. Die Werte stammen aus einem Slkor-Datenblatt, das ST-Datenblatt ist nicht geprüft.
@@ -34,7 +34,7 @@ Die Bedienelemente selbst sind **nicht** auf einer Platine montiert (Panel-Monta
 - RTC **PCF85263AT** (NXP, SO-8, I²C 0x51, Batterie-Umschaltung eingebaut) mit Quarz 32,768 kHz (IQD LFXTAL084885, 6 pF; CL im Chip auf 6 pF stellen, Standard 7 pF) und CR1220 (Keystone 500). Grund: DS3231MZ+ kostet bei Mouser etwa 13 €, für Zeitstempel reichen etwa ±20 ppm.
 - **Akku-Eingang:** JST-XH 2-polig (J201, B2B-XH-A) für den 1S2P-18650-Pack. Der Stecker schaut in die Akkubox; an dieser PCB-Kante liegt kein weiterer Anschluss (auch kein USB-C, microSD, Display, Link, UART oder Taster).
 - **Ein/Aus:** Taster am Gehäuse, extern per Kabel an J202 (JST-XH 2-polig, ohne Polarität, liegt an einer anderen Kante als J201). Soft-Latch, siehe Power. Kein Schiebeschalter mehr.
-- **Power-Signale am ESP32:** PWR_HOLD (IO17, Ausgang), BTN_N (IO18, Eingang, low = Taster gedrückt), CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig).
+- **Power-Signale am ESP32:** PWR_HOLD (IO17, Ausgang), BTN_N (IO18, Eingang, low = Taster gedrückt), CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig), VBAT_MEAS_EN (IO47, Ausgang, high = Akku-Messteiler an), VBAT_ADC (IO1, ADC1).
 - **I²C: zwei Busse** (Entscheidung des Nutzers). Link zur IO-PCB: 5-poliger JST-XH (3V3, GND, SDA, SCL, /INT); der Bus liegt an IO4/IO5, /INT an IO6. Zusätzlich ein lokaler Bus an IO15/IO16 für Touch (0x38) und RTC (0x51). Pull-ups 4,7 kΩ je Bus auf der Main-PCB.
 - **Entfällt in V1:** Audio, Balancer-Anschluss. (Der Lader ist seit 2026-11-14 wieder enthalten: BQ24074.)
 
@@ -75,15 +75,21 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 
 ### Laden über USB-C (in V1 enthalten)
 - Power-Path-Lader **BQ24074RGTR** (TI): VBUS vom USB-C-Stecker auf IN, Ausgang VSYS (4,4 V bei USB, sonst Akku). **Der Sender läuft beim Laden weiter.**
-- Ladestrom etwa 1,0 A (ISET 887 Ω), Eingangsstrom etwa 1,3 A (ILIM 1,15 kΩ, EN1 = GND, EN2 = VSYS), Sicherheits-Timer etwa 9,1 h (TMR 68,1 kΩ; Standard 5 h wäre für 1 A auf 5,2 Ah zu kurz), TS fest 10 kΩ (kein NTC im Pack), ITERM offen (10 % von ICHG), CE an GND.
-- Kein PD-Controller; die CC-Widerstände 5,1 kΩ bleiben (USB-Quelle liefert laut Quelle 0,5 oder 1,5 A).
+- Ladestrom etwa 1,0 A (ISET 887 Ω), Sicherheits-Timer etwa 9,1 h (TMR 68,1 kΩ; Standard 5 h wäre für 1 A auf 5,2 Ah zu kurz), TS fest 10 kΩ (kein NTC im Pack), ITERM offen (10 % von ICHG), CE an GND, EN1 = GND, EN2 = VSYS.
+- **Eingangsstrom nach Quelle (seit 2026-11-14, zweite Runde):** ILIM hängt an einer Kette aus R203 1,15 kΩ in Reihe mit R222 2,21 kΩ nach GND; Q205 (2N7002) überbrückt R222. Ein CC-Komparator (U203 MCP6562, aus VBUS versorgt) vergleicht CC1 und CC2 mit etwa 0,68 V (VREF_CC aus VBUS über R217 100 kΩ / R218 15,8 kΩ); ein ODER-Gatter (U204 74LVC1G32) schaltet Q205.
+  - Quelle bietet 1,5 A oder mehr (CC über der Schwelle): ILIM = 1,15 kΩ, Eingangsstrom etwa 1,3 A.
+  - Standard-USB (z. B. USB-A-Netzteil am A-auf-C-Kabel): ILIM = 3,36 kΩ, Eingangsstrom etwa 0,45 A.
+  - Funktioniert ohne ESP32 und bei ausgeschaltetem Sender. Beide Stromwerte sind nach der Datenblatt-Formel berechnet, nicht gemessen.
+- **Ladezeit mit Standard-USB:** Bei etwa 0,45 A Eingangsstrom lädt der Akku langsamer als mit 1,0 A; die Ladung kann länger dauern als der Timer von etwa 9,1 h. Bei Timeout blinkt CHG_N; die Firmware muss das beachten (siehe Open points). TMR bleibt vorerst bei 68,1 kΩ (Entscheidung des Nutzers, decisions.md).
+- Kein PD-Controller; die CC-Widerstände 5,1 kΩ (Rd) bleiben, die Stromerkennung wertet nur Rp der Quelle aus.
 - CHG_N (IO8) und PGOOD_N (IO2) gehen an den ESP32 (Status Laden / USB-Eingang gültig).
 - **USB-Einstecken schaltet den Sender nicht ein**, es lädt nur.
 - Ein tiefentladener Pack (Schutz ausgelöst) muss vom BQ24074 **nicht** wieder angeladen werden können (Entscheidung des Nutzers). Die Firmware soll Tiefentladung vermeiden; bei Bedarf externer Teiler oder Vorladung.
 - Betrieb mit USB ohne Akku: siehe Open points (Taster beim Flashen gedrückt halten).
 
 ### 3,3-V-Schiene
-- **TPS63000DRCR** (TI, Buck-Boost, VIN 1,8–5,5 V) an VSYS; 3,3 V über Feedback-Teiler 1,0 MΩ / 178 kΩ mit 2,2 pF (ca. 3,31 V). Induktivität L201 2,2 µH, Bourns SRN3015BTA-2R2M (Isat 2,1 A typ.). Ausgang 2 × 10 µF, Eingang 10 µF, PS/SYNC an GND (Power-Save). Keine 5-V-Schiene.
+- **TPS63000DRCR** (TI, Buck-Boost, VIN 1,8–5,5 V) an VSYS; 3,3 V über Feedback-Teiler 1,0 MΩ / 178 kΩ mit 2,2 pF (ca. 3,31 V). Induktivität L201 2,2 µH, **Bourns SRN3012BTA-2R2M** (Isat 2,4 A typ., Irms 2,9 A typ., DCR 75/90 mΩ, 3,0 × 3,0 × 1,0 mm; vorher SRN3015BTA-2R2M mit Isat 2,1 A, zu knapp über der Stromgrenze). Ausgang 2 × 10 µF, Eingang 10 µF, PS/SYNC an GND (Power-Save). Keine 5-V-Schiene.
+- Stromgrenze des TPS63000: 1,8 A typ., 2,0 A max. Isat 2,4 A liegt 0,4 A (20 % der 2,0-A-Stromgrenze) darüber; Isat ist nur typisch angegeben.
 - Der TPS62933F (und seine Induktivität SRP7028A-4R7M) sowie die Schottky-Dioden SS24 entfallen.
 - ESP32-S3 braucht 3,0–3,6 V und mindestens 0,5 A. WLAN-Sendespitze 355 mA. Hinzu kommen Display-Hintergrundbeleuchtung und die IO-PCB; das Strombudget ist noch offen.
 - Die IO-PCB wird über den Link mit 3,3 V versorgt.
@@ -94,7 +100,9 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 - Firmware: PWR_HOLD sofort nach dem Boot auf high; langer Tastendruck schaltet aus (PWR_HOLD low); bei Einschalten ohne USB und mit zu niedriger Akkuspannung sofort wieder aus.
 
 ### Akku-Spannungsmessung und Akku-Schutz
-- Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF am Knoten an ADC1 (IO1), 12 dB: 2,10 V bei 4,2 V, **Vbat = Vadc × 2**. Laufender Strom etwa 21 µA bei 4,2 V.
+- Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF am Knoten an ADC1 (IO1), 12 dB: 2,10 V bei 4,2 V, **Vbat = Vadc × 2**. Strom bei eingeschalteter Messung etwa 21 µA bei 4,2 V.
+- **Schaltbarer Teiler (seit 2026-11-14, zweite Runde):** Q203 (P-FET DMP2035U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate von Q203 nach GND (R215, R216 je 100 kΩ). Steuerleitung **VBAT_MEAS_EN an IO47** (Ausgang des ESP32, high = Messung an). Bei ausgeschaltetem Sender fließt kein Teilerstrom und es gibt keine Rückspeisung über IO1.
+- Firmware: vor der Messung IO47 high, etwa 5 ms warten (100 nF am Knoten), messen, danach IO47 low.
 - **Akkuschutz in der Firmware:** Spannung an IO1 (gefiltert, mit Hysterese) überwachen und bei etwa 3,3 V über PWR_HOLD abschalten. Zusätzlich schützt die Schutzplatine im Pack (unverifiziert).
 - **Kein Hardware-Unterspannungsschutz auf der Platine.** Der BQ24074 hat keine Tiefentladungsabschaltung, der TPS63000 schützt den Akku nicht (UVLO 1,5–1,8 V). Die frühere V2-Idee (Spannungswächter, der das Gate von Q201 sperrt) entfällt.
 - Risiko: Stürzt die Firmware ab oder bleibt der Sender an, schützt nur noch die Schutzplatine des Packs.
@@ -118,7 +126,7 @@ Nicht festgelegt.
 ## Constraints
 
 - Mehrere hierarchische Schaltplan-Sheets.
-- Nur KiCad-10-Standardbibliotheken, keine eigenen Symbole oder Footprints, soweit möglich. Ausnahmen möglich: Footprint der Induktivität L201 (vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx`, Land pattern des Bourns-Teils vor dem Layout prüfen) und microSD (Nutzer tauscht später).
+- Nur KiCad-10-Standardbibliotheken, keine eigenen Symbole oder Footprints, soweit möglich. Ausnahmen möglich: Footprint der Induktivität L201 (Bourns SRN3012BTA-2R2M; im Schaltplan vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx`, vor dem Layout durch einen eigenen Footprint nach dem Land pattern des Bourns-Teils ersetzen) und microSD (Nutzer tauscht später).
 - Für die Bedienelemente gibt es keine Footprints, weil sie nicht auf der Platine sitzen.
 - Fertigung bei JLCPCB; Bauteile von Mouser; Reflow mit Heizplatte und Schablone.
 - **Layout und Platzierung macht CopperChat** in einer späteren Session. Der Brief (§9.5) nennt noch den Nutzer; das gilt nicht mehr.
@@ -130,8 +138,9 @@ Nicht festgelegt.
 - ERC sauber, DRC sauber, Netz- und Footprint-Liste für beide Platinen.
 - Es werden nur zwei Platinenarten bestellt (Main und IO).
 - Alle 29 digitalen Eingänge, 6 LED-Ausgänge und 6 analogen Eingänge sind per Firmware-Test nutzbar.
-- Akku-Spannung ist per Firmware lesbar (Vbat = Vadc × 2).
+- Akku-Spannung ist per Firmware lesbar (Vbat = Vadc × 2): IO47 (VBAT_MEAS_EN) high, etwa 5 ms warten, IO1 lesen, IO47 low. Bei IO47 low fließt kein Teilerstrom aus dem Akku.
 - Der Akku lädt über USB-C, und der Sender läuft dabei weiter; CHG_N (IO8) und PGOOD_N (IO2) sind per Firmware lesbar.
+- Der Eingangsstrom des Laders richtet sich nach der Quelle, ohne ESP32: Quelle mit 1,5 A oder mehr: ILIM 1,15 kΩ (etwa 1,3 A); Standard-USB: ILIM 3,36 kΩ (etwa 0,45 A). Beim ersten Aufbau mit beiden Quellentypen messen (die Werte sind berechnet, nicht gemessen).
 - Einschalten per Taster (Soft-Latch): Der Sender bleibt nach dem Loslassen an (PWR_HOLD) und übersteht Boot und Watchdog-Reset; ein langer Tastendruck schaltet ab. USB-Einstecken allein schaltet nicht ein.
 - Die Firmware schaltet bei etwa 3,3 V Akkuspannung über PWR_HOLD ab.
 - Beide Platinen passen ins Gehäuse (Prüfung über STEP-Export und `assembly_check.scad`).
@@ -158,8 +167,10 @@ Nicht festgelegt.
 - **Akku-Schutz:** nur Firmware (Abschaltung bei etwa 3,3 V über PWR_HOLD) und Schutzplatine im Pack (unverifiziert); kein Hardware-Wächter (V2-Idee entfällt). Offen: Verhalten des Packs messen (Leerlaufspannung, Abschaltspannungen, Polung des XH-Steckers).
 - **Batterie im Gehäuse:** Das Dokument nennt unter Mechanical die Batterie bei (0, −25); der Pack misst 68 × 37 × 19 mm (vorher 80 × 35 × 15 mm). Passform in der Akkubox prüfen.
 - **Laufzeit und Strombudget:** nicht berechnet (ESP32, Display-Hintergrundbeleuchtung, IO-PCB, TPS63000-Wirkungsgrad). Eine Laufzeitanforderung fehlt noch; Kapazität 5200 mAh nominal.
+- **Ladezeit mit Standard-USB:** Eingangsstrom nur etwa 0,45 A (ILIM 3,36 kΩ), Timer etwa 9,1 h (TMR 68,1 kΩ, vom Nutzer vorerst so belassen). Die Ladung kann länger als der Timer dauern; Timeout (CHG_N blinkt) in der Firmware beachten. Nach der ersten Messung mit Standard-USB neu bewerten.
+- **CC-Komparator (U203 MCP6562, U204 74LVC1G32):** Die Schwelle 0,68 V (aus VBUS) liegt bei realen Quellen (etwa 0,41 V Standard, 0,92 V bei 1,5 A) etwa 0,25 V von beiden Werten entfernt; an der Spezifikationsgrenze (0,66 V / 0,70 V) ist die Trennung nicht sicher. Das MCP6562-Datenblatt wurde nicht geladen: Eingangsbereich, Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen fehlen). Bei Bedarf feste Referenz nachrüsten.
 - **USB-Versorgung ohne Akku (Papierprüfung 2026-11-14, nicht gemessen):** Mit USB allein liegt VSYS bei 4,4 V, der Taster startet den Sender. Der ROM-Bootloader setzt PWR_HOLD (IO17) nicht, EN fällt nach etwa 1 bis 1,2 s ab (Schätzung aus τ = 1 s). Beim ersten Flashen, im Download-Modus oder bei Recovery bleibt der Taster deshalb gedrückt (Entscheidung des Nutzers, kein Jumper). Weitere Flashes laufen per OTA. Beim ersten Aufbau messen: Strom aus dem USB-Port und VSYS bei WLAN-Last (ohne Akku kein Puffer für Lastspitzen); Verhalten von CHG_N ohne Akku (nur zur Information).
-- **Induktivität L201:** Isat 2,1 A typ. liegt knapp über der Stromgrenze des TPS63000 (1,8 A typ., 2,0 A max.); Alternative SRN3012BTA-2R2M; Footprint prüfen.
+- **Induktivität L201:** SRN3012BTA-2R2M (Isat 2,4 A typ.) liegt 0,4 A (20 % der 2,0-A-Stromgrenze) über der Stromgrenze des TPS63000 (2,0 A max.); Isat ist nur typisch angegeben. Eigener Footprint nach dem Land pattern des Bourns-Teils nötig (bis dahin vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx`, Pads schmaler als empfohlen). Alternative mit mehr Reserve: SRP3012TA-2R2M (Isat 3,4 A, Land pattern unklar).
 - **Touch-RST** (J401 Pin 13) teilt sich IO21 mit TFT_RST (Annahme, keine eigene Pinmap-Zuordnung).
 - **Quarz Y401:** Lastkapazität 6 pF; die Firmware muss CL im PCF85263A auf 6 pF stellen (Standard 7 pF).
 - **CR1220 im Keystone-500-Halter:** Passform offen (Keystone nennt BR1212, CR1216, CL1220, CR1225). Pad 1 = Plus ist nicht belegt.
