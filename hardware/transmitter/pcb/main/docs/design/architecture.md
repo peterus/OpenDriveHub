@@ -11,14 +11,14 @@ approved_at:
 - Main-PCB
   - Akku-Stecker JST-XH 2-polig (J201) für den 1S2P-18650-Pack (3,7 V, 5200 mAh), Verpolschutz: P-FET DMP2035U-7 (Q201, Gate an GND)
   - Lader mit Power-Path BQ24074RGTR (U201): IN = VBUS, BAT = Akku (hinter Q201), OUT = VSYS; ISET 887 Ω (etwa 1,0 A), TMR 68,1 kΩ (etwa 9,1 h), TS 10 kΩ fest; CHG_N und PGOOD_N an den ESP32
-  - ILIM-Umschaltung nach Quelle (CC-Erkennung, ohne ESP32): ILIM-Kette R203 1,15 kΩ + R222 2,21 kΩ nach GND, Q205 (2N7002) überbrückt R222; CC-Komparator U203 MCP6562 (aus VBUS; CC1/CC2 gegen etwa 0,68 V, VREF_CC über R217 100 kΩ / R218 15,8 kΩ) und ODER-Gatter U204 74LVC1G32 schalten Q205. Quelle 1,5 A oder mehr: ILIM 1,15 kΩ (etwa 1,3 A); Standard-USB: 3,36 kΩ (etwa 0,45 A)
-  - 3,3-V-Buck-Boost TPS63000DRCR (U202) an VSYS, Induktivität L201 SRN3012BTA-2R2M (2,2 µH, Isat 2,4 A typ.; Footprint vorläufig NR-30xx, eigener Footprint vor dem Layout)
-  - Ein/Aus: Taster extern per Kabel (J202, XH 2-polig) mit Soft-Latch: Dioden D201/D202 (NSR0530HT3G), Q202 (2N7002) für BTN_N, R212 100 kΩ und C210 10 µF am EN-Knoten PWR_EN
+  - ILIM-Umschaltung nach Quelle (CC-Erkennung, ohne ESP32): ILIM-Kette R203 1,15 kΩ + R222 2,21 kΩ nach GND, Q205 (2N7002) überbrückt R222; CC-Komparator U203 MCP6562 (aus VBUS; CC1/CC2 gegen etwa 0,68 V, VREF_CC über R217 100 kΩ / R218 15,8 kΩ) und ODER-Gatter U204 74LVC1G32 schalten Q205. Quelle 1,5 A oder mehr: ILIM 1,15 kΩ (etwa 1,40 A typ.); Standard-USB: 3,36 kΩ (etwa 0,45 A)
+  - 3,3-V-Buck-Boost TPS63000DRCR (U202) an VSYS, Induktivität L201 SRN3012BTA-2R2M (2,2 µH, Isat 2,4 A typ.; Footprint `OpenDriveHub:L_Bourns_SRN3012BTA`)
+  - Ein/Aus: Taster extern per Kabel (J202, XH 2-polig) mit Soft-Latch: Dioden D201/D202 (1N4148WS, Si, wenig Leckstrom), Q202 (2N7002) für BTN_N mit R213 10 kΩ an BTN, R212 100 kΩ und C210 22 µF am EN-Knoten PWR_EN
   - Schaltbarer Akku-Spannungsteiler R201/R202 100 kΩ / 100 kΩ zum ADC: Q203 (DMP2035U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate, Steuerleitung VBAT_MEAS_EN (IO47)
   - ESP32-S3-WROOM-1U-N16R2, U.FL-Antenne
   - USB-C-Buchse GT-USB-7010ASV direkt auf der Platine (CC1/CC2 je 5,1 kΩ, ESD USBLC6-2SC6, TVS SMF5.0A D203 auf VBUS; Programmieren, Debuggen und Laden), UART0-Header, BOOT/RESET
   - Display-Header 1x14 (ST7796 + FT6236)
-  - microSD
+  - microSD (J402 Hirose DM3AT-SF-PEJM5): 10 kΩ Pull-ups nach 3V3 an CS, CMD/MOSI, DAT0/MISO, DAT1, DAT2; 100 nF + 10 µF an VDD. TFT_CS hat ebenfalls 10 kΩ nach 3V3 (beide CS beim Boot inaktiv)
   - RTC PCF85263AT (NXP, I²C 0x51) mit Quarz 32,768 kHz (IQD LFXTAL084885, 6 pF) und CR1220 (Keystone 500)
   - Link-Stecker zur IO-PCB
 - IO-PCB
@@ -36,9 +36,9 @@ approved_at:
 - USB-C VBUS → TVS D203 → BQ24074 (IN)
 - USB-C CC1/CC2 (Rp der Quelle gegen 5,1 kΩ Rd) → CC-Komparator U203 (aus VBUS) → ODER U204 → ILIM_HI → Q205 → ILIM-Widerstand des BQ24074 (1,15 kΩ oder 3,36 kΩ); unabhängig vom ESP32 und vom Sender-Zustand
 - BQ24074 (OUT) → VSYS (4,4 V bei USB, sonst Akku) → Buck-Boost TPS63000 (VIN 1,8–5,5 V) → 3V3: ESP32, Display, SD, RTC, IO-PCB (Link)
-- Soft-Latch: Taster J202 legt VSYS über D201 auf PWR_EN (EN des TPS63000); ESP32 hält über IO17 (PWR_HOLD) und D202; C210 10 µF und R212 100 kΩ (τ etwa 1 s) überbrücken Boot und Watchdog-Reset. USB-Einstecken schaltet nicht ein.
+- Soft-Latch: Taster J202 legt VSYS über D201 auf PWR_EN (EN des TPS63000); ESP32 hält über IO17 (PWR_HOLD) und D202; C210 22 µF und R212 100 kΩ (τ = 2,2 s nominal, Haltezeit mindestens etwa 1,2 s) überbrücken Boot und Watchdog-Reset. USB-Einstecken schaltet nicht ein.
 - VBAT_PROT → Q203 (schaltet R201 oben, Steuerung VBAT_MEAS_EN an IO47 über Q204) → Teiler 100 k / 100 k (+100 nF) → ADC1 (IO1), Vbat = Vadc × 2. Aus: kein Teilerstrom, keine Rückspeisung über IO1.
-- Laden bei laufendem Sender (Power-Path): Ladestrom etwa 1,0 A, Eingangsstrom nach Quelle etwa 1,3 A (1,5 A oder mehr) oder etwa 0,45 A (Standard-USB), Timer etwa 9,1 h.
+- Laden bei laufendem Sender (Power-Path): Ladestrom etwa 1,0 A, Eingangsstrom nach Quelle etwa 1,40 A typ. (1,5 A oder mehr) oder etwa 0,45 A (Standard-USB), Timer etwa 9,1 h.
 - Unterspannungsschutz: Firmware schaltet bei etwa 3,3 V über PWR_HOLD ab, dazu die Schutzplatine im Pack (unverifiziert). Kein Hardware-Wächter. Strombudget je Schiene: offen.
 
 ## Sheets
@@ -100,7 +100,7 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 Hinweise:
 - Frei, mit No-Connect markiert: IO3, IO35–37, IO39–42, IO45, IO46, IO48. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
 - Strapping-Pins: IO0, IO3, IO45, IO46. IO0 hat internen Pull-up und den BOOT-Taster; IO3, IO45, IO46 bleiben offen. Auf IO45 und IO46 darf beim Reset nichts High treiben.
-- IO17 hält im Deep-Sleep nur mit Pad-Hold (`rtc_gpio_hold_en()` bzw. `gpio_hold_en()` + `gpio_deep_sleep_hold_en()`); nach jedem Reset fällt der Hold weg, C210 10 µF am EN-Knoten überbrückt etwa 1 s (decisions.md, 2026-11-14).
+- IO17 hält im Deep-Sleep nur mit Pad-Hold (`rtc_gpio_hold_en()` bzw. `gpio_hold_en()` + `gpio_deep_sleep_hold_en()`); nach jedem Reset fällt der Hold weg, C210 22 µF am EN-Knoten überbrückt mindestens etwa 1,2 s (decisions.md, 2026-11-14).
 - ADC2 (IO11–IO20) kollidiert mit Wi-Fi; die Akku-Messung liegt deshalb auf ADC1 (IO1).
 - IO39–42 sind JTAG-Pins; als No-Connect unkritisch.
 - Interne Pull-ups (etwa 45 kΩ) sind zu schwach, die Schaltung hat externe Pull-ups.
@@ -113,7 +113,7 @@ Hinweise:
 - Erledigt: Sheets Power, MCU, Display_SD_RTC, Link und die Verbindungen auf dem Root-Sheet sind im Schaltplan angelegt, Titelblöcke gesetzt (Rev. 0.1, 2026-11-05).
 - Erledigt (2026-11-14): Blocks, Power tree, Sheets, Interfaces und Pinmap sind an den Schaltplan mit 1S2P-Pack, BQ24074, TPS63000 und Soft-Latch angepasst.
 - Erledigt: Akku-Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF (2,10 V bei 4,2 V), ADC1 an IO1, 12 dB, Vbat = Vadc × 2.
-- Erledigt (2026-11-14): Eingangsstrom des Laders nach Quelle: CC-Komparator U203 (MCP6562) und ODER-Gatter U204 schalten ILIM zwischen etwa 0,45 A (Standard-USB) und etwa 1,3 A (Quelle bietet 1,5 A oder mehr); funktioniert ohne ESP32 (decisions.md).
+- Erledigt (2026-11-14): Eingangsstrom des Laders nach Quelle: CC-Komparator U203 (MCP6562) und ODER-Gatter U204 schalten ILIM zwischen etwa 0,45 A (Standard-USB) und etwa 1,40 A typ. (Quelle bietet 1,5 A oder mehr); funktioniert ohne ESP32 (decisions.md).
 - Erledigt (2026-11-14): Akku-Teiler schaltbar: Q203/Q204, GPIO IO47 (VBAT_MEAS_EN, high = Messung an); kein Teilerstrom und keine Rückspeisung über IO1 bei ausgeschaltetem Sender.
 - Erledigt (2026-11-14, zweite Runde): Pinmap und Power tree in architecture.md nennen IO47 (VBAT_MEAS_EN) und die CC-Erkennung (früher offener Punkt).
 - Offen: MCP6562-Datenblatt nicht geladen: Eingangsbereich (Rail-to-Rail), Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen docs/parts/MCP6562T-E_SN fehlen).
@@ -124,7 +124,7 @@ Hinweise:
 - Offen: Pack-Daten (Kapazität, Schutz, Steckerpolung) sind nur Händlerangaben; Nutzer: nicht streng, mit den vorhandenen Daten arbeiten.
 - Offen: Layout-Randbedingung: An der PCB-Kante mit dem Akku-Stecker J201 liegt kein weiterer Anschluss; J202 (Taster) liegt an einer anderen Kante.
 - Offen: Kabellänge zum Link, ESD-Schutz und Serienwiderstände am Link-Stecker.
-- Offen: Strombudget je Schiene (Buck-Boost, ESP32, Display-Hintergrundbeleuchtung, IO-PCB); Eingangsstrom des Laders etwa 0,45 A oder 1,3 A (ILIM, nach Quelle).
+- Offen: Strombudget je Schiene (Buck-Boost, ESP32, Display-Hintergrundbeleuchtung, IO-PCB); Eingangsstrom des Laders etwa 0,45 A oder 1,40 A (ILIM, nach Quelle).
 - Offen: VBUS-Erkennung am ESP32: PGOOD_N (IO2) zeigt an, ob der USB-Eingang gültig ist; USB-Serial-JTAG-Nutzung nicht geprüft.
 - Offen: Das IO-PCB-Projekt ist noch nicht angelegt (neuer Ordner unter hardware/transmitter/pcb/).
-- Offen: Footprint von L201 (SRN3012BTA-2R2M): vorläufig NR-30xx, eigener Footprint vor dem Layout.
+- Erledigt: Footprint von L201 (SRN3012BTA-2R2M): `OpenDriveHub:L_Bourns_SRN3012BTA`.

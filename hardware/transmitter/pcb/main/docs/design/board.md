@@ -9,11 +9,11 @@ approved_at:
 ## Summary
 Fab: JLCPCB, Preset: jlcpcb-4l (stackup jlc-4l-1.6-7628), 4 layers: Signal / GND / Signal+Versorgung / Signal, 1.6 mm.
 Assembly: hot plate + stencil (self-assembled); sides: top
-Size: 80 x 65 mm, rectangular, rounded corners, M2 holes in the four corners (vorgegeben vom Nutzer, Radius/Inset offen).
+Size: as small as possible, free (user, 2026-12-05). No case for the main PCB yet. The earlier sizes (80 x 65 mm, then 90 x 75 mm) no longer apply; the board is redone from scratch after the schematic rework of 2026-12-05. M2 holes in the four corners.
 Status: S0 Intake (2026-11-28).
 
 ## Mechanical
-Outline 80 x 65 mm, corner radius 3 mm. M2 holes (2.2 mm) in the four corners, inset 3.5 mm. Source: user statement 2026-11-28 (no case file for the main PCB).
+(Superseded 2026-12-05, see Summary.) Outline 80 x 65 mm, corner radius 3 mm. M2 holes (2.2 mm) in the four corners, inset 3.5 mm. Source: user statement 2026-11-28 (no case file for the main PCB).
 Edges (confirmed 2026-11-28): top J201 only; bottom J302; left J401 display header (about mid); right J202, J501 (lower right), antenna end of U301 (top right). J301 and J402 on the right/bottom edge.
 Keepout: no copper on all layers around the U301 antenna end / U.FL. No height keepouts (case cavity 27 mm).
 Supply currents (estimates, confirmed): VBUS/VSYS/VBAT up to 1.5 A, 3V3 about 0.6 A.
@@ -51,7 +51,7 @@ J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen 
 | RTC | U401, Y401, BT401, C401, C403 | | Quarz <= 5 mm von U401 |
 | Link | J501, R501-R503 | | |
 
-Board 90 x 75 mm (user chose option A on 2026-11-28: 80 x 65 mm gave courtyard fill 39.5 % and no floorplan).
+(Superseded 2026-12-05: size free, as small as possible.) Board 90 x 75 mm (user chose option A on 2026-11-28: 80 x 65 mm gave courtyard fill 39.5 % and no floorplan).
 
 ## Part classes
 | Ref | Class | Reason |
@@ -79,5 +79,5 @@ Board 90 x 75 mm (user chose option A on 2026-11-28: 80 x 65 mm gave courtyard f
 - S3 (2026-11-28): 80 x 65 mm gave does_not_fit (courtyard fill 39.5 %); user chose 90 x 75 mm (fill 30 %). Done.
 - S4 (2026-11-28): placed by block with fixed connectors (J201 top, J302 bottom with opening down, J401 left, J202/J501 right, J402 bottom, U301 rotated 270 deg, U.FL to the right). M1 0, M13 0, M8 pass (2.99 mm). Reviews: M9 (C209 5.4 mm, L201 5.2 mm from U202), M10 (H4 inside the Link block hull).
 - J302 footprint GT-USB-7010ASV: DRC hole_clearance 0.194 mm < 0.25 mm at its four 0.65 mm holes (footprint defect). Decide at S8: custom rule with the user's ok, or fix the footprint.
-- Schematic change requested (user, 2026-11-28): J201 gets a side-entry (horizontal) XH footprint instead of the vertical one. Proposal: Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal, MPN S2B-XH-A(LF)(SN) (B2B-XH-A is the vertical type). To be done in a Schematic session, then pcb_sync_from_schematic; J201 is then placed again at the top edge, mating direction to be confirmed. Placement approval pending.
+- Schematic change requested (user, 2026-11-28): J201 gets a side-entry (horizontal) XH footprint instead of the vertical one. Proposal: Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal, MPN S2B-XH-A(LF)(SN) (B2B-XH-A is the vertical type). Done in the schematic (S2B-XH-A(LF)(SN), horizontal).
 - SW301 (RESET) moved from the top edge towards the board centre, (153, 124.5), next to BOOT (user, 2026-11-28).

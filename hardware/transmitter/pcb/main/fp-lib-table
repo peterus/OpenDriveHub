@@ -1,4 +1,4 @@
 (fp_lib_table
 	(version 7)
-	(lib (name "OpenDriveHub") (type "KiCad") (uri "${KIPRJMOD}/../../../../footprints/OpenDriveHub.pretty") (options "") (descr "CopperChat local footprints"))
+	(lib (name "OpenDriveHub") (type "KiCad") (uri "${KIPRJMOD}/../../../../footprints/OpenDriveHub.pretty") (options "") (descr "OpenDriveHub local footprints"))
 )

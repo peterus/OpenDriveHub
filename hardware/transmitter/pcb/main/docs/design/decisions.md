@@ -387,3 +387,17 @@ Damit ist der offene Punkt aus dem MCP6562-Eintrag erledigt.
 Entscheidung (Nutzer, 2026-12-01): Main-PCB 90 x 75 mm statt 80 x 65 mm, 4 Lagen JLCPCB, alle SMD oben. Grund: bei 80 x 65 mm Courtyard-Füllung 39,5 % und der Floorplan ging nicht auf; bei 90 x 75 mm 30 %. J201 jetzt liegender XH (S2B-XH-A), Gehäuse etwa zur Hälfte über der oberen Kante, Öffnung nach außen. Platzierung freigegeben (Placement-Hash 9ae722b0). Offene Reviews: M9 (C209 5,4 mm, L201 5,2 mm von U202), M10 (H4 in Link-Hülle), J302-Footprint Hole-Clearance 0,194 mm (Klärung in S8).
 
 *Session: Session 8 (#8, board)*
+
+## 2026-12-05 — Review-Änderungen am Schaltplan (Rev 0.3)
+Entscheidung (Nutzer, 2026-12-05, alle Punkte aus docs/review/2026-12-05-schematic-review.md freigegeben):
+- D201/D202: 1N4148WS (onsemi, Si-Schaltdiode, SOD-323) statt NSR0530HT3G. Grund: Leckstrom der Schottky-Diode bei Wärme (10 µA max bei 25 °C, bei 85 °C 30–100-mal mehr) hob BTN über R213 bis zur Gate-Schwelle von Q202, die Firmware hätte einen Tastendruck gesehen. VF 0,7 V ist egal, EN schaltet ab 1,2 V.
+- R213 (BTN nach GND): 10 kΩ statt 100 kΩ (zusätzliche Reserve gegen Leckstrom; 0,44 mA bei gedrücktem Taster).
+- C210: 22 µF, X7R, 16 V, 1206 (GRM31CZ71C226ME15L) statt 10 µF. τ = 2,2 s nominal. EN startet nach einem Reset bei etwa 2,7 V und darf ab 1,2 V abschalten: Haltezeit nominal etwa 1,8 s, mit −20 % Toleranz und etwa −15 % DC-Bias mindestens etwa 1,2 s (vorher 0,4–0,6 s real). Folge: Ein Aus-Tastendruck wirkt nach dem Loslassen erst nach etwa 2,5–5 s. Bootzeit beim ersten Aufbau messen; PWR_HOLD in der Firmware so früh wie möglich setzen.
+- microSD J402: 10 kΩ Pull-ups nach +3V3 an SD_CS (R403), CMD/SPI_MOSI (R404), DAT0/SPI_MISO (R405), DAT1 (R406), DAT2 (R407); TFT_CS mit 10 kΩ (R408); C404 10 µF an VDD neben C402 100 nF. Grund: SD-Spezifikation und Espressif-Hinweise; beide CS sind beim Boot sonst offen.
+- MPN für jedes Bauteil, Kauf bei Mouser (Tabelle in parts.md). Normale Passive in 0603, 0805/1206 wo Wert oder Spannung es verlangen; Dünnschicht für ISET, ILIM, FB-Teiler, VREF_CC und Akku-Messteiler. VBUS-Kondensatoren ≥ 16 V. Ausnahme bleibt USB-C GT-USB-7010ASV (nur beim Fab).
+- Schaltplan neu gezeichnet (Blöcke in Rechtecken, kleine Passiv-Symbole, Power-Symbole), Netzliste bis auf diese Änderungen gleich.
+- Main-PCB: Größe frei, so klein wie möglich, es gibt noch kein Gehäuse. Die Größe 90 × 75 mm aus dem Eintrag vom 2026-12-01 gilt nicht mehr; das Board wird neu gemacht.
+Berichtigungen: Eingangsstrom bei Quelle ≥ 1,5 A ist etwa 1,40 A typ. (KILIM 1610 AΩ für 0,5–1,5 A, 1,30–1,50 A), nicht 1,3 A (KILIM 1525 gilt nicht für diesen Bereich). J201 ist S2B-XH-A (liegend). L201 hat den Footprint `OpenDriveHub:L_Bourns_SRN3012BTA`. BOM.md (altes 2S-Konzept) ist gelöscht; es gilt parts.md.
+Grenze des Konzepts (Review, Hinweis 2): Der Verpolschutz Q201 wirkt nicht, wenn gleichzeitig USB steckt; nur bei falsch konfektioniertem Pack relevant (XH ist verpolsicher).
+
+*Session: Schaltplan Rev 0.3*

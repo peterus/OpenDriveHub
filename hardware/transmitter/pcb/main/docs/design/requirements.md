@@ -6,7 +6,7 @@ approved_at: 2026-11-14T22:03:27.869Z
 ---
 # Requirements
 
-> Stand 2026-11-14 (Stromversorgung auf 1S2P-Pack, USB-C-Laden, TPS63000 und Soft-Latch umgestellt, siehe Power). Zweite Runde 2026-11-14 (Schaltplan-Stand): Eingangsstrom des Laders nach Quelle (CC-Erkennung, ILIM-Umschaltung), schaltbarer Akku-Teiler (VBAT_MEAS_EN an IO47), L201 jetzt SRN3012BTA-2R2M. Basis: Handoff vom 2026-08-08, BOM.md und `hardware/transmitter/PCB_DESIGN_BRIEF.md`. Wo das Konzept geändert wurde, gilt dieses Dokument.
+> Stand 2026-11-14 (Stromversorgung auf 1S2P-Pack, USB-C-Laden, TPS63000 und Soft-Latch umgestellt, siehe Power). Zweite Runde 2026-11-14 (Schaltplan-Stand): Eingangsstrom des Laders nach Quelle (CC-Erkennung, ILIM-Umschaltung), schaltbarer Akku-Teiler (VBAT_MEAS_EN an IO47), L201 jetzt SRN3012BTA-2R2M. Stand 2026-12-05 (Review-Änderungen, vom Nutzer freigegeben): D201/D202 1N4148WS statt Schottky, R213 10 kΩ, C210 22 µF, Pull-ups und 10 µF am microSD, MPN für alle Bauteile (Kauf bei Mouser), Main-PCB so klein wie möglich (siehe decisions.md, 2026-12-05). Basis: Handoff vom 2026-08-08, BOM.md (gelöscht 2026-12-05, veraltet) und `hardware/transmitter/PCB_DESIGN_BRIEF.md`. Wo das Konzept geändert wurde, gilt dieses Dokument.
 
 ## Function
 
@@ -32,7 +32,7 @@ Die Bedienelemente selbst sind **nicht** auf einer Platine montiert (Panel-Monta
   - Der KiCad-Footprint `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV` ist vom Nutzer bestätigt (passt).
 - UART0-Header 1x4 (3V3, TX43, RX44, GND), Taster BOOT (GPIO0) und RESET (EN) auf der Platine.
 - RTC **PCF85263AT** (NXP, SO-8, I²C 0x51, Batterie-Umschaltung eingebaut) mit Quarz 32,768 kHz (IQD LFXTAL084885, 6 pF; CL im Chip auf 6 pF stellen, Standard 7 pF) und CR1220 (Keystone 500). Grund: DS3231MZ+ kostet bei Mouser etwa 13 €, für Zeitstempel reichen etwa ±20 ppm.
-- **Akku-Eingang:** JST-XH 2-polig (J201, B2B-XH-A) für den 1S2P-18650-Pack. Der Stecker schaut in die Akkubox; an dieser PCB-Kante liegt kein weiterer Anschluss (auch kein USB-C, microSD, Display, Link, UART oder Taster).
+- **Akku-Eingang:** JST-XH 2-polig (J201, S2B-XH-A, liegend) für den 1S2P-18650-Pack. Der Stecker schaut in die Akkubox; an dieser PCB-Kante liegt kein weiterer Anschluss (auch kein USB-C, microSD, Display, Link, UART oder Taster).
 - **Ein/Aus:** Taster am Gehäuse, extern per Kabel an J202 (JST-XH 2-polig, ohne Polarität, liegt an einer anderen Kante als J201). Soft-Latch, siehe Power. Kein Schiebeschalter mehr.
 - **Power-Signale am ESP32:** PWR_HOLD (IO17, Ausgang), BTN_N (IO18, Eingang, low = Taster gedrückt), CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig), VBAT_MEAS_EN (IO47, Ausgang, high = Akku-Messteiler an), VBAT_ADC (IO1, ADC1).
 - **I²C: zwei Busse** (Entscheidung des Nutzers). Link zur IO-PCB: 5-poliger JST-XH (3V3, GND, SDA, SCL, /INT); der Bus liegt an IO4/IO5, /INT an IO6. Zusätzlich ein lokaler Bus an IO15/IO16 für Touch (0x38) und RTC (0x51). Pull-ups 4,7 kΩ je Bus auf der Main-PCB.
@@ -77,7 +77,7 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 - Power-Path-Lader **BQ24074RGTR** (TI): VBUS vom USB-C-Stecker auf IN, Ausgang VSYS (4,4 V bei USB, sonst Akku). **Der Sender läuft beim Laden weiter.**
 - Ladestrom etwa 1,0 A (ISET 887 Ω), Sicherheits-Timer etwa 9,1 h (TMR 68,1 kΩ; Standard 5 h wäre für 1 A auf 5,2 Ah zu kurz), TS fest 10 kΩ (kein NTC im Pack), ITERM offen (10 % von ICHG), CE an GND, EN1 = GND, EN2 = VSYS.
 - **Eingangsstrom nach Quelle (seit 2026-11-14, zweite Runde):** ILIM hängt an einer Kette aus R203 1,15 kΩ in Reihe mit R222 2,21 kΩ nach GND; Q205 (2N7002) überbrückt R222. Ein CC-Komparator (U203 MCP6562, aus VBUS versorgt) vergleicht CC1 und CC2 mit etwa 0,68 V (VREF_CC aus VBUS über R217 100 kΩ / R218 15,8 kΩ); ein ODER-Gatter (U204 74LVC1G32) schaltet Q205.
-  - Quelle bietet 1,5 A oder mehr (CC über der Schwelle): ILIM = 1,15 kΩ, Eingangsstrom etwa 1,3 A.
+  - Quelle bietet 1,5 A oder mehr (CC über der Schwelle): ILIM = 1,15 kΩ, Eingangsstrom etwa 1,40 A typ. (1,30–1,50 A; KILIM 1610 AΩ typ. für 0,5–1,5 A).
   - Standard-USB (z. B. USB-A-Netzteil am A-auf-C-Kabel): ILIM = 3,36 kΩ, Eingangsstrom etwa 0,45 A.
   - Funktioniert ohne ESP32 und bei ausgeschaltetem Sender. Beide Stromwerte sind nach der Datenblatt-Formel berechnet, nicht gemessen.
 - **Ladezeit mit Standard-USB:** Bei etwa 0,45 A Eingangsstrom lädt der Akku langsamer als mit 1,0 A; die Ladung kann länger dauern als der Timer von etwa 9,1 h. Bei Timeout blinkt CHG_N; die Firmware muss das beachten (siehe Open points). TMR bleibt vorerst bei 68,1 kΩ (Entscheidung des Nutzers, decisions.md).
@@ -95,8 +95,8 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 - Die IO-PCB wird über den Link mit 3,3 V versorgt.
 
 ### Ein/Aus: Taster mit Soft-Latch
-- Taster (extern, J202, ohne Polarität) legt VSYS über eine Diode (D201, NSR0530HT3G) auf PWR_EN (EN des TPS63000). Der ESP32 hält EN über IO17 (PWR_HOLD) und eine zweite Diode (D202) aktiv; IO18 (BTN_N, über Q202 2N7002) liest den Taster.
-- 10 µF (C210) und 100 kΩ (R212) am EN-Knoten überbrücken Boot und Watchdog-Reset (τ etwa 1 s). Ein Aus-Tastendruck wirkt dadurch mit etwa 1–2 s Verzögerung.
+- Taster (extern, J202, ohne Polarität) legt VSYS über eine Si-Schaltdiode mit wenig Leckstrom (D201, 1N4148WS) auf PWR_EN (EN des TPS63000). Der ESP32 hält EN über IO17 (PWR_HOLD) und eine zweite Diode (D202) aktiv; IO18 (BTN_N, über Q202 2N7002) liest den Taster. BTN hat 10 kΩ (R213) nach GND, damit Leckstrom von D201 bei Wärme keinen falschen Tastendruck erzeugt.
+- 22 µF (C210, X7R, 16 V, 1206) und 100 kΩ (R212) am EN-Knoten überbrücken Boot und Watchdog-Reset (τ = 2,2 s nominal). EN startet nach einem Reset bei etwa 2,7 V (3,3 V − VF von D202 bei kleinem Strom) und darf ab 1,2 V abschalten: Haltezeit nominal 2,2 s · ln(2,7/1,2) ≈ 1,8 s, mit −20 % Toleranz und etwa −15 % DC-Bias mindestens etwa 1,2 s. Ein Aus-Tastendruck wirkt nach dem Loslassen mit etwa 2,5–5 s Verzögerung (EN fällt von etwa 3,7 V auf 1,2–0,4 V).
 - Firmware: PWR_HOLD sofort nach dem Boot auf high; langer Tastendruck schaltet aus (PWR_HOLD low); bei Einschalten ohne USB und mit zu niedriger Akkuspannung sofort wieder aus.
 
 ### Akku-Spannungsmessung und Akku-Schutz
@@ -118,7 +118,7 @@ Nicht festgelegt.
 
 - Hohlraum des Oberteils ca. 268 × 122 × 27 mm. Gehäuse-Ecksäulen bei (±129, ±56) mm, dort keine Platine. Die Batterie liegt im Unterteil bei (0, −25).
 - Die USB-C-Panelbuchse liegt bei (80, −Y-Wand), mit Biegeradius für das Kabel.
-- **Main-PCB:** so klein wie möglich. Der Plan nannte 80 × 100 mm (Spec), der Brief 80 × 60 mm. Maßgeblich ist, was ins Gehäuse passt. Nahe am Display (Kabel ≤ 50 mm).
+- **Main-PCB:** so klein wie möglich, Größe frei (Stand 2026-12-05). Es gibt noch kein Gehäuse für die Main-PCB; die früheren Maße (80 × 65 mm, dann 90 × 75 mm) gelten nicht mehr, das Board wird neu gemacht. Nahe am Display (Kabel ≤ 50 mm).
 - **IO-PCB:** Größe offen. Sie soll klein sein und ins Gehäuse passen. Die Größe wird mit dem Gehäuse abgestimmt.
 - Befestigung mit M2-Löchern in den Ecken.
 - Elementpositionen: `hardware/transmitter/parts/layout_front.scad` (Quelle der Wahrheit für Maße, bei Widerspruch gilt .scad).
@@ -126,7 +126,7 @@ Nicht festgelegt.
 ## Constraints
 
 - Mehrere hierarchische Schaltplan-Sheets.
-- Nur KiCad-10-Standardbibliotheken, keine eigenen Symbole oder Footprints, soweit möglich. Ausnahmen möglich: Footprint der Induktivität L201 (Bourns SRN3012BTA-2R2M; im Schaltplan vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx`, vor dem Layout durch einen eigenen Footprint nach dem Land pattern des Bourns-Teils ersetzen) und microSD (Nutzer tauscht später).
+- Nur KiCad-10-Standardbibliotheken, keine eigenen Symbole oder Footprints, soweit möglich. Ausnahmen möglich: Footprint der Induktivität L201 (Bourns SRN3012BTA-2R2M; eigener Footprint `OpenDriveHub:L_Bourns_SRN3012BTA` nach dem Land pattern des Bourns-Teils, im Schaltplan zugeordnet) und microSD (Nutzer tauscht später).
 - Für die Bedienelemente gibt es keine Footprints, weil sie nicht auf der Platine sitzen.
 - Fertigung bei JLCPCB; Bauteile von Mouser; Reflow mit Heizplatte und Schablone.
 - **Layout und Platzierung macht CopperChat** in einer späteren Session. Der Brief (§9.5) nennt noch den Nutzer; das gilt nicht mehr.
@@ -140,7 +140,7 @@ Nicht festgelegt.
 - Alle 29 digitalen Eingänge, 6 LED-Ausgänge und 6 analogen Eingänge sind per Firmware-Test nutzbar.
 - Akku-Spannung ist per Firmware lesbar (Vbat = Vadc × 2): IO47 (VBAT_MEAS_EN) high, etwa 5 ms warten, IO1 lesen, IO47 low. Bei IO47 low fließt kein Teilerstrom aus dem Akku.
 - Der Akku lädt über USB-C, und der Sender läuft dabei weiter; CHG_N (IO8) und PGOOD_N (IO2) sind per Firmware lesbar.
-- Der Eingangsstrom des Laders richtet sich nach der Quelle, ohne ESP32: Quelle mit 1,5 A oder mehr: ILIM 1,15 kΩ (etwa 1,3 A); Standard-USB: ILIM 3,36 kΩ (etwa 0,45 A). Beim ersten Aufbau mit beiden Quellentypen messen (die Werte sind berechnet, nicht gemessen).
+- Der Eingangsstrom des Laders richtet sich nach der Quelle, ohne ESP32: Quelle mit 1,5 A oder mehr: ILIM 1,15 kΩ (etwa 1,40 A typ., 1,30–1,50 A); Standard-USB: ILIM 3,36 kΩ (etwa 0,45 A). Beim ersten Aufbau mit beiden Quellentypen messen (die Werte sind berechnet, nicht gemessen).
 - Einschalten per Taster (Soft-Latch): Der Sender bleibt nach dem Loslassen an (PWR_HOLD) und übersteht Boot und Watchdog-Reset; ein langer Tastendruck schaltet ab. USB-Einstecken allein schaltet nicht ein.
 - Die Firmware schaltet bei etwa 3,3 V Akkuspannung über PWR_HOLD ab.
 - Beide Platinen passen ins Gehäuse (Prüfung über STEP-Export und `assembly_check.scad`).
@@ -169,8 +169,8 @@ Nicht festgelegt.
 - **Laufzeit und Strombudget:** nicht berechnet (ESP32, Display-Hintergrundbeleuchtung, IO-PCB, TPS63000-Wirkungsgrad). Eine Laufzeitanforderung fehlt noch; Kapazität 5200 mAh nominal.
 - **Ladezeit mit Standard-USB:** Eingangsstrom nur etwa 0,45 A (ILIM 3,36 kΩ), Timer etwa 9,1 h (TMR 68,1 kΩ, vom Nutzer vorerst so belassen). Die Ladung kann länger als der Timer dauern; Timeout (CHG_N blinkt) in der Firmware beachten. Nach der ersten Messung mit Standard-USB neu bewerten.
 - **CC-Komparator (U203 MCP6562, U204 74LVC1G32):** Die Schwelle 0,68 V (aus VBUS) liegt bei realen Quellen (etwa 0,41 V Standard, 0,92 V bei 1,5 A) etwa 0,25 V von beiden Werten entfernt; an der Spezifikationsgrenze (0,66 V / 0,70 V) ist die Trennung nicht sicher. Das MCP6562-Datenblatt wurde nicht geladen: Eingangsbereich, Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen fehlen). Bei Bedarf feste Referenz nachrüsten.
-- **USB-Versorgung ohne Akku (Papierprüfung 2026-11-14, nicht gemessen):** Mit USB allein liegt VSYS bei 4,4 V, der Taster startet den Sender. Der ROM-Bootloader setzt PWR_HOLD (IO17) nicht, EN fällt nach etwa 1 bis 1,2 s ab (Schätzung aus τ = 1 s). Beim ersten Flashen, im Download-Modus oder bei Recovery bleibt der Taster deshalb gedrückt (Entscheidung des Nutzers, kein Jumper). Weitere Flashes laufen per OTA. Beim ersten Aufbau messen: Strom aus dem USB-Port und VSYS bei WLAN-Last (ohne Akku kein Puffer für Lastspitzen); Verhalten von CHG_N ohne Akku (nur zur Information).
-- **Induktivität L201:** SRN3012BTA-2R2M (Isat 2,4 A typ.) liegt 0,4 A (20 % der 2,0-A-Stromgrenze) über der Stromgrenze des TPS63000 (2,0 A max.); Isat ist nur typisch angegeben. Eigener Footprint nach dem Land pattern des Bourns-Teils nötig (bis dahin vorläufig `Inductor_SMD:L_Taiyo-Yuden_NR-30xx`, Pads schmaler als empfohlen). Alternative mit mehr Reserve: SRP3012TA-2R2M (Isat 3,4 A, Land pattern unklar).
+- **USB-Versorgung ohne Akku (Papierprüfung 2026-11-14, nicht gemessen):** Mit USB allein liegt VSYS bei 4,4 V, der Taster startet den Sender. Der ROM-Bootloader setzt PWR_HOLD (IO17) nicht, EN fällt nach etwa 1,2 bis 1,8 s ab (Schätzung aus τ = 2,2 s). Beim ersten Flashen, im Download-Modus oder bei Recovery bleibt der Taster deshalb gedrückt (Entscheidung des Nutzers, kein Jumper). Weitere Flashes laufen per OTA. Beim ersten Aufbau messen: Strom aus dem USB-Port und VSYS bei WLAN-Last (ohne Akku kein Puffer für Lastspitzen); Verhalten von CHG_N ohne Akku (nur zur Information).
+- **Induktivität L201:** SRN3012BTA-2R2M (Isat 2,4 A typ.) liegt 0,4 A (20 % der 2,0-A-Stromgrenze) über der Stromgrenze des TPS63000 (2,0 A max.); Isat ist nur typisch angegeben. Eigener Footprint `OpenDriveHub:L_Bourns_SRN3012BTA` nach dem Land pattern des Bourns-Teils ist angelegt und zugeordnet. Alternative mit mehr Reserve: SRP3012TA-2R2M (Isat 3,4 A, Land pattern unklar).
 - **Touch-RST** (J401 Pin 13) teilt sich IO21 mit TFT_RST (Annahme, keine eigene Pinmap-Zuordnung).
 - **Quarz Y401:** Lastkapazität 6 pF; die Firmware muss CL im PCF85263A auf 6 pF stellen (Standard 7 pF).
 - **CR1220 im Keystone-500-Halter:** Passform offen (Keystone nennt BR1212, CR1216, CL1220, CR1225). Pad 1 = Plus ist nicht belegt.
