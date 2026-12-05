@@ -104,9 +104,38 @@ Recommended inductor series [D1 p.11]: Coilcraft LPS3015, LPS4012; Murata LQH3NP
 
 | Package | Body (mm) | Pitch (mm) | Thermal pad | KiCad symbol | KiCad footprint |
 |---|---|---|---|---|---|
-| VSON-10 DRC | 3 × 3 | 0.5 (assumption, from TI DRC0010J — mechanical pages not in downloaded PDF) | exposed pad → PGND | Regulator_Switching:TPS63000 | Package_SON:Texas_DRC0010J_ThermalVias |
+| VSON-10 DRC (TI DRC0010J) | 3 × 3 (2.9–3.1), height 0.8–1.0 | 0.5 [D1 p.23] | 1.65 ± 0.1 × 2.4 ± 0.1 mm, connect to PGND [D1 p.23] | Regulator_Switching:TPS63000 | no exact match — closest: Package_SON:Texas_DRC0010J_ThermalVias (name unverified), differences: not checked against the TI pads incl. 4 EP tabs, see Land pattern |
 
-Symbol and footprint names are taken from the request; I had no read access to the KiCad libraries and could not verify them. Check in KiCad: symbol pin numbers must match the table above (1 VOUT, 2 L2, 3 PGND, 4 L1, 5 VIN, 6 EN, 7 PS/SYNC, 8 VINA, 9 GND, 10 FB, EP = PGND). Land pattern/pad dimensions: not verified from D1 (mechanical drawing pages missing in the PDF).
+Symbol and footprint names are taken from the request; I had no read access to the KiCad libraries and could not verify them. Check in KiCad: symbol pin numbers must match the table above (1 VOUT, 2 L2, 3 PGND, 4 L1, 5 VIN, 6 EN, 7 PS/SYNC, 8 VINA, 9 GND, 10 FB, EP = PGND). Pin-1 index area at top-left corner; optional chamfer on the exposed pad near pin 1 [D1 p.23].
+
+## Land pattern
+
+TI example land pattern (DRC0010J), PDF pages 23–25 of datasheet.pdf (Package Outline / Example Board Layout / Example Stencil). Origin = package centre, x right, y down, top view. Pins 1–5 on the left (x = −1.4), top to bottom; pins 6–10 on the right (x = +1.4), bottom to top. Pad centres derived from the dimensions (2.8 mm between the two pad-column centrelines, 0.5 mm pitch).
+
+| Pad | X (mm) | Y (mm) | W (mm) | H (mm) | Drill (mm) | Source |
+|---|---|---|---|---|---|---|
+| 1 | -1.4 | -1.0 | 0.6 | 0.24 | - | [D1 p.24] |
+| 2 | -1.4 | -0.5 | 0.6 | 0.24 | - | [D1 p.24] |
+| 3 | -1.4 | 0.0 | 0.6 | 0.24 | - | [D1 p.24] |
+| 4 | -1.4 | 0.5 | 0.6 | 0.24 | - | [D1 p.24] |
+| 5 | -1.4 | 1.0 | 0.6 | 0.24 | - | [D1 p.24] |
+| 6 | 1.4 | 1.0 | 0.6 | 0.24 | - | [D1 p.24] |
+| 7 | 1.4 | 0.5 | 0.6 | 0.24 | - | [D1 p.24] |
+| 8 | 1.4 | 0.0 | 0.6 | 0.24 | - | [D1 p.24] |
+| 9 | 1.4 | -0.5 | 0.6 | 0.24 | - | [D1 p.24] |
+| 10 | 1.4 | -1.0 | 0.6 | 0.24 | - | [D1 p.24] |
+| 11 (EP, main) | 0.0 | 0.0 | 1.65 | 2.4 | - | [D1 p.24] |
+| 11 (EP tab, top-left) | -0.25 | -1.45 | 0.25 | 0.5 | - | [D1 p.24] |
+| 11 (EP tab, top-right) | 0.25 | -1.45 | 0.25 | 0.5 | - | [D1 p.24] |
+| 11 (EP tab, bottom-left) | -0.25 | 1.45 | 0.25 | 0.5 | - | [D1 p.24] |
+| 11 (EP tab, bottom-right) | 0.25 | 1.45 | 0.25 | 0.5 | - | [D1 p.24] |
+
+- Pad 11 is one electrical pad (main rectangle plus 4 tabs, overall height 3.4 mm, tabs extend from y = ±1.2 to ±1.7); tabs' exact x offsets read from the drawing (0.5 mm between tab centres; the bottom tab dimension (0.575) is drawn differently — assumption: symmetric as in the package outline [D1 p.23]). Pad corners R0.05 [D1 p.24].
+- Optional thermal vias ∅0.2 mm (4 shown in TI's example, positions not dimensioned); TI recommends filled/plugged/tented vias under paste [D1 p.24].
+- Solder mask: non-solder-mask-defined preferred, mask opening up to 0.07 mm larger all around [D1 p.24].
+- Paste (0.125 mm stencil, 80 % coverage on EP): signal pads 0.6 × 0.24 mm same as copper; EP paste as two apertures 1.5 × 1.06 mm (x centred, centred at y ≈ ±0.63 from centre), plus four tab apertures 0.25 × 0.34 mm [D1 p.25].
+- Courtyard: not specified [D1 p.23–25] (assumption: 0.25 mm beyond copper → about 3.3 × 3.9 mm, by IPC convention).
+- Body: 3.0 × 3.0 mm nominal (2.9–3.1), height 0.8–1.0 mm; terminals 0.3–0.5 × 0.18–0.30 mm; pad row span 2.4 ± 0.1 mm [D1 p.23].
 
 Hotplate/reflow: Level 2, 260 °C peak, 1 year floor life [D1 p.19]; pads are under the body (no leads), so reflow (hotplate or oven) with paste works; hand soldering is difficult (exposed pad must be soldered). Reasonable but my assessment, not a datasheet statement.
 

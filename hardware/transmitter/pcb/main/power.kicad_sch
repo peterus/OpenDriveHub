@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20260830)
+	(version 20261106)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "519b26f7-df87-4f0b-ac89-bb458a4b5dc9")
@@ -3227,6 +3227,30 @@
 		(uuid "09c799b9-eea9-4ebb-8eb6-65b6384971fd")
 	)
 	(junction
+		(at 154.94 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0a79d316-fb08-4fd1-8bd3-c275d78c39e8")
+	)
+	(junction
+		(at 187.96 31.75)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "43552132-e2ea-4e83-a15c-ec1af7157aae")
+	)
+	(junction
+		(at 168.91 24.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "47b25149-e252-4ede-bc19-24841b1560a0")
+	)
+	(junction
+		(at 105.41 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5f436fb3-f8b5-4d85-9968-7c7fac483228")
+	)
+	(junction
 		(at 243.84 74.93)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3243,6 +3267,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "854cca30-4ae8-4151-859c-7593b985c572")
+	)
+	(junction
+		(at 187.96 24.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a0e69634-1eab-4b34-ad0b-b3e5ae7832c1")
 	)
 	(junction
 		(at 105.41 119.38)
@@ -5812,7 +5842,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Taiyo-Yuden_NR-30xx"
+		(property "Footprint" "OpenDriveHub:L_Bourns_SRN3012BTA"
 			(at 199.39 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -7132,7 +7162,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal"
 			(at 34.29 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -7165,7 +7195,7 @@
 				)
 			)
 		)
-		(property "MPN" "B2B-XH-A(LF)(SN)"
+		(property "MPN" "S2B-XH-A(LF)(SN)"
 			(at 34.29 77.47 0)
 			(hide yes)
 			(show_name no)

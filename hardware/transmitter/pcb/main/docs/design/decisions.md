@@ -382,3 +382,8 @@ Datenblatt Nexperia 74LVC1G32 Rev. 11 (2016, Spiegel; Rev. 12 von 2018 nicht gel
 Damit ist der offene Punkt aus dem MCP6562-Eintrag erledigt.
 
 *Session: Schenatic (#2, schematic)*
+
+## 2026-12-01 — Main-PCB: 90 x 75 mm, Platzierung freigegeben
+Entscheidung (Nutzer, 2026-12-01): Main-PCB 90 x 75 mm statt 80 x 65 mm, 4 Lagen JLCPCB, alle SMD oben. Grund: bei 80 x 65 mm Courtyard-Füllung 39,5 % und der Floorplan ging nicht auf; bei 90 x 75 mm 30 %. J201 jetzt liegender XH (S2B-XH-A), Gehäuse etwa zur Hälfte über der oberen Kante, Öffnung nach außen. Platzierung freigegeben (Placement-Hash 9ae722b0). Offene Reviews: M9 (C209 5,4 mm, L201 5,2 mm von U202), M10 (H4 in Link-Hülle), J302-Footprint Hole-Clearance 0,194 mm (Klärung in S8).
+
+*Session: Session 8 (#8, board)*

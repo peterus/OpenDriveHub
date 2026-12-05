@@ -132,7 +132,37 @@ Connections for the question (1S2P 18650 with protection PCB, no NTC, USB-C 5 V 
 |---|---|---|---|---|---|
 | VQFN-16 (RGT0016C/B) | 3.0 (2.9–3.1) × 3.0, max height 1.0 | 0.5; pad 0.18–0.30 wide, 0.3–0.5 long | 1.68 ± 0.07 × 1.68 mm, connect to VSS | not verified (project library not readable; expected `Battery_Management:BQ24074RGT` — check pin 15 = ITERM) | Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm |
 
-KiCad footprint matches pitch, body and EP size of D1 p.51; TI land-pattern sheet not read. Pin 1 index at top-left corner chamfer/dot; pad numbering counter-clockwise (1–4 left, 5–8 bottom, 9–12 right, 13–16 top) [D1 p.7, 51]. Solderability: MSL 2, 260 °C peak, NiPdAu lead finish [D1 addendum p.1]. Hotplate/reflow: allowed if the profile stays ≤260 °C and the exposed pad is wetted (note 3: the pad must be soldered [D1 p.51]); leadless QFN with 0.5 mm pitch: apply paste with stencil, no hand-iron on the pad. Use TI's QFN/SON PCB attachment guideline for the stencil (not read).
+KiCad footprint matches pitch, body and EP size of the package outline [D1 p.52]; its pad lengths/outer span may differ from TI's example land pattern below (TI: 2.8 mm outer span, 0.6 × 0.24 mm pads) — use the Land pattern table if TI's pattern is wanted. Pin 1 index at top-left corner; pad numbering counter-clockwise (1–4 left, top to bottom; 5–8 bottom, left to right; 9–12 right, bottom to top; 13–16 top, right to left) [D1 p.7, 52, 53]. EP = pad 17 in TI's drawings [D1 p.54]. Solderability: MSL 2, 260 °C peak, NiPdAu lead finish [D1 addendum p.1]. Hotplate/reflow: allowed if the profile stays ≤260 °C and the exposed pad is wetted (note 3: the pad must be soldered [D1 p.51]); leadless QFN with 0.5 mm pitch: apply paste with stencil, no hand-iron on the pad. Use TI's QFN/SON PCB attachment guideline for the stencil (not read).
+
+## Land pattern
+
+TI "Example Board Layout" RGT0016C (drawing 4222419/E, 07/2025), top view, origin = package centre, x right, y down. TI calls it an example; the datasheet gives only these dimensions (outer span 2.8 mm, pad 0.6 × 0.24, pitch 0.5, EP 1.68 square), the pad centres below are derived from them (outer span 2.8 → pad centre at ±1.1 mm). [D1 p.53]
+
+| Pad | X (mm) | Y (mm) | W (mm) | H (mm) | Drill (mm) | Source |
+|---|---|---|---|---|---|---|
+| 1 | -1.10 | -0.75 | 0.60 | 0.24 | - | [D1 p.53] |
+| 2 | -1.10 | -0.25 | 0.60 | 0.24 | - | [D1 p.53] |
+| 3 | -1.10 | 0.25 | 0.60 | 0.24 | - | [D1 p.53] |
+| 4 | -1.10 | 0.75 | 0.60 | 0.24 | - | [D1 p.53] |
+| 5 | -0.75 | 1.10 | 0.24 | 0.60 | - | [D1 p.53] |
+| 6 | -0.25 | 1.10 | 0.24 | 0.60 | - | [D1 p.53] |
+| 7 | 0.25 | 1.10 | 0.24 | 0.60 | - | [D1 p.53] |
+| 8 | 0.75 | 1.10 | 0.24 | 0.60 | - | [D1 p.53] |
+| 9 | 1.10 | 0.75 | 0.60 | 0.24 | - | [D1 p.53] |
+| 10 | 1.10 | 0.25 | 0.60 | 0.24 | - | [D1 p.53] |
+| 11 | 1.10 | -0.25 | 0.60 | 0.24 | - | [D1 p.53] |
+| 12 | 1.10 | -0.75 | 0.60 | 0.24 | - | [D1 p.53] |
+| 13 | 0.75 | -1.10 | 0.24 | 0.60 | - | [D1 p.53] |
+| 14 | 0.25 | -1.10 | 0.24 | 0.60 | - | [D1 p.53] |
+| 15 | -0.25 | -1.10 | 0.24 | 0.60 | - | [D1 p.53] |
+| 16 | -0.75 | -1.10 | 0.24 | 0.60 | - | [D1 p.53] |
+| 17 (EP, VSS) | 0.00 | 0.00 | 1.68 | 1.68 | - | [D1 p.52, 53] |
+
+- Pad corners R0.05 mm; optional thermal vias Ø0.2 mm (TI shows 4, in the EP, positions about ±0.58 mm from centre; tent/plug/fill them) [D1 p.53].
+- Solder mask: non-solder-mask-defined preferred, mask opening ≤0.07 mm larger all around the copper (solder-mask-defined: mask opening ≥0.07 mm smaller) [D1 p.53].
+- Paste: 0.125 mm stencil; pad apertures same as pads (0.6 × 0.24, R0.05); EP aperture 1.55 × 1.55 mm (≈85 % coverage) [D1 p.54].
+- Courtyard: not specified [D1 p.53] (assumption: 0.25 mm beyond copper, i.e. ≈3.3 × 3.3 mm).
+- Body: 3.0 × 3.0 mm nominal (2.9–3.1), height 0.8–1.0 mm; terminals 0.18–0.30 wide × 0.3–0.5 long, EP 1.68 ± 0.07 square [D1 p.52].
 
 ## Errata and pitfalls
 
