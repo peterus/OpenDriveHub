@@ -3111,6 +3111,10 @@
 		(uuid "a7e7540e-d4c7-4d12-8ea8-835ca496cbf9")
 	)
 	(no_connect
+		(at 175.26 86.36)
+		(uuid "02f49b77-b247-4a9f-a9ed-395787909abb")
+	)
+	(no_connect
 		(at 205.74 124.46)
 		(uuid "04bcf0d3-d1b3-490c-84c0-e29d0d66c4ed")
 	)
@@ -3145,10 +3149,6 @@
 	(no_connect
 		(at 205.74 99.06)
 		(uuid "e4efa7c9-a5dc-44f3-bedb-34cc64cbc0b4")
-	)
-	(no_connect
-		(at 175.26 91.44)
-		(uuid "e9efe20b-aafe-446e-ac33-5acc0651424d")
 	)
 	(no_connect
 		(at 205.74 96.52)
@@ -3290,6 +3290,16 @@
 			(color 115 115 0 1)
 		)
 		(uuid "2d79ca68-c050-4247-ac78-8cd404632623")
+	)
+	(wire
+		(pts
+			(xy 175.26 91.44) (xy 170.18 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fa80fcf-ea69-4ef9-ae54-0267e650845b")
 	)
 	(wire
 		(pts
@@ -3492,17 +3502,6 @@
 			(color 0 64 204 1)
 		)
 		(uuid "74af6570-8cd5-4cb1-88c9-00099b924e01")
-	)
-	(wire
-		(pts
-			(xy 175.26 86.36) (xy 170.18 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 0 140 191 1)
-		)
-		(uuid "7565a72d-e89e-4d6e-a4b9-9bde892a9e8f")
 	)
 	(wire
 		(pts
@@ -3953,18 +3952,6 @@
 		)
 		(uuid "01fe1ff8-d796-4295-91d3-e7e23af7f0f0")
 	)
-	(hierarchical_label "VBAT_ADC"
-		(shape input)
-		(at 170.18 86.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 0 140 191 1)
-			)
-			(justify right)
-		)
-		(uuid "0d055fe3-32e8-497d-8fd1-bfae9e27d557")
-	)
 	(hierarchical_label "IO_INT"
 		(shape input)
 		(at 170.18 99.06 180)
@@ -4097,7 +4084,7 @@
 		)
 		(uuid "9df38333-fb25-41e5-b9f2-2dfef3048d91")
 	)
-	(hierarchical_label "TFT_DC"
+	(hierarchical_label "VBAT_ADC"
 		(shape output)
 		(at 170.18 106.68 180)
 		(effects
@@ -4120,6 +4107,17 @@
 			(justify left)
 		)
 		(uuid "a3e721a4-8dce-415b-a3b0-37eecf403b44")
+	)
+	(hierarchical_label "TFT_DC"
+		(shape passive)
+		(at 170.18 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "afa40641-522b-4a24-aef3-793d6e976110")
 	)
 	(hierarchical_label "TFT_CS"
 		(shape output)

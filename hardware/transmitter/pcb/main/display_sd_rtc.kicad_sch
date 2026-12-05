@@ -3218,7 +3218,7 @@
 		)
 		(uuid "edda0533-9cf4-4711-8919-4e97a6685034")
 	)
-	(hierarchical_label "TFT_DC"
+	(hierarchical_label "SPI_MISO"
 		(shape input)
 		(at 43.18 78.74 180)
 		(effects
@@ -3279,7 +3279,7 @@
 		(uuid "4c4b06a9-a5c6-47d0-8423-198c8fc75542")
 	)
 	(hierarchical_label "SPI_MISO"
-		(shape output)
+		(shape input)
 		(at 93.98 124.46 0)
 		(effects
 			(font
@@ -3315,7 +3315,7 @@
 		(uuid "71f5ce62-751a-449a-bb76-6c87df3aa846")
 	)
 	(hierarchical_label "SPI_MISO"
-		(shape output)
+		(shape input)
 		(at 124.46 88.9 180)
 		(effects
 			(font
@@ -3326,7 +3326,7 @@
 		)
 		(uuid "72d1c6a8-e5c8-4222-95c3-02df1340e69c")
 	)
-	(hierarchical_label "SPI_MISO"
+	(hierarchical_label "SPI_MOSI"
 		(shape output)
 		(at 43.18 73.66 180)
 		(effects
@@ -3338,7 +3338,7 @@
 		)
 		(uuid "74fe772b-1a57-40cf-9a0c-2610265bd478")
 	)
-	(hierarchical_label "SPI_SCK"
+	(hierarchical_label "TFT_DC"
 		(shape input)
 		(at 43.18 68.58 180)
 		(effects
@@ -3362,7 +3362,7 @@
 		)
 		(uuid "85e4ec3e-1720-4e5a-9638-e5d557f82e8d")
 	)
-	(hierarchical_label "SPI_MOSI"
+	(hierarchical_label "TFT_CS"
 		(shape input)
 		(at 43.18 71.12 180)
 		(effects
@@ -3446,7 +3446,7 @@
 		)
 		(uuid "c0291c93-e09d-470a-9e51-f5a2bc8e1419")
 	)
-	(hierarchical_label "TFT_CS"
+	(hierarchical_label "SPI_SCK"
 		(shape input)
 		(at 43.18 76.2 180)
 		(effects
@@ -3459,7 +3459,7 @@
 		(uuid "c46fef03-4f0e-478a-ad76-9691fdc04f7f")
 	)
 	(hierarchical_label "SPI_MOSI"
-		(shape input)
+		(shape output)
 		(at 124.46 78.74 180)
 		(effects
 			(font
@@ -3483,7 +3483,7 @@
 		(uuid "e04d8e0f-921d-4791-ad9a-b8e0f692f78f")
 	)
 	(hierarchical_label "SPI_MOSI"
-		(shape input)
+		(shape output)
 		(at 53.34 147.32 0)
 		(effects
 			(font

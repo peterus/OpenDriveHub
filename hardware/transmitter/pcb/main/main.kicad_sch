@@ -313,7 +313,7 @@
 				(justify left)
 			)
 		)
-		(pin "SPI_MOSI" input
+		(pin "SPI_MOSI" output
 			(at 215.9 53.34 180)
 			(uuid "89e5474b-9489-4230-9ade-50a2501cf641")
 			(effects
@@ -323,7 +323,7 @@
 				(justify left)
 			)
 		)
-		(pin "SPI_MISO" output
+		(pin "SPI_MISO" input
 			(at 215.9 55.88 180)
 			(uuid "b2360beb-b89e-4295-812f-2c3820340c05")
 			(effects
@@ -459,7 +459,7 @@
 				(justify left top)
 			)
 		)
-		(pin "VBAT_ADC" input
+		(pin "VBAT_ADC" output
 			(at 127 50.8 180)
 			(uuid "1c78e8f8-f677-41a1-97a5-f99ee0f0db6b")
 			(effects
@@ -589,7 +589,7 @@
 				(justify right)
 			)
 		)
-		(pin "TFT_DC" output
+		(pin "TFT_DC" passive
 			(at 177.8 63.5 0)
 			(uuid "ca164c53-9e51-4b23-8431-8ed46ece86fd")
 			(effects
