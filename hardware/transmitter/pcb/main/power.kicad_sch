@@ -5330,7 +5330,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 60.96 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -5363,7 +5363,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 60.96 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -5385,7 +5385,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 60.96 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -5745,7 +5745,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 330.2 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -5778,7 +5778,7 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C229C5GACTU"
+		(property "MPN" "C0805C229C5GACTU"
 			(at 330.2 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -5800,7 +5800,7 @@
 				)
 			)
 		)
-		(property "Mouser" "80-C0603C229C5G"
+		(property "Mouser" "80-C0805C229C5G"
 			(at 330.2 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -5958,7 +5958,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 38.1 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -5991,7 +5991,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R72A104KA35D"
+		(property "MPN" "C0805C104K1RACTU"
 			(at 38.1 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -6002,7 +6002,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 38.1 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -6013,7 +6013,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM188R72A104KA35"
+		(property "Mouser" "80-C0805C104K1R"
 			(at 38.1 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -6094,7 +6094,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 322.58 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -6127,7 +6127,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603FRE071ML"
+		(property "MPN" "RT0805FRE071ML"
 			(at 322.58 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -6149,7 +6149,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RT0603FRE071ML"
+		(property "Mouser" "603-RT0805FRE071ML"
 			(at 322.58 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -6432,7 +6432,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 73.66 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -6465,7 +6465,7 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C105K3RACTU"
+		(property "MPN" "C0805C105K3RACTU"
 			(at 73.66 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -6487,7 +6487,7 @@
 				)
 			)
 		)
-		(property "Mouser" "80-C0603C105K3R"
+		(property "Mouser" "80-C0805C105K3R"
 			(at 73.66 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -6645,7 +6645,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 292.1 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6678,7 +6678,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R72A104KA35D"
+		(property "MPN" "C0805C104K1RACTU"
 			(at 292.1 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6689,7 +6689,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 292.1 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6700,7 +6700,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM188R72A104KA35"
+		(property "Mouser" "80-C0805C104K1R"
 			(at 292.1 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6895,7 +6895,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 99.06 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6928,7 +6928,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB8870V"
+		(property "MPN" "ERA-6AEB8870V"
 			(at 99.06 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6950,7 +6950,7 @@
 				)
 			)
 		)
-		(property "Mouser" "667-ERA-3AEB8870V"
+		(property "Mouser" "667-ERA-6AEB8870V"
 			(at 99.06 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -7326,7 +7326,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 287.02 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7359,7 +7359,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "RC0805FR-07100RL"
 			(at 287.02 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7381,7 +7381,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100RL"
+		(property "Mouser" "603-RC0805FR-07100RL"
 			(at 287.02 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7605,7 +7605,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 236.22 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7638,7 +7638,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R72A104KA35D"
+		(property "MPN" "C0805C104K1RACTU"
 			(at 236.22 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7649,7 +7649,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 236.22 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7660,7 +7660,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM188R72A104KA35"
+		(property "Mouser" "80-C0805C104K1R"
 			(at 236.22 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7741,7 +7741,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 215.9 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -7774,7 +7774,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 215.9 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -7796,7 +7796,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 215.9 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -8364,7 +8364,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 322.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8397,7 +8397,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB1783V"
+		(property "MPN" "ERA-6AEB1783V"
 			(at 322.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8419,7 +8419,7 @@
 				)
 			)
 		)
-		(property "Mouser" "667-ERA-3AEB1783V"
+		(property "Mouser" "667-ERA-6AEB1783V"
 			(at 322.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8892,7 +8892,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 299.72 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -8925,7 +8925,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 299.72 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -8947,7 +8947,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 299.72 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -9283,7 +9283,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 106.68 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -9316,7 +9316,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB2211V"
+		(property "MPN" "ERA-6AEB2211V"
 			(at 106.68 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -9338,7 +9338,7 @@
 				)
 			)
 		)
-		(property "Mouser" "667-ERA-3AEB2211V"
+		(property "Mouser" "667-ERA-6AEB2211V"
 			(at 106.68 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -9680,7 +9680,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 203.2 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -9713,7 +9713,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 203.2 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -9735,7 +9735,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 203.2 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -10113,7 +10113,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 266.7 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10146,7 +10146,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "RC0805FR-0710KL"
 			(at 266.7 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10168,7 +10168,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-0710KL"
+		(property "Mouser" "603-RC0805FR-0710KL"
 			(at 266.7 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10504,7 +10504,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 228.6 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -10537,7 +10537,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB104V"
+		(property "MPN" "ERA-6AEB104V"
 			(at 228.6 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -10559,7 +10559,7 @@
 				)
 			)
 		)
-		(property "Mouser" "667-ERA-3AEB104V"
+		(property "Mouser" "667-ERA-6AEB104V"
 			(at 228.6 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -11444,7 +11444,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 66.04 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -11477,7 +11477,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "RC0805FR-0710KL"
 			(at 66.04 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -11499,7 +11499,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-0710KL"
+		(property "Mouser" "603-RC0805FR-0710KL"
 			(at 66.04 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -11569,7 +11569,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 144.78 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -11602,7 +11602,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 144.78 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -11624,7 +11624,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 144.78 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -11694,7 +11694,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 106.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11727,7 +11727,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB1151V"
+		(property "MPN" "ERA-6AEB1151V"
 			(at 106.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11749,7 +11749,7 @@
 				)
 			)
 		)
-		(property "Mouser" "667-ERA-3AEB1151V"
+		(property "Mouser" "667-ERA-6AEB1151V"
 			(at 106.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12650,7 +12650,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 30.48 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -12683,7 +12683,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB104V"
+		(property "MPN" "ERA-6AEB104V"
 			(at 30.48 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -12705,7 +12705,7 @@
 				)
 			)
 		)
-		(property "Mouser" "667-ERA-3AEB104V"
+		(property "Mouser" "667-ERA-6AEB104V"
 			(at 30.48 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -13061,7 +13061,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 292.1 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -13094,7 +13094,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 292.1 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -13116,7 +13116,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 292.1 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -13520,7 +13520,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 228.6 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -13553,7 +13553,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB104V"
+		(property "MPN" "ERA-6AEB104V"
 			(at 228.6 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -13575,7 +13575,7 @@
 				)
 			)
 		)
-		(property "Mouser" "667-ERA-3AEB104V"
+		(property "Mouser" "667-ERA-6AEB104V"
 			(at 228.6 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -13720,7 +13720,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 60.96 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -13753,7 +13753,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 60.96 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -13775,7 +13775,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 60.96 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -14077,7 +14077,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 91.44 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14110,7 +14110,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0768K1L"
+		(property "MPN" "RC0805FR-0768K1L"
 			(at 91.44 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14132,7 +14132,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-0768K1L"
+		(property "Mouser" "603-RC0805FR-0768K1L"
 			(at 91.44 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14202,7 +14202,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 30.48 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -14235,7 +14235,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-3AEB1582V"
+		(property "MPN" "ERA-6AEB1582V"
 			(at 30.48 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -14257,7 +14257,7 @@
 				)
 			)
 		)
-		(property "Mouser" "667-ERA-3AEB1582V"
+		(property "Mouser" "667-ERA-6AEB1582V"
 			(at 30.48 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -14807,7 +14807,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 144.78 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -14840,7 +14840,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 144.78 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -14862,7 +14862,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 144.78 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -15048,7 +15048,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 116.84 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -15081,7 +15081,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R72A104KA35D"
+		(property "MPN" "C0805C104K1RACTU"
 			(at 116.84 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -15092,7 +15092,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 116.84 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -15103,7 +15103,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM188R72A104KA35"
+		(property "Mouser" "80-C0805C104K1R"
 			(at 116.84 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -15184,7 +15184,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 127 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -15217,7 +15217,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0805FR-07100KL"
 			(at 127 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -15239,7 +15239,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-07100KL"
+		(property "Mouser" "603-RC0805FR-07100KL"
 			(at 127 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -15309,7 +15309,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 104.14 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15342,7 +15342,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R72A104KA35D"
+		(property "MPN" "C0805C104K1RACTU"
 			(at 104.14 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15353,7 +15353,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 104.14 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15364,7 +15364,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM188R72A104KA35"
+		(property "Mouser" "80-C0805C104K1R"
 			(at 104.14 185.42 0)
 			(hide yes)
 			(show_name no)

@@ -58,41 +58,40 @@ Quelle der Baseline: BOM.md vom 2026-08-08 (gelöscht 2026-12-05, veraltet) und 
 
 ## Passives and small parts (MPN, Stand 2026-12-05)
 
-Kauf bei Mouser, Bestückung selbst (Heizplatte und Schablone). Lagerstand über die Mouser-API am 2026-12-05 (Werte gerundet). Normale Passive in 0603, 0805/1206 wo Wert oder Spannung es verlangen. Dünnschicht (0,1 % bzw. 1 %) dort, wo die Genauigkeit zählt (ISET, ILIM, FB-Teiler, VREF_CC, Akku-Messteiler).
+Kauf bei Mouser, Bestückung selbst (Heizplatte und Schablone). Nummern und Lagerstand am 2026-12-05 mit eigenem Mouser-API-Key geprüft (Werte gerundet). Alle normalen Passive in 0805 (Handlöten, Vorrat zuhause), 1206 nur wo Wert oder Spannung es verlangen (C210). Dünnschicht (0,1 % bzw. 1 %) dort, wo die Genauigkeit zählt (ISET, ILIM, FB-Teiler, VREF_CC, Akku-Messteiler).
 
 | Refs | Wert | Bauform | MPN (Hersteller) | Mouser | Lager |
 |---|---|---|---|---|---|
-| C201, C207, C211, C212, C213, C303, C401, C402, C403 | 100 nF, 100 V, X7R | 0603 | GRM188R72A104KA35D (Murata) | 81-GRM188R72A104KA35 | 1,33 Mio. |
-| C202, C301 | 1 µF, 25 V, X7R | 0603 | C0603C105K3RACTU (KEMET) | 80-C0603C105K3R | 938 k |
-| C203, C204 | 4,7 µF, 16 V, X7R | 0805 | GRM21BR71C475KE51L (Murata) | 81-GRM21BR71C475KE1L | 9,7 k |
-| C205 | 2,2 pF, 50 V, C0G | 0603 | C0603C229C5GACTU (KEMET) | 80-C0603C229C5G | 8,8 k |
+| C201, C207, C211, C212, C213, C303, C401, C402, C403 | 100 nF, 100 V, X7R | 0805 | C0805C104K1RACTU (KEMET) | 80-C0805C104K1R | 587 k |
+| C202, C301 | 1 µF, 25 V, X7R | 0805 | C0805C105K3RACTU (KEMET) | 80-C0805C105K3R | 507 k |
+| C203, C204 | 4,7 µF, 16 V, X7R | 0805 | GRM21BR71C475KE51L (Murata) | 81-GRM21BR71C475KE1L | 382 k |
+| C205 | 2,2 pF, 50 V, C0G | 0805 | C0805C229C5GACTU (KEMET) | 80-C0805C229C5G | 1,4 k |
 | C206, C404 | 10 µF, 16 V, X5R | 0805 | GRM21BR61C106KE15L (Murata) | 81-GRM21BR61C106KE15 | 2,4 Mio. |
 | C208, C209 | 10 µF, 16 V, X7S | 0805 | GRM21BC71C106KE11L (Murata) | 81-GRM21BC71C106KE1L | 2,5 k |
 | C210 | 22 µF, 16 V, X7R | 1206 | GRM31CZ71C226ME15L (Murata) | 81-GRM31CZ71C226ME5L | 79 k |
 | C302 | 22 µF, 16 V, X5R | 0805 | CL21A226MOQNNNE (Samsung) | 187-CL21A226MOQNNNE | 290 k |
-| R201, R202, R217 | 100 kΩ, 0,1 %, Dünnschicht | 0603 | ERA-3AEB104V (Panasonic) | 667-ERA-3AEB104V | 526 k |
-| R203 | 1,15 kΩ, 0,1 %, Dünnschicht | 0603 | ERA-3AEB1151V (Panasonic) | 667-ERA-3AEB1151V | 364 |
-| R204 | 887 Ω, 0,1 %, Dünnschicht | 0603 | ERA-3AEB8870V (Panasonic) | 667-ERA-3AEB8870V | 12,8 k |
-| R209 | 1 MΩ, 1 %, Dünnschicht | 0603 | RT0603FRE071ML (Yageo) | 603-RT0603FRE071ML | 428 |
-| R210 | 178 kΩ, 0,1 %, Dünnschicht | 0603 | ERA-3AEB1783V (Panasonic) | 667-ERA-3AEB1783V | 3,3 k |
-| R218 | 15,8 kΩ, 0,1 %, Dünnschicht | 0603 | ERA-3AEB1582V (Panasonic) | 667-ERA-3AEB1582V | 11,8 k |
-| R222 | 2,21 kΩ, 0,1 %, Dünnschicht | 0603 | ERA-3AEB2211V (Panasonic) | 667-ERA-3AEB2211V | 11,3 k |
-| R207, R208, R212, R214, R215, R216, R219, R220, R221 | 100 kΩ, 1 % | 0603 | RC0603FR-07100KL (Yageo) | 603-RC0603FR-07100KL | 4,3 Mio. |
-| R205, R213, R301, R403–R408, R503 | 10 kΩ, 1 % | 0603 | RC0603FR-0710KL (Yageo) | 603-RC0603FR-0710KL | 4,9 Mio. |
-| R206 | 68,1 kΩ, 1 % | 0603 | RC0603FR-0768K1L (Yageo) | 603-RC0603FR-0768K1L | 37,5 k |
-| R211 | 100 Ω, 1 % | 0603 | RC0603FR-07100RL (Yageo) | 603-RC0603FR-07100RL | 5,2 Mio. |
-| R302, R303 | 5,1 kΩ, 1 % | 0603 | RC0603FR-075K1L (Yageo) | 603-RC0603FR-075K1L | 845 k |
-| R401, R402, R501, R502 | 4,7 kΩ, 1 % | 0603 | RC0603FR-074K7L (Yageo) | 603-RC0603FR-074K7L | 2,1 Mio. |
+| R201, R202, R217 | 100 kΩ, 0,1 %, Dünnschicht | 0805 | ERA-6AEB104V (Panasonic) | 667-ERA-6AEB104V | 458 k |
+| R203 | 1,15 kΩ, 0,1 %, Dünnschicht | 0805 | ERA-6AEB1151V (Panasonic) | 667-ERA-6AEB1151V | 1,4 k |
+| R204 | 887 Ω, 0,1 %, Dünnschicht | 0805 | ERA-6AEB8870V (Panasonic) | 667-ERA-6AEB8870V | 2,1 k |
+| R209 | 1 MΩ, 1 %, Dünnschicht | 0805 | RT0805FRE071ML (Yageo) | 603-RT0805FRE071ML | 16 k |
+| R210 | 178 kΩ, 0,1 %, Dünnschicht | 0805 | ERA-6AEB1783V (Panasonic) | 667-ERA-6AEB1783V | 4,8 k |
+| R218 | 15,8 kΩ, 0,1 %, Dünnschicht | 0805 | ERA-6AEB1582V (Panasonic) | 667-ERA-6AEB1582V | 10 k |
+| R222 | 2,21 kΩ, 0,1 %, Dünnschicht | 0805 | ERA-6AEB2211V (Panasonic) | 667-ERA-6AEB2211V | 13 k |
+| R207, R208, R212, R214, R215, R216, R219, R220, R221 | 100 kΩ, 1 % | 0805 | RC0805FR-07100KL (Yageo) | 603-RC0805FR-07100KL | 1,4 Mio. |
+| R205, R213, R301, R403–R408, R503 | 10 kΩ, 1 % | 0805 | RC0805FR-0710KL (Yageo) | 603-RC0805FR-0710KL | 4,2 Mio. |
+| R206 | 68,1 kΩ, 1 % | 0805 | RC0805FR-0768K1L (Yageo) | 603-RC0805FR-0768K1L | 48 k |
+| R211 | 100 Ω, 1 % | 0805 | RC0805FR-07100RL (Yageo) | 603-RC0805FR-07100RL | 152 k |
+| R302, R303 | 5,1 kΩ, 1 % | 0805 | RC0805FR-075K1L (Yageo) | 603-RC0805FR-075K1L | 120 k |
+| R401, R402, R501, R502 | 4,7 kΩ, 1 % | 0805 | RC0805FR-074K7L (Yageo) | 603-RC0805FR-074K7L | 162 k |
 | D201, D202 | 1N4148WS | SOD-323 | 1N4148WS (onsemi) | 512-1N4148WS | 258 k |
 | D203 | TVS 5 V uni | SOD-123F | SMF5.0A RQG (Taiwan Semiconductor) | 821-SMF5.0ARQG | 5,8 k |
 | J301 | Stiftleiste 1x4, 2,54 mm | THT | 61300411121 (Würth) | 710-61300411121 | 111 k |
 | J401 | Stiftleiste 1x14, 2,54 mm | THT | 61301411121 (Würth) | 710-61301411121 | 4,1 k |
-| SW301, SW302 | Taster SMD (KMR2) | SMD | KMR221G LFS (C&K) | 611-KMR221G-LFS | 35,9 k |
+| SW301, SW302 | Taster SMD (KMR2) | SMD | KMR221G LFS (C&K) | 611-KMR221G-LFS | 36 k |
 
 Hinweise:
 - Effektive Ausgangskapazität des TPS63000 (Ziel ≥ 15 µF, SLVS520C 8.2.2.3.2): C208/C209 (2 × 10 µF X7S 0805, bei 3,3 V etwa 6–7 µF je Stück) plus C302 (22 µF X5R 0805, bei 3,3 V etwa 10–12 µF) liegen zusammen bei etwa 22–26 µF (Schätzung aus typischen DC-Bias-Kurven, nicht gemessen).
 - VBUS-Kondensatoren C202 (25 V), C212/C213 (100 V) sind ≥ 16 V.
-- R203 und R209 haben bei Mouser nur wenige hundert Stück; vor der Bestellung prüfen.
 - DMP2035U-7 (Q201, Q203): bei Mouser am 2026-12-05 aktiv, aber 0 auf Lager. Vor der Bestellung prüfen; sonst Ersatz mit gleicher Pinbelegung (SOT-23, G/S/D) wählen.
 - USB-C J302 (GT-USB-7010ASV) gibt es weiterhin nur beim Fab (bekannte Ausnahme).
 

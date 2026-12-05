@@ -898,7 +898,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 147.32 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -931,7 +931,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-074K7L"
+		(property "MPN" "RC0805FR-074K7L"
 			(at 147.32 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -953,7 +953,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-074K7L"
+		(property "Mouser" "603-RC0805FR-074K7L"
 			(at 147.32 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -1166,7 +1166,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 147.32 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -1199,7 +1199,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "RC0805FR-0710KL"
 			(at 147.32 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -1221,7 +1221,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-0710KL"
+		(property "Mouser" "603-RC0805FR-0710KL"
 			(at 147.32 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -1478,7 +1478,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 147.32 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -1511,7 +1511,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-074K7L"
+		(property "MPN" "RC0805FR-074K7L"
 			(at 147.32 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -1533,7 +1533,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0603FR-074K7L"
+		(property "Mouser" "603-RC0805FR-074K7L"
 			(at 147.32 104.14 0)
 			(hide yes)
 			(show_name no)
