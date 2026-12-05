@@ -161,14 +161,14 @@ Check pad count (41), pitch 1.27 mm and EPAD array against Fig. 11-2 [D1 p.46]; 
 | SPI2 MISO (FSPIQ) | IO13 | 21 |
 | Display CS (FSPICS0) | IO10 | 18 |
 | SD CS | IO14 | 22 |
-| Display DC | IO9 | 17 |
+| Display DC | IO3 | 15 |
 | Display RST | IO21 | 23 |
-| Display backlight (PWM) | IO38 | 31 |
+| Display backlight (PWM) | IO48 | 25 |
 | Touch INT | IO7 | 7 |
 | I2C SDA | IO4 | 4 |
 | I2C SCL | IO5 | 5 |
 | I/O-board /INT | IO6 | 6 |
-| Battery ADC (ADC1_CH0) | IO1 | 39 |
+| Battery ADC (ADC1_CH8) | IO9 | 17 |
 | UART0 TX / RX | IO43 / IO44 | 37 / 36 |
 | BOOT | IO0 | 27 |
 | USB D- / D+ | IO19 / IO20 | 13 / 14 |

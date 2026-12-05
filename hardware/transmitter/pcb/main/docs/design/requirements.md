@@ -34,7 +34,7 @@ Die Bedienelemente selbst sind **nicht** auf einer Platine montiert (Panel-Monta
 - RTC **PCF85263AT** (NXP, SO-8, I²C 0x51, Batterie-Umschaltung eingebaut) mit Quarz 32,768 kHz (IQD LFXTAL084885, 6 pF; CL im Chip auf 6 pF stellen, Standard 7 pF) und CR1220 (Keystone 500). Grund: DS3231MZ+ kostet bei Mouser etwa 13 €, für Zeitstempel reichen etwa ±20 ppm.
 - **Akku-Eingang:** JST-XH 2-polig (J201, S2B-XH-A, liegend) für den 1S2P-18650-Pack. Der Stecker schaut in die Akkubox; an dieser PCB-Kante liegt kein weiterer Anschluss (auch kein USB-C, microSD, Display, Link, UART oder Taster).
 - **Ein/Aus:** Taster am Gehäuse, extern per Kabel an J202 (JST-XH 2-polig, ohne Polarität, liegt an einer anderen Kante als J201). Soft-Latch, siehe Power. Kein Schiebeschalter mehr.
-- **Power-Signale am ESP32:** PWR_HOLD (IO17, Ausgang), BTN_N (IO18, Eingang, low = Taster gedrückt), CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig), VBAT_MEAS_EN (IO47, Ausgang, high = Akku-Messteiler an), VBAT_ADC (IO1, ADC1).
+- **Power-Signale am ESP32:** PWR_HOLD (IO17, Ausgang), BTN_N (IO18, Eingang, low = Taster gedrückt), CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig), VBAT_MEAS_EN (IO47, Ausgang, high = Akku-Messteiler an), VBAT_ADC (IO9, ADC1).
 - **I²C: zwei Busse** (Entscheidung des Nutzers). Link zur IO-PCB: 5-poliger JST-XH (3V3, GND, SDA, SCL, /INT); der Bus liegt an IO4/IO5, /INT an IO6. Zusätzlich ein lokaler Bus an IO15/IO16 für Touch (0x38) und RTC (0x51). Pull-ups 4,7 kΩ je Bus auf der Main-PCB.
 - **Entfällt in V1:** Audio, Balancer-Anschluss. (Der Lader ist seit 2026-11-14 wieder enthalten: BQ24074.)
 

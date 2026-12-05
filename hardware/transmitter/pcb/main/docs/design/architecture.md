@@ -62,7 +62,7 @@ IO-PCB (eigenes KiCad-Projekt, eigener Ordner unter `hardware/transmitter/pcb/`,
 - ESP32 ↔ Display/SD: SPI2; Touch (0x38) am lokalen Bus.
 - ESP32 ↔ RTC: I²C 0x51 am lokalen Bus.
 - I²C-Adressen: MCP23017 0x20/0x21/0x22 und ADS1115 0x48/0x49 (IO-PCB, Link-Bus); Touch 0x38 und RTC 0x51 (lokaler Bus). Keine Kollision.
-- Power-Sheet ↔ ESP32: CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig), PWR_HOLD (IO17, Ausgang, hält den Wandler an), BTN_N (IO18, Eingang, low = Taster gedrückt, 100 kΩ Pull-up nach 3V3), VBAT_ADC (IO1), VBAT_MEAS_EN (IO47, Ausgang, high = Akku-Messteiler an).
+- Power-Sheet ↔ ESP32: CHG_N (IO8, Eingang, low = lädt), PGOOD_N (IO2, Eingang, low = USB-Eingang gültig), PWR_HOLD (IO17, Ausgang, hält den Wandler an), BTN_N (IO18, Eingang, low = Taster gedrückt, 100 kΩ Pull-up nach 3V3), VBAT_ADC (IO9), VBAT_MEAS_EN (IO47, Ausgang, high = Akku-Messteiler an).
 - Sheet-Pins CC1 und CC2 (Power ↔ MCU, passiv): führen die CC-Leitungen der USB-C-Buchse (MCU-Sheet, Rd 5,1 kΩ) zum CC-Komparator auf dem Power-Sheet; sie gehen nicht an den ESP32.
 - USB-C VBUS → BQ24074 IN (Laden); D+/D− an IO20/IO19.
 
@@ -72,14 +72,14 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | Funktion | GPIO | Modulpin | Anmerkung |
 |---|---|---|---|
 | BOOT | IO0 | 27 | Strapping; interner Pull-up und Taster |
-| Akku-ADC (ADC1_CH0) | IO1 | 39 | ADC1, da ADC2 mit Wi-Fi kollidiert; Teiler 100 k / 100 k (schaltbar über IO47), Vbat = Vadc × 2 |
+| Akku-ADC (ADC1_CH8) | IO9 | 17 | ADC1, da ADC2 mit Wi-Fi kollidiert; Teiler 100 k / 100 k (schaltbar über IO47), Vbat = Vadc × 2 |
 | PGOOD_N (BQ24074) | IO2 | 38 | Eingang, low = USB-Eingang gültig; 100 kΩ Pull-up nach 3V3 |
 | I²C Link SDA | IO4 | 4 | Bus zur IO-PCB (Pull-up 4,7 kΩ) |
 | I²C Link SCL | IO5 | 5 | Bus zur IO-PCB (Pull-up 4,7 kΩ) |
 | /INT von der IO-PCB | IO6 | 6 | 10 kΩ Pull-up |
 | Touch-INT | IO7 | 7 | |
 | CHG_N (BQ24074) | IO8 | 12 | Eingang, low = lädt; 100 kΩ Pull-up nach 3V3 |
-| Display DC | IO9 | 17 | SPI2 FSPIHD; in der Software normaler GPIO |
+| Display DC | IO3 | 15 | normaler GPIO; Strapping-Pin, der Display-Eingang ist beim Reset hochohmig |
 | Display CS | IO10 | 18 | SPI2 FSPICS0 |
 | SPI2 MOSI | IO11 | 19 | IO-MUX FSPID |
 | SPI2 SCK | IO12 | 20 | IO-MUX FSPICLK |
@@ -90,7 +90,7 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | PWR_HOLD | IO17 | 10 | Ausgang, high = Sender bleibt an (Soft-Latch); RTC-GPIO, kein Strapping-Pin |
 | BTN_N | IO18 | 11 | Eingang, low = Taster gedrückt; externer 100 kΩ Pull-up, kein interner Pull; RTC-GPIO |
 | Display RST und Touch-RST | IO21 | 23 | geteilt (Annahme, offen) |
-| Backlight | IO38 | 31 | |
+| Backlight | IO48 | 25 | PWM |
 | USB D− | IO19 | 13 | keine Serienwiderstände nötig |
 | USB D+ | IO20 | 14 | keine Serienwiderstände nötig |
 | UART0 TX | IO43 | 37 | |
@@ -98,8 +98,8 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | VBAT_MEAS_EN | IO47 | 24 | Ausgang, high = Akku-Messung an (Q204 schaltet Q203); Firmware: vor der Messung high, etwa 5 ms warten, messen, low |
 
 Hinweise:
-- Frei, mit No-Connect markiert: IO3, IO35–37, IO39–42, IO45, IO46, IO48. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
-- Strapping-Pins: IO0, IO3, IO45, IO46. IO0 hat internen Pull-up und den BOOT-Taster; IO3, IO45, IO46 bleiben offen. Auf IO45 und IO46 darf beim Reset nichts High treiben.
+- Frei, mit No-Connect markiert: IO1, IO35–42, IO45, IO46. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
+- Strapping-Pins: IO0, IO3, IO45, IO46. IO0 hat internen Pull-up und den BOOT-Taster; IO3 treibt Display-DC (nur Eingang am Display), IO45 und IO46 bleiben offen. Auf IO45 und IO46 darf beim Reset nichts High treiben.
 - IO17 hält im Deep-Sleep nur mit Pad-Hold (`rtc_gpio_hold_en()` bzw. `gpio_hold_en()` + `gpio_deep_sleep_hold_en()`); nach jedem Reset fällt der Hold weg, C210 22 µF am EN-Knoten überbrückt mindestens etwa 1,2 s (decisions.md, 2026-11-14).
 - ADC2 (IO11–IO20) kollidiert mit Wi-Fi; die Akku-Messung liegt deshalb auf ADC1 (IO1).
 - IO39–42 sind JTAG-Pins; als No-Connect unkritisch.

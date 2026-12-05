@@ -406,3 +406,12 @@ Grenze des Konzepts (Review, Hinweis 2): Der Verpolschutz Q201 wirkt nicht, wenn
 
 - Alle normalen Passive zurück auf 0805 (Handlöten, Vorrat zuhause); 1206 nur C210. Mouser-Nummern mit eigenem API-Key neu geprüft.
 - Q201/Q203: DMP2035U-7 bei Mouser 0 auf Lager → DMP2045U-7 (Diodes, gleiche Pinbelegung, Rds(on) max 58 mΩ bei −2,5 V, Vgs max ±8 V). Q201 bei 3,0 V und 2 A etwa 0,14 V / 0,28 W, unkritisch.
+
+## 2026-12-06: Pin-Tausch für das Layout, J401-Reihenfolge, J301 gedreht
+
+- Display DC IO9 → IO3 (Modulpin 15), Akku-ADC IO1 → IO9 (Modulpin 17, ADC1_CH8), Backlight IO38 → IO48 (Modulpin 25). Grund: der SPI-/Display-Bus läuft so als Treppe ohne Kreuzung vom ESP32 zu J401 und J402. IO1 und IO38 sind jetzt frei. IO3 ist Strapping-Pin; der DC-Eingang des Displays ist beim Reset hochohmig, also unkritisch. ADC1 bleibt (kein Konflikt mit Wi-Fi).
+- J401 (Display-Header, Platzhalter) Pins 3–8: TFT_DC, TFT_CS, SPI_MOSI, SPI_SCK, SPI_MISO, TFT_RST; Pins 9–13 unverändert (BL, SDA, SCL, TOUCH_INT, RST). Das Display-Kabel muss dazu passen.
+- J301 (UART-Header) um 180° gedreht, Netzliste gleich.
+- Firmware für den neuen Sender (ESP32-S3) muss diese Pins nutzen; die heutige Firmware (esp32dev) ist davon nicht betroffen.
+
+*Session: Main-PCB Layout*

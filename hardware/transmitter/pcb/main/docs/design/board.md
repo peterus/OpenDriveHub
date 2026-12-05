@@ -10,7 +10,8 @@ approved_at:
 Fab: JLCPCB, Preset: jlcpcb-4l (stackup jlc-4l-1.6-7628), 4 layers: Signal / GND / Signal+Versorgung / Signal, 1.6 mm.
 Assembly: hot plate + stencil (self-assembled); sides: top
 Size: as small as possible, free (user, 2026-12-05). No case for the main PCB yet. The earlier sizes (80 x 65 mm, then 90 x 75 mm) no longer apply; the board is redone from scratch after the schematic rework of 2026-12-05. M2 holes in the four corners.
-Status: S0 Intake (2026-11-28).
+Outline 78 x 64 mm (x 100–178, y 100–164 in the board file), M2 holes in the corners.
+Status: routed, DRC clean (2026-12-06).
 
 ## Mechanical
 (Superseded 2026-12-05, see Summary.) Outline 80 x 65 mm, corner radius 3 mm. M2 holes (2.2 mm) in the four corners, inset 3.5 mm. Source: user statement 2026-11-28 (no case file for the main PCB).
@@ -69,10 +70,15 @@ J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen 
 | C402 | other | 100 nF 3V3 of microSD J402 / link, placed by hand next to J402 |
 
 ## Routing
-<!-- Critical nets, pairs, special handling. -->
+- All parts on top. F.Cu signals + GND pour, In1.Cu solid GND (no tracks), In2.Cu +3V3 pour with the power trunks (VBUS, VSYS, VBAT_PROT, ILIM_HI, PWR_EN), B.Cu signals + GND pour.
+- SPI/display bus as a staircase: F stubs from the ESP32 to vias at x 156.5, B.Cu verticals, then 45° fans to J401 and J402 (pin swaps see decisions 2026-12-06).
+- GND: fan-out via at every GND pad, stitching grid about 3 mm, U201/U202 exposed pads with vias, solid zone connection on U201-area parts (U202, J302, U203, R204), dead islands removed.
+- No vias inside the microSD keepout of J402 (library footprint).
 
 ## Checks
-<!-- Last check summary, accepted warnings with reasons. -->
+- 2026-12-06 DRC (kicad-cli, schematic parity): 0 errors, 0 unconnected, parity clean. One warning: lib_footprint_mismatch J402 (footprint is the current library copy of the bundled KiCad; the check compares against another library version).
+- Custom rule J302_vendor_pattern: hole clearance 0.15 mm inside J302 (vendor land pattern has 0.19 mm pad to NPTH).
+- Silk: references 1 mm / 0.15 mm, placed clear of pads; hidden where there is no room (C202, C207, C403, D203, Q204, U201, H1–H4).
 
 ## Open points
 - S3 (2026-11-28): pcb_floorplan reports does_not_fit (reason shape) on 80 x 65 mm: courtyard fill 39.5 % of the usable 5017 mm2 (needed 1984 mm2); the blocks do not tile with the edge rows. Decision pending: bigger board (about 90 x 75 mm gives about 30 %) or manual block-by-block placement at 80 x 65 mm with tight routing.
