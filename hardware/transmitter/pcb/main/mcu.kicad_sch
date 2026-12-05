@@ -3115,7 +3115,7 @@
 		(uuid "02f49b77-b247-4a9f-a9ed-395787909abb")
 	)
 	(no_connect
-		(at 205.74 124.46)
+		(at 205.74 104.14)
 		(uuid "04bcf0d3-d1b3-490c-84c0-e29d0d66c4ed")
 	)
 	(no_connect
@@ -3197,7 +3197,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 104.14) (xy 210.82 104.14)
+			(xy 205.74 124.46) (xy 210.82 124.46)
 		)
 		(stroke
 			(width 0)
@@ -4145,7 +4145,7 @@
 	)
 	(hierarchical_label "TFT_BL"
 		(shape output)
-		(at 210.82 104.14 0)
+		(at 210.82 124.46 0)
 		(effects
 			(font
 				(size 1.27 1.27)
