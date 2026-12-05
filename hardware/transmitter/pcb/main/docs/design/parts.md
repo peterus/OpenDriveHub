@@ -17,7 +17,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 (gelöscht 2026-12-05, veraltet) und 
 | Lader mit Power-Path | BQ24074RGTR (TI) | USB-C-Laden bei laufendem Sender, OUT 4,4 V bei USB, sonst Akku | placed | U201; Mouser 595-BQ24074RGTR, 5196 auf Lager, ab 2,08 €; ISET 887 Ω (etwa 1,0 A), TMR 68,1 kΩ (etwa 9,1 h), TS 10 kΩ fest, ITERM offen, CE an GND, EN1 = GND, EN2 = VSYS, CHG/PGOOD 100 kΩ Pull-up; **ILIM umschaltbar nach Quelle** (siehe Zeile USB-C-Stromerkennung): R203 1,15 kΩ in Reihe mit R222 2,21 kΩ, Q205 überbrückt R222; Quelle 1,5 A oder mehr: 1,15 kΩ (etwa 1,40 A typ., KILIM 1610 AΩ), Standard-USB: 3,36 kΩ (etwa 0,45 A); Symbol `Battery_Management:BQ24074RGT`, Footprint `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm`; [Notizen](../parts/BQ24074RGTR/notes.md) |
 | 3,3-V-Buck-Boost (Main) | TPS63000DRCR (TI) | VIN 1,8–5,5 V, 3,3 V über FB-Teiler 1,0 MΩ / 178 kΩ, 1,8 A Schalter | placed | U202; Mouser 595-TPS63000DRCR, 7766 auf Lager, ab 2,30 €; Symbol `Regulator_Switching:TPS63000`, Footprint `Package_SON:Texas_DRC0010J_ThermalVias`; TPS63802 hat in KiCad kein Symbol; [Notizen](../parts/TPS63000DRCR/notes.md) |
 | Induktivität Buck-Boost | SRN3012BTA-2R2M (Bourns) | 2,2 µH, 3,0 × 3,0 × 1,0 mm; Isat 2,4 A typ (Reserve etwa 20 % über der 2,0-A-Stromgrenze des TPS63000), Irms 2,9 A typ, DCR 75 mΩ typ / 90 mΩ max | placed | L201; Mouser 652-SRN3012BTA-2R2M, 13712 auf Lager, ab 0,258 €; Footprint `OpenDriveHub:L_Bourns_SRN3012BTA` (Pads 1,3 × 3,5 mm bei ±1,1 mm nach dem Bourns-Land-pattern); [Notizen](../parts/SRN3012BTA-2R2M/notes.md) |
-| Verpolschutz (Main) | DMP2035U-7 (Diodes) | P-FET im Akkupfad, Rds(on) max 45 mΩ bei −2,5 V (Vgs −3 V bei leerem Akku) | placed | Q201; Mouser 621-DMP2035U-7, 1905 auf Lager, ab 0,613 €; Vgs max ±10 V, Vds −20 V; Symbol `Transistor_FET:AO3401A` (Pins G=1, S=2, D=3), Footprint `Package_TO_SOT_SMD:SOT-23`; Gate an GND; [Notizen](../parts/DMP2035U-7/notes.md) |
+| Verpolschutz (Main) | DMP2045U-7 (Diodes) | P-FET im Akkupfad, Rds(on) max 58 mΩ bei −2,5 V (Vgs −3 V bei leerem Akku) | placed | Q201; Mouser 621-DMP2045U-7, 186 k auf Lager (2026-12-05), ab 0,391 €; Vgs max ±8 V, Vds −20 V; ersetzt DMP2035U-7 (0 auf Lager); Symbol `Transistor_FET:AO3401A` (Pins G=1, S=2, D=3), Footprint `Package_TO_SOT_SMD:SOT-23`; Gate an GND; [Notizen](../parts/DMP2045U-7/notes.md) |
 | Soft-Latch Ein/Aus | 1N4148WS (onsemi), 2N7002-7-F (Diodes) | Taster auf EN des TPS63000, Halten über IO17 (PWR_HOLD), Tasterstatus an IO18 (BTN_N) | placed | D201/D202 Si-Schaltdiode SOD-323 (100 V, 150 mA, IR im nA-Bereich; ersetzt NSR0530HT3G wegen Leckstrom bei Wärme, Review 2026-12-05); Mouser 512-1N4148WS, 257503 auf Lager (2026-12-05); Q202 Mouser 621-2N7002-F, 809101 auf Lager; R212 100 kΩ und C210 22 µF (GRM31CZ71C226ME15L, X7R, 16 V, 1206) an PWR_EN (τ = 2,2 s nominal, Haltezeit mindestens etwa 1,2 s), R213 10 kΩ an BTN, R214 100 kΩ Pull-up |
 | Akku-Stecker | S2B-XH-A(LF)(SN) (JST) | XH 2-polig liegend, Pack mit XH2.54-2P | placed | J201; Mouser 306-S2B-XH-ALFSN, 51794 auf Lager (2026-12-05); Footprint `Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal` (Entscheidung 2026-12-01); Buchse muss in die Akkubox schauen, an dieser Kante keine weiteren Anschlüsse |
 | Taster-Stecker | B2B-XH-A(LF)(SN) (JST) | Taster extern per Kabel (Soft-Latch), ohne Polarität | placed | J202; Mouser 306-B2BXHALFSNP, 134191 auf Lager (2026-12-05); liegt an einer anderen Kante als J201 |
@@ -40,7 +40,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 (gelöscht 2026-12-05, veraltet) und 
 | Induktivität Buck-Boost (alt) | SRN3015BTA-2R2M (Bourns) | Isat nur 2,1 A typ, knapp über der 2,0-A-Stromgrenze des TPS63000; ersetzt durch SRN3012BTA-2R2M | rejected | war L201; Mouser 652-SRN3015BTA-2R2M, 13671 auf Lager, ab 0,355 €; 3 × 3 × 1,3 mm, Irms 2,5 A, DCR 72 mΩ max; [Notizen](../parts/SRN3015BTA-2R2M/notes.md) |
 | Speisedioden | SS24 | Power-Path-Lader mischt USB und Akku selbst | rejected | waren D201/D202 |
 | Akku-Stecker XT30 | XT30PW-M | 2S-LiPo entfällt, Pack hat XH | rejected | |
-| P-FET SI2369BDS | SI2369BDS-T1-GE3 | Rds(on) nur bei −4,5/−10 V spezifiziert, bei −3 V etwa 0,2 Ω (Schätzung) | rejected | ersetzt durch DMP2035U-7; [Notizen](../parts/SI2369BDS-T1-GE3/notes.md) |
+| P-FET SI2369BDS | SI2369BDS-T1-GE3 | Rds(on) nur bei −4,5/−10 V spezifiziert, bei −3 V etwa 0,2 Ω (Schätzung) | rejected | ersetzt durch DMP2035U-7, später DMP2045U-7; [Notizen](../parts/SI2369BDS-T1-GE3/notes.md) |
 | Charger BQ25798/IP5389 | BQ25798RQMR / IP5389 | zu komplex, durch BQ24074 ersetzt | rejected | |
 | Schottky BAT54J | BAT54J,115 | bei Mouser nicht lieferbar (Lieferzeit 365 Tage) | rejected | ersetzt durch NSR0530HT3G, dann durch 1N4148WS |
 | Schottky NSR0530HT3G | NSR0530HT3G (onsemi) | Leckstrom 10 µA max bei 25 °C, bei 85 °C 30–100-mal höher; hebt BTN über R213 bis zur Gate-Schwelle von Q202 (falscher Tastendruck) | rejected | war D201/D202, ersetzt durch 1N4148WS (Review 2026-12-05) |
@@ -54,7 +54,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 (gelöscht 2026-12-05, veraltet) und 
 | P-FET AO3401A | AO3401A | Verpolschutz | rejected | bei Mouser nicht gelistet |
 | Buck PFM | TPS62933DRLR | hat der Nutzer nicht | rejected | |
 | USB-C-Stromerkennung (CC) | MCP6562T-E/SN (Microchip), 74LVC1G32GW,125 (Nexperia) | Rp am CC erkennen und ILIM des BQ24074 zwischen etwa 0,45 A und 1,3 A umschalten | placed | U203, U204; Mouser 579-MCP6562T-E/SN, 10812 auf Lager, 0,666 €; Mouser 771-74LVC1G32GW-G, 160858 auf Lager, 0,089 €; Symbole `Comparator:MCP6562` (SOIC-8) und `74xGxx:74LVC1G32` (`Package_TO_SOT_SMD:SOT-353_SC-70-5`); R219/R220 100 kΩ, R217 100 kΩ / R218 15,8 kΩ, R221 100 kΩ, R222 2,21 kΩ, Q205 2N7002-7-F; MCP6562-Datenblatt nicht geladen, Werte unverifiziert |
-| Schaltbarer Akku-Teiler | DMP2035U-7 (Q203), 2N7002-7-F (Q204) | High-Side-Schalter für R201 mit IO47 (VBAT_MEAS_EN) | placed | R215/R216 100 kΩ; spart den Teilerstrom (etwa 21 µA) bei ausgeschaltetem Sender und verhindert Rückspeisung über IO1 |
+| Schaltbarer Akku-Teiler | DMP2045U-7 (Q203), 2N7002-7-F (Q204) | High-Side-Schalter für R201 mit IO47 (VBAT_MEAS_EN) | placed | R215/R216 100 kΩ; spart den Teilerstrom (etwa 21 µA) bei ausgeschaltetem Sender und verhindert Rückspeisung über IO1 |
 
 ## Passives and small parts (MPN, Stand 2026-12-05)
 
@@ -92,19 +92,19 @@ Kauf bei Mouser, Bestückung selbst (Heizplatte und Schablone). Nummern und Lage
 Hinweise:
 - Effektive Ausgangskapazität des TPS63000 (Ziel ≥ 15 µF, SLVS520C 8.2.2.3.2): C208/C209 (2 × 10 µF X7S 0805, bei 3,3 V etwa 6–7 µF je Stück) plus C302 (22 µF X5R 0805, bei 3,3 V etwa 10–12 µF) liegen zusammen bei etwa 22–26 µF (Schätzung aus typischen DC-Bias-Kurven, nicht gemessen).
 - VBUS-Kondensatoren C202 (25 V), C212/C213 (100 V) sind ≥ 16 V.
-- DMP2035U-7 (Q201, Q203): bei Mouser am 2026-12-05 aktiv, aber 0 auf Lager. Vor der Bestellung prüfen; sonst Ersatz mit gleicher Pinbelegung (SOT-23, G/S/D) wählen.
+- Q201, Q203: DMP2035U-7 war am 2026-12-05 bei Mouser 0 auf Lager; ersetzt durch DMP2045U-7 (gleicher Hersteller, gleiche Pinbelegung SOT-23 G/S/D, 186 k auf Lager). Q201 bei 3,0 V Akku und 2 A: etwa 0,14 V Abfall, 0,28 W.
 - USB-C J302 (GT-USB-7010ASV) gibt es weiterhin nur beim Fab (bekannte Ausnahme).
 
 ## Open points
 
 ### Recherchiert (Notizen vorhanden)
-ESP32-S3-WROOM-1U-N16R2, BQ24074RGTR, TPS63000DRCR, DMP2035U-7, SRN3012BTA-2R2M, PCF85263AT, USBLC6-2SC6, GT-USB-7010ASV, ADS1115, MCP23017, JH-D400X-R4 (unter `docs/parts/<MPN>/notes.md`). Verworfene Teile mit Notizen: SRN3015BTA-2R2M, TPS62933FDRLR, SRP7028A-4R7M, SI2369BDS-T1-GE3, DS3231SN.
+ESP32-S3-WROOM-1U-N16R2, BQ24074RGTR, TPS63000DRCR, DMP2045U-7, SRN3012BTA-2R2M, PCF85263AT, USBLC6-2SC6, GT-USB-7010ASV, ADS1115, MCP23017, JH-D400X-R4 (unter `docs/parts/<MPN>/notes.md`). Verworfene Teile mit Notizen: SRN3015BTA-2R2M, TPS62933FDRLR, SRP7028A-4R7M, SI2369BDS-T1-GE3, DS3231SN, DMP2035U-7 (nicht lieferbar).
 
 ### KiCad-Bibliothek geprüft
 - ESP32: Symbol `RF_Module:ESP32-S3-WROOM-1`, Footprint `RF_Module:ESP32-S3-WROOM-1U` (41 Pads) vorhanden.
 - BQ24074: `Battery_Management:BQ24074RGT` mit `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm`.
 - TPS63000: `Regulator_Switching:TPS63000` mit `Package_SON:Texas_DRC0010J_ThermalVias`. TPS63802 hat kein KiCad-Symbol.
-- DMP2035U-7: Symbol `Transistor_FET:AO3401A` (G=1, S=2, D=3), `Package_TO_SOT_SMD:SOT-23`.
+- DMP2045U-7: Symbol `Transistor_FET:AO3401A` (G=1, S=2, D=3), `Package_TO_SOT_SMD:SOT-23`.
 - L201 SRN3012BTA-2R2M: kein passender KiCad-Footprint; eigener Footprint `OpenDriveHub:L_Bourns_SRN3012BTA` nach dem Bourns-Land-pattern.
 - MCP23017: `Interface_Expansion:MCP23017x-x-SO` mit `Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm` vorhanden.
 - ADS1115: `Analog_ADC:ADS1115IDGS` mit `Package_SO:TSSOP-10_3x3mm_P0.5mm` (der KiCad-Footprint verweist auf das ADS1115-Datenblatt).

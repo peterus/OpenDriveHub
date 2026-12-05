@@ -194,7 +194,7 @@ Bedenken: ADC2 (IO11–IO20) kollidiert mit Wi-Fi, die Akku-Messung liegt deshal
 **Entscheidung (Nutzer, 2026-11-14):** Ein 18650-Pack 1S2P (PALO 3,7 V, 5200 mAh, XH2.54-2P, 68 × 37 × 19 mm, nach Händlerangabe mit Schutzschaltung) statt 2S-LiPo mit XT30. Laden über USB-C ist in V1 dabei, der Sender läuft beim Laden weiter (Power-Path), Buck-Boost für 3,3 V. Ein/Aus über Taster mit Soft-Latch statt Schiebeschalter. Beim Einstecken von USB schaltet der Sender nicht automatisch ein (nur Laden).
 
 **Umsetzung im Schaltplan (Power-Sheet, Sheets MCU und Root angepasst):**
-- Akku (J201 XH-2) → Q201 DMP2035U-7 (P-FET, Drain an Akku+, Source VBAT_PROT, Gate GND; Rds(on) max 45 mΩ bei −2,5 V, SI2369BDS wegen fehlender Spezifikation bei −3 V verworfen) → BQ24074RGTR U201 (BAT).
+- Akku (J201 XH-2) → Q201 DMP2045U-7 (P-FET, Drain an Akku+, Source VBAT_PROT, Gate GND; Rds(on) max 58 mΩ bei −2,5 V; bis 2026-12-05 DMP2035U-7, nicht lieferbar; SI2369BDS wegen fehlender Spezifikation bei −3 V verworfen) → BQ24074RGTR U201 (BAT).
 - U201: IN = VBUS (1 µF, PWR_FLAG), OUT = VSYS (4,7 µF), BAT 4,7 µF, ISET 887 Ω (etwa 1,0 A), ILIM 1,15 kΩ mit EN2 = VSYS und EN1 = GND (Eingangsstrom etwa 1,3 A), TMR 68,1 kΩ (etwa 9,1 h, nötig weil der Standard von 5 h für 1 A auf 5,2 Ah zu kurz ist), TS 10 kΩ fest (kein NTC im Pack), ITERM offen (10 % von ICHG), CE GND, CHG und PGOOD mit 100 kΩ Pull-up nach +3V3.
 - U202 TPS63000DRCR (Buck-Boost, 3,3 V): VIN = VSYS (10 µF), VINA über 100 Ω und 100 nF, PS/SYNC GND (Power-Save), L201 2,2 µH (Bourns SRN3015BTA-2R2M), FB-Teiler 1,0 MΩ / 178 kΩ mit 2,2 pF (3,31 V), Ausgang 2 × 10 µF. TPS63802 hat in KiCad kein Symbol. D201/D202 (SS24), TPS62933F und L201 SRP7028A wurden entfernt.
 - Soft-Latch: J202 (XH-2, Taster ohne Polarität) legt VSYS über BTN und D201 (NSR0530HT3G) auf PWR_EN (EN des TPS63000, 100 kΩ nach GND, 2,2 µF); ESP32 hält über IO17 (PWR_HOLD) und D202 (EN muss innerhalb etwa 0,4 s nach dem Einschalten gesetzt sein). Tasterstatus: Q202 2N7002 (Gate BTN, Drain BTN_N mit 100 kΩ Pull-up nach +3V3) an IO18. Pegelwandlung, weil VSYS bis 4,4 V hat.
@@ -323,7 +323,7 @@ Verworfen: Jumper oder Lötbrücke, die PWR_EN dauerhaft auf VSYS legt (kein Sch
 - Neue Sheet-Pins CC1 und CC2 (Power ↔ MCU, passiv). Teile: U203 (MCP6562T-E/SN, Mouser 579-MCP6562T-E/SN, 10812 auf Lager, 0,666 €), U204 (74LVC1G32GW,125 Nexperia, Mouser 771-74LVC1G32GW-G, 160858 auf Lager, 0,089 €), Q205 2N7002-7-F, R217–R222.
 
 **2. Schaltbarer Akku-Teiler (VBAT_MEAS_EN, IO47):**
-- Q203 (P-FET DMP2035U-7, Source VBAT_PROT) schaltet R201 oben; Gate über R215 100 kΩ nach VBAT_PROT (aus) und Q204 (2N7002, Gate VBAT_MEAS_EN, R216 100 kΩ nach GND) nach GND (an). Aus: R202 hält den ADC-Knoten (IO1) auf GND, kein Strom aus dem Akku, keine Rückspeisung über den IO1 auf die 3V3-Schiene bei ausgeschaltetem Sender.
+- Q203 (P-FET DMP2045U-7, Source VBAT_PROT) schaltet R201 oben; Gate über R215 100 kΩ nach VBAT_PROT (aus) und Q204 (2N7002, Gate VBAT_MEAS_EN, R216 100 kΩ nach GND) nach GND (an). Aus: R202 hält den ADC-Knoten (IO1) auf GND, kein Strom aus dem Akku, keine Rückspeisung über den IO1 auf die 3V3-Schiene bei ausgeschaltetem Sender.
 - IO47 (Ausgang, high = Messung an). Firmware: vor der Messung IO47 high, etwa 5 ms warten (100 nF am Knoten), messen, danach low.
 
 **Offen:** MCP6562-Datenblatt prüfen (siehe oben); Ladezeit mit Standard-USB (0,45 A) und TMR 68,1 kΩ (9,1 h) abstimmen; Firmware kann VBAT_MEAS_EN nutzen, IO47 ist bisher nicht in der Pinmap von architecture.md.
@@ -401,3 +401,8 @@ Berichtigungen: Eingangsstrom bei Quelle ≥ 1,5 A ist etwa 1,40 A typ. (KILIM 1
 Grenze des Konzepts (Review, Hinweis 2): Der Verpolschutz Q201 wirkt nicht, wenn gleichzeitig USB steckt; nur bei falsch konfektioniertem Pack relevant (XH ist verpolsicher).
 
 *Session: Schaltplan Rev 0.3*
+
+## 2026-12-05: Passive 0805, P-FET DMP2045U-7
+
+- Alle normalen Passive zurück auf 0805 (Handlöten, Vorrat zuhause); 1206 nur C210. Mouser-Nummern mit eigenem API-Key neu geprüft.
+- Q201/Q203: DMP2035U-7 bei Mouser 0 auf Lager → DMP2045U-7 (Diodes, gleiche Pinbelegung, Rds(on) max 58 mΩ bei −2,5 V, Vgs max ±8 V). Q201 bei 3,0 V und 2 A etwa 0,14 V / 0,28 W, unkritisch.

@@ -12309,7 +12309,7 @@
 				)
 			)
 		)
-		(property "Value" "DMP2035U-7"
+		(property "Value" "DMP2045U-7"
 			(at 226.06 44.45 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12353,7 +12353,7 @@
 				)
 			)
 		)
-		(property "MPN" "DMP2035U-7"
+		(property "MPN" "DMP2045U-7"
 			(at 226.06 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -12375,7 +12375,7 @@
 				)
 			)
 		)
-		(property "Mouser" "621-DMP2035U-7"
+		(property "Mouser" "621-DMP2045U-7"
 			(at 226.06 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -14524,7 +14524,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DMP2035U-7"
+		(property "Value" "DMP2045U-7"
 			(at 231.14 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14569,7 +14569,7 @@
 				)
 			)
 		)
-		(property "MPN" "DMP2035U-7"
+		(property "MPN" "DMP2045U-7"
 			(at 226.06 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -14591,7 +14591,7 @@
 				)
 			)
 		)
-		(property "Mouser" "621-DMP2035U-7"
+		(property "Mouser" "621-DMP2045U-7"
 			(at 226.06 96.52 0)
 			(hide yes)
 			(show_name no)

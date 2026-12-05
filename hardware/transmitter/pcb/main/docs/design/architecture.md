@@ -9,12 +9,12 @@ approved_at:
 ## Blocks
 
 - Main-PCB
-  - Akku-Stecker JST-XH 2-polig (J201) für den 1S2P-18650-Pack (3,7 V, 5200 mAh), Verpolschutz: P-FET DMP2035U-7 (Q201, Gate an GND)
+  - Akku-Stecker JST-XH 2-polig (J201) für den 1S2P-18650-Pack (3,7 V, 5200 mAh), Verpolschutz: P-FET DMP2045U-7 (Q201, Gate an GND)
   - Lader mit Power-Path BQ24074RGTR (U201): IN = VBUS, BAT = Akku (hinter Q201), OUT = VSYS; ISET 887 Ω (etwa 1,0 A), TMR 68,1 kΩ (etwa 9,1 h), TS 10 kΩ fest; CHG_N und PGOOD_N an den ESP32
   - ILIM-Umschaltung nach Quelle (CC-Erkennung, ohne ESP32): ILIM-Kette R203 1,15 kΩ + R222 2,21 kΩ nach GND, Q205 (2N7002) überbrückt R222; CC-Komparator U203 MCP6562 (aus VBUS; CC1/CC2 gegen etwa 0,68 V, VREF_CC über R217 100 kΩ / R218 15,8 kΩ) und ODER-Gatter U204 74LVC1G32 schalten Q205. Quelle 1,5 A oder mehr: ILIM 1,15 kΩ (etwa 1,40 A typ.); Standard-USB: 3,36 kΩ (etwa 0,45 A)
   - 3,3-V-Buck-Boost TPS63000DRCR (U202) an VSYS, Induktivität L201 SRN3012BTA-2R2M (2,2 µH, Isat 2,4 A typ.; Footprint `OpenDriveHub:L_Bourns_SRN3012BTA`)
   - Ein/Aus: Taster extern per Kabel (J202, XH 2-polig) mit Soft-Latch: Dioden D201/D202 (1N4148WS, Si, wenig Leckstrom), Q202 (2N7002) für BTN_N mit R213 10 kΩ an BTN, R212 100 kΩ und C210 22 µF am EN-Knoten PWR_EN
-  - Schaltbarer Akku-Spannungsteiler R201/R202 100 kΩ / 100 kΩ zum ADC: Q203 (DMP2035U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate, Steuerleitung VBAT_MEAS_EN (IO47)
+  - Schaltbarer Akku-Spannungsteiler R201/R202 100 kΩ / 100 kΩ zum ADC: Q203 (DMP2045U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate, Steuerleitung VBAT_MEAS_EN (IO47)
   - ESP32-S3-WROOM-1U-N16R2, U.FL-Antenne
   - USB-C-Buchse GT-USB-7010ASV direkt auf der Platine (CC1/CC2 je 5,1 kΩ, ESD USBLC6-2SC6, TVS SMF5.0A D203 auf VBUS; Programmieren, Debuggen und Laden), UART0-Header, BOOT/RESET
   - Display-Header 1x14 (ST7796 + FT6236)
@@ -32,7 +32,7 @@ approved_at:
 
 ## Power tree
 
-- Akku 1S2P (3,0–4,2 V) → J201 (XH-2) → P-FET Q201 DMP2035U-7 → VBAT_PROT → BQ24074 (BAT)
+- Akku 1S2P (3,0–4,2 V) → J201 (XH-2) → P-FET Q201 DMP2045U-7 → VBAT_PROT → BQ24074 (BAT)
 - USB-C VBUS → TVS D203 → BQ24074 (IN)
 - USB-C CC1/CC2 (Rp der Quelle gegen 5,1 kΩ Rd) → CC-Komparator U203 (aus VBUS) → ODER U204 → ILIM_HI → Q205 → ILIM-Widerstand des BQ24074 (1,15 kΩ oder 3,36 kΩ); unabhängig vom ESP32 und vom Sender-Zustand
 - BQ24074 (OUT) → VSYS (4,4 V bei USB, sonst Akku) → Buck-Boost TPS63000 (VIN 1,8–5,5 V) → 3V3: ESP32, Display, SD, RTC, IO-PCB (Link)

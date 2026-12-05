@@ -70,7 +70,7 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 ### Akku
 - Quelle: **ein 18650-Pack 1S2P** (PALO, 3,7 V nominal, 5200 mAh, XH2.54-2P, 68 × 37 × 19 mm; Spannungsbereich 3,0–4,2 V). Schutzschaltung im Pack nach Händlerangabe. Alle Pack-Angaben (Kapazität, Schutz-Abschaltspannungen, Polung des Steckers) sind unverifiziert; mit den vorhandenen Angaben wird gearbeitet.
 - Anschluss: JST-XH 2-polig (J201). Der Stecker schaut in die Akkubox, an dieser Kante kein weiterer Anschluss. Q201 und Lader sollen nahe an J201 liegen, die ungeschützte Leitung J201–Q201 kurz.
-- **Verpolschutz:** P-FET Q201 **DMP2035U-7** (Diodes), Drain an Akku+, Source an VBAT_PROT, Gate an GND (Dauer-Ein). Grund: Der Akku liefert nur 3,0–4,2 V (Vgs bis −3 V), und der SI2369BDS-T1-GE3 ist bei −3 V nicht spezifiziert. DMP2035U-7: Rds(on) max 45 mΩ bei −2,5 V.
+- **Verpolschutz:** P-FET Q201 **DMP2045U-7** (Diodes), Drain an Akku+, Source an VBAT_PROT, Gate an GND (Dauer-Ein). Grund: Der Akku liefert nur 3,0–4,2 V (Vgs bis −3 V), und der SI2369BDS-T1-GE3 ist bei −3 V nicht spezifiziert. DMP2045U-7: Rds(on) max 58 mΩ bei −2,5 V (ersetzt am 2026-12-05 den nicht lieferbaren DMP2035U-7, 45 mΩ).
 - Es gibt keinen Schiebeschalter und keinen XT30 mehr; der alte 2S-LiPo (6,0–8,4 V) entfällt.
 
 ### Laden über USB-C (in V1 enthalten)
@@ -101,7 +101,7 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 
 ### Akku-Spannungsmessung und Akku-Schutz
 - Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF am Knoten an ADC1 (IO1), 12 dB: 2,10 V bei 4,2 V, **Vbat = Vadc × 2**. Strom bei eingeschalteter Messung etwa 21 µA bei 4,2 V.
-- **Schaltbarer Teiler (seit 2026-11-14, zweite Runde):** Q203 (P-FET DMP2035U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate von Q203 nach GND (R215, R216 je 100 kΩ). Steuerleitung **VBAT_MEAS_EN an IO47** (Ausgang des ESP32, high = Messung an). Bei ausgeschaltetem Sender fließt kein Teilerstrom und es gibt keine Rückspeisung über IO1.
+- **Schaltbarer Teiler (seit 2026-11-14, zweite Runde):** Q203 (P-FET DMP2045U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate von Q203 nach GND (R215, R216 je 100 kΩ). Steuerleitung **VBAT_MEAS_EN an IO47** (Ausgang des ESP32, high = Messung an). Bei ausgeschaltetem Sender fließt kein Teilerstrom und es gibt keine Rückspeisung über IO1.
 - Firmware: vor der Messung IO47 high, etwa 5 ms warten (100 nF am Knoten), messen, danach IO47 low.
 - **Akkuschutz in der Firmware:** Spannung an IO1 (gefiltert, mit Hysterese) überwachen und bei etwa 3,3 V über PWR_HOLD abschalten. Zusätzlich schützt die Schutzplatine im Pack (unverifiziert).
 - **Kein Hardware-Unterspannungsschutz auf der Platine.** Der BQ24074 hat keine Tiefentladungsabschaltung, der TPS63000 schützt den Akku nicht (UVLO 1,5–1,8 V). Die frühere V2-Idee (Spannungswächter, der das Gate von Q201 sperrt) entfällt.
