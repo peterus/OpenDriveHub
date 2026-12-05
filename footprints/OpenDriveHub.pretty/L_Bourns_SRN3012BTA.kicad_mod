@@ -1,0 +1,178 @@
+(kicad_footprint_lib
+	(version 20261031)
+	(generator "kicad_footprint_editor")
+	(generator_version "10.99")
+	(footprint "L_Bourns_SRN3012BTA"
+		(layer "F.Cu")
+		(descr "Bourns SRN3012BTA semi-shielded power inductor, 3.0x3.0x1.0 mm, recommended land pattern")
+		(tags "inductor SMD 3030 SRN3012BTA")
+		(property "Reference" "REF**"
+			(at 0 -3 0)
+			(layer "F.SilkS")
+			(uuid "3dedb81c-61d2-4b15-b3b1-d119f87f68b9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "L_Bourns_SRN3012BTA"
+			(at 0 3 0)
+			(layer "F.Fab")
+			(uuid "8d7c144c-2333-437b-baae-4a4d24ad8406")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/catalog/specsheets/Bourns_08042023_SRN3012BTA_datasheet.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d443e058-8d6d-4f68-9bfa-293c3e3d57eb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1941028-f9a0-471c-a0bf-5dba4320af9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Footprint source" "https://www.hestore.hu/prod_getfile.php?id=21504, p.2, recommended land pattern (3.5 x 3.5 mm overall, 0.9 mm gap), MPN SRN3012BTA-2R2M"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfef45cf-446a-4d31-b16a-753fdf7443d2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "needs_user_review" "no"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "797342d2-fa37-4bdd-a4ac-46b8e883aa7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "User review" "approved 2026-11-23, conversation 6e3705a6, geometry da331166"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "485b5889-3805-4992-bb39-471681426dcc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.93 -0.875)
+			(end -1.93 0.875)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "fac5c966-2eb7-4534-ae91-4330d8319060")
+		)
+		(fp_line
+			(start -0.194 -1.5)
+			(end 0.194 -1.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "64e6e86b-50f5-4858-9f5b-ef15f44dc9b5")
+		)
+		(fp_line
+			(start -0.194 1.5)
+			(end 0.194 1.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ebcd35b6-bdba-4249-b8f2-1377b8f9f3b0")
+		)
+		(fp_rect
+			(start -2 -2)
+			(end 2 2)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "89533aee-f465-4ecc-80c2-933235a43a6f")
+		)
+		(fp_poly
+			(pts
+				(xy -1.5 -0.75) (xy -0.75 -1.5) (xy 1.5 -1.5) (xy 1.5 1.5) (xy -1.5 1.5)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9fb05bd2-6c44-485d-a37d-c2b5b9196dac")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "dc7d7fa9-5185-4198-be57-c037cab55970")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.1 0)
+			(size 1.3 3.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "4789b7d5-74f3-41cd-8846-7985c2d5ac43")
+		)
+		(pad "2" smd roundrect
+			(at 1.1 0)
+			(size 1.3 3.5)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "2e974ebb-9975-4fe5-80c2-72df2e18e0aa")
+		)
+		(embedded_fonts no)
+	)
+)
