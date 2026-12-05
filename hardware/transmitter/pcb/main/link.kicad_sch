@@ -257,7 +257,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R_Small_US"
+		(symbol "Device:R_Small"
 			(pin_numbers
 				(hide yes)
 			)
@@ -271,25 +271,23 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "R"
-				(at 0.762 0.508 0)
+				(at 0 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
+						(size 1.016 1.016)
 					)
-					(justify left)
 				)
 			)
-			(property "Value" "R_Small_US"
-				(at 0.762 -1.016 0)
+			(property "Value" "R_Small"
+				(at 1.778 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Footprint" ""
@@ -314,7 +312,7 @@
 					)
 				)
 			)
-			(property "Description" "Resistor, small US symbol"
+			(property "Description" "Resistor, small symbol"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -325,7 +323,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "r resistor"
+			(property "ki_keywords" "R resistor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -347,34 +345,23 @@
 					)
 				)
 			)
-			(symbol "R_Small_US_1_1"
-				(polyline
-					(pts
-						(xy 0 1.524) (xy 1.016 1.143) (xy 0 0.762) (xy -1.016 0.381) (xy 0 0)
-					)
+			(symbol "R_Small_0_1"
+				(rectangle
+					(start -0.762 1.778)
+					(end 0.762 -1.778)
 					(stroke
-						(width 0)
+						(width 0.2032)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 1.016 -0.381) (xy 0 -0.762) (xy -1.016 -1.143) (xy 0 -1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
+			)
+			(symbol "R_Small_1_1"
 				(pin passive line
 					(at 0 2.54 270)
-					(length 1.016)
+					(length 0.762)
 					(name ""
 						(effects
 							(font
@@ -392,7 +379,7 @@
 				)
 				(pin passive line
 					(at 0 -2.54 90)
-					(length 1.016)
+					(length 0.762)
 					(name ""
 						(effects
 							(font
@@ -879,7 +866,7 @@
 		(uuid "4eb81c3c-7490-446e-aa19-ec2740ec619b")
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Device:R_Small")
 		(at 147.32 93.98 0)
 		(unit 1)
 		(body_style 1)
@@ -890,7 +877,7 @@
 		(dnp no)
 		(uuid "05a209f0-9a56-4b6d-a1cf-2edf2880e9dd")
 		(property "Reference" "R502"
-			(at 148.082 93.472 0)
+			(at 148.717 93.472 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -901,7 +888,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 148.082 94.996 0)
+			(at 148.717 94.996 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1147,7 +1134,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Device:R_Small")
 		(at 147.32 83.82 0)
 		(unit 1)
 		(body_style 1)
@@ -1158,7 +1145,7 @@
 		(dnp no)
 		(uuid "51ae0714-c98e-4ece-a69f-2f5af1018130")
 		(property "Reference" "R503"
-			(at 148.082 83.312 0)
+			(at 148.717 83.312 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1169,7 +1156,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 148.082 84.836 0)
+			(at 148.717 84.836 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1459,7 +1446,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Device:R_Small")
 		(at 147.32 104.14 0)
 		(unit 1)
 		(body_style 1)
@@ -1470,7 +1457,7 @@
 		(dnp no)
 		(uuid "d1b92b4c-1c6e-4bbe-949d-09f836a88d99")
 		(property "Reference" "R501"
-			(at 148.082 103.632 0)
+			(at 148.717 103.632 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1481,7 +1468,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 148.082 105.156 0)
+			(at 148.717 105.156 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
