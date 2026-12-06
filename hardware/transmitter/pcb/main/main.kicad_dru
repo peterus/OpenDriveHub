@@ -4,3 +4,9 @@
 	(condition "A.Parent.Reference == 'J302' && B.Parent.Reference == 'J302'")
 	(constraint hole_clearance (min 0.15mm))
 )
+
+(rule "J201_overhang_silk"
+	(condition "A.Parent.Reference == 'J201' || B.Parent.Reference == 'J201'")
+	(layer "F.Silkscreen")
+	(constraint edge_clearance (min -10mm))
+)

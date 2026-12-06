@@ -34,7 +34,7 @@ Keepout ANT_keepout: x 174..180, y 106..132 (all copper: no tracks, vias, copper
 ## Placement
 | Ref | Edge/position | Reason |
 |---|---|---|
-| J201 | top, 40 mm | Akku-Stecker schaut in die Akkubox; sonst nichts an dieser Kante (Nutzer) |
+| J201 | top, 40 mm, overhangs the edge by 3.5 mm | Akku-Stecker schaut in die Akkubox; sonst nichts an dieser Kante (Nutzer). Mating face 3.5 mm beyond the board edge so the header passes through a case wall (up to 3 mm, WALL_T) and the plug mates from the battery side (user, 2026-12-06) |
 | J302 | bottom, 25 mm | USB-C, Öffnung nach außen (Nutzer) |
 | J401 | left, 40 mm | Display-Header nah an der Kante, Kabel <= 50 mm |
 
@@ -78,6 +78,7 @@ J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen 
 ## Checks
 - 2026-12-06 DRC (kicad-cli, schematic parity): 0 errors, 0 unconnected, parity clean. One warning: lib_footprint_mismatch J402 (footprint is the current library copy of the bundled KiCad; the check compares against another library version).
 - Custom rule J302_vendor_pattern: hole clearance 0.15 mm inside J302 (vendor land pattern has 0.19 mm pad to NPTH).
+- 2026-12-06 J201 moved 4.05 mm towards the top edge (overhang 3.5 mm); VBAT_IN rerouted, two GND stitch vias under its pads removed. DRC: 4 silk_edge_clearance warnings (J201 silk clipped by the edge, expected), no errors.
 - Silk: references 1 mm / 0.15 mm, placed clear of pads; hidden where there is no room (C202, C207, C403, D203, Q204, U201, H1–H4).
 
 ## Open points
