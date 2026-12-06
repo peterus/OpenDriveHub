@@ -12,6 +12,11 @@ of the BOM. Parts without a model (ICs, connectors, crystal, coin cell) are
 excluded from simulation. The saved analysis opens in KiCad's Simulator
 (`main.wbk`).
 
+CI re-runs these cases on every hardware change with limits from the
+requirements: `../../ci.yaml` (section `simulation`), run by
+`tools/hardware_check/check_board.py`. Change a limit there only together
+with the requirement it comes from.
+
 ## Models
 
 Stored in `sim/models/` with source and licence notes.

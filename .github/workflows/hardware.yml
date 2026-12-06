@@ -1,0 +1,82 @@
+name: Hardware
+
+# ERC, DRC with schematic parity, BOM fields, 3D models, SPICE model
+# sources, fabrication outputs and simulations for every board that has a
+# ci.yaml next to its .kicad_pro. See tools/hardware_check/README.md.
+
+on:
+  push:
+    branches: [main, master]
+    paths: ["hardware/**", "footprints/**", "symbols/**", "tools/hardware_check/**", ".github/workflows/hardware.yml"]
+  pull_request:
+    branches: [main, master]
+    paths: ["hardware/**", "footprints/**", "symbols/**", "tools/hardware_check/**", ".github/workflows/hardware.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The KiCad the design files are saved with (Backplane's build of KiCad
+  # master). Raise it together with the version the boards are edited in.
+  KICAD_VERSION: 10.99.0-bp.13.5
+
+jobs:
+  check:
+    name: Hardware check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache KiCad
+        id: kicad-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/kicad
+          key: backplane-kicad-${{ env.KICAD_VERSION }}-linux-x86_64
+
+      - name: Download KiCad
+        if: steps.kicad-cache.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/BackplaneWorks/Backplane_KiCad/releases/download/backplane-kicad-v${KICAD_VERSION}"
+          file="backplane-kicad-linux-x86_64-${KICAD_VERSION}.tar.gz"
+          curl -fsSL -o "/tmp/${file}" "${base}/${file}"
+          curl -fsSL -o /tmp/SHA256SUMS "${base}/SHA256SUMS"
+          (cd /tmp && grep " ${file}\$" SHA256SUMS | sha256sum -c -)
+          mkdir -p ~/kicad
+          # 3D models and demos are not needed for the checks (3.5 GB less).
+          tar xzf "/tmp/${file}" -C ~/kicad --strip-components=1 \
+            --exclude='*/share/kicad/3dmodels/*' --exclude='*/share/kicad/demos/*'
+          rm "/tmp/${file}"
+
+      - name: Install ngspice and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ngspice python3-yaml
+
+      - name: Tool versions
+        run: |
+          ~/kicad/bin/kicad-cli version
+          ngspice -v | head -n 2
+
+      - name: Check boards
+        run: |
+          export KICAD_CLI="$HOME/kicad/bin/kicad-cli"
+          status=0
+          for cfg in $(git ls-files 'hardware/**/ci.yaml'); do
+            board=$(dirname "$cfg")
+            echo "::group::$board"
+            python3 tools/hardware_check/check_board.py "$board" || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Upload reports and fabrication outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hardware-check
+          path: build/hardware-check/
+          retention-days: 30
