@@ -119,4 +119,12 @@ See **[firmware/sim/README.md](firmware/sim/README.md)** for full simulation doc
 
 ## License
 
-GPL-3.0 – see [LICENSE](LICENSE).
+OpenDriveHub uses one licence per kind of source:
+
+| Folder | Licence |
+|---|---|
+| `hardware/`, `footprints/`, `symbols/` (PCBs, case, KiCad libraries) | CERN-OHL-S-2.0 – see [hardware/LICENSE](hardware/LICENSE) |
+| everything else (firmware, docs, tools) | GPL-3.0-or-later – see [LICENSE](LICENSE) |
+
+Third-party 3D models in `footprints/OpenDriveHub.3dshapes/` stay under
+their publishers' terms (see the README there).
