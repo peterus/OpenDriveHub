@@ -880,7 +880,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "10nF"
 			(at 6.025 20.062 0)
 			(layer "F.Fab")
 			(uuid "5dd87d50-e8b4-4027-bbe1-dc8348f87b18")
@@ -925,7 +925,7 @@
 				)
 			)
 		)
-		(property "Mouser" "80-C0805C104K1R"
+		(property "Mouser" "80-C0805C103K5R"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -951,7 +951,7 @@
 				)
 			)
 		)
-		(property "Voltage" "100V"
+		(property "Voltage" "50V"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -964,7 +964,7 @@
 				)
 			)
 		)
-		(property "MPN" "C0805C104K1RACTU"
+		(property "MPN" "C0805C103K5RACTU"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

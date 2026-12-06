@@ -86,7 +86,7 @@ Conclusions:
   decays through R202 with τ = 10 ms.
 - The 100 nF gives a 1.1 mA charging peak through Q203 at switch-on. Harmless.
 
-## USB-C current detection (R219, R220, U203, R217, R218, C211, U204, Q205)
+## USB-C current detection (R219, R220, U203, R217, R218, C211 10 nF, U204, Q205)
 
 Sources: V207 VBUS (DC 5 V; a PWL ramp for the plug-in case), I201 the Rp
 current of the source into CC1 (Type-C models Rp as a current source: default
@@ -101,7 +101,9 @@ ILIM_HI (Q205 gate) is the result. `.dc I201 0 400u`.
 | Default source (80 µA, CC 0.41 V) | ILIM_HI 0 V: 3.36 kΩ on ILIM (about 0.5 A) |
 | 1.5 A and 3.0 A source (CC 0.92 / 1.68 V) | ILIM_HI = VBUS: Q205 shorts R222, 1.15 kΩ on ILIM (about 1.4 A) |
 | Flipped cable (source on CC2, 180 µA) | ILIM_HI = VBUS; CC1 open does not disturb it |
-| Plug-in at a default source (VBUS 0 to 5 V in 1 ms, CC present first) | ILIM_HI goes high for 1.07 ms (0.72 ms at 64 µA, 1.55 ms at 96 µA) |
+| Plug-in at a default source, C211 100 nF (before) | ILIM_HI high for 1.07 ms (0.72 ms at 64 µA, 1.55 ms at 96 µA) |
+| Plug-in at a default source, C211 10 nF (now), VBUS rise 1 ms | ILIM_HI high for 0.03 ms at 80 µA, 0.16 ms at 96 µA; at 64 µA it stays below the gate threshold (peak 1.5 V) |
+| Same, VBUS rise 0.1 ms | ILIM_HI high for 0.07 / 0.11 / 0.16 ms at 64 / 80 / 96 µA |
 
 Type-C sink voltage ranges (Type-C specification, Rd 5.1 kΩ): default USB
 0.25 V to 0.61 V, 1.5 A 0.70 V to 1.16 V, 3.0 A 1.31 V to 2.04 V. The CC
@@ -113,12 +115,12 @@ Conclusions:
   default: 38 mV at VBUS 4.75 V. At VBUS above about 5.13 V a 1.5 A source at
   the bottom of its range (0.70 V) reads as default. That is the safe
   direction (0.5 A instead of 1.4 A).
-- Plug-in glitch: the source puts Rp on CC before it turns VBUS on. VREF_CC
-  then lags VBUS through C211 (τ = 13.6 kΩ · 100 nF = 1.4 ms), so U203 sees CC
-  above VREF_CC and selects 1.4 A for about 1 ms, also at a 500 mA port.
-  Whether the BQ24074 already draws input current then (its input deglitch)
-  is not checked. A smaller C211 (10 nF: τ 0.14 ms) would shorten it to about
-  0.1 ms; not changed.
+- Plug-in glitch: the source puts Rp on CC before it turns VBUS on, and
+  VREF_CC lags VBUS through C211. With the original 100 nF (τ = 13.6 kΩ ·
+  100 nF = 1.4 ms) U203 selected 1.4 A for about 1 ms, also at a 500 mA port.
+  C211 is now 10 nF (τ 0.14 ms, user decision 2026-12-06): at most 0.16 ms.
+  The threshold is unchanged (134.5 µA at VBUS 5.0 V). Whether the BQ24074
+  draws input current that early (its input deglitch) is not checked.
 - Delay from a CC change to ILIM_HI: a few µs; irrelevant.
 
 ## Open

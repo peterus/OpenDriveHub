@@ -8838,7 +8838,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "10nF"
 			(at 38.354 197.612 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8882,7 +8882,7 @@
 				)
 			)
 		)
-		(property "MPN" "C0805C104K1RACTU"
+		(property "MPN" "C0805C103K5RACTU"
 			(at 38.1 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -8904,7 +8904,7 @@
 				)
 			)
 		)
-		(property "Mouser" "80-C0805C104K1R"
+		(property "Mouser" "80-C0805C103K5R"
 			(at 38.1 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -8915,7 +8915,7 @@
 				)
 			)
 		)
-		(property "Voltage" "100V"
+		(property "Voltage" "50V"
 			(at 38.1 195.58 0)
 			(hide yes)
 			(show_name no)

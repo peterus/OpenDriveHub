@@ -415,3 +415,12 @@ Grenze des Konzepts (Review, Hinweis 2): Der Verpolschutz Q201 wirkt nicht, wenn
 - Firmware für den neuen Sender (ESP32-S3) muss diese Pins nutzen; die heutige Firmware (esp32dev) ist davon nicht betroffen.
 
 *Session: Main-PCB Layout*
+
+## 2026-12-06: C211 (VREF_CC-Filter) 10 nF statt 100 nF
+
+Entscheidung (Nutzer): C211 ist jetzt 10 nF, 50 V, X7R (C0805C103K5RACTU, KEMET), vorher 100 nF.
+- Grund: Simulation (simulation.md, USB-C current detection). Beim Einstecken liegt CC vor VBUS an; VREF_CC lief mit 100 nF (τ 1,4 ms) hinterher, U203 wählte dadurch auch an einer Default-Quelle (500 mA) etwa 1 ms lang 1,4 A. Mit 10 nF (τ 0,14 ms) höchstens 0,16 ms.
+- Schwelle unverändert (0,682 V bei VBUS 5,0 V). 50 V reicht an VBUS (≥ 16 V gefordert).
+- Offen: Eingangs-Entprellung des BQ24074 nicht geprüft.
+
+*Session: Simulation*
