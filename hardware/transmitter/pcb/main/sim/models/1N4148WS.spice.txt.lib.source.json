@@ -1,0 +1,13 @@
+{
+  "file": "1N4148WS.spice.txt.lib",
+  "url": "https://www.diodes.com/design/tools/spice-models",
+  "licence": "Diodes Incorporated SPICE model, provided as is (see file header); Diodes 1N4148WS used for the onsemi 1N4148WS with the user's OK",
+  "fetched_at": 1796558603,
+  "sha256": "fc11f92fe72ebfb649dfc740380acd5a89b0539e5fb0eebd48f462f8f75b01bf",
+  "models": [
+    {
+      "name": "1N4148WS",
+      "model": "D"
+    }
+  ]
+}

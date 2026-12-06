@@ -263,6 +263,58 @@
 				)
 			)
 		)
+		(property "Sim.Library" "sim/models/2N7002.spice.txt.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c61d58f-4995-441b-9d7b-ec079216948f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "N7002"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03225466-8da4-44fd-b933-8c88b2618140")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0e791394-6bd8-4d5d-905c-7403f4d10a2a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=20 2=30 3=10"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d67c86f5-8b38-442d-835e-32ac2d6b7178")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?23*")
 		(path "/9ff3261a-5644-4209-a754-208b240380ba/829b25fb-b8b8-4a01-a80c-ab5f05a66963")
 		(sheetname "/Power/")
@@ -2031,7 +2083,7 @@
 				(pins "1" "2" "3" "4")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)
@@ -3194,7 +3246,7 @@
 				(pins "1" "2" "3" "4" "5")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.85 -2.75)
@@ -3990,7 +4042,7 @@
 				(pins "1" "2" "3" "4" "5" "6" "7" "8" "SH")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -6.975 -7.885)
@@ -4456,6 +4508,8 @@
 			(size 0.7 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Display_SD_RTC/SD_DAT2")
+			(pinfunction "DAT2_1")
+			(pintype "bidirectional")
 			(uuid "371e02f1-5235-4779-b19d-b0ffe65dd126")
 		)
 		(pad "2" smd rect
@@ -4463,6 +4517,8 @@
 			(size 0.7 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Display_SD_RTC/SD_CS")
+			(pinfunction "DAT3/CD_2")
+			(pintype "bidirectional")
 			(uuid "b5593905-ccbf-4b8b-8742-2810e4ba4cc5")
 		)
 		(pad "3" smd rect
@@ -4470,6 +4526,8 @@
 			(size 0.7 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Display_SD_RTC/SPI_MOSI")
+			(pinfunction "CMD_3")
+			(pintype "input")
 			(uuid "3fe396b5-1d99-4ddb-a35e-2b70d4b547f1")
 		)
 		(pad "4" smd rect
@@ -4477,6 +4535,8 @@
 			(size 0.7 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "+3V3")
+			(pinfunction "VDD_4")
+			(pintype "power_in")
 			(uuid "9b9f22d1-7c06-4b45-bcfe-a735f40e58a2")
 		)
 		(pad "5" smd rect
@@ -4484,6 +4544,8 @@
 			(size 0.7 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Display_SD_RTC/SPI_SCK")
+			(pinfunction "CLK_5")
+			(pintype "input")
 			(uuid "81cc09a2-ce8c-4a17-bd2b-34c7a9e50b6a")
 		)
 		(pad "6" smd rect
@@ -4491,6 +4553,8 @@
 			(size 0.7 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "VSS_6")
+			(pintype "power_in")
 			(uuid "2e4f6b61-5588-4385-b0ec-64d55b3eec84")
 		)
 		(pad "7" smd rect
@@ -4498,6 +4562,8 @@
 			(size 0.7 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Display_SD_RTC/SPI_MISO")
+			(pinfunction "DAT0_7")
+			(pintype "bidirectional")
 			(uuid "01c41b32-d195-41da-a4b6-ea48abb9459a")
 		)
 		(pad "8" smd rect
@@ -4505,6 +4571,8 @@
 			(size 0.7 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Display_SD_RTC/SD_DAT1")
+			(pinfunction "DAT1_8")
+			(pintype "bidirectional")
 			(uuid "88370271-7384-432d-b1f1-d78288ff2cd1")
 		)
 		(pad "9" smd rect
@@ -4524,6 +4592,8 @@
 			(size 1 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "SHIELD_SH")
+			(pintype "passive")
 			(uuid "033c0a94-a136-4710-9222-0459abc1cd5a")
 		)
 		(pad "SH" smd rect
@@ -4531,6 +4601,8 @@
 			(size 1 2.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "SHIELD_SH")
+			(pintype "passive")
 			(uuid "856f9011-5ff6-4d51-8268-0c37f275bc52")
 		)
 		(pad "SH" smd rect
@@ -4538,6 +4610,8 @@
 			(size 1 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "SHIELD_SH")
+			(pintype "passive")
 			(uuid "cd941f46-5585-45aa-8f04-fa146020675a")
 		)
 		(pad "SH" smd rect
@@ -4545,6 +4619,8 @@
 			(size 1.3 1.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "SHIELD_SH")
+			(pintype "passive")
 			(uuid "da162234-9181-4ffc-a8d9-52fc77c99072")
 		)
 		(zone
@@ -4816,7 +4892,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 0.05)
@@ -5360,7 +5436,7 @@
 			)
 		)
 		(zone_connect 2)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.06 -2.56)
@@ -6757,7 +6833,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.21 -1)
@@ -9682,6 +9758,58 @@
 				)
 			)
 		)
+		(property "Sim.Library" "sim/models/DMP2045U.spice.txt.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30f7b5d4-b21b-4439-9be2-3cf9912b9184")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "DMP2045U"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5f31200c-4a19-44ff-bf58-fa3e89f08efc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d820343b-a5cc-420c-a7a9-fed705222ae4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=20 2=30 3=10"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "adce07b8-b6e1-48d9-8254-881d3526d1ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?23*")
 		(path "/9ff3261a-5644-4209-a754-208b240380ba/b7d3efb0-a5ab-4ccf-b322-b3090da46f23")
 		(sheetname "/Power/")
@@ -10374,7 +10502,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.6256 -2.5781)
@@ -10714,6 +10842,58 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c4caf67c-fbbc-4778-a869-df602eccd222")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Library" "sim/models/DMP2045U.spice.txt.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bbdac938-896e-4d20-9f2e-8429f94316a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "DMP2045U"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "51f33128-02f6-40e6-aad5-b1547e234ad3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4408b2e-84de-45d6-94c7-4409c477109f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=20 2=30 3=10"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d898b6ef-5e5f-435e-a740-20d8ee407728")
 			(effects
 				(font
 					(size 1 1)
@@ -11625,7 +11805,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -12682,7 +12862,7 @@
 				(pins "1" "3" "5" "2" "6" "4")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.91 -1.56)
@@ -13083,7 +13263,7 @@
 			)
 		)
 		(zone_connect 2)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -4.58 -1.85)
@@ -13579,7 +13759,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.61 -1.61)
@@ -13930,6 +14110,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U201-TS)")
+			(pinfunction "TS_1")
+			(pintype "passive")
 			(uuid "f080f58b-daf6-4889-920c-79dff160cea8")
 		)
 		(pad "2" smd roundrect
@@ -13938,6 +14120,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VBAT_PROT")
+			(pinfunction "BAT_2")
+			(pintype "power_out")
 			(uuid "5b575188-d5aa-4e83-b078-000c75bef1ff")
 		)
 		(pad "3" smd roundrect
@@ -13946,6 +14130,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VBAT_PROT")
+			(pinfunction "BAT_3")
+			(pintype "passive")
 			(uuid "816fd08f-4c78-4f0e-a785-e5e631147191")
 		)
 		(pad "4" smd roundrect
@@ -13954,6 +14140,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pinfunction "~{CE}_4")
+			(pintype "input")
 			(uuid "2dc1b1fb-ff92-4408-bf5a-9495efdd3b08")
 		)
 		(pad "5" smd roundrect
@@ -13962,6 +14150,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VSYS")
+			(pinfunction "EN2_5")
+			(pintype "input")
 			(uuid "ee604cad-b8f9-4c24-868f-fea922603a86")
 		)
 		(pad "6" smd roundrect
@@ -13970,6 +14160,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pinfunction "EN1_6")
+			(pintype "input")
 			(uuid "3222bea8-9fa4-4e12-9fa9-68ab19c39d05")
 		)
 		(pad "7" smd roundrect
@@ -13978,6 +14170,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MCU/PGOOD_N")
+			(pinfunction "~{PGOOD}_7")
+			(pintype "open_collector")
 			(uuid "4e565249-2bf8-4355-b847-85cc06b9dc8b")
 		)
 		(pad "8" smd roundrect
@@ -13986,6 +14180,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pinfunction "VSS_8")
+			(pintype "power_in")
 			(uuid "3f265951-5363-4cf7-b2e3-18b66baa783f")
 		)
 		(pad "9" smd roundrect
@@ -13994,6 +14190,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MCU/CHG_N")
+			(pinfunction "~{CHG}_9")
+			(pintype "open_collector")
 			(uuid "7753fc07-5de2-4b07-98d0-7541c940f316")
 		)
 		(pad "10" smd roundrect
@@ -14002,6 +14200,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VSYS")
+			(pinfunction "OUT_10")
+			(pintype "power_out")
 			(uuid "0267ceba-8613-4419-be17-d4d6b3b003c8")
 		)
 		(pad "11" smd roundrect
@@ -14010,6 +14210,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VSYS")
+			(pinfunction "OUT_11")
+			(pintype "passive")
 			(uuid "14ebebd5-9e29-4691-ae9f-f3c9ae2af563")
 		)
 		(pad "12" smd roundrect
@@ -14018,6 +14220,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U201-ILIM)")
+			(pinfunction "ILIM_12")
+			(pintype "passive")
 			(uuid "453231b0-270d-44a1-802c-8e007b914036")
 		)
 		(pad "13" smd roundrect
@@ -14026,6 +14230,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VBUS")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(uuid "823e20d4-1662-4ab8-b6c8-4f2975500b33")
 		)
 		(pad "14" smd roundrect
@@ -14034,6 +14240,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U201-TMR)")
+			(pinfunction "TMR_14")
+			(pintype "input")
 			(uuid "85fbd001-1e12-4e87-8cd7-c73d04f3d4a0")
 		)
 		(pad "15" smd roundrect
@@ -14042,6 +14250,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U201-ITERM-Pad15)")
+			(pinfunction "ITERM_15")
+			(pintype "input+no_connect")
 			(uuid "4ddedcd6-de6f-4bdc-9279-e0e8ed9b27de")
 		)
 		(pad "16" smd roundrect
@@ -14050,6 +14260,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U201-ISET)")
+			(pinfunction "ISET_16")
+			(pintype "passive")
 			(uuid "712b3027-d2f3-4621-85e3-c5940bf4e6b3")
 		)
 		(pad "17" smd rect
@@ -14058,6 +14270,8 @@
 			(property pad_prop_heatsink)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
+			(pinfunction "VSS_17")
+			(pintype "passive")
 			(zone_connect 2)
 			(uuid "37656018-1c8a-4b9f-84b3-a998b39d0b94")
 		)
@@ -14617,7 +14831,7 @@
 				(pins "1" "2" "5" "3" "4")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.735 -1.11)
@@ -15683,6 +15897,58 @@
 				)
 			)
 		)
+		(property "Sim.Library" "sim/models/1N4148WS.spice.txt.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae12b791-6e42-4735-b140-f58e5f2ea483")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "1N4148WS"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e8dc14e-9308-4b09-af85-be6dd86bca9b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7861fe33-c39d-4576-bbdf-373fe5578ed3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61793c27-6ec4-42a8-b100-d0347ba29130")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/9ff3261a-5644-4209-a754-208b240380ba/5f0e1690-c615-4460-a78e-aaac2b60fdda")
 		(sheetname "/Power/")
@@ -16248,7 +16514,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -9.2 -9.8)
@@ -17391,7 +17657,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.675 -0.875)
@@ -17844,7 +18110,7 @@
 			)
 		)
 		(zone_connect 2)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.61 1.38)
@@ -19244,7 +19510,7 @@
 				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)
@@ -19644,6 +19910,58 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "26852d65-5a1a-4c4d-9952-991ca6264e74")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Library" "sim/models/2N7002.spice.txt.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5591b8c7-68d4-4a67-9d8d-4e6d536a2287")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "N7002"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b9aaec3-c691-4e3d-b6ca-e6ff61ab5a27")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed4c7420-8cf5-4729-864f-d5e1ece1c759")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=20 2=30 3=10"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f801645b-109b-4ff8-a40b-2921a757a88e")
 			(effects
 				(font
 					(size 1 1)
@@ -20086,7 +20404,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.85 -2.75)
@@ -20391,6 +20709,58 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f1de5840-9058-419d-9ae2-ddbbf362903d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Library" "sim/models/1N4148WS.spice.txt.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78755830-fda9-4017-8222-bae144a850fa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "1N4148WS"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "05e35e3c-c912-4ee4-b1f7-44fa67688beb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d31fa85-391a-4f08-9696-46177934b4dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ffba130-e4d5-459c-8653-77e99abe1931")
 			(effects
 				(font
 					(size 1 1)
@@ -21624,7 +21994,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.56 -2.41)
@@ -22214,7 +22584,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.93 -0.875)
@@ -23094,7 +23464,7 @@
 				(pins "6" "5" "1" "2" "8" "3" "4" "7")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.06 -2.56)
@@ -23737,7 +24107,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_sim)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.2 0.05)
@@ -24028,6 +24398,58 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "de6ea3fd-4e7b-421d-99ef-e366015c2b97")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Library" "sim/models/2N7002.spice.txt.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27fc1e4e-9194-4227-9511-c51f645b57e2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "N7002"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7068e19-fc1e-463c-954d-b725d96c612e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b68e3fa-c6d2-4012-8e86-e61c541eed49")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=20 2=30 3=10"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e11ae008-fba5-4115-bf31-866d61506d06")
 			(effects
 				(font
 					(size 1 1)
@@ -24830,18 +25252,6 @@
 		(layer "Edge.Cuts")
 		(uuid "4985c12b-5e6f-4bc0-9b4a-560554318cdb")
 	)
-	(gr_text "github.com/peterus/OpenDriveHub"
-		(at 139 134.3 0)
-		(layer "B.SilkS")
-		(uuid "cd566e06-94e7-4aa4-bffc-0198aa2c9cfc")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
 	(gr_text "Rev 0.3  2026-12"
 		(at 139 128.3 0)
 		(layer "B.SilkS")
@@ -24870,6 +25280,18 @@
 		(at 139 132.3 0)
 		(layer "B.SilkS")
 		(uuid "de0a1ac9-5b61-4675-893a-8033f78b5336")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "github.com/peterus/OpenDriveHub"
+		(at 139 134.3 0)
+		(layer "B.SilkS")
+		(uuid "cd566e06-94e7-4aa4-bffc-0198aa2c9cfc")
 		(effects
 			(font
 				(size 1 1)
