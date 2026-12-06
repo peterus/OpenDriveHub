@@ -2210,6 +2210,17 @@
 			(uuid "45d18c0a-b090-415f-9838-b4ce50f37a59")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
@@ -10593,6 +10604,17 @@
 			(uuid "8a49cf51-4999-401f-96a2-7949ac188cbb")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_Keystone_500.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -13427,9 +13449,9 @@
 			(uuid "bcb2b93f-f9f2-42bb-818f-ab076c3ee2b2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_G-Switch_GT-USB-7010ASV.step"
+		(model "${KIPRJMOD}/../../../../footprints/OpenDriveHub.3dshapes/USB_C_Receptacle_G-Switch_GT-USB-7010ASV.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 1.325 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -14040,7 +14062,7 @@
 			(uuid "37656018-1c8a-4b9f-84b3-a998b39d0b94")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17036,9 +17058,9 @@
 			(uuid "01b4a42e-56d6-4a14-8d63-4c3d25abf3e7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/RF_Module.3dshapes/ESP32-S3-WROOM-1U.step"
+		(model "${KIPRJMOD}/../../../../footprints/OpenDriveHub.3dshapes/ESP32-S3-WROOM-1U.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -9 -9.6 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -18225,7 +18247,7 @@
 			(uuid "c1fd995b-e38d-4572-8adc-09e1017690ff")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DRC0010J.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22277,6 +22299,17 @@
 			(uuid "e04ebdce-3cb1-44f8-b80f-20fc8b37166b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Sunlord_SWPA3012S.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")

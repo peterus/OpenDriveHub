@@ -79,6 +79,7 @@ J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen 
 - 2026-12-06 DRC (kicad-cli, schematic parity): 0 errors, 0 unconnected, parity clean. One warning: lib_footprint_mismatch J402 (footprint is the current library copy of the bundled KiCad; the check compares against another library version).
 - Custom rule J302_vendor_pattern: hole clearance 0.15 mm inside J302 (vendor land pattern has 0.19 mm pad to NPTH).
 - 2026-12-06 J201 moved 4.05 mm towards the top edge (overhang 3.5 mm); VBAT_IN rerouted, two GND stitch vias under its pads removed. DRC: 4 silk_edge_clearance warnings (J201 silk clipped by the edge, expected), no errors.
+- 2026-12-06 3D models: every part has a model now (mounting holes excepted). Library models added/fixed for J301, BT401, U201 (WQFN-16 3x3 EP1.68), U202 (VSON-10 3x3 EP1.65x2.4); L201 uses the Sunlord SWPA3012S model as a 3x3x1.2 stand-in (also in the library footprint); U301 and J302 use vendor models in footprints/OpenDriveHub.3dshapes (see its README).
 - Silk: references 1 mm / 0.15 mm, placed clear of pads; hidden where there is no room (C202, C207, C403, D203, Q204, U201, H1–H4).
 
 ## Open points
