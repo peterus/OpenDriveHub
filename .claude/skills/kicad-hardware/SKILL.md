@@ -189,21 +189,18 @@ The STEP export is **not** a fab output — it belongs to the case-fit loop belo
 
 ```
 hardware/transmitter/pcb/
-  nav3/
-    nav3.kicad_pro
-    nav3.kicad_sch
-    nav3.kicad_pcb
-    nav3_local.kicad_sym         # project-local symbols (only if needed)
-    nav3.pretty/                 # project-local footprints (only if needed)
-    nav3.3dshapes/               # project-local STEP/WRL (only if needed)
+  main/
+    main.kicad_pro
+    main.kicad_sch
+    main.kicad_pcb
+    main_local.kicad_sym         # project-local symbols (only if needed)
+    main.pretty/                 # project-local footprints (only if needed)
+    main.3dshapes/               # project-local STEP/WRL (only if needed)
     sym-lib-table                # project-local lib registration
     fp-lib-table
     BOM.md                       # part list with MPNs and lib sources
     fab/                         # gerbers, drill, pos, bom — generated, .gitignored
-  encoder1/
-  toggle3/
-  illum3/
-  main/
+  <board>/                       # one folder per board, same layout
 ```
 
 One KiCad project per physical PCB. The `fab/` directory is regeneratable — add it to `.gitignore`.
