@@ -424,3 +424,14 @@ Entscheidung (Nutzer): C211 ist jetzt 10 nF, 50 V, X7R (C0805C103K5RACTU, KEMET)
 - Offen: Eingangs-Entprellung des BQ24074 nicht geprüft.
 
 *Session: Simulation*
+
+## 2026-12-06: Abschalten per Firmware über IO38 (PWR_OFF)
+
+Entscheidung (Nutzer): Langer Tastendruck → ESP32 fährt herunter → danach schaltet er die Versorgung selbst ab.
+- IO38 (Modulpin 31, frei seit dem Pin-Tausch) wird PWR_OFF. Q206 (2N7002-7-F) entlädt C210 über R223 220 Ω (τ ≈ 4,8 ms); R224 100 kΩ hält das Gate beim Boot low (IO38 hat nach Reset keinen Pull, ESP32-S3-Datenblatt Tabelle 2-4).
+- Grund: Mit PWR_HOLD allein lief EN etwa 2,4 s durch den undefinierten Bereich 1,2–0,4 V (keine EN-Hysterese im Datenblatt), die 3,3-V-Schiene konnte dabei stottern. Mit PWR_OFF ist EN in etwa 10 ms unter 0,4 V (simulation.md). Ein Schmitt-Trigger wäre die Alternative gewesen; ein freier GPIO an guter Stelle war vorhanden.
+- R223 220 Ω statt 100 Ω: wird PWR_OFF bei gedrücktem Taster gesetzt, hält D201 EN an VSYS; 100 Ω hätte etwa 0,14 W bedeutet, 220 Ω etwa 52 mW (0805: 125 mW).
+- Firmware: herunterfahren, auf BTN_N high warten, PWR_HOLD low, dann PWR_OFF high und halten. PWR_HOLD allein bleibt Rückfall, wenn die Firmware hängt.
+- CI-Tests `pwr_off` und `pwr_off_pressed` in ci.yaml.
+
+*Session: Simulation*

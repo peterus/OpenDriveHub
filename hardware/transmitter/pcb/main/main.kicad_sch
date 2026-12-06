@@ -333,6 +333,17 @@
 	)
 	(wire
 		(pts
+			(xy 86.36 71.12) (xy 127 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 140 64 26 1)
+		)
+		(uuid "8a94bda9-7964-4f39-b499-eeddb882847a")
+	)
+	(wire
+		(pts
 			(xy 177.8 58.42) (xy 215.9 58.42)
 		)
 		(stroke
@@ -748,6 +759,16 @@
 				(justify left)
 			)
 		)
+		(pin "PWR_OFF" output
+			(at 127 71.12 180)
+			(uuid "5f8b1092-1a5d-494e-9d18-fd251422f974")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "CC1" output
 			(at 127 66.04 180)
 			(uuid "a5f3126c-e29c-4147-87ba-6e723f8eeb3f")
@@ -1007,6 +1028,16 @@
 		(pin "PWR_HOLD" input
 			(at 86.36 63.5 0)
 			(uuid "c99a10a7-d3cc-49a6-951c-be82062c8a28")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PWR_OFF" input
+			(at 86.36 71.12 0)
+			(uuid "97b9e246-2673-420c-a894-8b3d6e0f907b")
 			(effects
 				(font
 					(size 1.27 1.27)

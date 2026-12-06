@@ -69,8 +69,9 @@ simulation:
         - {name: vsys_3v0, set: {V201: "DC 3.0"}}
 
     - name: softlatch_off
-      description: Second press with PWR_HOLD low switches off; EN falls below VIL
+      description: Without PWR_OFF (ESP32 hung), PWR_HOLD low alone still switches off; EN falls below VIL
       analysis: tran 1m 9
+      set: {V208: "DC 0"}
       measures:
         t_below_vil: trig at=3.1 targ v(/power/pwr_en) val=0.4 fall=last
         en_end: find v(/power/pwr_en) at=8.9
@@ -79,6 +80,45 @@ simulation:
         en_end: [null, 0.4]
       cases:
         - {name: vsys_4v2, set: {V201: "DC 4.2"}}
+
+    # ── Firmware switch-off (PWR_OFF, IO38) ──────────────────────────────
+    # V204 drops PWR_HOLD at 3.05 s, V208 drives PWR_OFF high from 3.2 s to
+    # 3.25 s. Q206 + R223 (220 Ω) empty C210. The firmware keeps PWR_OFF high
+    # until its own supply is gone, so EN must be below VIL well within the
+    # 50 ms pulse. R223 stays within its 0805 rating (125 mW) even if PWR_OFF
+    # is high while the button is held.
+    - name: pwr_off
+      description: PWR_OFF from the ESP32 pulls EN below VIL within 20 ms
+      analysis: tran 0.1m 4
+      extra: ["Bpr223 pr223 0 V = (V(/Power/PWR_EN)-V(Net-_Q206-D_))**2/220"]
+      measures:
+        t_off: trig at=3.2 targ v(/power/pwr_en) val=0.4 fall=last
+        en_pulse_end: find v(/power/pwr_en) at=3.25
+        p_r223: max v(pr223) from=3.2 to=3.25
+      limits:
+        t_off: [null, 20m]
+        en_pulse_end: [null, 0.4]
+        p_r223: [null, 125m]
+      cases:
+        # Button released: EN only depends on C210, not on VSYS.
+        - {name: nominal, set: {V201: "DC 4.2"}}
+        - name: worst_c210_r223
+          set: {V201: "DC 4.2", C210: 26.4u, R223: 222.2}   # C210 +20 %, R223 +1 %
+
+    - name: pwr_off_pressed
+      description: PWR_OFF while the button is still held keeps EN on (firmware waits for release) without overloading R223; switches off right after release
+      analysis: tran 0.1m 4
+      set:
+        V201: "DC 4.2"
+        V203: "PWL(0 0 100m 0 100.1m 4.2 200m 4.2 200.1m 0 3000m 0 3000.1m 4.2 3500m 4.2 3500.1m 0)"
+        V208: "PWL(0 0 3.2 0 3.2001 3.3 3.6 3.3 3.6001 0)"
+      extra: ["Bpr223 pr223 0 V = (V(/Power/PWR_EN)-V(Net-_Q206-D_))**2/220"]
+      measures:
+        p_r223: avg v(pr223) from=3.21 to=3.49
+        t_off: trig at=3.5001 targ v(/power/pwr_en) val=0.4 fall=last
+      limits:
+        p_r223: [null, 125m]
+        t_off: [null, 20m]
 
     # ── Switchable battery divider ───────────────────────────────────────
     # V206 VBAT_MEAS_EN high from 10 ms to 60 ms. Firmware waits 25 ms.

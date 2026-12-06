@@ -88,6 +88,7 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | I²C lokal SDA | IO15 | 8 | Touch 0x38, RTC 0x51 |
 | I²C lokal SCL | IO16 | 9 | Touch 0x38, RTC 0x51 |
 | PWR_HOLD | IO17 | 10 | Ausgang, high = Sender bleibt an (Soft-Latch); RTC-GPIO, kein Strapping-Pin |
+| PWR_OFF | IO38 | 31 | Ausgang, high = Abschalten (Q206 entlädt C210 über R223); nach Reset Eingang ohne Pull, R224 100 kΩ hält Q206 aus. Firmware: erst nach dem Herunterfahren und wenn BTN_N high ist |
 | BTN_N | IO18 | 11 | Eingang, low = Taster gedrückt; externer 100 kΩ Pull-up, kein interner Pull; RTC-GPIO |
 | Display RST und Touch-RST | IO21 | 23 | geteilt (Annahme, offen) |
 | Backlight | IO48 | 25 | PWM |
@@ -98,7 +99,7 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | VBAT_MEAS_EN | IO47 | 24 | Ausgang, high = Akku-Messung an (Q204 schaltet Q203); Firmware: vor der Messung high, mindestens 25 ms warten (τ 5 ms, siehe simulation.md), messen, low |
 
 Hinweise:
-- Frei, mit No-Connect markiert: IO1, IO35–42, IO45, IO46. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
+- Frei, mit No-Connect markiert: IO1, IO35–37, IO39–42, IO45, IO46. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
 - Strapping-Pins: IO0, IO3, IO45, IO46. IO0 hat internen Pull-up und den BOOT-Taster; IO3 treibt Display-DC (nur Eingang am Display), IO45 und IO46 bleiben offen. Auf IO45 und IO46 darf beim Reset nichts High treiben.
 - IO17 hält im Deep-Sleep nur mit Pad-Hold (`rtc_gpio_hold_en()` bzw. `gpio_hold_en()` + `gpio_deep_sleep_hold_en()`); nach jedem Reset fällt der Hold weg, C210 22 µF am EN-Knoten überbrückt mindestens etwa 1,2 s (decisions.md, 2026-11-14).
 - ADC2 (IO11–IO20) kollidiert mit Wi-Fi; die Akku-Messung liegt deshalb auf ADC1 (IO9, ADC1_CH8).

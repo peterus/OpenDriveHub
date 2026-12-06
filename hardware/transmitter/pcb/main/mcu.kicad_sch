@@ -3115,10 +3115,6 @@
 		(uuid "02f49b77-b247-4a9f-a9ed-395787909abb")
 	)
 	(no_connect
-		(at 205.74 104.14)
-		(uuid "04bcf0d3-d1b3-490c-84c0-e29d0d66c4ed")
-	)
-	(no_connect
 		(at 66.04 88.9)
 		(uuid "0fe99ccb-5531-4d15-864a-43b220dfb891")
 	)
@@ -3480,6 +3476,17 @@
 			(color 217 102 0 1)
 		)
 		(uuid "6f49d903-4439-4da5-be43-25407b391fb9")
+	)
+	(wire
+		(pts
+			(xy 205.74 104.14) (xy 210.82 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 140 64 26 1)
+		)
+		(uuid "6f94abff-de22-44b5-8d40-564bfa071faa")
 	)
 	(wire
 		(pts
@@ -3951,6 +3958,18 @@
 			(justify right)
 		)
 		(uuid "01fe1ff8-d796-4295-91d3-e7e23af7f0f0")
+	)
+	(hierarchical_label "PWR_OFF"
+		(shape output)
+		(at 210.82 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 140 64 26 1)
+			)
+			(justify left)
+		)
+		(uuid "0cd16136-ef7e-49e5-b2a6-b9a5f6e3f21c")
 	)
 	(hierarchical_label "IO_INT"
 		(shape input)

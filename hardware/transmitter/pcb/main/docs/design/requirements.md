@@ -97,13 +97,14 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 ### Ein/Aus: Taster mit Soft-Latch
 - Taster (extern, J202, ohne Polarität) legt VSYS über eine Si-Schaltdiode mit wenig Leckstrom (D201, 1N4148WS) auf PWR_EN (EN des TPS63000). Der ESP32 hält EN über IO17 (PWR_HOLD) und eine zweite Diode (D202) aktiv; IO18 (BTN_N, über Q202 2N7002) liest den Taster. BTN hat 10 kΩ (R213) nach GND, damit Leckstrom von D201 bei Wärme keinen falschen Tastendruck erzeugt.
 - 22 µF (C210, X7R, 16 V, 1206) und 100 kΩ (R212) am EN-Knoten überbrücken Boot und Watchdog-Reset (τ = 2,2 s nominal). EN startet nach einem Reset bei etwa 2,7 V (3,3 V − VF von D202 bei kleinem Strom) und darf ab 1,2 V abschalten: Haltezeit nominal 2,2 s · ln(2,7/1,2) ≈ 1,8 s, mit −20 % Toleranz und etwa −15 % DC-Bias mindestens etwa 1,2 s. Ein Aus-Tastendruck wirkt nach dem Loslassen mit etwa 2,5–5 s Verzögerung (EN fällt von etwa 3,7 V auf 1,2–0,4 V).
-- Firmware: PWR_HOLD sofort nach dem Boot auf high; langer Tastendruck schaltet aus (PWR_HOLD low); bei Einschalten ohne USB und mit zu niedriger Akkuspannung sofort wieder aus.
+- Firmware: PWR_HOLD sofort nach dem Boot auf high; bei Einschalten ohne USB und mit zu niedriger Akkuspannung sofort wieder aus.
+- **Abschalten (langer Tastendruck oder Unterspannung):** Firmware fährt herunter (Daten sichern, Funk und Backlight aus), wartet bis BTN_N high ist (Taster losgelassen), setzt PWR_HOLD low und danach PWR_OFF (IO38) high und hält es. Q206 entlädt C210 über R223; EN fällt in etwa 10 ms unter 0,4 V (simulation.md). Solange der Taster gedrückt ist, bleibt EN über D201 an (R223 dann etwa 50 mW). Hängt die Firmware, schaltet PWR_HOLD low allein langsam ab (etwa 4 s).
 
 ### Akku-Spannungsmessung und Akku-Schutz
 - Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF am Knoten an ADC1 (IO9), 12 dB: 2,10 V bei 4,2 V, **Vbat = Vadc × 2**. Strom bei eingeschalteter Messung etwa 21 µA bei 4,2 V.
 - **Schaltbarer Teiler (seit 2026-11-14, zweite Runde):** Q203 (P-FET DMP2045U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate von Q203 nach GND (R215, R216 je 100 kΩ). Steuerleitung **VBAT_MEAS_EN an IO47** (Ausgang des ESP32, high = Messung an). Bei ausgeschaltetem Sender fließt kein Teilerstrom und es gibt keine Rückspeisung über IO9.
 - Firmware: vor der Messung IO47 high, mindestens 25 ms warten (τ = 50 kΩ · 100 nF = 5 ms; 25 ms für 1 %, 35 ms für 0,1 %, siehe simulation.md), messen, danach IO47 low.
-- **Akkuschutz in der Firmware:** Spannung an IO9 (gefiltert, mit Hysterese) überwachen und bei etwa 3,3 V über PWR_HOLD abschalten. Zusätzlich schützt die Schutzplatine im Pack (unverifiziert).
+- **Akkuschutz in der Firmware:** Spannung an IO9 (gefiltert, mit Hysterese) überwachen und bei etwa 3,3 V abschalten (PWR_HOLD low, dann PWR_OFF high). Zusätzlich schützt die Schutzplatine im Pack (unverifiziert).
 - **Kein Hardware-Unterspannungsschutz auf der Platine.** Der BQ24074 hat keine Tiefentladungsabschaltung, der TPS63000 schützt den Akku nicht (UVLO 1,5–1,8 V). Die frühere V2-Idee (Spannungswächter, der das Gate von Q201 sperrt) entfällt.
 - Risiko: Stürzt die Firmware ab oder bleibt der Sender an, schützt nur noch die Schutzplatine des Packs.
 
@@ -141,8 +142,8 @@ Nicht festgelegt.
 - Akku-Spannung ist per Firmware lesbar (Vbat = Vadc × 2): IO47 (VBAT_MEAS_EN) high, mindestens 25 ms warten, IO9 lesen, IO47 low. Bei IO47 low fließt kein Teilerstrom aus dem Akku.
 - Der Akku lädt über USB-C, und der Sender läuft dabei weiter; CHG_N (IO8) und PGOOD_N (IO2) sind per Firmware lesbar.
 - Der Eingangsstrom des Laders richtet sich nach der Quelle, ohne ESP32: Quelle mit 1,5 A oder mehr: ILIM 1,15 kΩ (etwa 1,40 A typ., 1,30–1,50 A); Standard-USB: ILIM 3,36 kΩ (etwa 0,45 A). Beim ersten Aufbau mit beiden Quellentypen messen (die Werte sind berechnet, nicht gemessen).
-- Einschalten per Taster (Soft-Latch): Der Sender bleibt nach dem Loslassen an (PWR_HOLD) und übersteht Boot und Watchdog-Reset; ein langer Tastendruck schaltet ab. USB-Einstecken allein schaltet nicht ein.
-- Die Firmware schaltet bei etwa 3,3 V Akkuspannung über PWR_HOLD ab.
+- Einschalten per Taster (Soft-Latch): Der Sender bleibt nach dem Loslassen an (PWR_HOLD) und übersteht Boot und Watchdog-Reset; ein langer Tastendruck fährt die Firmware herunter, danach schaltet sie die Versorgung über PWR_OFF (IO38) in etwa 10 ms ab. USB-Einstecken allein schaltet nicht ein.
+- Die Firmware schaltet bei etwa 3,3 V Akkuspannung ab (PWR_HOLD low, dann PWR_OFF high).
 - Beide Platinen passen ins Gehäuse (Prüfung über STEP-Export und `assembly_check.scad`).
 
 ## Open points

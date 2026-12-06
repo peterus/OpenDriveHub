@@ -32,12 +32,13 @@ Stored in `sim/models/` with source and licence notes.
 TPS63000 EN thresholds (TI datasheet, electrical characteristics): VIL 0.4 V
 max, VIH 1.2 V min, input current 0.1 µA max (neglected).
 
-## Soft-latch (J202, D201, D202, R212, C210, Q202)
+## Soft-latch (J202, D201, D202, R212, C210, Q202, Q206, R223, R224)
 
 Sources: V201 VSYS (DC), V202 +3V3 (DC), V203 button on BTN (PWL), V204
-PWR_HOLD from the ESP32 (PWL). The saved analysis is a full on/off cycle:
-press 100 ms at 0.1 s, PWR_HOLD high at 0.5 s, second press at 3.0 s, PWR_HOLD
-low at 3.05 s, `.tran 1m 8`.
+PWR_HOLD from the ESP32 (PWL), V208 PWR_OFF from the ESP32 (PWL). The saved
+analysis is a full on/off cycle: press 100 ms at 0.1 s, PWR_HOLD high at
+0.5 s, second press at 3.0 s, PWR_HOLD low at 3.05 s, PWR_OFF high from 3.2 s
+to 3.25 s, `.tran 1m 8`.
 
 | Case | Result |
 |---|---|
@@ -46,17 +47,23 @@ low at 3.05 s, `.tran 1m 8`.
 | Tap 20 ms, VSYS 3.0 V | EN peak 2.53 V; above 1.2 V for 1.64 s after release |
 | Worst case: VSYS 3.0 V, C210 −20 % (17.6 µF), R212 −1 % | above 1.2 V for 1.33 s after release |
 | Held by PWR_HOLD (3.3 V) | EN 2.87 V; during boot (PWR_HOLD at 0.5 s) EN min 2.25 V |
-| Switch-off (PWR_HOLD low while pressed, release at 3.1 s) | EN < 1.2 V after 1.87 s, < 0.4 V after 4.28 s |
+| Switch-off without PWR_OFF (firmware hung; PWR_HOLD low while pressed, release at 3.1 s) | EN < 1.2 V after 1.87 s, < 0.4 V after 4.28 s |
+| Switch-off with PWR_OFF at 3.2 s (button released) | EN < 1.2 V after 4.0 ms, < 0.4 V after 9.4 ms; I(R223) peak 12 mA, R223 at most 32 mW |
+| Same, worst case C210 +20 % (26.4 µF), R223 +1 % | EN < 0.4 V after 11.4 ms |
+| PWR_OFF while the button is still held (VSYS 4.2 V, release at 3.5 s) | EN stays on (D201); R223 about 52 mW (0805: 125 mW); EN < 0.4 V 10.4 ms after release |
 | BTN_N | 0.1 mV while pressed, 3.3 V idle |
 
 Conclusions:
 - Firmware must set PWR_HOLD within about 1.3 s after the button is
   released (worst case). The ESP32-S3 boots well within that.
-- Switch-off is slow: EN passes the undefined range 1.2 V to 0.4 V over about
-  2.4 s, and the datasheet gives no EN hysteresis. The 3.3 V rail may stutter
-  while it switches off. Firmware should shut everything down (backlight off,
-  deep sleep) before it drops PWR_HOLD. A hardware fix (faster discharge or a
-  Schmitt trigger) is open.
+- Switch-off with PWR_HOLD alone is slow: EN passes the undefined range
+  1.2 V to 0.4 V over about 2.4 s, and the datasheet gives no EN hysteresis;
+  the 3.3 V rail may stutter. Fix (user decision 2026-12-06): after shutting
+  down, the firmware sets PWR_OFF (IO38) high; Q206 empties C210 through R223
+  (220 Ω, τ ≈ 4.8 ms) and EN crosses 1.2 V to 0.4 V in about 5 ms. PWR_HOLD
+  alone stays as the fallback if the firmware hangs.
+- Firmware order: shut down, wait for BTN_N high, PWR_HOLD low, PWR_OFF high
+  and keep it high. While the button is held EN stays on through D201.
 - With the ideal 0.1 ms source edges, BTN_N briefly reaches 4.2 V through the
   gate-drain capacitance of Q202 (a few pC, clamped by the ESP32 pin diode).
   Harmless; a small capacitor on BTN_N would also debounce.
