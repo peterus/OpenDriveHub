@@ -226,13 +226,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # PyPI wheel instead of apt.llvm.org: newer runner images no longer ship
+      # apt-key, and the wheel pins the exact clang-format version.
       - name: Install clang-format
-        run: |
-          wget -qO - https://apt.llvm.org/llvm-snapshot.gpg.key | sudo apt-key add -
-          echo "deb http://apt.llvm.org/$(lsb_release -cs)/ llvm-toolchain-$(lsb_release -cs)-19 main" | sudo tee /etc/apt/sources.list.d/llvm.list
-          sudo apt-get update
-          sudo apt-get install -y clang-format-19
-          sudo update-alternatives --install /usr/bin/clang-format clang-format /usr/bin/clang-format-19 100
+        run: pip install clang-format==19.1.7
 
       - name: Check formatting
         run: |
@@ -253,6 +255,8 @@ jobs:
       - name: Install cppcheck
         run: sudo apt-get install -y cppcheck
 
+      # functionStatic is suppressed: cppcheck >= 2.19 flags every member that
+      # only talks to Serial, NVS or ESP-NOW (no member state) as "can be static".
       - name: Run cppcheck
         run: |
           cppcheck \
@@ -261,6 +265,7 @@ jobs:
             --suppress=missingIncludeSystem \
             --suppress=missingInclude \
             --suppress=unmatchedSuppression \
+            --suppress=functionStatic \
             --check-level=exhaustive \
             --inline-suppr \
             -I firmware/src/receiver \
