@@ -126,5 +126,8 @@ OpenDriveHub uses one licence per kind of source:
 | `hardware/`, `footprints/`, `symbols/` (PCBs, case, KiCad libraries) | CERN-OHL-S-2.0 – see [hardware/LICENSE](hardware/LICENSE) |
 | everything else (firmware, docs, tools) | GPL-3.0-or-later – see [LICENSE](LICENSE) |
 
-Third-party 3D models in `footprints/OpenDriveHub.3dshapes/` stay under
-their publishers' terms (see the README there).
+Third-party files keep their publishers' terms and are not covered by the
+licences above:
+
+- 3D models in `footprints/OpenDriveHub.3dshapes/` (see the README there)
+- SPICE models in `hardware/transmitter/pcb/main/sim/models/` (see the README there)

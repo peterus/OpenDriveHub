@@ -7,7 +7,7 @@ user_edited: false
 
 The simulations run on the real schematic (single source of truth), with
 KiCad's simulator (ngspice). Simulation-only sources sit on the Power sheet
-in the box "Simulation sources (not on PCB)" (V201 to V206); they are off the board and out
+in the box "Simulation sources (not on PCB)" (V201 to V207, I201); they are off the board and out
 of the BOM. Parts without a model (ICs, connectors, crystal, coin cell) are
 excluded from simulation. The saved analysis opens in KiCad's Simulator
 (`main.wbk`).
@@ -21,6 +21,8 @@ Stored in `sim/models/` with source and licence notes.
 | Q202, Q204, Q205 (2N7002-7-F) | `N7002` | Diodes Inc. SPICE model, downloaded by the user (2026-12-06) |
 | Q201, Q203 (DMP2045U-7) | `DMP2045U` | Diodes Inc. SPICE model, downloaded by the user (2026-12-06) |
 | D201, D202 (onsemi 1N4148WS) | `1N4148WS` | Diodes Inc. model of the same type; onsemi publishes none. Used with the user's OK. One stray text line in the file was commented out. |
+| U203 (MCP6562T-E/SN) | `MCP6562` in `MCP6562.lib`: two `MCP6561` macromodels | Microchip MCP6561/1R/1U/2/4 macromodel Rev B (`MCP6561.lib`), downloaded by the user (2026-12-06). Microchip licence: for use on Microchip products only. The dual wrapper is our own. |
+| U204 (Nexperia 74LVC1G32GW) | `LVC1G32_IDEAL` in `74LVC1G32_ideal.lib` | Our own ideal OR gate (ngspice XSPICE), used with the user's OK: Nexperia publishes IBIS only. Thresholds 1.5 V / 3.5 V (0.3 / 0.7 × VCC at 5 V), output follows VCC, no delay. |
 
 TPS63000 EN thresholds (TI datasheet, electrical characteristics): VIL 0.4 V
 max, VIH 1.2 V min, input current 0.1 µA max (neglected).
@@ -84,7 +86,42 @@ Conclusions:
   decays through R202 with τ = 10 ms.
 - The 100 nF gives a 1.1 mA charging peak through Q203 at switch-on. Harmless.
 
+## USB-C current detection (R219, R220, U203, R217, R218, C211, U204, Q205)
+
+Sources: V207 VBUS (DC 5 V; a PWL ramp for the plug-in case), I201 the Rp
+current of the source into CC1 (Type-C models Rp as a current source: default
+USB 80 µA, 1.5 A 180 µA, 3.0 A 330 µA). Rd is R303 (5.1 kΩ) on CC1 and R302 on
+CC2. U201 (BQ24074) has no model, so the ILIM pin is open in the simulation;
+ILIM_HI (Q205 gate) is the result. `.dc I201 0 400u`.
+
+| Case | Result |
+|---|---|
+| Threshold, VBUS 5.0 V | VREF_CC 0.682 V; ILIM_HI switches at 134.5 µA (CC 0.686 V) |
+| Threshold, VBUS 4.75 / 5.25 / 5.5 V | VREF_CC 0.648 / 0.716 / 0.750 V; switches at 127.6 / 140.8 / 147.5 µA |
+| Default source (80 µA, CC 0.41 V) | ILIM_HI 0 V: 3.36 kΩ on ILIM (about 0.5 A) |
+| 1.5 A and 3.0 A source (CC 0.92 / 1.68 V) | ILIM_HI = VBUS: Q205 shorts R222, 1.15 kΩ on ILIM (about 1.4 A) |
+| Flipped cable (source on CC2, 180 µA) | ILIM_HI = VBUS; CC1 open does not disturb it |
+| Plug-in at a default source (VBUS 0 to 5 V in 1 ms, CC present first) | ILIM_HI goes high for 1.07 ms (0.72 ms at 64 µA, 1.55 ms at 96 µA) |
+
+Type-C sink voltage ranges (Type-C specification, Rd 5.1 kΩ): default USB
+0.25 V to 0.61 V, 1.5 A 0.70 V to 1.16 V, 3.0 A 1.31 V to 2.04 V. The CC
+current tolerances are not swept.
+
+Conclusions:
+- The threshold (0.648 V to 0.750 V over VBUS 4.75 V to 5.5 V) lies between
+  the default range (max 0.61 V) and the 1.5 A range (min 0.70 V). Margin to
+  default: 38 mV at VBUS 4.75 V. At VBUS above about 5.13 V a 1.5 A source at
+  the bottom of its range (0.70 V) reads as default. That is the safe
+  direction (0.5 A instead of 1.4 A).
+- Plug-in glitch: the source puts Rp on CC before it turns VBUS on. VREF_CC
+  then lags VBUS through C211 (τ = 13.6 kΩ · 100 nF = 1.4 ms), so U203 sees CC
+  above VREF_CC and selects 1.4 A for about 1 ms, also at a 500 mA port.
+  Whether the BQ24074 already draws input current then (its input deglitch)
+  is not checked. A smaller C211 (10 nF: τ 0.14 ms) would shorten it to about
+  0.1 ms; not changed.
+- Delay from a CC change to ILIM_HI: a few µs; irrelevant.
+
 ## Open
 
-- CC current detection (U203 MCP6562, U204 74LVC1G32): needs the Microchip and
-  a 74LVC1G32 model.
+- ILIM current with the BQ24074 (no model): the values above come from
+  KILIM and the datasheet, not from the simulation.

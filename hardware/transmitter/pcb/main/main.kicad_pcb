@@ -5417,6 +5417,58 @@
 				)
 			)
 		)
+		(property "Sim.Library" "sim/models/MCP6562.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c19e56ad-43ff-44dc-925b-6d5633ea06db")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "MCP6562"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4b3cfe1-a2c2-4edd-be93-0b9d7a319148")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "780dd313-a863-43be-bb6d-9e6c58e5e53e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=OUTA 2=INNA 3=INPA 4=VSS 5=INPB 6=INNB 7=OUTB 8=VDD"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53345fe3-6c4a-4c14-a5ef-659b23ec8f07")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm* MSOP*3x3mm*P0.65mm*")
 		(path "/9ff3261a-5644-4209-a754-208b240380ba/df32b329-88d9-4eec-b7a2-5255d9162f49")
 		(sheetname "/Power/")
@@ -5436,7 +5488,7 @@
 			)
 		)
 		(zone_connect 2)
-		(attr smd exclude_from_sim)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.06 -2.56)
@@ -14821,6 +14873,58 @@
 				)
 			)
 		)
+		(property "Sim.Library" "sim/models/74LVC1G32_ideal.lib"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2a374fe-4b59-4d26-8ef0-d527e3279068")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "LVC1G32_IDEAL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "54290847-6185-4e33-90ae-ff45265ccb57")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03269d67-d9cf-4ea6-91aa-f886766704e3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=A 2=B 3=GND 4=Y 5=VCC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d3ad464-f658-420c-8a1a-f58dd070f627")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT* SG-*")
 		(path "/9ff3261a-5644-4209-a754-208b240380ba/c9524724-851e-4e28-89c7-69c9f20fe66b")
 		(sheetname "/Power/")
@@ -14831,7 +14935,7 @@
 				(pins "1" "2" "5" "3" "4")
 			)
 		)
-		(attr smd exclude_from_sim)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.735 -1.11)

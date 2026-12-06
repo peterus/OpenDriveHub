@@ -1,0 +1,19 @@
+* Copyright (C) 2026 Peter Buchegger
+* SPDX-License-Identifier: CERN-OHL-S-2.0
+* Ideal 2-input OR gate standing in for the Nexperia 74LVC1G32GW, which has
+* no SPICE model (Nexperia publishes IBIS only). Written for OpenDriveHub
+* with the user's OK (2026-12-06). Uses ngspice's XSPICE digital gate.
+* Input thresholds are fixed for VCC = 5 V (VBUS): VIL 0.3*VCC = 1.5 V,
+* VIH 0.7*VCC = 3.5 V (Nexperia datasheet). The output follows VCC through
+* 10 ohm. No propagation delay, no supply current.
+* Pins follow the SOT353 package: 1 A  2 B  3 GND  4 Y  5 VCC
+.SUBCKT LVC1G32_IDEAL A B GND Y VCC
+AIN [A B] [DA DB] LVC_ADC
+AOR [DA DB] DY LVC_OR
+AOUT [DY] [YN] LVC_DAC
+BY YI GND V = V(YN) * V(VCC, GND)
+RY YI Y 10
+.MODEL LVC_ADC adc_bridge(in_low=1.5 in_high=3.5)
+.MODEL LVC_OR d_or(rise_delay=1n fall_delay=1n)
+.MODEL LVC_DAC dac_bridge(out_low=0 out_high=1)
+.ENDS LVC1G32_IDEAL
