@@ -100,10 +100,10 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 - Firmware: PWR_HOLD sofort nach dem Boot auf high; langer Tastendruck schaltet aus (PWR_HOLD low); bei Einschalten ohne USB und mit zu niedriger Akkuspannung sofort wieder aus.
 
 ### Akku-Spannungsmessung und Akku-Schutz
-- Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF am Knoten an ADC1 (IO1), 12 dB: 2,10 V bei 4,2 V, **Vbat = Vadc × 2**. Strom bei eingeschalteter Messung etwa 21 µA bei 4,2 V.
-- **Schaltbarer Teiler (seit 2026-11-14, zweite Runde):** Q203 (P-FET DMP2045U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate von Q203 nach GND (R215, R216 je 100 kΩ). Steuerleitung **VBAT_MEAS_EN an IO47** (Ausgang des ESP32, high = Messung an). Bei ausgeschaltetem Sender fließt kein Teilerstrom und es gibt keine Rückspeisung über IO1.
-- Firmware: vor der Messung IO47 high, etwa 5 ms warten (100 nF am Knoten), messen, danach IO47 low.
-- **Akkuschutz in der Firmware:** Spannung an IO1 (gefiltert, mit Hysterese) überwachen und bei etwa 3,3 V über PWR_HOLD abschalten. Zusätzlich schützt die Schutzplatine im Pack (unverifiziert).
+- Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF am Knoten an ADC1 (IO9), 12 dB: 2,10 V bei 4,2 V, **Vbat = Vadc × 2**. Strom bei eingeschalteter Messung etwa 21 µA bei 4,2 V.
+- **Schaltbarer Teiler (seit 2026-11-14, zweite Runde):** Q203 (P-FET DMP2045U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate von Q203 nach GND (R215, R216 je 100 kΩ). Steuerleitung **VBAT_MEAS_EN an IO47** (Ausgang des ESP32, high = Messung an). Bei ausgeschaltetem Sender fließt kein Teilerstrom und es gibt keine Rückspeisung über IO9.
+- Firmware: vor der Messung IO47 high, mindestens 25 ms warten (τ = 50 kΩ · 100 nF = 5 ms; 25 ms für 1 %, 35 ms für 0,1 %, siehe simulation.md), messen, danach IO47 low.
+- **Akkuschutz in der Firmware:** Spannung an IO9 (gefiltert, mit Hysterese) überwachen und bei etwa 3,3 V über PWR_HOLD abschalten. Zusätzlich schützt die Schutzplatine im Pack (unverifiziert).
 - **Kein Hardware-Unterspannungsschutz auf der Platine.** Der BQ24074 hat keine Tiefentladungsabschaltung, der TPS63000 schützt den Akku nicht (UVLO 1,5–1,8 V). Die frühere V2-Idee (Spannungswächter, der das Gate von Q201 sperrt) entfällt.
 - Risiko: Stürzt die Firmware ab oder bleibt der Sender an, schützt nur noch die Schutzplatine des Packs.
 
@@ -138,7 +138,7 @@ Nicht festgelegt.
 - ERC sauber, DRC sauber, Netz- und Footprint-Liste für beide Platinen.
 - Es werden nur zwei Platinenarten bestellt (Main und IO).
 - Alle 29 digitalen Eingänge, 6 LED-Ausgänge und 6 analogen Eingänge sind per Firmware-Test nutzbar.
-- Akku-Spannung ist per Firmware lesbar (Vbat = Vadc × 2): IO47 (VBAT_MEAS_EN) high, etwa 5 ms warten, IO1 lesen, IO47 low. Bei IO47 low fließt kein Teilerstrom aus dem Akku.
+- Akku-Spannung ist per Firmware lesbar (Vbat = Vadc × 2): IO47 (VBAT_MEAS_EN) high, mindestens 25 ms warten, IO9 lesen, IO47 low. Bei IO47 low fließt kein Teilerstrom aus dem Akku.
 - Der Akku lädt über USB-C, und der Sender läuft dabei weiter; CHG_N (IO8) und PGOOD_N (IO2) sind per Firmware lesbar.
 - Der Eingangsstrom des Laders richtet sich nach der Quelle, ohne ESP32: Quelle mit 1,5 A oder mehr: ILIM 1,15 kΩ (etwa 1,40 A typ., 1,30–1,50 A); Standard-USB: ILIM 3,36 kΩ (etwa 0,45 A). Beim ersten Aufbau mit beiden Quellentypen messen (die Werte sind berechnet, nicht gemessen).
 - Einschalten per Taster (Soft-Latch): Der Sender bleibt nach dem Loslassen an (PWR_HOLD) und übersteht Boot und Watchdog-Reset; ein langer Tastendruck schaltet ab. USB-Einstecken allein schaltet nicht ein.

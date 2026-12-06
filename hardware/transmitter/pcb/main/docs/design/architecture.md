@@ -37,7 +37,7 @@ approved_at:
 - USB-C CC1/CC2 (Rp der Quelle gegen 5,1 kΩ Rd) → CC-Komparator U203 (aus VBUS) → ODER U204 → ILIM_HI → Q205 → ILIM-Widerstand des BQ24074 (1,15 kΩ oder 3,36 kΩ); unabhängig vom ESP32 und vom Sender-Zustand
 - BQ24074 (OUT) → VSYS (4,4 V bei USB, sonst Akku) → Buck-Boost TPS63000 (VIN 1,8–5,5 V) → 3V3: ESP32, Display, SD, RTC, IO-PCB (Link)
 - Soft-Latch: Taster J202 legt VSYS über D201 auf PWR_EN (EN des TPS63000); ESP32 hält über IO17 (PWR_HOLD) und D202; C210 22 µF und R212 100 kΩ (τ = 2,2 s nominal, Haltezeit mindestens etwa 1,2 s) überbrücken Boot und Watchdog-Reset. USB-Einstecken schaltet nicht ein.
-- VBAT_PROT → Q203 (schaltet R201 oben, Steuerung VBAT_MEAS_EN an IO47 über Q204) → Teiler 100 k / 100 k (+100 nF) → ADC1 (IO1), Vbat = Vadc × 2. Aus: kein Teilerstrom, keine Rückspeisung über IO1.
+- VBAT_PROT → Q203 (schaltet R201 oben, Steuerung VBAT_MEAS_EN an IO47 über Q204) → Teiler 100 k / 100 k (+100 nF) → ADC1 (IO9), Vbat = Vadc × 2. Aus: kein Teilerstrom, keine Rückspeisung über IO9.
 - Laden bei laufendem Sender (Power-Path): Ladestrom etwa 1,0 A, Eingangsstrom nach Quelle etwa 1,40 A typ. (1,5 A oder mehr) oder etwa 0,45 A (Standard-USB), Timer etwa 9,1 h.
 - Unterspannungsschutz: Firmware schaltet bei etwa 3,3 V über PWR_HOLD ab, dazu die Schutzplatine im Pack (unverifiziert). Kein Hardware-Wächter. Strombudget je Schiene: offen.
 
@@ -95,13 +95,13 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | USB D+ | IO20 | 14 | keine Serienwiderstände nötig |
 | UART0 TX | IO43 | 37 | |
 | UART0 RX | IO44 | 36 | |
-| VBAT_MEAS_EN | IO47 | 24 | Ausgang, high = Akku-Messung an (Q204 schaltet Q203); Firmware: vor der Messung high, etwa 5 ms warten, messen, low |
+| VBAT_MEAS_EN | IO47 | 24 | Ausgang, high = Akku-Messung an (Q204 schaltet Q203); Firmware: vor der Messung high, mindestens 25 ms warten (τ 5 ms, siehe simulation.md), messen, low |
 
 Hinweise:
 - Frei, mit No-Connect markiert: IO1, IO35–42, IO45, IO46. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
 - Strapping-Pins: IO0, IO3, IO45, IO46. IO0 hat internen Pull-up und den BOOT-Taster; IO3 treibt Display-DC (nur Eingang am Display), IO45 und IO46 bleiben offen. Auf IO45 und IO46 darf beim Reset nichts High treiben.
 - IO17 hält im Deep-Sleep nur mit Pad-Hold (`rtc_gpio_hold_en()` bzw. `gpio_hold_en()` + `gpio_deep_sleep_hold_en()`); nach jedem Reset fällt der Hold weg, C210 22 µF am EN-Knoten überbrückt mindestens etwa 1,2 s (decisions.md, 2026-11-14).
-- ADC2 (IO11–IO20) kollidiert mit Wi-Fi; die Akku-Messung liegt deshalb auf ADC1 (IO1).
+- ADC2 (IO11–IO20) kollidiert mit Wi-Fi; die Akku-Messung liegt deshalb auf ADC1 (IO9, ADC1_CH8).
 - IO39–42 sind JTAG-Pins; als No-Connect unkritisch.
 - Interne Pull-ups (etwa 45 kΩ) sind zu schwach, die Schaltung hat externe Pull-ups.
 - SPI2 läuft über den IO-MUX, die GPIO-Matrix wird nicht gebraucht.
@@ -112,9 +112,9 @@ Hinweise:
 - Erledigt: Geprüfte GPIO-Pinmap als Tabelle (Funktion, GPIO, Modulpin, Anmerkung); seit 2026-11-14 mit IO2 PGOOD_N, IO8 CHG_N, IO17 PWR_HOLD, IO18 BTN_N (decisions.md, Eintrag zur Stromversorgung) und IO47 VBAT_MEAS_EN.
 - Erledigt: Sheets Power, MCU, Display_SD_RTC, Link und die Verbindungen auf dem Root-Sheet sind im Schaltplan angelegt, Titelblöcke gesetzt (Rev. 0.1, 2026-11-05).
 - Erledigt (2026-11-14): Blocks, Power tree, Sheets, Interfaces und Pinmap sind an den Schaltplan mit 1S2P-Pack, BQ24074, TPS63000 und Soft-Latch angepasst.
-- Erledigt: Akku-Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF (2,10 V bei 4,2 V), ADC1 an IO1, 12 dB, Vbat = Vadc × 2.
+- Erledigt: Akku-Teiler R201/R202 100 kΩ / 100 kΩ mit 100 nF (2,10 V bei 4,2 V), ADC1 an IO9, 12 dB, Vbat = Vadc × 2.
 - Erledigt (2026-11-14): Eingangsstrom des Laders nach Quelle: CC-Komparator U203 (MCP6562) und ODER-Gatter U204 schalten ILIM zwischen etwa 0,45 A (Standard-USB) und etwa 1,40 A typ. (Quelle bietet 1,5 A oder mehr); funktioniert ohne ESP32 (decisions.md).
-- Erledigt (2026-11-14): Akku-Teiler schaltbar: Q203/Q204, GPIO IO47 (VBAT_MEAS_EN, high = Messung an); kein Teilerstrom und keine Rückspeisung über IO1 bei ausgeschaltetem Sender.
+- Erledigt (2026-11-14): Akku-Teiler schaltbar: Q203/Q204, GPIO IO47 (VBAT_MEAS_EN, high = Messung an); kein Teilerstrom und keine Rückspeisung über IO9 bei ausgeschaltetem Sender.
 - Erledigt (2026-11-14, zweite Runde): Pinmap und Power tree in architecture.md nennen IO47 (VBAT_MEAS_EN) und die CC-Erkennung (früher offener Punkt).
 - Offen: MCP6562-Datenblatt nicht geladen: Eingangsbereich (Rail-to-Rail), Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen docs/parts/MCP6562T-E_SN fehlen).
 - Offen: Ladezeit mit Standard-USB (etwa 0,45 A Eingangsstrom) und TMR 68,1 kΩ (etwa 9,1 h) abstimmen; Timeout-Verhalten (CHG blinkt) in der Firmware beachten. Schwelle des CC-Komparators (0,68 V aus VBUS) hat an der Spezifikationsgrenze (0,66 V / 0,70 V) keine sichere Trennung; reale Quellen liegen bei 0,41 V und 0,92 V.

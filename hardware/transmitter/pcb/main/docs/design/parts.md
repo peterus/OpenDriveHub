@@ -54,7 +54,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 (gelöscht 2026-12-05, veraltet) und 
 | P-FET AO3401A | AO3401A | Verpolschutz | rejected | bei Mouser nicht gelistet |
 | Buck PFM | TPS62933DRLR | hat der Nutzer nicht | rejected | |
 | USB-C-Stromerkennung (CC) | MCP6562T-E/SN (Microchip), 74LVC1G32GW,125 (Nexperia) | Rp am CC erkennen und ILIM des BQ24074 zwischen etwa 0,45 A und 1,3 A umschalten | placed | U203, U204; Mouser 579-MCP6562T-E/SN, 10812 auf Lager, 0,666 €; Mouser 771-74LVC1G32GW-G, 160858 auf Lager, 0,089 €; Symbole `Comparator:MCP6562` (SOIC-8) und `74xGxx:74LVC1G32` (`Package_TO_SOT_SMD:SOT-353_SC-70-5`); R219/R220 100 kΩ, R217 100 kΩ / R218 15,8 kΩ, R221 100 kΩ, R222 2,21 kΩ, Q205 2N7002-7-F; MCP6562-Datenblatt nicht geladen, Werte unverifiziert |
-| Schaltbarer Akku-Teiler | DMP2045U-7 (Q203), 2N7002-7-F (Q204) | High-Side-Schalter für R201 mit IO47 (VBAT_MEAS_EN) | placed | R215/R216 100 kΩ; spart den Teilerstrom (etwa 21 µA) bei ausgeschaltetem Sender und verhindert Rückspeisung über IO1 |
+| Schaltbarer Akku-Teiler | DMP2045U-7 (Q203), 2N7002-7-F (Q204) | High-Side-Schalter für R201 mit IO47 (VBAT_MEAS_EN) | placed | R215/R216 100 kΩ; spart den Teilerstrom (etwa 21 µA) bei ausgeschaltetem Sender und verhindert Rückspeisung über IO9 |
 
 ## Passives and small parts (MPN, Stand 2026-12-05)
 
