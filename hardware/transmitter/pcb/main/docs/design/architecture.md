@@ -15,9 +15,9 @@ approved_at:
   - 3,3-V-Buck-Boost TPS63000DRCR (U202) an VSYS, Induktivität L201 SRN3012BTA-2R2M (2,2 µH, Isat 2,4 A typ.; Footprint `OpenDriveHub:L_Bourns_SRN3012BTA`)
   - Ein/Aus: Taster extern per Kabel (J202, XH 2-polig) mit Soft-Latch: Dioden D201/D202 (1N4148WS, Si, wenig Leckstrom), Q202 (2N7002) für BTN_N mit R213 10 kΩ an BTN, R212 100 kΩ und C210 22 µF am EN-Knoten PWR_EN
   - Schaltbarer Akku-Spannungsteiler R201/R202 100 kΩ / 100 kΩ zum ADC: Q203 (DMP2045U-7) schaltet R201 oben, Q204 (2N7002) zieht das Gate, Steuerleitung VBAT_MEAS_EN (IO47)
-  - ESP32-S3-WROOM-1U-N16R2, U.FL-Antenne
+  - ESP32-S3-WROOM-1U-N16R8 (16 MB Flash, 8 MB Octal-PSRAM), U.FL-Antenne
   - USB-C-Buchse GT-USB-7010ASV direkt auf der Platine (CC1/CC2 je 5,1 kΩ, ESD USBLC6-2SC6, TVS SMF5.0A D203 auf VBUS; Programmieren, Debuggen und Laden), UART0-Header, BOOT/RESET
-  - Display-Header 1x14 (ST7796 + FT6236)
+  - Display: Waveshare 3.5inch Capacitive Touch LCD (IPS 480×320, ST7796S über SPI, FT6336U-Touch über I²C) an J401 (JST GH 1,25 mm, 15-polig, BM15B-GHS-TBT, Belegung wie am Modul)
   - microSD (J402 Hirose DM3AT-SF-PEJM5): 10 kΩ Pull-ups nach 3V3 an CS, CMD/MOSI, DAT0/MISO, DAT1, DAT2; 100 nF + 10 µF an VDD. TFT_CS hat ebenfalls 10 kΩ nach 3V3 (beide CS beim Boot inaktiv)
   - RTC PCF85263AT (NXP, I²C 0x51) mit Quarz 32,768 kHz (IQD LFXTAL084885, 6 pF) und CR1220 (Keystone 500)
   - Link-Stecker zur IO-PCB
@@ -83,15 +83,15 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | Display CS | IO10 | 18 | SPI2 FSPICS0 |
 | SPI2 MOSI | IO11 | 19 | IO-MUX FSPID |
 | SPI2 SCK | IO12 | 20 | IO-MUX FSPICLK |
-| SPI2 MISO | IO13 | 21 | IO-MUX FSPIQ |
+| SPI2 MISO | IO13 | 21 | IO-MUX FSPIQ; nur microSD (am Display offen) |
 | SD CS | IO14 | 22 | FSPIWP; in der Software normaler GPIO |
 | I²C lokal SDA | IO15 | 8 | Touch 0x38, RTC 0x51 |
 | I²C lokal SCL | IO16 | 9 | Touch 0x38, RTC 0x51 |
 | PWR_HOLD | IO17 | 10 | Ausgang, high = Sender bleibt an (Soft-Latch); RTC-GPIO, kein Strapping-Pin |
 | PWR_OFF | IO38 | 31 | Ausgang, high = Abschalten (Q206 entlädt C210 über R223); nach Reset Eingang ohne Pull, R224 100 kΩ hält Q206 aus. Firmware: erst nach dem Herunterfahren und wenn BTN_N high ist |
 | BTN_N | IO18 | 11 | Eingang, low = Taster gedrückt; externer 100 kΩ Pull-up, kein interner Pull; RTC-GPIO |
-| Display RST und Touch-RST | IO21 | 23 | geteilt (Annahme, offen) |
-| Backlight | IO48 | 25 | PWM |
+| Display RST und Touch-RST | IO21 | 23 | geteilt (J401 Pin 10 und 15) |
+| Backlight | IO48 | 25 | PWM; high = an (Transistor SS8050 auf dem Modul) |
 | USB D− | IO19 | 13 | keine Serienwiderstände nötig |
 | USB D+ | IO20 | 14 | keine Serienwiderstände nötig |
 | UART0 TX | IO43 | 37 | |
@@ -99,7 +99,7 @@ Quelle: decisions.md, "GPIO-Pinmap der Main-PCB geprüft (Stand Schaltplan 2026-
 | VBAT_MEAS_EN | IO47 | 24 | Ausgang, high = Akku-Messung an (Q204 schaltet Q203); Firmware: vor der Messung high, mindestens 25 ms warten (τ 5 ms, siehe simulation.md), messen, low |
 
 Hinweise:
-- Frei, mit No-Connect markiert: IO1, IO35–37, IO39–42, IO45, IO46. IO35–37 sind bei Quad-PSRAM (N16R2) frei, IO26–32 sind am Modul nicht herausgeführt.
+- Frei, mit No-Connect markiert: IO1, IO39–42, IO45, IO46. IO35–37 sind beim N16R8 vom Octal-PSRAM belegt (No-Connect, nicht nutzen), IO26–32 sind am Modul nicht herausgeführt.
 - Strapping-Pins: IO0, IO3, IO45, IO46. IO0 hat internen Pull-up und den BOOT-Taster; IO3 treibt Display-DC (nur Eingang am Display), IO45 und IO46 bleiben offen. Auf IO45 und IO46 darf beim Reset nichts High treiben.
 - IO17 hält im Deep-Sleep nur mit Pad-Hold (`rtc_gpio_hold_en()` bzw. `gpio_hold_en()` + `gpio_deep_sleep_hold_en()`); nach jedem Reset fällt der Hold weg, C210 22 µF am EN-Knoten überbrückt mindestens etwa 1,2 s (decisions.md, 2026-11-14).
 - ADC2 (IO11–IO20) kollidiert mit Wi-Fi; die Akku-Messung liegt deshalb auf ADC1 (IO9, ADC1_CH8).
@@ -119,8 +119,27 @@ Hinweise:
 - Erledigt (2026-11-14, zweite Runde): Pinmap und Power tree in architecture.md nennen IO47 (VBAT_MEAS_EN) und die CC-Erkennung (früher offener Punkt).
 - Offen: MCP6562-Datenblatt nicht geladen: Eingangsbereich (Rail-to-Rail), Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen docs/parts/MCP6562T-E_SN fehlen).
 - Offen: Ladezeit mit Standard-USB (etwa 0,45 A Eingangsstrom) und TMR 68,1 kΩ (etwa 9,1 h) abstimmen; Timeout-Verhalten (CHG blinkt) in der Firmware beachten. Schwelle des CC-Komparators (0,68 V aus VBUS) hat an der Spezifikationsgrenze (0,66 V / 0,70 V) keine sichere Trennung; reale Quellen liegen bei 0,41 V und 0,92 V.
-- Offen: Touch-RST (Display-Header) teilt sich IO21 mit TFT_RST; die Pinmap hat keinen eigenen Pin. Bestätigen oder eigenen Pin zuweisen.
-- Offen: Display-Header J401 ist ein Platzhalter (Pin 14 = GND). Belegung und Backlight-Treiber hängen vom gewählten Modul ab.
+- Erledigt (2026-12-08): J401 passt zum Waveshare-3,5"-Modul (JST GH 15-polig, Belegung wie am Modul):
+
+  | J401 Pin | Modul | Netz |
+  |---|---|---|
+  | 1 | VCC | +3V3 |
+  | 2 | 3V3 | +3V3 |
+  | 3 | GND | GND |
+  | 4 | MISO | offen |
+  | 5 | MOSI | SPI_MOSI (IO11) |
+  | 6 | SCLK | SPI_SCK (IO12) |
+  | 7 | SD_CS (Karte auf dem Modul) | offen, auf dem Modul hochgezogen |
+  | 8 | LCD_CS | TFT_CS (IO10) |
+  | 9 | LCD_DC | TFT_DC (IO3) |
+  | 10 | LCD_RST | TFT_RST (IO21) |
+  | 11 | LCD_BL | TFT_BL (IO48) |
+  | 12 | TP_SDA | I2C_LOC_SDA (IO15) |
+  | 13 | TP_SCL | I2C_LOC_SCL (IO16) |
+  | 14 | TP_INT | TOUCH_INT (IO7) |
+  | 15 | TP_RST | TFT_RST (IO21) |
+
+  MISO bleibt offen: Der Pegelwandler TXS0108E des Moduls hängt sonst am MISO der microSD (J402); das Display wird nur beschrieben. VCC und 3V3 liegen beide an +3V3 (LDO ME6217 auf dem Modul fällt dann im Dropout auf etwa 3,2 V; Modul laut Waveshare 3,3 V/5 V). Strom etwa 63 mA bei 3,3 V (Waveshare).
 - Offen: Kein Hardware-Unterspannungsschutz in V1: Die Firmware schaltet bei etwa 3,3 V über PWR_HOLD ab; zusätzlich schützt die Schutzplatine im Pack (unverifiziert). Der BQ24074 hat keine Tiefentladungsabschaltung und muss einen tiefentladenen Pack nicht wieder anladen (Nutzer).
 - Offen: Pack-Daten (Kapazität, Schutz, Steckerpolung) sind nur Händlerangaben; Nutzer: nicht streng, mit den vorhandenen Daten arbeiten.
 - Offen: Layout-Randbedingung: An der PCB-Kante mit dem Akku-Stecker J201 liegt kein weiterer Anschluss; J202 (Taster) liegt an einer anderen Kante.

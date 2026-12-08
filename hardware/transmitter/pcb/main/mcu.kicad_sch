@@ -3009,7 +3009,7 @@
 		)
 		(uuid "a78df718-ab82-47dc-b776-575cac6b25d9")
 	)
-	(text "IO35-37 used by PSRAM (N16R2), keep free"
+	(text "IO35-37 used by octal PSRAM (N16R8), keep free"
 		(exclude_from_sim no)
 		(at 121.92 132.08 0)
 		(effects
@@ -5672,7 +5672,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESP32-S3-WROOM-1U-N16R2"
+		(property "Value" "ESP32-S3-WROOM-1U-N16R8"
 			(at 193.04 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5716,7 +5716,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESP32-S3-WROOM-1U-N16R2"
+		(property "MPN" "ESP32-S3-WROOM-1U-N16R8"
 			(at 190.5 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -5738,7 +5738,7 @@
 				)
 			)
 		)
-		(property "Mouser" "356-ESP32S3WM1UN16R2"
+		(property "Mouser" "356-ESP32S3WM1UN16R8"
 			(at 190.5 101.6 0)
 			(hide yes)
 			(show_name no)

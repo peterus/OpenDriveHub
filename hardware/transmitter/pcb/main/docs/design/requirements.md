@@ -20,7 +20,7 @@ Die Bedienelemente selbst sind **nicht** auf einer Platine montiert (Panel-Monta
 
 ### Main-PCB
 - ESP32-S3-WROOM-1U mit externer U.FL-Antenne (2,4 GHz).
-- **Display (Platzhalter):** Es gibt noch kein Modul. Der Schaltplan bekommt einen **Platzhalter-Header** mit der Standardbelegung eines ST7796-SPI-Moduls samt FT6236-Touch (GND, 3V3, SCK, MOSI, MISO, CS, DC, RESET, Backlight, Touch SDA/SCL/INT/RST). Die endgültige Belegung wird angepasst, sobald ein Modul gewählt ist. Das Kabel soll ≤ 50 mm lang sein, daher die Main-PCB nahe am Display. Modul ca. 99 × 64 × 5 mm.
+- **Display:** Waveshare 3.5inch Capacitive Touch LCD (SKU 29318): IPS 480×320, ST7796S über SPI, FT6336U-Touch über I²C (decisions.md 2026-12-08). Anschluss J401, JST GH 1,25 mm 15-polig in der Belegung des Moduls. Modul 61,00 × 92,44 mm, aktive Fläche 48,96 × 73,44 mm. Das Kabel soll ≤ 50 mm lang sein, daher die Main-PCB nahe am Display.
 - microSD am SPI2 des Displays, eigene CS.
 - **USB-C-Buchse direkt auf der Platine: G-Switch GT-USB-7010ASV** (16 Kontakte, USB 2.0, SMD, Right-Angle, 3 A, Länge 7,35 mm; erhältlich bei LCSC/JLCPCB C2988369). Bei Mouser nicht gefunden, die Bauteile-Regel "Mouser" wird hier durchbrochen (Bestellung über JLCPCB/LCSC).
   - GND: A1B12 und B1A12; VBUS: A4B9 und B4A9.
@@ -154,14 +154,14 @@ Nicht festgelegt.
 - **Ein/Aus:** Taster am Gehäuse per Kabel (J202, 2-poliger XH) mit Soft-Latch (Nutzerentscheidung 2026-11-14); ersetzt den Schiebeschalter.
 - **Joystick-Belegung** wird später gemessen; die Stecker pro Achse sind gleich belegt.
 - **USB-C** direkt auf der Main-PCB (GT-USB-7010ASV), Laden über BQ24074 (seit 2026-11-14).
-- **Display:** Platzhalter-Header (ST7796 + FT6236), endgültig mit dem gewählten Modul.
+- **Display:** Waveshare 3,5" IPS (ST7796S + FT6336U) an J401 (JST GH 15-polig).
 - **RTC:** PCF85263AT (NXP, SO-8, 0x51) mit Quarz LFXTAL084885 (6 pF) und CR1220 (Keystone 500). **Buck-Boost:** TPS63000DRCR.
 - **Akku:** 1S2P-18650-Pack, 5200 mAh, Pack-Angaben unverifiziert (Nutzer: nicht streng).
 - **Tiefentladener Pack:** Der BQ24074 muss ihn nicht wieder anladen (Nutzer).
 
 ### Offen
 - **GT-USB-7010ASV:** Footprint vom Nutzer bestätigt. Offen bleibt nur der Bestellweg (LCSC/JLCPCB C2988369, nicht bei Mouser gefunden).
-- **Display-Modul** auswählen, danach Header-Belegung anpassen.
+- **Display-Kabel:** selbst gecrimpt (GH auf GH, 15-polig, gleichsinnig), Länge nach Gehäuse; Teile siehe parts.md.
 - **Analoge Eingänge** laufen über I²C-ADCs. Wenn die Latenz stört, gehen sie direkt an die Main-PCB.
 - **Größe der IO-PCB und Position** im Gehäuse (25 Stecker). Klären, sobald das Gehäusemodell vorliegt.
 - **Entprellung** von Tastern und Drehgebern (RC oder Firmware); externe Pull-ups bei langen Kabeln.
@@ -172,7 +172,7 @@ Nicht festgelegt.
 - **CC-Komparator (U203 MCP6562, U204 74LVC1G32):** Die Schwelle 0,68 V (aus VBUS) liegt bei realen Quellen (etwa 0,41 V Standard, 0,92 V bei 1,5 A) etwa 0,25 V von beiden Werten entfernt; an der Spezifikationsgrenze (0,66 V / 0,70 V) ist die Trennung nicht sicher. Das MCP6562-Datenblatt wurde nicht geladen: Eingangsbereich, Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen fehlen). Bei Bedarf feste Referenz nachrüsten.
 - **USB-Versorgung ohne Akku (Papierprüfung 2026-11-14, nicht gemessen):** Mit USB allein liegt VSYS bei 4,4 V, der Taster startet den Sender. Der ROM-Bootloader setzt PWR_HOLD (IO17) nicht, EN fällt nach etwa 1,2 bis 1,8 s ab (Schätzung aus τ = 2,2 s). Beim ersten Flashen, im Download-Modus oder bei Recovery bleibt der Taster deshalb gedrückt (Entscheidung des Nutzers, kein Jumper). Weitere Flashes laufen per OTA. Beim ersten Aufbau messen: Strom aus dem USB-Port und VSYS bei WLAN-Last (ohne Akku kein Puffer für Lastspitzen); Verhalten von CHG_N ohne Akku (nur zur Information).
 - **Induktivität L201:** SRN3012BTA-2R2M (Isat 2,4 A typ.) liegt 0,4 A (20 % der 2,0-A-Stromgrenze) über der Stromgrenze des TPS63000 (2,0 A max.); Isat ist nur typisch angegeben. Eigener Footprint `OpenDriveHub:L_Bourns_SRN3012BTA` nach dem Land pattern des Bourns-Teils ist angelegt und zugeordnet. Alternative mit mehr Reserve: SRP3012TA-2R2M (Isat 3,4 A, Land pattern unklar).
-- **Touch-RST** (J401 Pin 13) teilt sich IO21 mit TFT_RST (Annahme, keine eigene Pinmap-Zuordnung).
+- **Touch-RST** (J401 Pin 15) teilt sich IO21 mit TFT_RST (LCD-RST, Pin 10); keine eigene Pinmap-Zuordnung.
 - **Quarz Y401:** Lastkapazität 6 pF; die Firmware muss CL im PCF85263A auf 6 pF stellen (Standard 7 pF).
 - **CR1220 im Keystone-500-Halter:** Passform offen (Keystone nennt BR1212, CR1216, CL1220, CR1225). Pad 1 = Plus ist nicht belegt.
 - **Firmware Soft-Latch:** Halten von IO17 im Deep-Sleep (RTC-Hold) laut decisions.md geprüft, Light-Sleep-Pegel ist Annahme; Bootzeit messen.

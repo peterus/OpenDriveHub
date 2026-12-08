@@ -36,7 +36,7 @@ Keepout ANT_keepout: x 174..180, y 106..132 (all copper: no tracks, vias, copper
 |---|---|---|
 | J201 | top, 40 mm, overhangs the edge by 3.5 mm | Akku-Stecker schaut in die Akkubox; sonst nichts an dieser Kante (Nutzer). Mating face 3.5 mm beyond the board edge so the header passes through a case wall (up to 3 mm, WALL_T) and the plug mates from the battery side (user, 2026-12-06) |
 | J302 | bottom, 25 mm | USB-C, Öffnung nach außen (Nutzer) |
-| J401 | left, 40 mm | Display-Header nah an der Kante, Kabel <= 50 mm |
+| J401 | left, 40 mm | Display-Stecker (JST GH 15-polig, stehend) nah an der Kante, Kabel <= 50 mm |
 
 J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen zugänglich) sollen an Rand rechts/unten liegen; keine Kantenzeile, weil der Floorplan damit nicht aufging; Position per pcb_move/place_block.
 
@@ -80,6 +80,7 @@ J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen 
 - Custom rule J302_vendor_pattern: hole clearance 0.15 mm inside J302 (vendor land pattern has 0.19 mm pad to NPTH).
 - 2026-12-06 J201 moved 4.05 mm towards the top edge (overhang 3.5 mm); VBAT_IN rerouted, two GND stitch vias under its pads removed. DRC: 4 silk_edge_clearance warnings (J201 silk clipped by the edge, expected), no errors.
 - 2026-12-06 3D models: every part has a model now (mounting holes excepted). Library models added/fixed for J301, BT401, U201 (WQFN-16 3x3 EP1.68), U202 (VSON-10 3x3 EP1.65x2.4); L201 uses the Sunlord SWPA3012S model as a 3x3x1.2 stand-in (also in the library footprint); U301 and J302 use vendor models in footprints/OpenDriveHub.3dshapes (see its README).
+- 2026-12-08 J401 is now the JST GH BM15B-GHS-TBT (vertical SMD, 15 pins at 1.25 mm, Waveshare 3.5" module order) in place of the 1x14 header, same position (104.05, 132.625, rot -90). Its nets were re-routed; the SPI_MISO branch to J401 is gone (MISO open at the display).
 - 2026-12-06 Bottom silk: board name, "Transmitter Main PCB", Rev 0.3 2026-12, author, CERN-OHL-S-2.0 and the source URL github.com/peterus/OpenDriveHub (centred, x 139, y 123-134.3) and the OSHW logo LOGO1 (Symbol:OSHW-Logo2_9.8x8mm_SilkScreen, board-only) below it at (139, 141); the board centre is (139, 132). Update the revision text with each board revision.
 - Silk: references 1 mm / 0.15 mm, placed clear of pads; hidden where there is no room (C202, C207, C403, D203, Q204, U201, H1–H4).
 

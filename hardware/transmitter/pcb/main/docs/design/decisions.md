@@ -435,3 +435,20 @@ Entscheidung (Nutzer): Langer Tastendruck → ESP32 fährt herunter → danach s
 - CI-Tests `pwr_off` und `pwr_off_pressed` in ci.yaml.
 
 *Session: Simulation*
+
+## 2026-12-08: ESP32-S3-WROOM-1U-N16R8 statt N16R2
+
+Entscheidung (Nutzer): U301 ist jetzt ESP32-S3-WROOM-1U-N16R8 (Mouser 356-ESP32S3WM1UN16R8, 6,00 €), vorher N16R2.
+- Grund: 8 MB Octal-PSRAM statt 2 MB Quad-PSRAM für LVGL-Puffer, Schriften und Fahrzeugbilder mit Licht-Ebenen im RAM. Flash bleibt 16 MB.
+- Gleiches Gehäuse, gleicher Footprint, gleiche Pinbelegung. GPIO35–37 sind jetzt intern vom PSRAM belegt; sie waren schon frei mit No-Connect, an der Verdrahtung ändert sich nichts.
+- Firmware des neuen Senders: Octal-PSRAM einstellen (PlatformIO `board_build.arduino.memory_type = qio_opi`).
+
+## 2026-12-08: Display Waveshare 3,5" IPS (ST7796S, FT6336U) über SPI
+
+Entscheidung (Nutzer): Display ist das Waveshare 3.5inch Capacitive Touch LCD (480×320, IPS, ST7796S über SPI, FT6336U-Touch über I²C).
+- Geprüft und verworfen: EVE-Module (FT813/BT817, 75–150 €), RGB-Panels mit ESP32-S3 (Pixeltakt, Pins, Expander, Boost) oder ESP32-P4 (nicht lieferbar), DWIN/HMI über UART (Grafik, Tempo). Ziel war einfach und günstig; über 100 € kam nicht in Frage.
+- 4,0"-SPI-Module gibt es praktisch nur als TN mit etwa 300 cd/m²; deshalb 3,5" IPS. Nicht sonnenlesbar; im Schatten gut.
+- Folgen: Frontplatten-Ausschnitt in der Mechanik auf 3,5" (Modul 61,00 × 92,44 mm, aktive Fläche 48,96 × 73,44 mm).
+- J401 ist jetzt JST GH 15-polig stehend (BM15B-GHS-TBT, Mouser 306-BM15BGHSTBTLFSNN) in der Pinfolge des Moduls (architecture.md). Liegende Variante SM15B-GHS-TB war nicht lieferbar.
+- MISO und SD_CS des Moduls bleiben offen: Der TXS0108E auf dem Modul sitzt sonst am MISO der eigenen microSD; die TF-Karte des Moduls wird nicht gebraucht (SD_CS ist auf dem Modul hochgezogen). LCD- und Touch-Reset teilen IO21. Backlight direkt von IO48 (auf dem Modul schaltet ein SS8050, high = an).
+- VCC und 3V3 des Moduls liegen beide an +3V3.

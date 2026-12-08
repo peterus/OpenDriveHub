@@ -12,7 +12,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 (gelöscht 2026-12-05, veraltet) und 
 
 | Role | MPN | Rationale | Status | Notes |
 |---|---|---|---|---|
-| MCU (Main) | ESP32-S3-WROOM-1U-N16R2 | U.FL-Antenne; Quad-PSRAM, GPIO35–37 bleiben frei | placed | U301; Mouser 356-ESP32S3WM1UN16R2, 727 auf Lager, ab 5,40 €; Symbol `RF_Module:ESP32-S3-WROOM-1`, Footprint `RF_Module:ESP32-S3-WROOM-1U`; [Notizen](../parts/ESP32-S3-WROOM-1U-N16R2/notes.md) |
+| MCU (Main) | ESP32-S3-WROOM-1U-N16R8 | U.FL-Antenne; 16 MB Flash, 8 MB Octal-PSRAM (belegt GPIO35–37 intern) | placed | U301; Mouser 356-ESP32S3WM1UN16R8, 6549 auf Lager, 6,00 € (2026-12-08); vorher N16R2 (2 MB Quad-PSRAM), gleiches Gehäuse und gleiche Pinbelegung; Symbol `RF_Module:ESP32-S3-WROOM-1`, Footprint `RF_Module:ESP32-S3-WROOM-1U`; [Notizen](../parts/ESP32-S3-WROOM-1U-N16R2/notes.md) |
 | Akku-Pack | PALO 18650 1S2P, 3,7 V, 5200 mAh (Amazon) | ein Pack, XH2.54-2P, 68 × 37 × 19 mm, nach Händlerangabe mit Schutzschaltung | chosen | keine MPN; Angaben unverifiziert (Kapazität, Schutz-Abschaltspannungen, Polung des Steckers mit Multimeter prüfen) |
 | Lader mit Power-Path | BQ24074RGTR (TI) | USB-C-Laden bei laufendem Sender, OUT 4,4 V bei USB, sonst Akku | placed | U201; Mouser 595-BQ24074RGTR, 5196 auf Lager, ab 2,08 €; ISET 887 Ω (etwa 1,0 A), TMR 68,1 kΩ (etwa 9,1 h), TS 10 kΩ fest, ITERM offen, CE an GND, EN1 = GND, EN2 = VSYS, CHG/PGOOD 100 kΩ Pull-up; **ILIM umschaltbar nach Quelle** (siehe Zeile USB-C-Stromerkennung): R203 1,15 kΩ in Reihe mit R222 2,21 kΩ, Q205 überbrückt R222; Quelle 1,5 A oder mehr: 1,15 kΩ (etwa 1,40 A typ., KILIM 1610 AΩ), Standard-USB: 3,36 kΩ (etwa 0,45 A); Symbol `Battery_Management:BQ24074RGT`, Footprint `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm`; [Notizen](../parts/BQ24074RGTR/notes.md) |
 | 3,3-V-Buck-Boost (Main) | TPS63000DRCR (TI) | VIN 1,8–5,5 V, 3,3 V über FB-Teiler 1,0 MΩ / 178 kΩ, 1,8 A Schalter | placed | U202; Mouser 595-TPS63000DRCR, 7766 auf Lager, ab 2,30 €; Symbol `Regulator_Switching:TPS63000`, Footprint `Package_SON:Texas_DRC0010J_ThermalVias`; TPS63802 hat in KiCad kein Symbol; [Notizen](../parts/TPS63000DRCR/notes.md) |
@@ -27,7 +27,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 (gelöscht 2026-12-05, veraltet) und 
 | Batteriehalter RTC | Keystone 500 (12 mm, THT) | CR1220 | placed | BT401; Mouser 534-500, 33911 auf Lager, ab 1,27 €; Footprint `Battery:BatteryHolder_Keystone_500` passt bei Abstand (9,98 mm) und Bohrung (1,0 mm); Keystone nennt als Zellen BR1212, CR1216, CL1220 und CR1225 (CR1220 nicht ausdrücklich, Passform prüfen); Pad 1 = Plus nicht belegt |
 | USB-ESD | USBLC6-2SC6 (ST) | Schutz D+/D−, Pin 5 an VBUS | placed | U302; Mouser 511-USBLC6-2SC6, 168029 auf Lager, ab 0,464 €; SOT-23-6; Werte aus Slkor-Datenblatt (Rev.1), ST-Datenblatt nicht geprüft; [Notizen](../parts/USBLC6-2SC6/notes.md) |
 | Antenne | U.FL | 2,4 GHz extern | candidate | am Modul integriert (-1U), kein eigenes Symbol |
-| Display / Touch | ST7796 / FT6236 | Platzhalter-Header | placed | J401 1x14; Pin 13 (Touch-RST) teilt sich TFT_RST (IO21); Pin 14 = GND (Platzhalter) |
+| Display / Touch | Waveshare 3.5inch Capacitive Touch LCD (SKU 29318; ST7796S / FT6336U, IPS 480×320) | Modul, nicht auf der PCB | gewählt | an J401 (JST GH 15-polig); Bezug bei Waveshare, etwa 19 $ (nicht bei Mouser); das beigelegte GH1.25-Kabel endet auf Dupont-Buchsen und passt nicht, Kabel selbst crimpen (siehe Display-Kabel) |
 | microSD | DM3AT-SF-PEJM5 (Hirose) | geteilter SPI2 | placed | J402; Mouser 798-DM3AT-SF-PEJM5, 83734 auf Lager (2026-12-05); 10 kΩ Pull-ups R403–R407 an CS, CMD, DAT0, DAT1, DAT2, C402 100 nF + C404 10 µF an VDD; Nutzer hat funktionierendes Symbol und Footprint, wird später getauscht (Standard-Symbol ist Platzhalter) |
 | Link-Stecker (Main) | B5B-XH-A(LF)(SN) (JST) | 3V3, GND, SDA, SCL, /INT | placed | J501; Mouser 306-B5BXHALFSN, 27622 auf Lager (2026-12-05) |
 | Element-Stecker (IO) | JST-XH (B2B/B3B/B4B/B5B-XH-A) | Nutzer hat XH vorrätig; crimpbar, polarisiert | chosen | 25 Stück: 2-, 3-, 4-, 5-polig |
@@ -88,7 +88,7 @@ Kauf bei Mouser, Bestückung selbst (Heizplatte und Schablone). Nummern und Lage
 | D201, D202 | 1N4148WS | SOD-323 | 1N4148WS (onsemi) | 512-1N4148WS | 258 k |
 | D203 | TVS 5 V uni | SOD-123F | SMF5.0A RQG (Taiwan Semiconductor) | 821-SMF5.0ARQG | 5,8 k |
 | J301 | Stiftleiste 1x4, 2,54 mm | THT | 61300411121 (Würth) | 710-61300411121 | 111 k |
-| J401 | Stiftleiste 1x14, 2,54 mm | THT | 61301411121 (Würth) | 710-61301411121 | 4,1 k |
+| J401 | JST GH 1x15, 1,25 mm, stehend | SMD | BM15B-GHS-TBT(LF)(SN) (JST) | 306-BM15BGHSTBTLFSNN | 3,4 k |
 | SW301, SW302 | Taster SMD (KMR2) | SMD | KMR221G LFS (C&K) | 611-KMR221G-LFS | 36 k |
 
 Hinweise:
@@ -97,10 +97,21 @@ Hinweise:
 - Q201, Q203: DMP2035U-7 war am 2026-12-05 bei Mouser 0 auf Lager; ersetzt durch DMP2045U-7 (gleicher Hersteller, gleiche Pinbelegung SOT-23 G/S/D, 186 k auf Lager). Q201 bei 3,0 V Akku und 2 A: etwa 0,14 V Abfall, 0,28 W.
 - USB-C J302 (GT-USB-7010ASV) gibt es weiterhin nur beim Fab (bekannte Ausnahme).
 
+## Display-Kabel (Zubehör, nicht auf der PCB)
+
+GH auf GH, 15-polig, Pin 1 auf Pin 1 (gleichsinnig), Ziel ≤ 50 mm. Das beigelegte Waveshare-Kabel endet auf Dupont-Buchsen und passt nicht. Crimpwerkzeug und Kontakte kommen als Set (Amazon) vom Nutzer.
+
+| Teil | MPN | Mouser | Menge je Kabel | Stand 2026-12-08 |
+|---|---|---|---|---|
+| Gehäuse | GHR-15V-S (JST) | 306-GHR-15V-S | 2 | 0,16 €, 3,5 k auf Lager |
+| Fertig gecrimpte Ader GH–GH, 51 mm (2"), 28 AWG | AGHGH28K51 (JST) | 306-AGHGH28K51 | 15 | 0,38 €, 24 k auf Lager; ohne Crimpen, nur einclipsen |
+| oder Crimpkontakt GH | MINI-SSHL-002T-P0.2 (JST, lose Menge von SSHL-002T-P0.2) | 306-MINISSHL002TP0.2 | 30 | 0,19 € ab 25, 90 k auf Lager |
+| und Litze | AWG 30 bis 26, Isolation Ø 0,76 bis 1,0 mm (JST eGH) | – | 15 Adern | normales Flachbandkabel 1,27 mm ist dafür zu breit je Ader |
+
 ## Open points
 
 ### Recherchiert (Notizen vorhanden)
-ESP32-S3-WROOM-1U-N16R2, BQ24074RGTR, TPS63000DRCR, DMP2045U-7, SRN3012BTA-2R2M, PCF85263AT, USBLC6-2SC6, GT-USB-7010ASV, ADS1115, MCP23017, JH-D400X-R4 (unter `docs/parts/<MPN>/notes.md`). Verworfene Teile mit Notizen: SRN3015BTA-2R2M, TPS62933FDRLR, SRP7028A-4R7M, SI2369BDS-T1-GE3, DS3231SN, DMP2035U-7 (nicht lieferbar).
+ESP32-S3-WROOM-1U-N16R2 (gilt auch für N16R8, außer PSRAM und GPIO35–37), BQ24074RGTR, TPS63000DRCR, DMP2045U-7, SRN3012BTA-2R2M, PCF85263AT, USBLC6-2SC6, GT-USB-7010ASV, ADS1115, MCP23017, JH-D400X-R4 (unter `docs/parts/<MPN>/notes.md`). Verworfene Teile mit Notizen: SRN3015BTA-2R2M, TPS62933FDRLR, SRP7028A-4R7M, SI2369BDS-T1-GE3, DS3231SN, DMP2035U-7 (nicht lieferbar).
 
 ### KiCad-Bibliothek geprüft
 - ESP32: Symbol `RF_Module:ESP32-S3-WROOM-1`, Footprint `RF_Module:ESP32-S3-WROOM-1U` (41 Pads) vorhanden.
@@ -117,6 +128,6 @@ ESP32-S3-WROOM-1U-N16R2, BQ24074RGTR, TPS63000DRCR, DMP2045U-7, SRN3012BTA-2R2M,
 - MCP6562 (U203): erledigt, Datenblatt DS20002139E geprüft (decisions.md, 2026-11-14).
 - Taster für J202 (Ein/Aus, extern): Typ und MPN offen, nur Gehäuseseite.
 - Akku-Pack: Kapazität, Schutz, Polung des XH-Steckers unverifiziert; Passform in der Akkubox prüfen.
-- Joystick-Aderzahl und Stecker; Display-Modul und Header.
+- Joystick-Aderzahl und Stecker.
 - LED-Typ der beleuchteten Taster.
 - MPN der Taster, Schalter, Drehgeber (nur für die Gehäuseseite, kein Footprint nötig).
