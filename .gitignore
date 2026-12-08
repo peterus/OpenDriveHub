@@ -58,3 +58,6 @@ renders/
 # Local MCP server configuration — machine-specific paths.
 # Copy .mcp.json.example and fill in the placeholders.
 .mcp.json
+
+# Hardware check outputs (tools/hardware_check)
+/build/hardware-check/

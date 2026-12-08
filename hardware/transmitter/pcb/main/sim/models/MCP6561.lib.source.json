@@ -1,0 +1,35 @@
+{
+  "file": "MCP6561.lib",
+  "url": "https://www.microchip.com/en-us/product/mcp6561 (MCP6561_MM_B.zip, downloaded by the user 2026-12-06)",
+  "licence": "Microchip Technology software licence agreement in the file header: for use solely on Microchip products, all rights reserved, provided as is",
+  "fetched_at": 1796567960,
+  "sha256": "e2ff2a773e96e6efc58659e4776f9f4cb3b21d442cb757f0e52002cb82d66ed2",
+  "models": [
+    {
+      "name": "MCP6561",
+      "subckt": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "name": "NMI",
+      "model": "NMOS"
+    },
+    {
+      "name": "DESD",
+      "model": "D"
+    },
+    {
+      "name": "DN1",
+      "model": "D"
+    },
+    {
+      "name": "REXP",
+      "model": "RES"
+    }
+  ]
+}
