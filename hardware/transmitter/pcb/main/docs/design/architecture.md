@@ -117,7 +117,7 @@ Hinweise:
 - Erledigt (2026-11-14): Eingangsstrom des Laders nach Quelle: CC-Komparator U203 (MCP6562) und ODER-Gatter U204 schalten ILIM zwischen etwa 0,45 A (Standard-USB) und etwa 1,40 A typ. (Quelle bietet 1,5 A oder mehr); funktioniert ohne ESP32 (decisions.md).
 - Erledigt (2026-11-14): Akku-Teiler schaltbar: Q203/Q204, GPIO IO47 (VBAT_MEAS_EN, high = Messung an); kein Teilerstrom und keine Rückspeisung über IO9 bei ausgeschaltetem Sender.
 - Erledigt (2026-11-14, zweite Runde): Pinmap und Power tree in architecture.md nennen IO47 (VBAT_MEAS_EN) und die CC-Erkennung (früher offener Punkt).
-- Offen: MCP6562-Datenblatt nicht geladen: Eingangsbereich (Rail-to-Rail), Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen docs/parts/MCP6562T-E_SN fehlen).
+- Erledigt: MCP6562-Datenblatt DS20002139E geprüft (decisions.md, 2026-11-14).
 - Offen: Ladezeit mit Standard-USB (etwa 0,45 A Eingangsstrom) und TMR 68,1 kΩ (etwa 9,1 h) abstimmen; Timeout-Verhalten (CHG blinkt) in der Firmware beachten. Schwelle des CC-Komparators (0,68 V aus VBUS) hat an der Spezifikationsgrenze (0,66 V / 0,70 V) keine sichere Trennung; reale Quellen liegen bei 0,41 V und 0,92 V.
 - Erledigt (2026-12-08): J401 passt zum Waveshare-3,5"-Modul (JST GH 15-polig, Belegung wie am Modul):
 
@@ -144,7 +144,7 @@ Hinweise:
 - Offen: Pack-Daten (Kapazität, Schutz, Steckerpolung) sind nur Händlerangaben; Nutzer: nicht streng, mit den vorhandenen Daten arbeiten.
 - Offen: Layout-Randbedingung: An der PCB-Kante mit dem Akku-Stecker J201 liegt kein weiterer Anschluss; J202 (Taster) liegt an einer anderen Kante.
 - Offen: Kabellänge zum Link, ESD-Schutz und Serienwiderstände am Link-Stecker.
-- Offen: Strombudget je Schiene (Buck-Boost, ESP32, Display-Hintergrundbeleuchtung, IO-PCB); Eingangsstrom des Laders etwa 0,45 A oder 1,40 A (ILIM, nach Quelle).
+- Erledigt (2026-12-08): Strombudget auf dem Papier (requirements.md, Strombudget): 3,3 V etwa 240 mA typisch, 630 mA Spitze; Akku etwa 0,24 A typisch, Laufzeit etwa 15–19 h. Messung beim ersten Aufbau offen.
 - Offen: VBUS-Erkennung am ESP32: PGOOD_N (IO2) zeigt an, ob der USB-Eingang gültig ist; USB-Serial-JTAG-Nutzung nicht geprüft.
 - Offen: Das IO-PCB-Projekt ist noch nicht angelegt (neuer Ordner unter hardware/transmitter/pcb/).
 - Erledigt: Footprint von L201 (SRN3012BTA-2R2M): `OpenDriveHub:L_Bourns_SRN3012BTA`.

@@ -91,7 +91,7 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 - **TPS63000DRCR** (TI, Buck-Boost, VIN 1,8–5,5 V) an VSYS; 3,3 V über Feedback-Teiler 1,0 MΩ / 178 kΩ mit 2,2 pF (ca. 3,31 V). Induktivität L201 2,2 µH, **Bourns SRN3012BTA-2R2M** (Isat 2,4 A typ., Irms 2,9 A typ., DCR 75/90 mΩ, 3,0 × 3,0 × 1,0 mm; vorher SRN3015BTA-2R2M mit Isat 2,1 A, zu knapp über der Stromgrenze). Ausgang 2 × 10 µF, Eingang 10 µF, PS/SYNC an GND (Power-Save). Keine 5-V-Schiene.
 - Stromgrenze des TPS63000: 1,8 A typ., 2,0 A max. Isat 2,4 A liegt 0,4 A (20 % der 2,0-A-Stromgrenze) darüber; Isat ist nur typisch angegeben.
 - Der TPS62933F (und seine Induktivität SRP7028A-4R7M) sowie die Schottky-Dioden SS24 entfallen.
-- ESP32-S3 braucht 3,0–3,6 V und mindestens 0,5 A. WLAN-Sendespitze 355 mA. Hinzu kommen Display-Hintergrundbeleuchtung und die IO-PCB; das Strombudget ist noch offen.
+- ESP32-S3 braucht 3,0–3,6 V und mindestens 0,5 A. WLAN-Sendespitze 355 mA. Hinzu kommen Display und IO-PCB; Summe siehe Strombudget (etwa 240 mA typisch, 630 mA Spitze).
 - Die IO-PCB wird über den Link mit 3,3 V versorgt.
 
 ### Ein/Aus: Taster mit Soft-Latch
@@ -109,7 +109,33 @@ Joystick-Stecker (Vorschlag; der Nutzer nannte beide Varianten): pro Achse ein e
 - Risiko: Stürzt die Firmware ab oder bleibt der Sender an, schützt nur noch die Schutzplatine des Packs.
 
 ### Kapazität und Laufzeit
-- Kapazität 5200 mAh nominal (Händlerangabe). Eine Laufzeit ist nicht berechnet, weil das Strombudget offen ist; die Anforderung ist offen (siehe Open points).
+- Kapazität 5200 mAh nominal (Händlerangabe). Eine Laufzeitanforderung gibt es nicht.
+
+### Strombudget (Papierrechnung 2026-12-08, nicht gemessen)
+
+3,3-V-Schiene:
+
+| Verbraucher | typisch | Dauer-Maximum | Spitze | Quelle |
+|---|---|---|---|---|
+| ESP32-S3: Funk in RX (ESP-NOW hört dauernd) | 95 mA | 95 mA | – | Modul-Datenblatt v1.8, Tab. 6-4 (RX, CPU idle) |
+| ESP32-S3: CPU 240 MHz, zwei Kerne | +34 mA | +60 mA | +60 mA | Tab. 6-6 (Differenz zu WAITI, Peripherie an) |
+| ESP32-S3: Flash und Octal-PSRAM | +15 mA | +20 mA | +20 mA | Schätzung (Tab. 6-6 Fußnote 3: Flash 10 mA) |
+| ESP32-S3: Senden 50 Hz, etwa 1,1 ms je Paket (5,5 %) | +14 mA | +14 mA | 355 mA statt 95 mA | Tab. 6-4 (802.11b 1 Mbit/s, 20,5 dBm) |
+| Display mit Backlight | 63 mA | 63 mA | 63 mA | Waveshare-Wiki |
+| microSD | 5 mA | 20 mA | 100 mA | Schätzung; 100 mA = Grenze der SD-Spezifikation |
+| IO-PCB (3 × MCP23017, 2 × ADS1115, 6 Potis 10 kΩ, LEDs je 5 mA) | 15 mA (2 LEDs an) | 36 mA (6 LEDs an) | 36 mA | Annahmen aus dieser Datei |
+| Rest (RTC, Pull-ups, Teiler aus) | < 1 mA | < 1 mA | < 1 mA | |
+| **Summe 3,3 V** | **etwa 240 mA (0,8 W)** | **etwa 310 mA (1,0 W)** | **etwa 630 mA (2,1 W)** | |
+
+Akku (TPS63000-Wirkungsgrad angenommen: 90 % bei 3,7 V, 85 % bei 3,0 V; nicht aus den Datenblattkurven abgelesen):
+- Typisch etwa 0,24 A, Dauer-Maximum etwa 0,31 A (bei 3,7 V); Spitze etwa 0,82 A (bei 3,0 V).
+- Laufzeit mit etwa 90 % nutzbarer Kapazität (4,7 Ah bis zur Abschaltung bei 3,3 V): **etwa 19 h typisch, etwa 15 h im Dauer-Maximum.**
+
+Prüfungen:
+- TPS63000 im Boost bei 3,0 V und 630 mA: Spulenstrom etwa 0,82 A Mittel plus etwa 0,1 A halber Ripple, also etwa 0,93 A Spitze. Abstand zur Stromgrenze (1,8 A typ.) und zu Isat von L201 (2,4 A typ.) ist groß; L201 sättigt nur bei Kurzschluss oder Anlauf an der Stromgrenze.
+- Lader (VSYS 4,4 V, linearer Pfad): Eingangsstrom typisch etwa 0,20 A, Dauer-Maximum etwa 0,26 A, Spitze etwa 0,56 A. Mit Standard-USB (0,45 A) und ohne Akku reicht das in der Spitze nicht (Senden, SD-Schreiben und alle LEDs gleichzeitig); mit Akku liefert der Akku die Differenz. Ohne Akku nur zum Flashen betreiben (deckt sich mit dem offenen Punkt „USB-Versorgung ohne Akku“).
+- Laden während des Betriebs mit Standard-USB: für den Akku bleiben nur etwa 0,25 A. Mit einer 1,5-A-Quelle (1,40 A) bleibt der volle Ladestrom von 1,0 A.
+- Link-Stecker J501 (XH) und Q201 (58 mΩ, etwa 40 mW in der Spitze) sind unkritisch.
 
 ## Environment
 
@@ -167,9 +193,9 @@ Nicht festgelegt.
 - **Entprellung** von Tastern und Drehgebern (RC oder Firmware); externe Pull-ups bei langen Kabeln.
 - **Akku-Schutz:** nur Firmware (Abschaltung bei etwa 3,3 V über PWR_HOLD) und Schutzplatine im Pack (unverifiziert); kein Hardware-Wächter (V2-Idee entfällt). Offen: Verhalten des Packs messen (Leerlaufspannung, Abschaltspannungen, Polung des XH-Steckers).
 - **Batterie im Gehäuse:** Das Dokument nennt unter Mechanical die Batterie bei (0, −25); der Pack misst 68 × 37 × 19 mm (vorher 80 × 35 × 15 mm). Passform in der Akkubox prüfen.
-- **Laufzeit und Strombudget:** nicht berechnet (ESP32, Display-Hintergrundbeleuchtung, IO-PCB, TPS63000-Wirkungsgrad). Eine Laufzeitanforderung fehlt noch; Kapazität 5200 mAh nominal.
+- **Laufzeit und Strombudget:** auf dem Papier gerechnet (siehe Strombudget): etwa 15–19 h. Beim ersten Aufbau Strom aus dem Akku messen (Funk an, Display an, SD schreibt); Wirkungsgrad des TPS63000 ist angenommen.
 - **Ladezeit mit Standard-USB:** Eingangsstrom nur etwa 0,45 A (ILIM 3,36 kΩ), Timer etwa 9,1 h (TMR 68,1 kΩ, vom Nutzer vorerst so belassen). Die Ladung kann länger als der Timer dauern; Timeout (CHG_N blinkt) in der Firmware beachten. Nach der ersten Messung mit Standard-USB neu bewerten.
-- **CC-Komparator (U203 MCP6562, U204 74LVC1G32):** Die Schwelle 0,68 V (aus VBUS) liegt bei realen Quellen (etwa 0,41 V Standard, 0,92 V bei 1,5 A) etwa 0,25 V von beiden Werten entfernt; an der Spezifikationsgrenze (0,66 V / 0,70 V) ist die Trennung nicht sicher. Das MCP6562-Datenblatt wurde nicht geladen: Eingangsbereich, Hysterese, Eingangsschutz und Pinbelegung prüfen (Notizen fehlen). Bei Bedarf feste Referenz nachrüsten.
+- **CC-Komparator (U203 MCP6562, U204 74LVC1G32):** Die Schwelle 0,68 V (aus VBUS) liegt bei realen Quellen (etwa 0,41 V Standard, 0,92 V bei 1,5 A) etwa 0,25 V von beiden Werten entfernt; an der Spezifikationsgrenze (0,66 V / 0,70 V) ist die Trennung nicht sicher. Das MCP6562-Datenblatt ist geprüft (decisions.md 2026-11-14). Bei Bedarf feste Referenz nachrüsten.
 - **USB-Versorgung ohne Akku (Papierprüfung 2026-11-14, nicht gemessen):** Mit USB allein liegt VSYS bei 4,4 V, der Taster startet den Sender. Der ROM-Bootloader setzt PWR_HOLD (IO17) nicht, EN fällt nach etwa 1,2 bis 1,8 s ab (Schätzung aus τ = 2,2 s). Beim ersten Flashen, im Download-Modus oder bei Recovery bleibt der Taster deshalb gedrückt (Entscheidung des Nutzers, kein Jumper). Weitere Flashes laufen per OTA. Beim ersten Aufbau messen: Strom aus dem USB-Port und VSYS bei WLAN-Last (ohne Akku kein Puffer für Lastspitzen); Verhalten von CHG_N ohne Akku (nur zur Information).
 - **Induktivität L201:** SRN3012BTA-2R2M (Isat 2,4 A typ.) liegt 0,4 A (20 % der 2,0-A-Stromgrenze) über der Stromgrenze des TPS63000 (2,0 A max.); Isat ist nur typisch angegeben. Eigener Footprint `OpenDriveHub:L_Bourns_SRN3012BTA` nach dem Land pattern des Bourns-Teils ist angelegt und zugeordnet. Alternative mit mehr Reserve: SRP3012TA-2R2M (Isat 3,4 A, Land pattern unklar).
 - **Touch-RST** (J401 Pin 15) teilt sich IO21 mit TFT_RST (LCD-RST, Pin 10); keine eigene Pinmap-Zuordnung.

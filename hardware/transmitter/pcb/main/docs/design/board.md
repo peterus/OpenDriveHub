@@ -85,9 +85,12 @@ J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen 
 - Silk: references 1 mm / 0.15 mm, placed clear of pads; hidden where there is no room (C202, C207, C403, D203, Q204, U201, H1–H4).
 
 ## Open points
-- S3 (2026-11-28): pcb_floorplan reports does_not_fit (reason shape) on 80 x 65 mm: courtyard fill 39.5 % of the usable 5017 mm2 (needed 1984 mm2); the blocks do not tile with the edge rows. Decision pending: bigger board (about 90 x 75 mm gives about 30 %) or manual block-by-block placement at 80 x 65 mm with tight routing.
-- S3 (2026-11-28): 80 x 65 mm gave does_not_fit (courtyard fill 39.5 %); user chose 90 x 75 mm (fill 30 %). Done.
-- S4 (2026-11-28): placed by block with fixed connectors (J201 top, J302 bottom with opening down, J401 left, J202/J501 right, J402 bottom, U301 rotated 270 deg, U.FL to the right). M1 0, M13 0, M8 pass (2.99 mm). Reviews: M9 (C209 5.4 mm, L201 5.2 mm from U202), M10 (H4 inside the Link block hull).
-- J302 footprint GT-USB-7010ASV: DRC hole_clearance 0.194 mm < 0.25 mm at its four 0.65 mm holes (footprint defect). Decide at S8: custom rule with the user's ok, or fix the footprint.
-- Schematic change requested (user, 2026-11-28): J201 gets a side-entry (horizontal) XH footprint instead of the vertical one. Proposal: Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal, MPN S2B-XH-A(LF)(SN) (B2B-XH-A is the vertical type). Done in the schematic (S2B-XH-A(LF)(SN), horizontal).
-- SW301 (RESET) moved from the top edge towards the board centre, (153, 124.5), next to BOOT (user, 2026-11-28).
+- Fab file (`main.fab.json`) and manufacturing review before ordering.
+- Board size and position in the case, now that the display is fixed (Waveshare 3.5", 61.00 × 92.44 mm); the mechanics session decides.
+
+### Done (history)
+- S3 (2026-11-28): 80 x 65 mm did not fit (courtyard fill 39.5 %); the user chose 90 x 75 mm, later the board became 78 x 64 mm.
+- S4 (2026-11-28): placed by block with fixed connectors (J201 top, J302 bottom with opening down, J401 left, J202/J501 right, J402 bottom, U301 rotated 270 deg, U.FL to the right). Reviews: M9 (C209 5.4 mm, L201 5.2 mm from U202), M10 (H4 inside the Link block hull).
+- J302 hole clearance 0.194 mm (vendor land pattern): custom rule J302_vendor_pattern (0.15 mm), see Routing.
+- J201 is the side-entry S2B-XH-A (user, 2026-11-28).
+- SW301 (RESET) moved towards the board centre, next to BOOT (user, 2026-11-28).
