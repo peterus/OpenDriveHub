@@ -1,142 +1,55 @@
-# Transmitter Hardware
+# Transmitter hardware
 
-The new case is in [case-v2](case-v2/README.md).
-
-The OpenDriveHub transmitter is a hand-held controller built around an
-**ESP32** development board.
-
----
-
-## Block Diagram
+A flat hand-held transmitter with its own PCBs. A strap-carried tray that the
+case bolts onto is planned for later.
 
 ```
-                  ┌─────────────────────┐
-         I²C     │    ESP32-DevKitC     │  SPI
-  ┌──────────────┤ SDA=21  SCL=22      ├────────────┐
-  │              │                      │            │
-  │              │ GPIO34 (ADC) ← Batt  │    ┌───────┴───────┐
-  │              │                      │    │  ILI9341 LCD  │
-  │              │ MOSI=23 MISO=19      │    │  320×240      │
-  │              │ SCK=18  CS=5         │    │  + XPT2046    │
-  │              │ DC=27   RST=26       │    │    Touch      │
-  │              │ BL=32   T_CS=4       │    └───────────────┘
-  │              │ T_IRQ=33             │
-  │              └─────────────────────┘
-  │
-  ├── TCA9548A (0x70)
-  │     ├── CH0 → Slot 0
-  │     ├── CH1 → Slot 1
-  │     ├── …
-  │     └── CH5 → Slot 5
-  │
-  └── (pull-ups 4k7 to 3V3)
+18650 pack --- main PCB --- display with touch
+USB-C ---------   |
+                  | cable: 3V3, GND, I²C, interrupt
+                  |
+               IO PCB --- sticks, switches, buttons, encoders, nav keys
 ```
 
----
+| Part | State | Where |
+|---|---|---|
+| Main PCB | routed, checks clean, not ordered | [pcb/main](pcb/main/), [design documents](pcb/main/docs/design/requirements.md) |
+| IO PCB | not designed; its requirements are part of the main PCB's | - |
+| Case | designed, not printed | [case-v2](case-v2/README.md) |
+| Firmware | not ported to this hardware | [Architecture](../../docs/architecture.md#supported-hardware) |
 
-## Bill of Materials
+## Main components
 
-| Qty | Component | Notes |
-|-----|-----------|-------|
-| 1 | ESP32-DevKitC (or equivalent) | 38-pin recommended |
-| 1 | ILI9341 SPI LCD 320×240 | 2.4″ or 2.8″ breakout |
-| 1 | XPT2046 resistive touch controller | Usually integrated on LCD board |
-| 1 | TCA9548A I²C multiplexer breakout | Adafruit 2717 or generic |
-| 2 | 4.7 kΩ resistors | I²C pull-ups on SDA / SCL |
-| 1 | Voltage divider (100 kΩ + 33 kΩ) | Battery ADC on GPIO34 |
-| 1 | 2S LiPo battery (7.4 V) | Optional – can be USB-powered |
-| 6 | 4-pin headers / connectors | Module slot connectors |
+| Qty | Component | Connected to |
+|---|---|---|
+| 1 | Main PCB: ESP32-S3-WROOM-1U-N16R8, charger, 3.3 V supply, microSD, clock | - |
+| 1 | Waveshare 3.5inch Capacitive Touch LCD (SKU 29318), 480 x 320 | main PCB |
+| 1 | 18650 pack 1S2P, 3.7 V, 5200 mAh, JST-XH, 68 x 37 x 19 mm | main PCB |
+| 1 | Momentary power button, 12 mm panel mount (type not chosen) | main PCB |
+| 1 | 2.4 GHz antenna with U.FL lead (type not chosen) | ESP32 module |
+| 2 | Joystick JH-D400X-R4: three axes and a button | IO PCB |
+| 6 | Toggle switch, three positions | IO PCB |
+| 6 | Illuminated push button (type not chosen) | IO PCB |
+| 2 | Rotary encoder EC11 with button | IO PCB |
+| 4 | Nav key (tact switch) under the display | IO PCB |
 
----
+Version 1 has no speaker and no vibration motor.
 
-## GPIO Pinout
+## Before ordering the main PCB
 
-### SPI Display (ILI9341)
+The open points are in
+[board.md](pcb/main/docs/design/board.md#open-points): the position of the
+USB-C socket and the length of the display cable come first.
 
-| GPIO | Function |
-|------|----------|
-| 23 | MOSI (SDI) |
-| 19 | MISO (SDO) |
-| 18 | SCK |
-| 5 | CS (chip select) |
-| 27 | DC (data / command) |
-| 26 | RST (reset) |
-| 32 | Backlight (active high) |
+## Files shared by PCB and case
 
-### Touch (XPT2046)
-
-| GPIO | Function |
-|------|----------|
-| 4 | T_CS (touch chip select) |
-| 33 | T_IRQ (touch interrupt) |
-
-SPI bus is shared between LCD and touch.
-
-### I²C Bus
-
-| GPIO | Function |
-|------|----------|
-| 21 | SDA |
-| 22 | SCL |
-
-All modules and the TCA9548A mux share this bus at 400 kHz.
-
-### Battery ADC
-
-| GPIO | Function |
-|------|----------|
-| 34 | Battery voltage via divider |
-
-Divider ratio: `odh::config::kBatteryDividerRatio` (default 4.03).
-
----
-
-## Programming
+`parts/pcb_main_actual.step` is the STEP export of the main PCB. The case
+tests place it in the case and check that it touches nothing. Export it again
+when the outline, a connector or a tall part changes:
 
 ```bash
-cd firmware
-pio run -e transmitter -t upload
-pio run -e transmitter -t monitor   # 115200 baud
+kicad-cli pcb export step -o ../../parts/pcb_main_actual.step main.kicad_pcb
 ```
 
----
-
-## WiFi Configuration
-
-The transmitter starts a WiFi AP automatically at every boot:
-
-- **SSID:** `OpenDriveHub-Config` (configurable in `odh::config::tx::kWebApSsid`)
-- **Password:** `opendrv1` (configurable in `odh::config::tx::kWebApPass`)
-
-Open `http://192.168.4.1` in a browser to access the web UI.
-
-REST API endpoints:
-- `GET /api/status` – link state, battery, RSSI
-- `GET /api/modules` – detected modules per slot
-- `GET /api/mapping` – current function→channel mapping
-- `POST /api/mapping` – update mapping (JSON body)
-
----
-
-## Module Slot Connector
-
-Each slot provides a **4-pin header**:
-
-| Pin | Signal |
-|-----|--------|
-| 1 | 3V3 |
-| 2 | GND |
-| 3 | SDAn |
-| 4 | SCLn |
-
-SDAn / SCLn are the TCA9548A downstream channel pins for that slot.
-
----
-
-## Enclosure Considerations
-
-- The LCD needs a rectangular cutout of approximately 50 × 35 mm (varies by
-  breakout board).
-- Leave openings or slots on the sides for module headers.
-- The USB port should remain accessible for firmware updates.
-- A power switch between the battery and the 3V3 regulator is recommended.
+Run this in `pcb/main/` with the KiCad version named in
+[the hardware check](../../tools/hardware_check/README.md#kicad-version).

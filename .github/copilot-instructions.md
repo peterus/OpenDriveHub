@@ -2,13 +2,20 @@
 
 ## Project Overview
 
-OpenDriveHub is an open-source modular RC control platform for functional model
-vehicles (dump trucks, excavators, tractors, cranes).  It consists of:
+OpenDriveHub is an open-source RC control platform for functional model
+vehicles (dump trucks, excavators, tractors, cranes):
 
-- **Transmitter** – hand-held controller with touch LCD and plug-in input modules
-- **Receiver** – vehicle-mounted, drives servos/ESCs via PCA9685
+- **Transmitter** – hand-held controller with touch display. New hardware
+  (ESP32-S3 main PCB, IO PCB, case) is in `hardware/transmitter/`; the
+  firmware still targets ESP32 development boards with plug-in input modules.
+- **Receiver** – in the vehicle, drives servos/ESCs via PCA9685.
 
-Both run on **ESP32** (esp32dev) with Arduino framework.
+Where things are documented: `README.md` (overview), `docs/architecture.md`
+(firmware), `docs/protocol.md` (radio), `hardware/transmitter/README.md`
+(hardware), `hardware/transmitter/pcb/main/docs/design/` (main PCB),
+`hardware/transmitter/case-v2/README.md` (case). Keep each fact in one place
+and link to it. Change the document together with the code. Delete what is no
+longer used; Git keeps the history.
 
 ## Language & Communication
 
@@ -18,29 +25,17 @@ Both run on **ESP32** (esp32dev) with Arduino framework.
 ## Repository Layout
 
 ```
-firmware/                  # Single unified PlatformIO project
-├── platformio.ini         # 5 environments (see below)
-├── lib/                   # Shared libraries
-│   ├── odh-protocol/      #   Protocol.h, FunctionMap.h
-│   ├── odh-config/        #   Config.h, NvsStore.h
-│   ├── odh-radio/         #   ReceiverRadioLink, TransmitterRadioLink
-│   ├── odh-telemetry/     #   BatteryMonitor, TelemetryData
-│   └── odh-web/           #   OdhWebServer, ApiHandler
-├── src/
-│   ├── receiver/          # ReceiverApp, OutputManager, Pca9685Output, ReceiverApi
-│   └── transmitter/       # TransmitterApp, Display, Backplane, ModuleManager, TransmitterApi
-├── data/
-│   ├── receiver/          # Static HTML/CSS/JS for receiver web UI
-│   └── transmitter/       # Static HTML/CSS/JS for transmitter web UI
-├── include/               # lv_conf.h, User_Setup.h (TFT_eSPI pin config)
-├── sim/                   # Simulation shim headers + sources for sim_rx / sim_tx / sim_tx_gui
-│   ├── include/           #   Arduino.h, Wire.h, esp_now.h, Preferences.h, etc.
-│   ├── src/               #   sim_arduino.cpp, sim_espnow.cpp, sim_freertos.cpp, etc.
-│   └── sim_build.py       #   PlatformIO extra_script
-└── test/
-    └── test_native/       # Unity tests (90 cases): test_protocol, test_function_map, test_display
-docs/                      # GitHub Pages documentation (Jekyll / Cayman theme)
-hardware/                  # Hardware design docs (transmitter, receiver, modules)
+firmware/        # one PlatformIO project
+├── lib/         # shared libraries: protocol, channel, radio, telemetry, config, web, shell
+├── src/         # receiver/ and transmitter/ applications
+├── data/        # web pages of both devices
+├── include/     # lv_conf.h, User_Setup.h (TFT_eSPI pins)
+├── sim/         # shims for the Linux simulation
+└── test/        # test_native (Unity), test_console (pytest)
+hardware/        # transmitter (PCB, case) and receiver
+footprints/, symbols/   # KiCad libraries
+tools/hardware_check/   # board checks, also run by CI
+docs/            # documentation, GitHub Pages (Jekyll)
 ```
 
 ## Build Environments
@@ -60,7 +55,7 @@ hardware/                  # Hardware design docs (transmitter, receiver, module
 cd firmware
 pio run -e receiver              # Build receiver
 pio run -e transmitter           # Build transmitter
-pio test -e native               # Run 90 unit tests
+pio test -e native               # Run unit tests
 pio run -e sim_rx -t exec        # Run receiver simulation
 pio run -e sim_tx -t exec        # Run transmitter simulation (headless terminal)
 pio run -e sim_tx_gui -t exec    # Run transmitter simulation (SDL2 window)
@@ -144,69 +139,22 @@ copyright block.
 - Suppressed globally: `missingIncludeSystem`, `missingInclude`
 - Use `// cppcheck-suppress <id>` for inline suppressions when needed (e.g. `constParameterCallback` for ESP-IDF callbacks)
 
-## Key Architecture Details
+## Architecture
 
-### Protocol (`odh-protocol`)
-- Packets: `ControlPacket` (73B), `TelemetryPacket` (30B), `BindPacket` (11B), `AnnouncePacket` (28B)
-- All packets share 6-byte header: `[magic 'O','D'][version][type][sequence_le]`
-- Last byte is XOR checksum via `odh::checksum()`
-- Max ESP-NOW payload: 250 bytes (enforced by `static_assert`)
-- Functions: `odh::Function` enum (Drive, Steering, Aux1–4, BoomUD/LR, Bucket, Swing, etc.)
-- `FunctionValue` = `{function, value_us, trim}` (4 bytes packed)
-
-### Transmitter
-- FreeRTOS tasks: Control (50Hz, core1), Display (4Hz, core0), Web (async, core0)
-- `Backplane` – TCA9548A I²C mux at 0x70, 6 slots
-- `ModuleManager` – detects modules by probing I²C addresses per slot
-- Input modules: `PotModule` (ADS1115@0x48), `SwitchModule` (PCF8574@0x20), `ButtonModule` (PCF8574@0x21), `EncoderModule` (AS5600@0x36)
-- Display: ILI9341 320×240 SPI + XPT2046 touch, LVGL v8
-
-### Receiver
-- FreeRTOS tasks: Output (core1), Telemetry (10Hz, core0), Web (async, core0)
-- `OutputManager` → `IOutputDriver` → `Pca9685Output` (I²C PWM at 0x40)
-- Receiver-initiated discovery: broadcasts `AnnouncePacket` when disconnected
-- Failsafe: `kRadioFailsafeTimeoutMs` (500ms) → center outputs; `kRadioLinkTimeoutMs` (3s) → disconnect
-
-### Web Stack
-- `OdhWebServer` wraps ESPAsyncWebServer + LittleFS static file serving
-- `ApiHandler` provides `sendJson()`, `sendError()`, `sendOk()`, `parseBody()` helpers
-- REST API: `/api/status`, `/api/config`, `/api/mapping`, `/api/modules` (JSON via ArduinoJson v7)
-- Static files served from LittleFS: `/receiver/` and `/transmitter/` directories
-
-### Simulation
-- Shim headers in `firmware/sim/include/` replace hardware APIs
-- ESP-NOW → UDP multicast on localhost
-- FreeRTOS → pthreads
-- I²C (Wire) → in-memory stubs
-- Preferences → in-memory key-value store
-- LCD+LVGL → SDL2 (sim_tx_gui only)
-- `sim_build.py` adds shim includes and sources automatically
-
-### Configuration (`odh-config`)
-- All constants are `inline constexpr` in `Config.h`
-- `odh::config::` – shared (radio channel, failsafe, I²C pins, battery ADC)
-- `odh::config::rx::` – receiver (PCA9685 addr, channel count, announce interval, web AP)
-- `odh::config::tx::` – transmitter (mux addr, slot count, LCD pins, touch pins, web AP)
-- `NvsStore` – RAII wrapper around `Preferences` for persistent key-value storage
+See `docs/architecture.md` and `docs/protocol.md`. All compile-time settings
+are `inline constexpr` in `firmware/lib/odh-config/Config.h`; stored settings
+go through `NvsStore`.
 
 ## CI / GitHub Actions
 
-The CI workflow (`.github/workflows/ci.yml`) runs on push/PR to main/master:
-
-| Job               | What it does                                |
-|--------------------|---------------------------------------------|
-| `native-tests`     | `pio test -e native` (90 Unity tests)       |
-| `build-transmitter`| `pio run -e transmitter`                    |
-| `build-receiver`   | `pio run -e receiver`                       |
-| `build-sim-rx`     | `pio run -e sim_rx`                         |
-| `build-sim-tx`     | `pio run -e sim_tx`                         |
-| `build-sim-tx-gui` | `pio run -e sim_tx_gui` (needs `libsdl2-dev`)|
-| `clang-format`     | Formatting check (clang-format-19)          |
-| `cppcheck`         | Static analysis                             |
-| `license-headers`  | Copyright header check (SPDX identifier)    |
+| Workflow | What it checks |
+|---|---|
+| `ci.yml` | firmware and simulation builds, unit and console tests, clang-format, cppcheck, copyright headers |
+| `hardware.yml` | every board with a `ci.yaml`: ERC, DRC, BOM, fabrication outputs, circuit simulation |
+| `case.yml` | the transmitter case: layout rules, collisions, parameter ranges, fit of the real PCB |
 
 After ANY code change, verify at minimum:
-1. `pio test -e native` – all 90 tests pass
+1. `pio test -e native` – all tests pass
 2. `pio run -e receiver` – compiles
 3. `pio run -e transmitter` – compiles
 4. **clang-format** – all changed files must be formatted before committing
@@ -252,6 +200,8 @@ cppcheck \
   -I firmware/lib/odh-radio \
   -I firmware/lib/odh-telemetry \
   -I firmware/lib/odh-web \
+  -I firmware/lib/odh-shell \
+  -I firmware/lib/odh-channel \
   firmware/src \
   firmware/lib
 ```

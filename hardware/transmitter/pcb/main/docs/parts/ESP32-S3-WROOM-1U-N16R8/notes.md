@@ -1,15 +1,15 @@
 ---
-mpn: ESP32-S3-WROOM-1U-N16R2
+mpn: ESP32-S3-WROOM-1U-N16R8
 manufacturer: Espressif
 datasheet: datasheet.pdf (ESP32-S3-WROOM-1 & WROOM-1U Datasheet, v1.8)
 user_edited: false
 ---
 
-# ESP32-S3-WROOM-1U-N16R2 — Wi-Fi + BLE 5 module, 16 MB Quad flash, 2 MB Quad PSRAM, U.FL antenna connector
+# ESP32-S3-WROOM-1U-N16R8 — Wi-Fi + BLE 5 module, 16 MB Quad flash, 8 MB Octal PSRAM, U.FL antenna connector
 
 ## Summary
 
-2.4 GHz Wi-Fi (802.11b/g/n) and Bluetooth LE 5 module with dual-core LX7 up to 240 MHz [D1 p.2]. N16R2 = 16 MB Quad SPI flash + 2 MB Quad SPI PSRAM, -40…85 °C, 18.0 × 19.2 × 3.2 mm [D1 p.3]. The -1U version has a first-generation U.FL/MHF I connector instead of a PCB antenna [D1 p.43]. Supply 3.0–3.6 V, external supply must deliver ≥ 0.5 A [D1 p.27]. Because the PSRAM is Quad, IO35/36/37 are FREE (they are only reserved on Octal-PSRAM variants R8/R16V) [D1 p.12, footnote b]. 36 GPIO pins are on the module (IO26–IO32 are not exposed).
+2.4 GHz Wi-Fi (802.11b/g/n) and Bluetooth LE 5 module with dual-core LX7 up to 240 MHz [D1 p.2]. N16R8 = 16 MB Quad SPI flash + 8 MB Octal SPI PSRAM, -40…65 °C ambient (85 °C only with PSRAM ECC enabled, which costs 1/16 of the PSRAM), 18.0 × 19.2 × 3.2 mm [D1 p.3]. The -1U version has a first-generation U.FL/MHF I connector instead of a PCB antenna [D1 p.43]. Supply 3.0–3.6 V, external supply must deliver ≥ 0.5 A [D1 p.27]. IO35/36/37 are connected to the Octal PSRAM inside the module and must stay open [D1 p.12, footnote b]. 36 GPIO pins are on the module (IO26–IO32 are not exposed).
 
 ## Packages and pinout
 
@@ -44,9 +44,9 @@ user_edited: false
 | 25 | IO48 | I/O | GPIO48, SPICLK_N_DIFF [D1 p.11] | leave open |
 | 26 | IO45 | I/O (strapping) | GPIO45; weak pull-down at reset; VDD_SPI voltage [D1 p.11, p.13] | leave open (keep low: 3.3 V flash) |
 | 27 | IO0 | I/O (strapping) | GPIO0; weak pull-up at reset; low + IO46 low = download boot [D1 p.13–14] | leave open (internal pull-up = SPI boot); normally BOOT button to GND |
-| 28 | IO35 | I/O | GPIO35 (SPIIO6/FSPID) – free on N16R2 [D1 p.12] | leave open |
-| 29 | IO36 | I/O | GPIO36 – free on N16R2 [D1 p.12] | leave open |
-| 30 | IO37 | I/O | GPIO37 – free on N16R2 [D1 p.12] | leave open |
+| 28 | IO35 | I/O | GPIO35 – used by the PSRAM [D1 p.12] | leave open |
+| 29 | IO36 | I/O | GPIO36 – used by the PSRAM [D1 p.12] | leave open |
+| 30 | IO37 | I/O | GPIO37 – used by the PSRAM [D1 p.12] | leave open |
 | 31 | IO38 | I/O | GPIO38, FSPIWP [D1 p.11] | leave open |
 | 32 | IO39 | I/O | MTCK, GPIO39 [D1 p.12] | leave open |
 | 33 | IO40 | I/O | MTDO, GPIO40 [D1 p.12] | leave open |
@@ -74,7 +74,7 @@ Strapping summary [D1 p.13–15]: GPIO0 (pull-up, 1 = SPI boot, 0 + GPIO46 = 0 �
 |---|---|---|---|---|---|
 | Supply VDD33 | 3.0 | 3.3 | 3.6 | V | [D1 p.27] |
 | Supply current capability | 0.5 | | | A | [D1 p.27] |
-| Ambient temperature (85 °C version, N16R2) | -40 | | 85 | °C | [D1 p.27] |
+| Ambient temperature (N16R8) | -40 | | 65 | °C | [D1 p.27] |
 | VIH / VIL (GPIO) | 0.75×VDD | | 0.25×VDD | V | [D1 p.27] |
 | IOH / IOL (PAD_DRIVER=3) | | 40 / 28 | | mA | [D1 p.27] |
 | Internal pull-up / pull-down | | 45 | | kΩ | [D1 p.27] |
@@ -134,47 +134,23 @@ Check pad count (41), pitch 1.27 mm and EPAD array against Fig. 11-2 [D1 p.46]; 
 
 ## Errata and pitfalls
 
-- IO35/36/37 are only free because the PSRAM is Quad (R2); on R8/R16V modules they are not usable [D1 p.12].
+- IO35/36/37 are not usable on R8 modules [D1 p.12].
 - Strapping pins IO0, IO3, IO45, IO46: do not load them with circuits that force a level at reset [D1 p.13].
 - ADC2 (IO11–IO20, IO15–IO18…) shares with Wi-Fi: use ADC1 pins (IO1–IO10) for the battery voltage (ADC1/ADC2 sharing restriction is from the ESP32-S3 series datasheet, not verified here).
 - IO19/IO20 are the USB pins (ADC2_CH8/9); do not use them as GPIO if USB is needed.
-- IO47/IO48 would run at 1.8 V only on R16V variants, not on R2 [D1 p.12].
+- IO47/IO48 would run at 1.8 V only on R16V variants, not on R8 [D1 p.12].
 - Certified antenna gain ≤ 2.33 dBi; other antennas may require new testing [D1 p.44].
 
 ## GPIO17 / GPIO18 as power-hold output / input (researched 2026-11-14)
 
 - GPIO17 (pin 10) and GPIO18 (pin 11) are RTC GPIOs (RTC_GPIO17 / RTC_GPIO18, ADC2_CH6/7, U1TXD/U1RXD) [D1 p.11]; ESP-IDF GPIO page lists RTC GPIO0–21 [D4].
-- Not strapping pins (only GPIO0, 3, 45, 46) [D1 p.13]. Not used by the N16R2 flash/PSRAM: Quad PSRAM, only IO35–37 are Octal-PSRAM-reserved [D1 p.12 fn b]. Module-internal flash/PSRAM use dedicated SPI pins not exposed (IO26–32).
+- Not strapping pins (only GPIO0, 3, 45, 46) [D1 p.13]. Not used by flash or PSRAM; only IO35–37 are reserved for the Octal PSRAM [D1 p.12 fn b]. Module-internal flash/PSRAM use dedicated SPI pins not exposed (IO26–32).
 - Deep sleep hold: `gpio_hold_en()` alone cannot hold a digital GPIO in deep sleep on ESP32-S3; use `gpio_hold_en(pin)` + `gpio_deep_sleep_hold_en()`, or the RTC route `rtc_gpio_hold_en()` (RTC pads) [D4]. Hold must be released (`gpio_hold_dis`/`rtc_gpio_hold_dis`) after wake before reconfiguring [D5].
 - Light sleep: digital pad state is preserved ("internal states preserved") [D5]; explicit hold is only required if the peripheral domain is powered down. Not explicitly stated for output level; add `gpio_hold_en` to be safe (assumption).
 - Reset: a pin hold is released by chip reset / ROM boot ("hold state of all pads will be cancelled during ROM boot") [D4]. So hold does NOT survive a watchdog reset; the pin returns to its reset default (input, hi-Z / pull per IO MUX table — exact reset column for GPIO17/18 NOT verified). TRM defaults may also be changed by the bootloader/app startup before app_main [D4]. Do not rely on the pin staying high through reset: add an external pull-up (to the EN-side rail only while powered) or design the latch so a reset glitch is harmless; R pull-down to GND at the EN node keeps the converter off at power-up.
 - ROM/bootloader: ROM reads only GPIO_STRAP_REG; no documented use of GPIO17/18 [D6]. Strapping sample window 3 ms after EN high [D1 p.14]. Typical time to app_main: not specified in the docs read (bootloader log level and image verification affect it; assumption: roughly 300–500 ms, measure it). Chip power must already be held by the user's button until the app sets GPIO17 high.
 - GPIO18 as input with external pull-up: no restriction found; default input and internal ~45 kΩ pulls [D1 p.27]; fine as a normal input after boot.
 - Not verified: reset-state column for GPIO17/18 in the ESP32-S3 Series Datasheet (IO MUX table) and the TRM; boot-time figure.
-
-## Pin map proposal (project use; assumption — not from the datasheet)
-
-| Function | GPIO | Pin |
-|---|---|---|
-| SPI2 SCK (FSPICLK) | IO12 | 20 |
-| SPI2 MOSI (FSPID) | IO11 | 19 |
-| SPI2 MISO (FSPIQ) | IO13 | 21 |
-| Display CS (FSPICS0) | IO10 | 18 |
-| SD CS | IO14 | 22 |
-| Display DC | IO3 | 15 |
-| Display RST | IO21 | 23 |
-| Display backlight (PWM) | IO48 | 25 |
-| Touch INT | IO7 | 7 |
-| I2C SDA | IO4 | 4 |
-| I2C SCL | IO5 | 5 |
-| I/O-board /INT | IO6 | 6 |
-| Battery ADC (ADC1_CH8) | IO9 | 17 |
-| UART0 TX / RX | IO43 / IO44 | 37 / 36 |
-| BOOT | IO0 | 27 |
-| USB D- / D+ | IO19 / IO20 | 13 / 14 |
-| Spare | IO2, IO8, IO15–18, IO35–37, IO39–42, IO47, IO48 | — |
-
-Avoid IO3, IO45, IO46 (strapping). SPI2 pins can be mapped to any GPIO through the GPIO matrix; the FSPI choice above allows IO MUX speed.
 
 ## Sources
 

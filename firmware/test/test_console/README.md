@@ -99,20 +99,10 @@ firmware/test/test_console/
 ├── README.md                 # This file
 ├── test_startup.py           # Startup banner, prompt, exit/shutdown
 ├── test_help.py              # help command lists all expected entries
-├── test_commands_common.py   # Commands shared by RX + TX
-├── test_commands_rx.py       # Receiver-only commands
-└── test_commands_tx.py       # Transmitter-only commands
+├── common/                   # Commands shared by RX + TX
+├── rx/                       # Receiver-only commands
+└── tx/                       # Transmitter-only commands
 ```
-
-### Test Files
-
-| File                      | Tests | Description                                         |
-|---------------------------|-------|-----------------------------------------------------|
-| `test_startup.py`         | 5     | Prompt appears, no errors, banner, `exit` (sim)     |
-| `test_help.py`            | 10    | `help` lists all registered commands                |
-| `test_commands_common.py` | 13    | `status`, `config`, `channel`, unknown/empty input  |
-| `test_commands_rx.py`     | 5     | `vehicle` get/set, `channel set` valid/invalid      |
-| `test_commands_tx.py`     | 8     | `bind`, `trim`, `module`, `disconnect`              |
 
 ---
 
@@ -171,7 +161,7 @@ console.stop()                         # Shut down
 | `is_sim`      | session  | `True` for simulation targets                |
 
 The `console` fixture is **module-scoped**: one process per test file. This
-keeps tests fast (~5 seconds for all 41 tests) while still isolating test
+keeps tests fast while still isolating test
 modules from each other.
 
 ### Markers

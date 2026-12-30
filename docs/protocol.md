@@ -1,274 +1,157 @@
-# Protocol Specification
+# Radio protocol
 
-This document describes the radio protocol used between the OpenDriveHub
-transmitter and receiver.
+Transmitter and receiver talk over ESP-NOW. Packets, enums and constants are
+defined in `firmware/lib/odh-protocol/Protocol.h`, channels and timing of the
+channel search in `firmware/lib/odh-channel/Channel.h`. This is protocol
+version 1.
 
-**Source file:** `firmware/lib/odh-protocol/Protocol.h`
-**Function map:** `firmware/lib/odh-protocol/FunctionMap.h`
+## Packets
 
----
+All numbers are little-endian. Every packet starts with the same four bytes
+and ends with a checksum, the XOR of all bytes before it.
 
-## Overview
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 2 | magic, `0x4F 0x44` ("OD") |
+| 2 | 1 | protocol version, 1 |
+| 3 | 1 | packet type |
 
-OpenDriveHub uses **ESP-NOW** as the radio transport.  ESP-NOW operates on a
-single WiFi channel (default: channel 1, configurable in
-`odh::config::kRadioWifiChannel`) and delivers frames of up to 250 bytes with
-no connection setup.
+A receiver of a packet drops it if the magic or the checksum is wrong. The
+version is not checked yet.
 
-All OpenDriveHub packets share a common 6-byte header followed by a
-payload and exactly one checksum byte at the end.
+| Type | Packet | Direction | Size | Sent |
+|---|---|---|---|---|
+| `0x01` | Control | TX to RX | 73 | 50 Hz while connected |
+| `0x02` | Telemetry | RX to TX | 30 | 10 Hz while connected |
+| `0x10` | Bind | TX to RX, and the reply | 11 | once per connection |
+| `0x40` | Disconnect | TX to RX | 11 | once |
+| `0x50` | Discovery request | broadcast | 12 | while searching for a channel |
+| `0x51` | Discovery response | TX, broadcast | 13 | as answer to a request |
+| `0x52` | Receiver presence | RX, broadcast | 28 | every 500 ms while not connected |
+| `0x53` | Channel migration | TX, broadcast | 12 | before the transmitter changes channel |
 
----
+### Control
 
-## Common Header
+| Offset | Size | Field |
+|---|---|---|
+| 4 | 2 | sequence number |
+| 6 | 1 | number of functions in use, up to 16 |
+| 7 | 64 | 16 function values of 4 bytes |
+| 71 | 1 | flags; bit 0: no telemetry for more than 500 ms |
+| 72 | 1 | checksum |
 
-```
-Offset  Size  Field         Value / Description
-──────  ────  ────────────  ──────────────────────────────
-0       1     magic[0]      0x4F ('O')
-1       1     magic[1]      0x44 ('D')
-2       1     version       odh::kProtocolVersion (currently 1)
-3       1     type          odh::PacketType enum value
-4       2     sequence      Little-endian packet counter
-```
+A function value is the function (1 byte), the pulse width in µs, 1000 to 2000
+(2 bytes), and the trim, -100 to 100 (1 byte, signed). It names what the
+vehicle should do, not an output channel. The receiver knows which channel
+belongs to which function.
 
-The **last byte** of every packet is an XOR checksum of all preceding bytes,
-computed by `odh::checksum()`.
+### Telemetry
 
----
+| Offset | Size | Field |
+|---|---|---|
+| 4 | 2 | sequence number |
+| 6 | 2 | battery voltage in mV |
+| 8 | 1 | signal strength of the last control packet in dBm, signed |
+| 9 | 1 | link state |
+| 10 | 1 | vehicle model |
+| 11 | 1 | model flags, not used |
+| 12 | 1 | number of sensor values, up to 8; the receiver sends 0 today |
+| 13 | 16 | 8 sensor values of 2 bytes |
+| 29 | 1 | checksum |
 
-## Packet Types
+### Bind and disconnect
 
-```cpp
-enum class PacketType : uint8_t {
-    Control    = 0x01,  // TX → RX
-    Telemetry  = 0x02,  // RX → TX
-    Bind       = 0x10,  // TX → RX (connect)
-    Ack        = 0x20,  // General acknowledgement
-    Announce   = 0x30,  // RX → broadcast (discovery)
-    Disconnect = 0x40,  // TX → RX (release link)
-};
-```
+| Offset | Size | Field |
+|---|---|---|
+| 4 | 6 | MAC address of the sender |
+| 10 | 1 | checksum |
 
----
+### Discovery, presence and migration
 
-## ControlPacket (73 bytes)
+After the four common bytes and the sender's MAC address (offset 4, 6 bytes):
 
-Sent by the transmitter at **50 Hz**.  Contains the current function values
-and trim offsets for up to 16 functions.
+| Packet | Fields from offset 10 |
+|---|---|
+| Discovery request | role: 1 transmitter, 2 receiver; checksum |
+| Discovery response | channel; number of known receivers; checksum |
+| Receiver presence | vehicle model; name, 16 bytes, zero-terminated; checksum |
+| Channel migration | new channel; checksum |
 
-```
-Offset  Size  Field                    Description
-──────  ────  ───────────────────────  ─────────────────────────────────
-0–5     6     header                   Common header (type = 0x01)
-6       1     function_count           Number of active FunctionValue entries (≤ 16)
-7–70    64    functions[16]            Array of FunctionValue structs (4 bytes each)
-71      1     flags                    Reserved
-72      1     checksum                 XOR over bytes 0–71
-```
+## Channels
 
-### FunctionValue (4 bytes, packed)
+Only the WiFi channels 1, 6 and 11 are used. All transmitters within reach
+share one channel.
 
-```
-Offset  Size  Field      Description
-──────  ────  ─────────  ──────────────────────────────────────────
-0       1     function   odh::Function enum value (0x00–0x0F, 0xFF = None)
-1       2     value      RC pulse width in µs [1000, 2000], LE
-3       1     trim       Signed trim offset (±100)
-```
+**Transmitter, at start:**
 
-Each function represents a logical vehicle control (drive, steering, boom,
-etc.) rather than a raw channel number.
+1. Ask on the last used channel. If another transmitter answers, stay there.
+2. Otherwise ask on all three channels and join a transmitter that answers.
+3. If none answers, wait a random 200 to 700 ms, ask once more and then use
+   the last channel (1 the first time).
 
----
+An active transmitter answers every discovery request. The console command
+`rescan` repeats the search; if the transmitter then moves, it announces it
+with a channel migration packet and receivers follow.
 
-## TelemetryPacket (30 bytes)
+**Receiver, while not connected:** it asks on the last channel, then on all
+three, and stays where a transmitter answers. If it hears no transmitter for
+3 s, it searches again.
 
-Sent by the receiver at **10 Hz** while connected.
-
-```
-Offset  Size  Field            Description
-──────  ────  ───────────────  ─────────────────────────────────
-0–5     6     header           Common header (type = 0x02)
-6       2     battery_mv       Battery voltage in mV, LE
-8       1     rssi             Receiver RSSI (dBm, signed)
-9       1     link_state       odh::LinkState enum value
-10      1     model_type       odh::ModelType enum value
-11      1     model_flags      Reserved flags
-12      1     sensor_count     Number of sensor values (≤ 8)
-13–28   16    sensors[8]       16-bit sensor values, LE
-29      1     checksum         XOR over bytes 0–28
-```
-
----
-
-## BindPacket (11 bytes)
-
-Sent by the transmitter to initiate a link, or to disconnect.
+## Connection
 
 ```
-Offset  Size  Field      Description
-──────  ────  ─────────  ──────────────────────────────────
-0–5     6     header     Common header (type = 0x10 or 0x40)
-6       6     mac        Source device MAC address
-10      1     checksum   XOR over bytes 0–9
+Receiver                                    Transmitter
+   |--- Discovery request (broadcast) --------->|
+   |<-- Discovery response ---------------------|
+   |--- Receiver presence, every 500 ms ------->|
+   |                                            |  operator picks the vehicle
+   |<-- Bind -----------------------------------|
+   |--- Bind (reply) -------------------------->|
+   |<-- Control, 50 Hz -------------------------|
+   |--- Telemetry, 10 Hz ---------------------->|
+   |<-- Disconnect -----------------------------|
+   |--- Receiver presence, every 500 ms ------->|
 ```
 
----
+The transmitter lists up to 8 vehicles and drops one that it has not heard for
+5 s. The link is neither encrypted nor authenticated.
 
-## AnnouncePacket (28 bytes)
+## Loss of the link
 
-Broadcast by the receiver when in **Disconnected** state.  The transmitter
-listens for these packets to discover available vehicles.
+| Time without a control packet | Receiver |
+|---|---|
+| 500 ms | sets all channels to their failsafe values (default 1500 µs) and reports the state `Failsafe` |
+| 3 s | ends the connection and sends presence packets again |
 
-```
-Offset  Size  Field         Description
-──────  ────  ────────────  ──────────────────────────────────
-0–5     6     header        Common header (type = 0x30)
-6       6     mac           Receiver MAC address
-12      1     model_type    odh::ModelType enum value
-13      16    name          Vehicle name (null-terminated, max 16 chars)
-27      1     checksum      XOR over bytes 0–26
-```
+The transmitter ends the connection after 3 s without telemetry. The operator
+then has to pick the vehicle again.
 
----
+## Values
 
-## Connection Flow
+**Vehicle models and their preset channels**
 
-```
-Receiver                        Transmitter
-────────                        ───────────
-   │                                 │
-   │ ◄── [power on] ──►             │
-   │                                 │
-   ├─── AnnouncePacket (broadcast) ──────►│  (every 500 ms)
-   ├─── AnnouncePacket ─────────────────►│
-   │                                 │
-   │   (user taps vehicle on LCD)    │
-   │                                 │
-   │◄──────── BindPacket ───────────┤  (type = 0x10)
-   │                                 │
-   │  [state → Connected]           │  [state → Connected]
-   │                                 │
-   ├─── TelemetryPacket ───────────►│  (10 Hz)
-   │◄──────── ControlPacket ────────┤  (50 Hz)
-   │                                 │
-   │   (user taps Disconnect)       │
-   │                                 │
-   │◄──────── BindPacket ───────────┤  (type = 0x40)
-   │                                 │
-   │  [state → Disconnected]        │  [state → Scanning]
-   │                                 │
-   ├─── AnnouncePacket (broadcast) ──────►│  (resumes)
-```
+| Value | Model | Functions on channel 0, 1, 2, ... |
+|---|---|---|
+| 0 | Generic | Drive, Steering, Aux1, Aux2, Aux3, Aux4 |
+| 1 | Dump truck | Drive, Steering, DumpBed |
+| 2 | Excavator | TrackL, TrackR, BoomUD, BoomLR, Bucket, Swing |
+| 3 | Tractor | Drive, Steering, Pto, Hitch |
+| 4 | Crane | Drive, Steering, BoomUD, Winch, Swing |
 
----
+**Functions**
 
-## Failsafe
+| Value | Function | Value | Function |
+|---|---|---|---|
+| 0 | Drive | 8 | Bucket |
+| 1 | Steering | 9 | Swing |
+| 2 | Aux1 | 10 | DumpBed |
+| 3 | Aux2 | 11 | Pto |
+| 4 | Aux3 | 12 | Hitch |
+| 5 | Aux4 | 13 | Winch |
+| 6 | BoomUD | 14 | TrackL |
+| 7 | BoomLR | 15 | TrackR |
 
-If the receiver does not receive a `ControlPacket` within
-`odh::config::kRadioFailsafeTimeoutMs` (default 500 ms), it enters
-**Failsafe** state.
+`0xFF` means no function.
 
-In Failsafe:
-- All function outputs are set to `odh::config::kFailsafeChannelValue`
-  (default 1500 µs = center).
-- The receiver continues sending `TelemetryPacket` with
-  `link_state = LinkState::Failsafe`.
-- If the link is lost for longer than `odh::config::kRadioLinkTimeoutMs`
-  (default 3000 ms), the receiver transitions back to **Disconnected** and
-  resumes broadcasting `AnnouncePacket`.
-
----
-
-## Enumerations
-
-### ModelType
-
-```cpp
-enum class ModelType : uint8_t {
-    Generic   = 0x00,
-    DumpTruck = 0x01,
-    Excavator = 0x02,
-    Tractor   = 0x03,
-    Crane     = 0x04,
-};
-```
-
-### Function
-
-```cpp
-enum class Function : uint8_t {
-    Drive    = 0x00,  Steering = 0x01,
-    Aux1     = 0x02,  Aux2     = 0x03,
-    Aux3     = 0x04,  Aux4     = 0x05,
-    BoomUD   = 0x06,  BoomLR   = 0x07,
-    Bucket   = 0x08,  Swing    = 0x09,
-    DumpBed  = 0x0A,  Pto      = 0x0B,
-    Hitch    = 0x0C,  Winch    = 0x0D,
-    TrackL   = 0x0E,  TrackR   = 0x0F,
-    None     = 0xFF,
-};
-```
-
-### LinkState
-
-```cpp
-enum class LinkState : uint8_t {
-    Disconnected = 0,
-    Binding      = 1,
-    Connected    = 2,
-    Failsafe     = 3,
-    Scanning     = 4,
-};
-```
-
----
-
-## Function Map
-
-`firmware/lib/odh-protocol/FunctionMap.h` provides:
-
-- `odh::functionName(Function)` – human-readable label (e.g. `"Boom U/D"`)
-- `odh::modelName(ModelType)` – human-readable model label (e.g. `"Excavator"`)
-- `odh::defaultFunctionMap(ModelType)` – returns a `FunctionMapping` struct
-  with the default set of functions for the given model type
-- `odh::functionToChannel()` / `odh::channelToFunction()` – lookup helpers
-  between function enums and output channel indices
-
-### Default Mappings
-
-| Model | Functions |
-|-------|-----------|
-| Generic | Drive(0), Steering(1), Aux1(2), Aux2(3), Aux3(4), Aux4(5) |
-| DumpTruck | Drive(0), Steering(1), DumpBed(2) |
-| Excavator | TrackL(0), TrackR(1), BoomUD(2), BoomLR(3), Bucket(4), Swing(5) |
-| Tractor | Drive(0), Steering(1), Pto(2), Hitch(3) |
-| Crane | Drive(0), Steering(1), BoomUD(2), Winch(3), Swing(4) |
-
----
-
-## Constants
-
-| Constant | Namespace | Value |
-|----------|-----------|-------|
-| `kMagic0` | `odh::` | `0x4F` ('O') |
-| `kMagic1` | `odh::` | `0x44` ('D') |
-| `kProtocolVersion` | `odh::` | `1` |
-| `kMaxChannels` | `odh::` | `16` |
-| `kMaxFunctions` | `odh::` | `16` |
-| `kMaxSensors` | `odh::` | `8` |
-| `kMaxDiscovered` | `odh::` | `8` |
-| `kVehicleNameMax` | `odh::` | `16` |
-| `kChannelMin` | `odh::` | `1000` µs |
-| `kChannelMid` | `odh::` | `1500` µs |
-| `kChannelMax` | `odh::` | `2000` µs |
-
----
-
-## Legacy Compatibility
-
-`Protocol.h` provides type aliases and constant mappings for older code that
-still uses the `OdhControlPacket_t`, `ODH_PKT_*`, `ODH_FUNC_*` naming
-convention.  These are defined **outside** the `odh` namespace and will be
-removed in a future version.
+**Link states:** 0 disconnected, 1 binding, 2 connected, 3 failsafe,
+4 scanning.
