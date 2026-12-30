@@ -77,7 +77,8 @@ J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen 
 
 ## Checks
 - 2026-12-06 DRC (kicad-cli, schematic parity): 0 errors, 0 unconnected, parity clean. One warning: lib_footprint_mismatch J402 (footprint is the current library copy of the bundled KiCad; the check compares against another library version).
-- Custom rule J302_vendor_pattern: hole clearance 0.15 mm inside J302 (vendor land pattern has 0.19 mm pad to NPTH).
+- Custom rule J302_vendor_pattern: hole clearance 0.15 mm inside J302 (board default 0.25 mm). Since 2026-12-30 the smallest pad to NPTH gap is 0.21 mm: GND pads A1/A12/B1/B12 are 1.22 mm instead of 1.24 mm long, shortened at the hole side, on the board only (DRC warning lib_footprint_mismatch J302, allowed in ci.yaml).
+- 2026-12-30 No open via hole overlaps an SMD pad any more, except the thermal via in the exposed pad of U201 (hot plate assembly, solder wicking). U201 OUT goes to C203 on F.Cu between the pads of R204; the VSYS via next to C203 only feeds EN2.
 - 2026-12-06 J201 moved 4.05 mm towards the top edge (overhang 3.5 mm); VBAT_IN rerouted, two GND stitch vias under its pads removed. DRC: 4 silk_edge_clearance warnings (J201 silk clipped by the edge, expected), no errors.
 - 2026-12-06 3D models: every part has a model now (mounting holes excepted). Library models added/fixed for J301, BT401, U201 (WQFN-16 3x3 EP1.68), U202 (VSON-10 3x3 EP1.65x2.4); L201 uses the Sunlord SWPA3012S model as a 3x3x1.2 stand-in (also in the library footprint); U301 and J302 use vendor models in footprints/OpenDriveHub.3dshapes (see its README).
 - 2026-12-08 J401 is now the JST GH BM15B-GHS-TBT (vertical SMD, 15 pins at 1.25 mm, Waveshare 3.5" module order) in place of the 1x14 header, same position (104.05, 132.625, rot -90). Its nets were re-routed; the SPI_MISO branch to J401 is gone (MISO open at the display).
@@ -91,6 +92,6 @@ J202 (Taster, andere Kante als J201), J501 (Link) und J402 (microSD, von außen 
 ### Done (history)
 - S3 (2026-11-28): 80 x 65 mm did not fit (courtyard fill 39.5 %); the user chose 90 x 75 mm, later the board became 78 x 64 mm.
 - S4 (2026-11-28): placed by block with fixed connectors (J201 top, J302 bottom with opening down, J401 left, J202/J501 right, J402 bottom, U301 rotated 270 deg, U.FL to the right). Reviews: M9 (C209 5.4 mm, L201 5.2 mm from U202), M10 (H4 inside the Link block hull).
-- J302 hole clearance 0.194 mm (vendor land pattern): custom rule J302_vendor_pattern (0.15 mm), see Routing.
+- J302 hole clearance was 0.194 mm (vendor land pattern), 0.21 mm since 2026-12-30: see Routing, custom rule J302_vendor_pattern.
 - J201 is the side-entry S2B-XH-A (user, 2026-11-28).
 - SW301 (RESET) moved towards the board centre, next to BOOT (user, 2026-11-28).
