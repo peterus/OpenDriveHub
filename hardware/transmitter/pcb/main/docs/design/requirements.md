@@ -1,8 +1,8 @@
 ---
 doc: requirements
-status: draft
+status: approved
 user_edited: false
-approved_at:
+approved_at: 2026-12-30
 ---
 # Requirements
 
