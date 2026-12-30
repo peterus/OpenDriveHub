@@ -1,0 +1,33 @@
+{
+  "file": "2N7002.spice.txt.lib",
+  "url": "https://www.diodes.com/design/tools/spice-models",
+  "licence": "Diodes Incorporated SPICE model, provided as is (see file header)",
+  "fetched_at": 1796558603,
+  "sha256": "ca0fa03b0ff97da1ba91235cf8882ff82a1fe936dfa91d384ae168ec2a35f241",
+  "models": [
+    {
+      "name": "N7002",
+      "subckt": [
+        "10",
+        "20",
+        "30"
+      ]
+    },
+    {
+      "name": "NMOS",
+      "model": "NMOS"
+    },
+    {
+      "name": "DCGD",
+      "model": "D"
+    },
+    {
+      "name": "DSUB",
+      "model": "D"
+    },
+    {
+      "name": "DLIM",
+      "model": "D"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "custom_cursors": 2,
+  "tabs": [
+    {
+      "analysis": "TRAN",
+      "commands": [
+        ".tran 1m 8",
+        ".kicad adjustpaths",
+        ".save all",
+        ".probe alli"
+      ],
+      "measurements": [],
+      "traces": [
+        {
+          "signal": "V(/Power/PWR_EN)",
+          "trace_type": 257
+        },
+        {
+          "signal": "V(/Power/BTN)",
+          "trace_type": 257
+        },
+        {
+          "signal": "V(/MCU/PWR_HOLD)",
+          "trace_type": 257
+        },
+        {
+          "signal": "V(/MCU/BTN_N)",
+          "trace_type": 257
+        }
+      ]
+    }
+  ],
+  "user_defined_signals": [],
+  "version": 8
+}
