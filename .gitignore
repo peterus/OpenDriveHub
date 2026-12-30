@@ -47,11 +47,10 @@ hardware/**/pcb/**/*.step
 # Python bytecode
 __pycache__
 
-# OpenSCAD render output (regenerable via openscad-mcp render_perspectives)
+# Rendered pictures (the ones used in the docs are in images/)
 renders/
 
-# Generated 3D-print artifacts (exported from .scad files; not tracked
-# unless intentionally checked in case-by-case)
+# Generated 3D-print artifacts (exported from the case design)
 *.stl
 *.3mf
 
@@ -67,3 +66,7 @@ __pycache__/
 
 # Hardware check outputs (tools/hardware_check)
 /build/hardware-check/
+
+# Documentation website (tools/docs_site)
+/build/docs-src/
+/build/site/

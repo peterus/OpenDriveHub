@@ -1,0 +1,76 @@
+# Documentation website, https://peterus.github.io/OpenDriveHub/
+# Build it with tools/docs_site/build.py (see the README there). The pages are the .md files of the
+# repository; a file is published when it is listed under "nav".
+site_name: OpenDriveHub
+site_url: https://peterus.github.io/OpenDriveHub/
+site_description: Open-source radio control for functional model vehicles
+repo_url: https://github.com/peterus/OpenDriveHub
+edit_uri: edit/main/
+docs_dir: build/docs-src
+site_dir: build/site
+
+theme:
+  name: material
+  font: false        # no requests to Google Fonts
+  features: [navigation.tabs, navigation.top, content.code.copy, content.action.edit, search.highlight]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      toggle: {icon: material/weather-sunny, name: Light mode}
+
+markdown_extensions:
+  - sane_lists
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences
+  - pymdownx.highlight
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: README.md
+  - Getting started: docs/getting-started.md
+  - Firmware:
+      - Architecture: docs/architecture.md
+      - Radio protocol: docs/protocol.md
+      - Simulation: firmware/sim/README.md
+      - Console tests: firmware/test/test_console/README.md
+  - Hardware:
+      - Transmitter: hardware/transmitter/README.md
+      - Transmitter case: hardware/transmitter/case-v2/README.md
+      - Receiver: hardware/receiver/README.md
+      - Main PCB:
+          - Requirements: hardware/transmitter/pcb/main/docs/design/requirements.md
+          - Architecture: hardware/transmitter/pcb/main/docs/design/architecture.md
+          - Board: hardware/transmitter/pcb/main/docs/design/board.md
+          - Parts: hardware/transmitter/pcb/main/docs/design/parts.md
+          - Decisions: hardware/transmitter/pcb/main/docs/design/decisions.md
+          - Simulation: hardware/transmitter/pcb/main/docs/design/simulation.md
+      - Part notes:
+          - 74LVC1G32GW: hardware/transmitter/pcb/main/docs/parts/74LVC1G32GW/notes.md
+          - ADS1115: hardware/transmitter/pcb/main/docs/parts/ADS1115/notes.md
+          - BQ24074RGTR: hardware/transmitter/pcb/main/docs/parts/BQ24074RGTR/notes.md
+          - DMP2045U-7: hardware/transmitter/pcb/main/docs/parts/DMP2045U-7/notes.md
+          - ESP32-S3-WROOM-1U-N16R8: hardware/transmitter/pcb/main/docs/parts/ESP32-S3-WROOM-1U-N16R8/notes.md
+          - GT-USB-7010ASV: hardware/transmitter/pcb/main/docs/parts/GT-USB-7010ASV/notes.md
+          - JH-D400X-R4: hardware/transmitter/pcb/main/docs/parts/JH-D400X-R4/notes.md
+          - Keystone 500: hardware/transmitter/pcb/main/docs/parts/500/notes.md
+          - MCP23017: hardware/transmitter/pcb/main/docs/parts/MCP23017/notes.md
+          - MCP6562T-E/SN: hardware/transmitter/pcb/main/docs/parts/MCP6562T-E_SN/notes.md
+          - PCF85263AT: hardware/transmitter/pcb/main/docs/parts/PCF85263AT/notes.md
+          - SRN3012BTA-2R2M: hardware/transmitter/pcb/main/docs/parts/SRN3012BTA-2R2M/notes.md
+          - TPS63000DRCR: hardware/transmitter/pcb/main/docs/parts/TPS63000DRCR/notes.md
+          - USBLC6-2SC6: hardware/transmitter/pcb/main/docs/parts/USBLC6-2SC6/notes.md
+      - Hardware check: tools/hardware_check/README.md
+  - Contributing:
+      - Rules for people and AI agents: AGENTS.md
+      - This website: tools/docs_site/README.md

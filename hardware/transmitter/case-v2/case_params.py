@@ -1,8 +1,8 @@
 """Every number of transmitter case v2, in mm and degrees.
 
-Bought-part sizes are copied from hardware/transmitter/parts/*.scad (file named per block);
-those files stay the source of truth. Coordinates: X right, Y away from the user (toward the
-display), Z up, z = 0 the bottom face, origin at the centre of the case footprint.
+This file is the source of truth for the sizes of the bought parts. Coordinates: X right, Y away
+from the user (toward the display), Z up, z = 0 the bottom face, origin at the centre of the case
+footprint.
 """
 
 # --- Case (driving parameters carry their allowed range) ---
@@ -84,7 +84,7 @@ STANDOFF_D = 7
 SEAM_POST = (20, 10)        # x, y of the posts under the plate seam
 SEAM_POST_X = 20
 
-# --- Fasteners (parts/parameters.scad) ---
+# --- Fasteners ---
 M3_POCKET_D = 3.9
 M3_POCKET_H = 4.5
 M2_POCKET_D = 2.9
@@ -92,7 +92,7 @@ M2_POCKET_H = 4.5
 M3_CLEAR_D = 3.4
 
 # --- Bought parts ---
-# JH-D400X-R4 manufacturer drawing (parts/joystick.scad models a different, small stick)
+# joystick JH-D400X-R4, manufacturer drawing
 JS_CUT_D = 41          # panel hole
 JS_RING_D = 53.5       # pressure ring above the panel (keep-out)
 JS_MOUNT = 32.5        # 4 x M2.5 on this square
@@ -101,19 +101,19 @@ JS_BOX = 40.4          # control box
 JS_BOX_POTS = 49.6     # box with the X/Y pots on two adjacent sides
 JS_BELOW = 34          # plate top to box bottom: 33.5 on a 1.5 mm panel, the plate is THIN_T there
 JS_SWEEP_R = 42        # handle edge reach from the axis at 25 deg
-# toggle_switch.scad
+# toggle switch
 SW_CUT_D = 6.5
 SW_BODY = (13, 8, 13)
 SW_NUT_AF = 9
-# button_illuminated.scad
+# illuminated button
 BTN_IL_CUT = (12.5, 8.5)
 BTN_IL_BEZEL = (14, 10)
 BTN_IL_BODY = (14, 10, 10)
-# encoder.scad
+# rotary encoder EC11
 EC_CUT_D = 7.2
 EC_BODY = (12.5, 13.4, 6.5)
 EC_NUT_AF = 10
-# button_tact.scad
+# tact switch of the nav keys
 TACT_CUT_D = 6.8
 TACT_BODY = (6, 6, 3.5)
 # battery: 1S2P 18650 pack, 3.7 V 5200 mAh (DY01 / Mspalocell), JST-XH 2-pin lead

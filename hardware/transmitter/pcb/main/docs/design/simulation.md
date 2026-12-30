@@ -7,7 +7,7 @@ user_edited: false
 
 The simulations run on the real schematic (single source of truth), with
 KiCad's simulator (ngspice). Simulation-only sources sit on the Power sheet
-in the box "Simulation sources (not on PCB)" (V201 to V207, I201); they are off the board and out
+in the box "Simulation sources (not on PCB)" (V201 to V208, I201); they are off the board and out
 of the BOM. Parts without a model (ICs, connectors, crystal, coin cell) are
 excluded from simulation. The saved analysis opens in KiCad's Simulator
 (`main.wbk`).
@@ -23,7 +23,7 @@ Stored in `sim/models/` with source and licence notes.
 
 | Part | Model | Source |
 |---|---|---|
-| Q202, Q204, Q205 (2N7002-7-F) | `N7002` | Diodes Inc. SPICE model, downloaded by the user (2026-12-06) |
+| Q202, Q204, Q205, Q206 (2N7002-7-F) | `N7002` | Diodes Inc. SPICE model, downloaded by the user (2026-12-06) |
 | Q201, Q203 (DMP2045U-7) | `DMP2045U` | Diodes Inc. SPICE model, downloaded by the user (2026-12-06) |
 | D201, D202 (onsemi 1N4148WS) | `1N4148WS` | Diodes Inc. model of the same type; onsemi publishes none. Used with the user's OK. One stray text line in the file was commented out. |
 | U203 (MCP6562T-E/SN) | `MCP6562` in `MCP6562.lib`: two `MCP6561` macromodels | Microchip MCP6561/1R/1U/2/4 macromodel Rev B (`MCP6561.lib`), downloaded by the user (2026-12-06). Microchip licence: for use on Microchip products only. The dual wrapper is our own. |

@@ -1,9 +1,7 @@
 # Transmitter case v2
 
-Flat, printable console box for the transmitter, modelled in SolidCraft. It is
-meant to replace the OpenSCAD case in `../case/` once it has been printed and
-accepted. Later it will bolt onto a strap-carried tray (four M4 inserts in the
-bottom).
+Flat, printable console box for the transmitter, modelled in SolidCraft. Later
+it will bolt onto a strap-carried tray (four M4 inserts in the bottom).
 
 ![Case](images/hero.png)
 
@@ -74,4 +72,35 @@ every change to the case, see `.github/workflows/case.yml`.
   connectors, so that the top can be lifted off. The main PCB docs ask for
   50 mm at most.
 
-Design and decisions: `docs/superpowers/specs/2026-11-09-transmitter-case-v2-design.md`.
+## Design rules
+
+Decided by the owner; keep them when you change the case.
+
+- A flat box without grips. All controls sit in flat plates.
+- Two top plates, left and right, with the seam in the middle. Nothing crosses
+  the seam. Each stick sits in the middle of its plate.
+- Buttons above the sticks, so that a belly cannot press them.
+- Display housing in the middle at the rear, flush with the back, tilted 15°.
+  The four nav keys sit below the screen, evenly spread.
+- Socket head cap screws, sunk flush. No countersunk screws, no alignment pins.
+- Every part fits a 200 x 200 mm bed.
+- The bottom stays flat. The tray must fit later without changes to the case.
+- The battery pack stays as bought. Its plug goes straight into the main PCB.
+- Not wanted: emergency stop, sun visor, external SMA antenna, swappable
+  control panels. A transport lid may follow later.
+
+The case will hang on the four M4 inserts. Their bosses are part of
+the bottom plate, not separate pieces.
+
+## Fixed sizes from outside
+
+| Part | Position |
+|---|---|
+| Main PCB, 78 x 64 mm | rear left; USB-C and microSD go through the rear wall |
+| Battery box | in front of the main PCB; the battery connector reaches through a slot in its wall |
+| Space for the IO PCB, 78 x 80 x 14 mm with connectors | right half |
+| Power button and antenna | left side wall |
+
+`case_params.py` gives the allowed range next to each driving parameter:
+panel width 248 to 280 mm, panel depth 185 to 195 mm, display tilt 12 to 25°.
+The tests check both ends.
