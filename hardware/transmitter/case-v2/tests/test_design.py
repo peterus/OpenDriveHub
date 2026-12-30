@@ -268,9 +268,8 @@ def probe_hits(probed, key):
 
 # --- build and bought parts ----------------------------------------------------------------------
 
-def test_design_builds_clean(build_report):
-    bad = [line for line in build_report.splitlines() if line.startswith(("FAIL", "WARN", "SKETCH"))]
-    assert not bad, bad
+def test_design_builds_clean(build_problems):
+    assert build_problems == []
 
 
 def test_no_sub_pcbs_left(bodies):

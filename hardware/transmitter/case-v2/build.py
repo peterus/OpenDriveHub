@@ -1,17 +1,14 @@
 """Generate build.json, the SolidCraft command script of transmitter case v2.
 
-    python3 build.py && python3 ~/.claude/skills/solidcraft-checking/scripts/run.py build.json --save case_v2.json
+    python3 build.py && python3 sc.py
 """
 
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / ".claude/skills/solidcraft-checking/scripts"))
-
-import case_params as P  # noqa: E402
-import fasteners as F  # noqa: E402
-import layout as L  # noqa: E402
-from scb import Script  # noqa: E402
+import case_params as P
+import fasteners as F
+import layout as L
+from sc import Script
 
 HERE = Path(__file__).resolve().parent
 

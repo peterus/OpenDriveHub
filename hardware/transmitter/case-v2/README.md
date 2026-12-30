@@ -52,15 +52,18 @@ prints it.
 | `layout.py` | where everything sits |
 | `fasteners.py` | screws, inserts, nuts |
 | `build.py` | writes the SolidCraft command script `build.json` |
+| `sc.py` | runs `solidcraft-cli`, builds the design |
 | `case_v2.json` | the design; opens in SolidCraft |
 | `exploded.py` | renders the exploded view |
 | `tests/` | layout rules, collisions, holes, parameter ranges, the real PCB in the case |
 
-Rebuild (needs `solidcraft-cli` and the solidcraft-checking skill):
+Rebuild (needs [`solidcraft-cli`](https://github.com/tangency-labs/solidcraft)
+0.30.1, the version the design is checked with):
 
-    python3 build.py && python3 ~/.claude/skills/solidcraft-checking/scripts/run.py build.json --save case_v2.json
+    python3 build.py && python3 sc.py
 
-Run all tests (about 10 minutes): `tests/run_all.sh`
+Run all tests (about 10 minutes): `tests/run_all.sh`. CI runs them for
+every change to the case, see `.github/workflows/case.yml`.
 
 ## Open
 

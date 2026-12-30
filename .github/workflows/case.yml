@@ -1,0 +1,99 @@
+name: Case
+
+# Transmitter case v2: rebuilds the SolidCraft design and checks layout,
+# collisions, holes, parameter ranges and the fit of the real main PCB.
+# See hardware/transmitter/case-v2/README.md.
+
+on:
+  push:
+    branches: [main, master]
+    paths: &paths
+      - "hardware/transmitter/case-v2/**"
+      - "hardware/transmitter/parts/pcb_main_actual.step"
+      - ".github/workflows/case.yml"
+  pull_request:
+    branches: [main, master]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Raise both together; the digest is on the release page of
+  # https://github.com/tangency-labs/solidcraft
+  SOLIDCRAFT_VERSION: 0.30.1
+  SOLIDCRAFT_SHA256: 2be163c618e7ccd9523d997ebd9f5094c310e968a80560b2840db1e1a8c0d482
+
+jobs:
+  check:
+    name: Case (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: layout and build
+            tests: tests/test_layout.py tests/test_fasteners.py tests/test_design.py -k "not test_design or builds_clean"
+            build: true
+          - name: geometry
+            tests: tests/test_design.py -k "not builds_clean and not tilt_follows"
+          - name: display tilt
+            tests: tests/test_design.py -k tilt_follows
+          - name: main PCB fit
+            tests: tests/test_pcb_fit.py
+          - name: smallest size
+            tests: tests/test_walk.py
+            walk: low
+          - name: largest size
+            tests: tests/test_walk.py
+            walk: high
+    defaults:
+      run:
+        working-directory: hardware/transmitter/case-v2
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Cache SolidCraft
+        id: solidcraft
+        uses: actions/cache@v4
+        with:
+          path: ~/solidcraft
+          key: solidcraft-${{ env.SOLIDCRAFT_SHA256 }}
+
+      - name: Download SolidCraft
+        if: steps.solidcraft.outputs.cache-hit != 'true'
+        run: |
+          name="solidcraft-${SOLIDCRAFT_VERSION}-linux-x86_64"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/sc.tar.gz" \
+            "https://github.com/tangency-labs/solidcraft/releases/download/v${SOLIDCRAFT_VERSION}/${name}.tar.gz"
+          echo "${SOLIDCRAFT_SHA256}  $RUNNER_TEMP/sc.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/sc" ~/solidcraft
+          tar -xzf "$RUNNER_TEMP/sc.tar.gz" -C "$RUNNER_TEMP/sc"
+          install -m 755 "$(find "$RUNNER_TEMP/sc" -type f -name solidcraft-cli)" ~/solidcraft/
+
+      - name: Put SolidCraft on the path
+        run: |
+          echo "$HOME/solidcraft" >> "$GITHUB_PATH"
+          "$HOME/solidcraft/solidcraft-cli" --version
+
+      - name: Run tests
+        env:
+          # only the build job rebuilds; the others read the committed design
+          PREBUILT: ${{ !matrix.build && '1' || '' }}
+          WALK: ${{ matrix.walk }}
+        run: python -m pytest -v -p no:cacheprovider --durations=5 ${{ matrix.tests }}
+
+      - name: Committed design is up to date
+        if: matrix.build
+        run: git diff --exit-code --stat -- case_v2.json
