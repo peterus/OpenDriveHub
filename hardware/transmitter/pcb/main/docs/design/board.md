@@ -12,6 +12,10 @@ allows. Made by JLCPCB with ENIG, stencil ordered with it (`main.fab.json`).
 
 In the board file the outline is x 100 to 178, y 100 to 164.
 
+| Top | Bottom |
+|---|---|
+| ![Top](../../../../images/pcb_main_top.png) | ![Bottom](../../../../images/pcb_main_bottom.png) |
+
 ## Edges
 
 | Edge | Connectors |

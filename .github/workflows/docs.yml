@@ -1,0 +1,47 @@
+name: Documentation
+
+# Builds the website from the .md files (tools/docs_site) and publishes it to
+# GitHub Pages from main. In the repository settings, Pages > Source has to be
+# "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r tools/docs_site/requirements.txt
+      - run: python tools/docs_site/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  publish:
+    name: Publish documentation
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

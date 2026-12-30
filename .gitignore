@@ -66,3 +66,7 @@ __pycache__/
 
 # Hardware check outputs (tools/hardware_check)
 /build/hardware-check/
+
+# Documentation website (tools/docs_site)
+/build/docs-src/
+/build/site/

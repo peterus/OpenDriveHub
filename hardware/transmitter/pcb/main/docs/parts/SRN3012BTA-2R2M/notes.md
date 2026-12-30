@@ -78,14 +78,14 @@ Not an IC. Place as the energy inductor of the TPS63000 buck-boost between L1 an
 
 - Isat 2.4 A is typical only; TPS63000 peak current limit max 2.0 A (request) → ~17 % margin. 30 % drop rating; real inductance at peak current 1.5–1.7 µH.
 - Alternatives (Mouser as of 2026-11-14, prices EUR @1):
-  - Bourns SRN3015C-2R2M (652-SRN3015C-2R2M): Isat 2.1 A, Irms 2.5 A, DCR 60/72 mΩ; 3.0×3.0×1.3; 35120 pcs; €0.32; layout 3.2×2.7 mm total, 1.2 gap [D3 p.1]. Fails Isat ≥ 2.3 A.
-  - Bourns SRP3012TA-2R2M (652-SRP3012TA-2R2M): metal-alloy, Isat 3.4 A, Irms 2.7 A, DCR 98/115 mΩ, 3.5×3.2×1.0 mm; 3974 pcs; €0.835 (€0.545 @100); layout total width 4.1 mm, labels 1.9 / 1.45 mm [D2 p.1] (drawing ambiguous). No standard KiCad footprint verified.
-  - TDK VLS3012HBX-2R2M-N (810-VLS3012HBX2R2M-N): 3.1 A, 106 mΩ (Mouser description; Isat/Irms split not verified); 38 pcs in stock; €0.426. Low stock.
-  - TDK VLS3012CX-2R2M-1: 1.70 A, 74 mΩ — too low. TDK VLS3015CX-2R2M-H: 1.48 A, 60 mΩ — too low.
-  - Murata LQH3NPZ2R2MMEL: distributors list Isat 1.8 A, DCR 78 mΩ max (conflicting, datasheet not read) — too low. 5847 pcs, €0.32.
-  - Taiyo Yuden NRS3015T2R2MNGH(8/V): 1.7 A, 58 mΩ per Mouser — too low (Isat not verified).
-  - Coilcraft LPS3015-222MRC (994-LPS3015-222MRC): DCR 110 mΩ, Isat/Irms not verified; €1.36 @1; 4914 pcs.
-  - Bourns SRP3015CT / SRP3012CT-2R2M: not found at Mouser.
+    - Bourns SRN3015C-2R2M (652-SRN3015C-2R2M): Isat 2.1 A, Irms 2.5 A, DCR 60/72 mΩ; 3.0×3.0×1.3; 35120 pcs; €0.32; layout 3.2×2.7 mm total, 1.2 gap [D3 p.1]. Fails Isat ≥ 2.3 A.
+    - Bourns SRP3012TA-2R2M (652-SRP3012TA-2R2M): metal-alloy, Isat 3.4 A, Irms 2.7 A, DCR 98/115 mΩ, 3.5×3.2×1.0 mm; 3974 pcs; €0.835 (€0.545 @100); layout total width 4.1 mm, labels 1.9 / 1.45 mm [D2 p.1] (drawing ambiguous). No standard KiCad footprint verified.
+    - TDK VLS3012HBX-2R2M-N (810-VLS3012HBX2R2M-N): 3.1 A, 106 mΩ (Mouser description; Isat/Irms split not verified); 38 pcs in stock; €0.426. Low stock.
+    - TDK VLS3012CX-2R2M-1: 1.70 A, 74 mΩ — too low. TDK VLS3015CX-2R2M-H: 1.48 A, 60 mΩ — too low.
+    - Murata LQH3NPZ2R2MMEL: distributors list Isat 1.8 A, DCR 78 mΩ max (conflicting, datasheet not read) — too low. 5847 pcs, €0.32.
+    - Taiyo Yuden NRS3015T2R2MNGH(8/V): 1.7 A, 58 mΩ per Mouser — too low (Isat not verified).
+    - Coilcraft LPS3015-222MRC (994-LPS3015-222MRC): DCR 110 mΩ, Isat/Irms not verified; €1.36 @1; 4914 pcs.
+    - Bourns SRP3015CT / SRP3012CT-2R2M: not found at Mouser.
 - KiCad pad sizes of Inductor_SMD:L_Taiyo-Yuden_NR-30xx read from the GitLab master file (2026-11-14), not verified against local KiCad install.
 
 ## Sourcing (Mouser, as of 2026-11-14)

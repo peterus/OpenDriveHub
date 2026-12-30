@@ -26,7 +26,7 @@ bind connect 0
 ```
 
 In `sim_tx_gui`, click the vehicle in the window. More in the
-[simulation guide](https://github.com/peterus/OpenDriveHub/blob/main/firmware/sim/README.md).
+[simulation guide](../firmware/sim/README.md).
 
 ## With hardware
 
@@ -35,20 +35,21 @@ transmitter main PCB is not supported yet, see
 [Architecture](architecture.md#supported-hardware).
 
 1. Wire the receiver as described in
-   [Receiver hardware](https://github.com/peterus/OpenDriveHub/blob/main/hardware/receiver/README.md). The pins of the
+   [Receiver hardware](../hardware/receiver/README.md). The pins of the
    transmitter are listed in
    [Architecture](architecture.md#supported-hardware).
 2. Flash both boards. The second command of each pair uploads the web
    interface.
 
-   ```bash
-   pio run -e receiver -t upload
-   pio run -e receiver -t uploadfs
-   pio run -e transmitter -t upload
-   pio run -e transmitter -t uploadfs
-   ```
+    ```bash
+    pio run -e receiver -t upload
+    pio run -e receiver -t uploadfs
+    pio run -e transmitter -t upload
+    pio run -e transmitter -t uploadfs
+    ```
 
-   `uploadfs` needs only be repeated when files in `firmware/data/` change.
+    `uploadfs` needs only be repeated when files in `firmware/data/` change.
+
 3. Watch the start messages with `pio run -e transmitter -t monitor`
    (115200 baud).
 
@@ -59,6 +60,11 @@ transmitter main PCB is not supported yet, see
 2. The vehicle appears on the scan screen. Tap it.
 3. The screen changes to the control view with channel values and telemetry.
    **Disconnect** goes back to the scan screen.
+
+![Scan screen and control screen](images/transmitter-screens.png)
+
+The picture shows the scan screen and the control screen, taken in the
+simulation.
 
 ## Configure
 

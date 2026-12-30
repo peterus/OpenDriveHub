@@ -6,6 +6,9 @@ ESP-NOW between them, telemetry back to the operator.
 
 ![Transmitter case](hardware/transmitter/case-v2/images/hero.png)
 
+The same documentation as a website, with search:
+<https://peterus.github.io/OpenDriveHub/>
+
 ## Status
 
 | Part | State |
@@ -36,8 +39,8 @@ Building, flashing and connecting: [Getting started](docs/getting-started.md).
 | `hardware/transmitter/` | main PCB (KiCad) and case (SolidCraft) |
 | `hardware/receiver/` | receiver wiring |
 | `footprints/`, `symbols/` | KiCad libraries used by the boards |
-| `tools/hardware_check/` | ERC, DRC, BOM and circuit simulation, also run by CI |
-| `docs/` | documentation, published as GitHub Pages |
+| `tools/` | board checks and the documentation website |
+| `docs/` | general documentation; the rest is next to what it describes |
 
 ## Documentation
 
@@ -48,6 +51,7 @@ Building, flashing and connecting: [Getting started](docs/getting-started.md).
 - [Receiver hardware](hardware/receiver/README.md): wiring and outputs
 - [Simulation](firmware/sim/README.md) and [console tests](firmware/test/test_console/README.md)
 - [Hardware check](tools/hardware_check/README.md)
+- [Rules for contributing](AGENTS.md), for people and AI agents
 
 ## License
 

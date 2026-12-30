@@ -1,4 +1,6 @@
-# Copilot Instructions – OpenDriveHub
+# Rules for working on OpenDriveHub
+
+For people and AI agents alike.
 
 ## Project Overview
 
@@ -10,10 +12,10 @@ vehicles (dump trucks, excavators, tractors, cranes):
   firmware still targets ESP32 development boards with plug-in input modules.
 - **Receiver** – in the vehicle, drives servos/ESCs via PCA9685.
 
-Where things are documented: `README.md` (overview), `docs/architecture.md`
-(firmware), `docs/protocol.md` (radio), `hardware/transmitter/README.md`
-(hardware), `hardware/transmitter/pcb/main/docs/design/` (main PCB),
-`hardware/transmitter/case-v2/README.md` (case). Keep each fact in one place
+Where things are documented: [`README.md`](README.md) (overview), [`docs/architecture.md`](docs/architecture.md)
+(firmware), [`docs/protocol.md`](docs/protocol.md) (radio), [`hardware/transmitter/README.md`](hardware/transmitter/README.md)
+(hardware), [`hardware/transmitter/pcb/main/docs/design/`](hardware/transmitter/pcb/main/docs/design/requirements.md) (main PCB),
+[`hardware/transmitter/case-v2/README.md`](hardware/transmitter/case-v2/README.md) (case). Keep each fact in one place
 and link to it. Change the document together with the code. Delete what is no
 longer used; Git keeps the history.
 
@@ -34,8 +36,8 @@ firmware/        # one PlatformIO project
 └── test/        # test_native (Unity), test_console (pytest)
 hardware/        # transmitter (PCB, case) and receiver
 footprints/, symbols/   # KiCad libraries
-tools/hardware_check/   # board checks, also run by CI
-docs/            # documentation, GitHub Pages (Jekyll)
+tools/           # hardware_check (board checks), docs_site (website)
+docs/            # general documentation; mkdocs.yml lists all pages of the website
 ```
 
 ## Build Environments
@@ -151,6 +153,7 @@ go through `NvsStore`.
 |---|---|
 | `ci.yml` | firmware and simulation builds, unit and console tests, clang-format, cppcheck, copyright headers |
 | `hardware.yml` | every board with a `ci.yaml`: ERC, DRC, BOM, fabrication outputs, circuit simulation |
+| `docs.yml` | builds the documentation website, fails on broken links |
 | `case.yml` | the transmitter case: layout rules, collisions, parameter ranges, fit of the real PCB |
 
 After ANY code change, verify at minimum:

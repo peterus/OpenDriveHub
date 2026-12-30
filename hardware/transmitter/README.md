@@ -18,6 +18,10 @@ USB-C ---------   |
 | Case | designed, not printed | [case-v2](case-v2/README.md) |
 | Firmware | not ported to this hardware | [Architecture](../../docs/architecture.md#supported-hardware) |
 
+| Case | Main PCB |
+|---|---|
+| ![Case](case-v2/images/hero.png) | ![Main PCB, top](images/pcb_main_top.png) |
+
 ## Main components
 
 | Qty | Component | Connected to |

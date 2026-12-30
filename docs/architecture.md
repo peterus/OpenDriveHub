@@ -23,9 +23,9 @@ input modules --> TransmitterApp                 ReceiverRadioLink --> OutputMan
 | Power | battery measurement only | charger, soft power button, switched battery measurement |
 
 The new hardware is described in
-[Transmitter hardware](https://github.com/peterus/OpenDriveHub/blob/main/hardware/transmitter/README.md);
+[Transmitter hardware](../hardware/transmitter/README.md);
 its pin map is in
-[the design of the main PCB](https://github.com/peterus/OpenDriveHub/blob/main/hardware/transmitter/pcb/main/docs/design/architecture.md#gpio-pin-map).
+[the design of the main PCB](../hardware/transmitter/pcb/main/docs/design/architecture.md#gpio-pin-map).
 The port has not been started. Until then the code in
 `src/transmitter/backplane/` and `src/transmitter/modules/` stays, because the
 current firmware reads its controls through it.
@@ -120,4 +120,4 @@ Failsafe values are set per channel with the console command `failsafe`.
 
 The simulation replaces the hardware interfaces with the shims in
 `firmware/sim/`, see the
-[simulation guide](https://github.com/peterus/OpenDriveHub/blob/main/firmware/sim/README.md).
+[simulation guide](../firmware/sim/README.md).
