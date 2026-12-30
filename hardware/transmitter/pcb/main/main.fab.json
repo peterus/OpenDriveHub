@@ -5,7 +5,8 @@
   "qty": 5,
   "options": {
     "layers": 4,
-    "thickness_mm": 1.6
+    "thickness_mm": 1.6,
+    "finish": "enig"
   },
   "features": {
     "width_mm": 78,

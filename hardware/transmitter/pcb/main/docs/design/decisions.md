@@ -461,5 +461,6 @@ Entscheidungen (Nutzer) nach dem Fertigungs-Review (.backplane/review.md):
 - Silk: alle 316 Footprint-Silk-Linien von 0,12 mm auf 0,15 mm (Mindestbreite des Fertigers).
 - J302: Abstand der GND-Pads zu den NPTH-Stiften 0,194 mm (Fertiger 0,2 mm) wird akzeptiert; es ist das Land Pattern des Herstellers, Regel J302_vendor_pattern bleibt.
 - Schablone wird mit den Platinen bestellt.
+- Oberfläche ENIG (flach für Pastendruck mit 0,5-mm-QFN und ESP32-Modul), in main.fab.json.
 - CI auf KiCad 10.99.0-bp.17.4 (Dateien sind jetzt mit dieser Version gespeichert).
 - Größe und Lage im Gehäuse: das neue Gehäuse liegt nicht im Repo; das klärt die Mechanik-Session.
