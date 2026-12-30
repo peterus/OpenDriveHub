@@ -83,7 +83,7 @@ polling. Pull-up for `/INT` lives on the main PCB.
 | 2 | `toggle3`     | 2   | 3 long-bat toggles + PCF8574A                | ~60 × 30 × 1.6 mm | TBD    |
 | 3 | `illum3`      | 2   | 3 illuminated buttons + PCF8574A             | ~60 × 30 × 1.6 mm | TBD    |
 | 4 | `encoder1`    | 2   | 1 EC11 encoder + PCF8574A                    | ~30 × 30 × 1.6 mm | TBD    |
-| 5 | `nav3`        | 1   | 3 tact buttons + PCF8574A                    | **32 × 30 × 1.6 mm** | **DONE** (`pcb/nav3/`) |
+| 5 | `nav3`        | 1   | 3 tact buttons + PCF8574A                    | **32 × 30 × 1.6 mm** | removed 2026-12-06 (was `pcb/nav3/`, see git history) |
 
 Sub-PCB footprints are estimates — the real bound is "must fit under
 the corresponding panel cutout cluster, leave room for SOIC-16W IC
@@ -438,18 +438,8 @@ hardware/transmitter/
 │   ├── nav_button_cap.scad
 │   └── assembly_check.scad
 ├── pcb/                         ← KiCad projects, one folder per board
-│   ├── nav3/                    ← reference template (see BOM.md)
-│   │   ├── nav3.kicad_pro       ← project + board settings — copy to new boards
-│   │   ├── nav3.kicad_sch       ← schematic (user-owned content)
-│   │   ├── nav3.kicad_pcb       ← layout (user-owned)
-│   │   ├── nav3_local.kicad_sym ← flattened symbols — copy + rename
-│   │   ├── sym-lib-table        ← project-local lib registration — copy
-│   │   └── BOM.md
-│   ├── test/                    ← schematic sandbox for the remaining types
-│   ├── toggle3/                 ← TODO
-│   ├── illum3/                  ← TODO
-│   ├── encoder1/                ← TODO
-│   └── main/                    ← TODO
+│   ├── (nav3/, test/ removed 2026-12-06; see git history)
+│   └── main/                    ← main PCB
 └── PCB_DESIGN_BRIEF.md          ← THIS FILE
 ```
 
@@ -497,7 +487,10 @@ The AI then takes the STEP back into the OpenSCAD case-fit check.
 
 ## 9.6 Starting a new sub-PCB (template procedure)
 
-`pcb/nav3/` is the canonical template — it carries the project and
+> **Removed 2026-12-06:** `pcb/nav3/` and `pcb/test/` were deleted; restore
+> them from git history (commit before 2026-12-06) if this procedure is needed.
+
+`pcb/nav3/` was the canonical template — it carries the project and
 board settings plus a flattened symbol library that transfer directly
 to other sub-PCBs. To bootstrap a new board (e.g. `toggle3`):
 

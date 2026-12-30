@@ -1,0 +1,16 @@
+{
+  "kind": "pcb",
+  "name": "Transmitter main board",
+  "source": "main.kicad_pcb",
+  "qty": 5,
+  "options": {
+    "layers": 4,
+    "thickness_mm": 1.6,
+    "finish": "enig"
+  },
+  "features": {
+    "width_mm": 78,
+    "height_mm": 64,
+    "min_drill_mm": 0.2
+  }
+}

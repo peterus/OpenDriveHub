@@ -1,0 +1,188 @@
+# Copyright (C) 2026 Peter Buchegger
+# SPDX-License-Identifier: CERN-OHL-S-2.0
+#
+# Rules for the hardware check of the transmitter main PCB
+# (tools/hardware_check/check_board.py, run by .github/workflows/hardware.yml).
+# Every allowed violation and exemption needs a reason. Simulation limits
+# come from requirements and datasheets, not from today's results; see
+# docs/design/simulation.md.
+
+erc:
+  allow: []
+
+drc:
+  allow:
+    - type: silk_edge_clearance
+      ref: J201
+      reason: J201 sticks 3.5 mm out over the board edge on purpose (through the case wall); its silk outline is cut there
+    - type: lib_footprint_mismatch
+      ref: J402
+      reason: microSD footprint changed locally on the board (docs/design/board.md); the library copy stays stock
+
+bom:
+  required_fields: [MPN, Manufacturer, Mouser]
+  exempt:
+    - ref: J302
+      field: Mouser
+      reason: GT-USB-7010ASV is fitted by the fab only (decisions.md 2026-12-05)
+
+models3d:
+  exempt: []
+
+simulation:
+  compat: ltpsa   # KiCad's ngspice compatibility mode for this project (PSpice and LTspice)
+  tests:
+    # ── Soft-latch ───────────────────────────────────────────────────────
+    # TPS63000 EN: VIL 0.4 V max, VIH 1.2 V min. V203 presses the button
+    # 100 ms to 200 ms (and again at 3.0 s), V204 is PWR_HOLD.
+    - name: softlatch_hold
+      description: Button tap without PWR_HOLD keeps EN above VIH long enough for the ESP32 to boot and set PWR_HOLD
+      analysis: tran 1m 3
+      set: {V204: "DC 0"}
+      measures:
+        hold: trig at=0.2001 targ v(/power/pwr_en) val=1.2 fall=1
+        peak: max v(/power/pwr_en) from=0.1 to=0.2
+      limits:
+        hold: [1.0, 2.8]   # firmware sets PWR_HOLD within 1 s of release; must also turn off by itself
+        peak: [1.5, null]  # clearly above VIH 1.2 V
+      cases:
+        # V203 is the button: it drives BTN to VSYS while pressed.
+        - {name: vsys_3v0, set: {V201: "DC 3.0"}}
+        - name: vsys_4v2
+          set: {V201: "DC 4.2", V203: "PWL(0 0 100m 0 100.1m 4.2 200m 4.2 200.1m 0)"}
+        - name: tap_20ms
+          set: {V201: "DC 3.0", V203: "PWL(0 0 100m 0 100.1m 3.0 120m 3.0 120.1m 0)"}
+          measures:
+            hold: trig at=0.1201 targ v(/power/pwr_en) val=1.2 fall=1
+            peak: max v(/power/pwr_en) from=0.1 to=0.12
+        - name: worst_c210_r212
+          set: {V201: "DC 3.0", C210: 17.6u, R212: 99k}   # C210 −20 %, R212 −1 %
+
+    - name: softlatch_held
+      description: PWR_HOLD from the ESP32 holds EN above VIH, also while it boots
+      analysis: tran 1m 3
+      measures:
+        en_min: min v(/power/pwr_en) from=0.5 to=3.0
+      limits:
+        en_min: [1.5, null]
+      cases:
+        - {name: vsys_3v0, set: {V201: "DC 3.0"}}
+
+    - name: softlatch_off
+      description: Without PWR_OFF (ESP32 hung), PWR_HOLD low alone still switches off; EN falls below VIL
+      analysis: tran 1m 9
+      set: {V208: "DC 0"}
+      measures:
+        t_below_vil: trig at=3.1 targ v(/power/pwr_en) val=0.4 fall=last
+        en_end: find v(/power/pwr_en) at=8.9
+      limits:
+        t_below_vil: [null, 6.0]
+        en_end: [null, 0.4]
+      cases:
+        - {name: vsys_4v2, set: {V201: "DC 4.2"}}
+
+    # ── Firmware switch-off (PWR_OFF, IO38) ──────────────────────────────
+    # V204 drops PWR_HOLD at 3.05 s, V208 drives PWR_OFF high from 3.2 s to
+    # 3.25 s. Q206 + R223 (220 Ω) empty C210. The firmware keeps PWR_OFF high
+    # until its own supply is gone, so EN must be below VIL well within the
+    # 50 ms pulse. R223 stays within its 0805 rating (125 mW) even if PWR_OFF
+    # is high while the button is held.
+    - name: pwr_off
+      description: PWR_OFF from the ESP32 pulls EN below VIL within 20 ms
+      analysis: tran 0.1m 4
+      extra: ["Bpr223 pr223 0 V = (V(/Power/PWR_EN)-V(Net-_Q206-D_))**2/220"]
+      measures:
+        t_off: trig at=3.2 targ v(/power/pwr_en) val=0.4 fall=last
+        en_pulse_end: find v(/power/pwr_en) at=3.25
+        p_r223: max v(pr223) from=3.2 to=3.25
+      limits:
+        t_off: [null, 20m]
+        en_pulse_end: [null, 0.4]
+        p_r223: [null, 125m]
+      cases:
+        # Button released: EN only depends on C210, not on VSYS.
+        - {name: nominal, set: {V201: "DC 4.2"}}
+        - name: worst_c210_r223
+          set: {V201: "DC 4.2", C210: 26.4u, R223: 222.2}   # C210 +20 %, R223 +1 %
+
+    - name: pwr_off_pressed
+      description: PWR_OFF while the button is still held keeps EN on (firmware waits for release) without overloading R223; switches off right after release
+      analysis: tran 0.1m 4
+      set:
+        V201: "DC 4.2"
+        V203: "PWL(0 0 100m 0 100.1m 4.2 200m 4.2 200.1m 0 3000m 0 3000.1m 4.2 3500m 4.2 3500.1m 0)"
+        V208: "PWL(0 0 3.2 0 3.2001 3.3 3.6 3.3 3.6001 0)"
+      extra: ["Bpr223 pr223 0 V = (V(/Power/PWR_EN)-V(Net-_Q206-D_))**2/220"]
+      measures:
+        p_r223: avg v(pr223) from=3.21 to=3.49
+        t_off: trig at=3.5001 targ v(/power/pwr_en) val=0.4 fall=last
+      limits:
+        p_r223: [null, 125m]
+        t_off: [null, 20m]
+
+    # ── Switchable battery divider ───────────────────────────────────────
+    # V206 VBAT_MEAS_EN high from 10 ms to 60 ms. Firmware waits 25 ms.
+    - name: vbat_divider
+      description: VBAT_ADC = VBAT/2 within 1 % after the firmware's 25 ms wait; no battery drain when off
+      analysis: tran 10u 100m
+      measures:
+        settled: avg v(/mcu/vbat_adc) from=50m to=60m
+        after_25ms: find v(/mcu/vbat_adc) at=35.1m
+        off_level: find v(/mcu/vbat_adc) at=9m
+        off_current: avg i(v205) from=5m to=10m
+      limits:
+        off_level: [null, 50m]
+        off_current: [-1u, 1u]
+      cases:
+        - name: vbat_3v0
+          set: {V205: "DC 3.0"}
+          limits: {settled: [1.485, 1.515], after_25ms: [1.485, 1.515]}
+        - name: vbat_4v2
+          set: {V205: "DC 4.2"}
+          limits: {settled: [2.079, 2.121], after_25ms: [2.079, 2.121]}
+
+    # ── USB-C current detection ──────────────────────────────────────────
+    # I201 is the source's Rp current into CC1 (Rd = R303 5.1 kΩ).
+    # Type-C sink ranges: default 0.25-0.61 V, 1.5 A 0.70-1.16 V, 3.0 A 1.31-2.04 V.
+    # 0.61 V / 5.1 kΩ = 119.6 µA, 0.70 V = 137.3 µA, 1.31 V = 256.9 µA.
+    - name: cc_threshold
+      description: A default source never selects the high input limit; 3 A sources always do; ILIM_HI levels are clean
+      analysis: dc I201 0 400u 0.1u
+      measures:
+        trip: when v(/power/ilim_hi)=2.5 rise=1
+        ilim_default: find v(/power/ilim_hi) at=80u
+        ilim_1a5: find v(/power/ilim_hi) at=180u
+        ilim_3a: find v(/power/ilim_hi) at=330u
+      limits:
+        trip: [119.6u, 256.9u]
+        ilim_default: [null, 0.5]
+        ilim_3a: [4.0, null]
+      cases:
+        - {name: vbus_4v75, set: {V207: "DC 4.75"}}
+        - name: vbus_5v0
+          set: {V207: "DC 5.0"}
+          limits: {trip: [119.6u, 137.3u], ilim_1a5: [4.0, null]}   # 1.5 A source detected at nominal VBUS
+        - {name: vbus_5v5, set: {V207: "DC 5.5"}}
+
+    - name: cc2_flipped
+      description: Source on CC2 (flipped cable) selects the high limit just as on CC1
+      analysis: tran 1u 1m
+      set: {I201: "DC 0"}
+      extra: ["Icc2 0 /MCU/CC2 DC 180u"]
+      options: itl4=500 gmin=1e-9 abstol=1e-8 vntol=1e-5 rshunt=1e9 reltol=3e-3
+      measures:
+        ilim: find v(/power/ilim_hi) at=0.9m
+      limits:
+        ilim: [4.0, null]
+
+    - name: cc_plugin_glitch
+      description: At plug-in (CC before VBUS) a default source selects the high limit only briefly
+      analysis: tran 1u 10m
+      extra: ["Bhigh ilim_high 0 V = V(/Power/ILIM_HI) > 2.5 ? 1 : 0"]
+      measures:
+        t_high: integ v(ilim_high) from=0 to=10m
+      limits:
+        t_high: [null, 0.3m]
+      cases:
+        - {name: ramp_1ms_96uA, set: {V207: "PWL(0 0 1m 0 2m 5)", I201: "DC 96u"}}
+        - {name: ramp_100us_96uA, set: {V207: "PWL(0 0 1m 0 1.1m 5)", I201: "DC 96u"}}

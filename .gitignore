@@ -64,3 +64,6 @@ renders/
 hardware/transmitter/case-v2/build.json
 hardware/transmitter/case-v2/export/
 __pycache__/
+
+# Hardware check outputs (tools/hardware_check)
+/build/hardware-check/

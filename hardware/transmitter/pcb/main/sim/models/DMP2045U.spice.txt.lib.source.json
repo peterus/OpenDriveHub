@@ -1,0 +1,33 @@
+{
+  "file": "DMP2045U.spice.txt.lib",
+  "url": "https://www.diodes.com/design/tools/spice-models",
+  "licence": "Diodes Incorporated SPICE model, provided as is (see file header)",
+  "fetched_at": 1796558603,
+  "sha256": "2bcc993130bc7cca935d1e7dbff6e10e0644ec5c76977cbb81d95b480d014d95",
+  "models": [
+    {
+      "name": "DMP2045U",
+      "subckt": [
+        "10",
+        "20",
+        "30"
+      ]
+    },
+    {
+      "name": "PMOS",
+      "model": "PMOS"
+    },
+    {
+      "name": "DCGD",
+      "model": "D"
+    },
+    {
+      "name": "DSUB",
+      "model": "D"
+    },
+    {
+      "name": "DLIM",
+      "model": "D"
+    }
+  ]
+}
