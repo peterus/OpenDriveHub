@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20261025)
+	(version 20261130)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "67a28e8d-bfd9-4542-91ed-6bffbf76e9d1")
@@ -3069,6 +3069,12 @@
 		(uuid "ac61b89a-155e-4eff-891d-227a774bd8af")
 	)
 	(junction
+		(at 71.12 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0e55e74b-6914-5002-b089-80cf15d50beb")
+	)
+	(junction
 		(at 198.12 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3109,6 +3115,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a7e7540e-d4c7-4d12-8ea8-835ca496cbf9")
+	)
+	(junction
+		(at 68.58 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aa37b02e-9751-5a8f-88d8-f7db6c8655f7")
 	)
 	(no_connect
 		(at 175.26 86.36)
@@ -6179,7 +6191,7 @@
 				)
 			)
 		)
-		(property "MPN" "USBLC6-2SC6"
+		(property "MPN" "USBLC6-2SC6Y"
 			(at 81.28 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -6201,7 +6213,7 @@
 				)
 			)
 		)
-		(property "Mouser" "511-USBLC6-2SC6"
+		(property "Mouser" "511-USBLC6-2SC6Y"
 			(at 81.28 114.3 0)
 			(hide yes)
 			(show_name no)

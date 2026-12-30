@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20261025)
+	(version 20261130)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "59dcfe79-3810-41d2-b5a0-c5bb66d5be11")
@@ -2392,6 +2392,12 @@
 		(uuid "68148281-ce5d-439f-8f45-8cf3ab95887e")
 	)
 	(junction
+		(at 264.16 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "798ac225-4d99-5b05-b82a-696e4ba43551")
+	)
+	(junction
 		(at 40.64 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2444,12 +2450,12 @@
 		(uuid "2ef06262-2a47-49f8-a93e-7cf3072effde")
 	)
 	(no_connect
-		(at 58.42 78.74)
-		(uuid "e46a51a2-61fd-4fbc-9c6c-5051d075d68b")
-	)
-	(no_connect
 		(at 254 78.74)
 		(uuid "7f9e42cd-b309-4832-95bd-d5cfb0fcf2cc")
+	)
+	(no_connect
+		(at 58.42 78.74)
+		(uuid "e46a51a2-61fd-4fbc-9c6c-5051d075d68b")
 	)
 	(wire
 		(pts
@@ -2722,6 +2728,17 @@
 	)
 	(wire
 		(pts
+			(xy 264.16 66.04) (xy 271.78 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 153 77 0 1)
+		)
+		(uuid "6a7a85cd-955e-5219-a308-f42d364236c0")
+	)
+	(wire
+		(pts
 			(xy 111.76 91.44) (xy 129.54 91.44)
 		)
 		(stroke
@@ -2798,7 +2815,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 66.04) (xy 271.78 66.04)
+			(xy 259.08 66.04) (xy 264.16 66.04)
 		)
 		(stroke
 			(width 0)
@@ -4630,7 +4647,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Connector_Generic:Conn_01x15")
 		(lib_id "Connector_Generic:Conn_01x15")
 		(at 63.5 81.28 0)
 		(unit 1)
@@ -4666,6 +4682,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 63.5 81.28 0)
@@ -4683,24 +4704,44 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "MPN" "BM15B-GHS-TBT(LF)(SN)"
 			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "JST"
 			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Mouser" "306-BM15BGHSTBTLFSNN"
 			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "050637a7-2a7e-4355-80df-41d36ca59515")

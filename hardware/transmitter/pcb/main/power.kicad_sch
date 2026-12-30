@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20261025)
+	(version 20261130)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "519b26f7-df87-4f0b-ac89-bb458a4b5dc9")
@@ -7225,6 +7225,12 @@
 		(uuid "3725e591-a83a-4725-ab34-80e07b72a991")
 	)
 	(junction
+		(at 83.82 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "516780e8-1d25-51e2-ba03-a6d1da8d557f")
+	)
+	(junction
 		(at 30.48 193.04)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7309,6 +7315,12 @@
 		(uuid "a78eec19-5f12-468b-80f4-5b211f2f8295")
 	)
 	(junction
+		(at 289.56 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "af119cc3-bdc7-58ec-8426-355d5ef13854")
+	)
+	(junction
 		(at 228.6 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7339,6 +7351,12 @@
 		(uuid "c616c5be-8bce-42a0-9a82-61eaa1db47b2")
 	)
 	(junction
+		(at 322.58 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c83e6567-009f-58f9-9aaf-b5726f51dfb3")
+	)
+	(junction
 		(at 307.34 149.86)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7349,6 +7367,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ceadf55b-9e07-4420-9dda-7707f72626e7")
+	)
+	(junction
+		(at 96.52 182.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d3830f36-4610-53ca-8b72-e18dbafc592c")
 	)
 	(junction
 		(at 144.78 78.74)
@@ -11655,7 +11679,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-07100RL"
+		(property "MPN" "RC0805FR-10100RL"
 			(at 287.02 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -11677,7 +11701,7 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0805FR-07100RL"
+		(property "Mouser" "603-RC0805FR-10100RL"
 			(at 287.02 63.5 0)
 			(hide yes)
 			(show_name no)

@@ -25,7 +25,7 @@ Quelle der Baseline: BOM.md vom 2026-08-08 (gelöscht 2026-12-05, veraltet) und 
 | RTC (Main) | PCF85263AT/AJ (NXP) | SO-8, Quarz 32,768 kHz (Last intern 6/7/12,5 pF wählbar), Batterie-Umschaltung eingebaut, 0x51, 320 nA | placed | U401; Mouser 771-PCF85263AT/AJ, 154761 auf Lager, ab 1,30 €; Symbol `Timer_RTC:PCF85263AT`, Footprint `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm`; C401/C403 100 nF; INTA unbenutzt (Standard nach Reset: 32,768 kHz); [Notizen](../parts/PCF85263AT/notes.md); Alternative MCP7940N-I/SN (Mouser 579-MCP7940N-I/SN, ab 0,731 €, [Notizen](../parts/MCP7940N/notes.md)) |
 | Quarz RTC | LFXTAL084885 (IQD) | 32,768 kHz, 6 pF, 3,2 × 1,5 mm | placed | Y401; Mouser 449-LFXTAL084885, 32845 auf Lager, ab 0,783 €; Footprint `Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm`; Firmware muss CL im PCF85263A auf 6 pF stellen (Standard 7 pF) |
 | Batteriehalter RTC | Keystone 500 (12 mm, THT) | CR1220 | placed | BT401; Mouser 534-500, 33911 auf Lager, ab 1,27 €; Footprint `Battery:BatteryHolder_Keystone_500` passt bei Abstand (9,98 mm) und Bohrung (1,0 mm); Keystone nennt als Zellen BR1212, CR1216, CL1220 und CR1225 (CR1220 nicht ausdrücklich, Passform prüfen); Pad 1 = Plus nicht belegt |
-| USB-ESD | USBLC6-2SC6 (ST) | Schutz D+/D−, Pin 5 an VBUS | placed | U302; Mouser 511-USBLC6-2SC6, 168029 auf Lager, ab 0,464 €; SOT-23-6; Werte aus Slkor-Datenblatt (Rev.1), ST-Datenblatt nicht geprüft; [Notizen](../parts/USBLC6-2SC6/notes.md) |
+| USB-ESD | USBLC6-2SC6Y (ST) | Schutz D+/D−, Pin 5 an VBUS | placed | U302; Mouser 511-USBLC6-2SC6Y, 86607 auf Lager (2026-12-30; USBLC6-2SC6 bei Mouser 0, 175 Tage); Automotive-Variante, gleiches Gehäuse und gleiche Pinbelegung; SOT-23-6; Werte aus Slkor-Datenblatt (Rev.1), ST-Datenblatt nicht geprüft; [Notizen](../parts/USBLC6-2SC6/notes.md) |
 | Antenne | U.FL | 2,4 GHz extern | candidate | am Modul integriert (-1U), kein eigenes Symbol |
 | Display / Touch | Waveshare 3.5inch Capacitive Touch LCD (SKU 29318; ST7796S / FT6336U, IPS 480×320) | Modul, nicht auf der PCB | gewählt | an J401 (JST GH 15-polig); Bezug bei Waveshare, etwa 19 $ (nicht bei Mouser); das beigelegte GH1.25-Kabel endet auf Dupont-Buchsen und passt nicht, Kabel selbst crimpen (siehe Display-Kabel) |
 | microSD | DM3AT-SF-PEJM5 (Hirose) | geteilter SPI2 | placed | J402; Mouser 798-DM3AT-SF-PEJM5, 83734 auf Lager (2026-12-05); 10 kΩ Pull-ups R403–R407 an CS, CMD, DAT0, DAT1, DAT2, C402 100 nF + C404 10 µF an VDD; Nutzer hat funktionierendes Symbol und Footprint, wird später getauscht (Standard-Symbol ist Platzhalter) |
@@ -81,7 +81,7 @@ Kauf bei Mouser, Bestückung selbst (Heizplatte und Schablone). Nummern und Lage
 | R207, R208, R212, R214, R215, R216, R219, R220, R221, R224 | 100 kΩ, 1 % | 0805 | RC0805FR-07100KL (Yageo) | 603-RC0805FR-07100KL | 1,4 Mio. |
 | R205, R213, R301, R403–R408, R503 | 10 kΩ, 1 % | 0805 | RC0805FR-0710KL (Yageo) | 603-RC0805FR-0710KL | 4,2 Mio. |
 | R206 | 68,1 kΩ, 1 % | 0805 | RC0805FR-0768K1L (Yageo) | 603-RC0805FR-0768K1L | 48 k |
-| R211 | 100 Ω, 1 % | 0805 | RC0805FR-07100RL (Yageo) | 603-RC0805FR-07100RL | 152 k |
+| R211 | 100 Ω, 1 % | 0805 | RC0805FR-10100RL (Yageo) | 603-RC0805FR-10100RL | 41 k (2026-12-30; RC0805FR-07100RL bei Mouser 0, 112 Tage) |
 | R223 | 220 Ω, 1 % | 0805 | RC0805FR-13220RL (Yageo) | 603-RC0805FR-13220RL | 49 k |
 | R302, R303 | 5,1 kΩ, 1 % | 0805 | RC0805FR-075K1L (Yageo) | 603-RC0805FR-075K1L | 120 k |
 | R401, R402, R501, R502 | 4,7 kΩ, 1 % | 0805 | RC0805FR-074K7L (Yageo) | 603-RC0805FR-074K7L | 162 k |

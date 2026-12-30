@@ -452,3 +452,14 @@ Entscheidung (Nutzer): Display ist das Waveshare 3.5inch Capacitive Touch LCD (4
 - J401 ist jetzt JST GH 15-polig stehend (BM15B-GHS-TBT, Mouser 306-BM15BGHSTBTLFSNN) in der Pinfolge des Moduls (architecture.md). Liegende Variante SM15B-GHS-TB war nicht lieferbar.
 - MISO und SD_CS des Moduls bleiben offen: Der TXS0108E auf dem Modul sitzt sonst am MISO der eigenen microSD; die TF-Karte des Moduls wird nicht gebraucht (SD_CS ist auf dem Modul hochgezogen). LCD- und Touch-Reset teilen IO21. Backlight direkt von IO48 (auf dem Modul schaltet ein SS8050, high = an).
 - VCC und 3V3 des Moduls liegen beide an +3V3.
+
+## 2026-12-30: Bestellvorbereitung Main-PCB
+
+Entscheidungen (Nutzer) nach dem Fertigungs-Review (.backplane/review.md):
+- U302: USBLC6-2SC6Y (ST, Mouser 511-USBLC6-2SC6Y) statt USBLC6-2SC6; die Standardvariante ist bei Mouser nicht auf Lager (175 Tage). Gleiches SOT-23-6, gleiche Pinbelegung.
+- R211: RC0805FR-10100RL (Yageo, Mouser 603-RC0805FR-10100RL) statt RC0805FR-07100RL (bei Mouser 0, 112 Tage). Gleicher Wert, 1 %, 0805; nur andere Verpackung.
+- Silk: alle 316 Footprint-Silk-Linien von 0,12 mm auf 0,15 mm (Mindestbreite des Fertigers).
+- J302: Abstand der GND-Pads zu den NPTH-Stiften 0,194 mm (Fertiger 0,2 mm) wird akzeptiert; es ist das Land Pattern des Herstellers, Regel J302_vendor_pattern bleibt.
+- Schablone wird mit den Platinen bestellt.
+- CI auf KiCad 10.99.0-bp.17.4 (Dateien sind jetzt mit dieser Version gespeichert).
+- Größe und Lage im Gehäuse: das neue Gehäuse liegt nicht im Repo; das klärt die Mechanik-Session.
