@@ -19,7 +19,7 @@ permissions:
 env:
   # The KiCad the design files are saved with (Backplane's build of KiCad
   # master). Raise it together with the version the boards are edited in.
-  KICAD_VERSION: 10.99.0-bp.13.5
+  KICAD_VERSION: 10.99.0-bp.17.4
 
 jobs:
   check:
