@@ -13,8 +13,10 @@ import layout as L
 
 STANDARD = (4, 5, 6, 8, 10, 12, 14, 16, 20)
 INSERT_LEN = {"M3": 4.0, "M2": 4.0, "M4": P.M4_INSERT_LEN}
-SHANK_D = {"M3": 3.0, "M2.5": 2.5, "M4": 4.0}
-HEAD = {"M3": (5.5, 3.0), "M2.5": (4.5, 2.5)}   # socket head cap screw (ISO 4762): diameter, height
+SHANK_D = {"M2": 2.0, "M3": 3.0, "M2.5": 2.5, "M4": 4.0}
+HEAD = {"M3": (5.5, 3.0), "M2.5": (4.5, 2.5), "M2": (3.8, 2.0)}   # socket head cap screw (ISO 4762): diameter, height
+POCKET_D = {"M3": P.M3_POCKET_D, "M2": P.M2_POCKET_D}
+POCKET_H = {"M3": P.M3_POCKET_H, "M2": P.M2_POCKET_H}
 EPS = 0.01
 
 
@@ -43,8 +45,8 @@ def _pair(name, xe, ye, seat, clamp, insert_z0, direction, size="M3"):
     """A screw whose head rests on `seat` (z of the face under the head), through `clamp` mm of material
     into an insert starting at insert_z0."""
     insert = Fastener(f"{name}_i", "insert", size, xe, ye, insert_z0 + EPS, INSERT_LEN[size] - 2 * EPS,
-                      P.M3_POCKET_D - 0.1)
-    n = longest(clamp, P.M3_POCKET_H)
+                      POCKET_D[size] - 0.1)
+    n = longest(clamp, POCKET_H[size])
     hd, hh = HEAD[size]
     if direction == "down":
         screw = Fastener(f"{name}_s", "screw", size, xe, ye, seat - n, n, SHANK_D[size], "shcs", seat + EPS,
@@ -67,11 +69,11 @@ def fasteners():
     for i, s in enumerate(L.housing_screws()):             # from below through the plate into the housing
         out += _pair(f"F_housing{i}", s.xe, s.ye, plate_bottom, P.PLATE_T + 0.2, P.CASE_H + 0.2, "up")
     for i, s in enumerate(x for x in L.supports() if x.carries in ("main_pcb", "io_pcb")):
-        top = P.BOTTOM_T + s.h                             # through the board (1.6) into the standoff
-        out += _pair(f"F_board{i}", s.xe, s.ye, top + 1.6, 1.6, top - INSERT_LEN["M3"], "down")
-    by = L.BATTERY[1]
+        top = L.ev(s.ze) + s.h                             # through the board (1.6) into the standoff
+        out += _pair(f"F_board{i}", s.xe, s.ye, top + P.BOARD_T, P.BOARD_T, top - INSERT_LEN["M2"], "down", "M2")
+    hx, by = L.HATCH
     for i, sx in enumerate((1, -1)):                       # hatch: sunk from below like the bottom
-        out += _pair(f"F_hatch{i}", f"{sx}*(BATT_HATCH_X/2 - 5)", by, P.CBORE_DEPTH, P.HATCH_T - P.CBORE_DEPTH,
+        out += _pair(f"F_hatch{i}", f"({hx}) + {sx}*(BATT_HATCH_X/2 - 5)", by, P.CBORE_DEPTH, P.HATCH_T - P.CBORE_DEPTH,
                      P.HATCH_T, "up")
     for c in (c for c in L.cutouts() if c.kind == "joystick"):   # M2.5 x 14 into the joystick box (datasheet)
         for k, (dx, dy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
@@ -87,10 +89,28 @@ def fasteners():
     return out
 
 
+def face_fasteners():
+    """The same for the tilted display housing, in the frame of its face (z = w, along the normal)."""
+    out = []
+    bar_front = L.ev(L.BAR_W0)
+    bar_back = bar_front - P.DISP_BAR[2]
+    for i, (u, v) in enumerate(L.bar_bosses()):            # bars into the housing
+        out += _pair(f"F_bar{i}", u, v, bar_back, P.DISP_BAR[2], bar_front, "up")
+    for i, (u, v) in enumerate(L.display_nuts()):          # bars into the spacers of the module
+        n = longest(P.DISP_BAR[2], P.DISP_NUT[1])
+        out.append(Fastener(f"F_disp{i}_s", "screw", "M3", u, v, bar_back, n, SHANK_D["M3"], "shcs",
+                            bar_back - HEAD["M3"][1] - EPS, "up", f"V_display_nut{i}"))
+    nav_top = -P.HOUSING_WALL - P.TACT_BODY[2]             # nav carrier
+    for i, sx in enumerate((-1, 1)):
+        out += _pair(f"F_nav{i}", f"{sx}*NAV_BOARD_HOLE", "NAV_ROW_FROM_FRONT", nav_top - P.NAV_BOARD[2], P.NAV_BOARD[2],
+                     nav_top, "up", "M2")
+    return out
+
+
 def bom() -> Counter:
     """(kind, size, length, head) -> count. Nuts come with their switches; their size is the part."""
     count = Counter()
-    for f in fasteners():
+    for f in fasteners() + face_fasteners():
         if f.kind == "screw":
             count[("screw", f.size, int(f.length), f.head)] += 1
         elif f.kind == "insert":

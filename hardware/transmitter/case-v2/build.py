@@ -16,12 +16,10 @@ from scb import Script  # noqa: E402
 HERE = Path(__file__).resolve().parent
 
 DRIVING = {
-    "PANEL_W": "top-plate area width, 240–280 mm",
-    "PANEL_D": "top-plate area depth, 180–195 mm",
+    "PANEL_W": "top-plate area width, 248–280 mm",
+    "PANEL_D": "top-plate area depth, 185–195 mm",
     "CASE_H": "bottom face to plate top, 40–55 mm",
-    "TILT_DEG": "display tilt toward the user, 10–25 deg",
-    "DISP_PCB_W": "display module PCB width, 100–112 mm",
-    "DISP_PCB_D": "display module PCB depth, 62–74 mm",
+    "TILT_DEG": "display tilt toward the user, 12–25 deg",
 }
 
 
@@ -49,14 +47,16 @@ def box(s: Script, b: L.Box, body: str) -> None:
           name=body, body_name=body)
 
 
-ROUND = {"speaker", "vib_motor"}
+def axis_cylinder(s: Script, b: L.Box, name: str, **op) -> None:
+    """The cylinder along b.axis (X) that fills the layout Box."""
+    s.cmd("solid.cylinder", diameter=b.h, height=b.w, axis="X", base=[f"({b.xe}) - {b.w / 2}", b.ye, f"{b.ze} + {b.h / 2}"],
+          name=name, **op)
 
 
 def vitamins(s: Script) -> None:
     for b in L.control_bodies() + L.inner_parts():
-        if b.name in ROUND:
-            s.cmd("solid.cylinder", diameter=b.w, height=b.h, base=[b.xe, b.ye, b.ze], operation="new",
-                  name=f"V_{b.name}", body_name=f"V_{b.name}")
+        if b.axis:
+            axis_cylinder(s, b, f"V_{b.name}", operation="new", body_name=f"V_{b.name}")
         else:
             box(s, b, f"V_{b.name}")
 
@@ -256,23 +256,22 @@ def housing(s: Script) -> None:
 
     # Bosses behind the face (joined), then the openings and insert pockets (cut).
     inner = "-HOUSING_WALL"
-    boss_h = P.DISP_STACK_H - P.DISP_PCB[2]
+    boss_h = P.DISP_NUT_DEPTH
     joins, cuts = [], []
-    for i, (du, dv) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
-        u, v = f"{du}*{P.DISP_HOLES[0] / 2}", f"{L.DISP_V} + {dv}*{P.DISP_HOLES[1] / 2}"
-        local_cyl(s, f"DispBoss{i}", u, v, f"{inner} - {boss_h}", "DISP_BOSS_D", boss_h + 0.5)
-        local_cyl(s, f"DispPocket{i}", u, v, f"{inner} - {boss_h} - 1", "M2_POCKET_D", "M2_POCKET_H + 1")
+    for i, (u, v) in enumerate(L.bar_bosses()):        # the display bars screw onto these, M3
+        local_cyl(s, f"DispBoss{i}", u, v, f"{inner} - {boss_h}", 7, boss_h + 0.5)
+        local_cyl(s, f"DispPocket{i}", u, v, f"{inner} - {boss_h} - 1", "M3_POCKET_D", "M3_POCKET_H + 1")
         joins.append(f"DispBoss{i}")
         cuts.append(f"DispPocket{i}")
     nav_h = P.TACT_BODY[2]
     for i, du in enumerate((-1, 1)):
         u = f"{du}*NAV_BOARD_HOLE"
-        local_cyl(s, f"NavBoss{i}", u, "NAV_ROW_FROM_FRONT", f"{inner} - {nav_h}", "DISP_BOSS_D", nav_h + 0.5)
+        local_cyl(s, f"NavBoss{i}", u, "NAV_ROW_FROM_FRONT", f"{inner} - {nav_h}", "NAV_BOSS_D", nav_h + 0.5)
         local_cyl(s, f"NavPocket{i}", u, "NAV_ROW_FROM_FRONT", f"{inner} - {nav_h} - 1", "M2_POCKET_D",
                   "M2_POCKET_H + 1")
         joins.append(f"NavBoss{i}")
         cuts.append(f"NavPocket{i}")
-    win = L.LocalBox("DispWindow", "0", L.DISP_V, f"{inner} - 1", P.DISP_AA[0] + 1, P.DISP_AA[1] + 1, P.HOUSING_WALL + 2)
+    win = L.LocalBox("DispWindow", "0", L.DISP_V, f"{inner} - 1", P.DISP_AA[0] + 2, P.DISP_AA[1] + 2, P.HOUSING_WALL + 2)
     local_box(s, "DispWindow", win)
     cuts.append("DispWindow")
     for c in (c for c in L.cutouts() if c.kind == "nav"):
@@ -282,7 +281,16 @@ def housing(s: Script) -> None:
     for b in L.housing_vitamins():
         local_box(s, f"V_{b.name}", b)
         vit.append(f"V_{b.name}")
-    to_face(s, joins + cuts + vit, "Face")
+    bars = []
+    for b in L.display_bars():
+        local_box(s, b.name, b)
+        points = [p for p in L.bar_bosses() + L.display_nuts() if abs(L.ev(p[1]) - L.ev(b.ve)) < 0.01]
+        for i, (u, v) in enumerate(points):
+            s.cmd("solid.cylinder", diameter="M3_CLEAR_D", height=b.h + 2, base=[u, v, f"{b.we0} - 1"], operation="cut",
+                  targets=[b.name], name=f"BarHole_{b.name}{i}")
+        bars.append(b.name)
+    fast = [n for f in F.face_fasteners() for n in draw_fastener(s, f)]
+    to_face(s, joins + cuts + vit + bars + fast, "Face")
     s.cmd("solid.combine", target="housing", tools=joins, operation="join", name="HousingBosses")
     s.cmd("solid.combine", target="housing", tools=cuts, operation="cut", name="HousingOpenings")
 
@@ -308,44 +316,40 @@ def join_box(s: Script, name: str, body: str, x0: str, y0: str, z0: str, w: str,
 
 
 def battery_box(s: Script, sink: str) -> None:
-    """Walls around the battery pack (it rests on the hatch), an inward lip on top, and the opening for
-    its XH plug in the +x end wall. Joined to the bottom halves; walls across the seam are split there."""
-    by = L.BATTERY[1]
-    hx = "(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)"
-    hy = L.BATT_BOX_HALF_D
-    top = L.BATT_BOX_TOP
-    h = f"({top}) - ({sink})"
-    w = "BATT_BOX_WALL"
-    # (name, x0, x1, y0, depth, z0, height) -- x ranges never cross the seam
-    pieces = []
-    for side, (x0, x1) in (("r", ("PLATE_GAP", hx)), ("l", (f"-{hx}", "-PLATE_GAP"))):
-        pieces += [(f"BattWallS_{side}", x0, x1, f"({by}) - {hy}", w, sink, h),
-                   (f"BattWallN_{side}", x0, x1, f"({by}) + {hy} - {w}", w, sink, h),
-                   (f"BattLipS_{side}", x0, x1, f"({by}) - {hy}", f"{w} + BATT_LIP", f"({top}) - BATT_LIP_T", "BATT_LIP_T"),
-                   (f"BattLipN_{side}", x0, x1, f"({by}) + {hy} - {w} - BATT_LIP", f"{w} + BATT_LIP",
-                    f"({top}) - BATT_LIP_T", "BATT_LIP_T")]
-    for side, x0 in (("r", f"{hx} - {w}"), ("l", f"-{hx}")):
-        pieces += [(f"BattWallE_{side}", x0, f"{x0} + {w}", f"({by}) - {hy}", f"2*{hy}", sink, h)]
-    for side, x0 in (("r", f"{hx} - {w} - BATT_LIP"), ("l", f"-{hx} + {w}")):
-        pieces += [(f"BattLipE_{side}", x0, f"{x0} + BATT_LIP", f"({by}) - {hy}", f"2*{hy}", f"({top}) - BATT_LIP_T",
-                    "BATT_LIP_T")]
-    for name, x0, x1, y0, d, z0, hh in pieces:
-        body = "bottom_r" if name.endswith("_r") else "bottom_l"
-        join_box(s, name, body, x0, y0, z0, f"({x1}) - ({x0})", d, hh)
+    """Walls around the battery pack (it rests on the hatch) and the space for its plug, a lip over the
+    pack and two stops between pack and plug. Walls across the seam are split there."""
+    x0, x1, y0, y1 = L.BATT_BOX_X0, L.BATT_BOX_X1, L.BATT_BOX_Y0, L.BATT_BOX_Y1
+    top, w, lip = L.BATT_BOX_TOP, "BATT_BOX_WALL", "BATT_LIP"
+    h, lip_z = f"({top}) - ({sink})", f"({top}) - BATT_LIP_T"
+    pieces = []                                   # (name, body, x0, x1, y0, depth, z0, height)
+    for body, xa, xb in (("bottom_r", "PLATE_GAP", x1), ("bottom_l", x0, "-PLATE_GAP")):
+        pieces += [(f"BattWallS_{body}", body, xa, xb, y0, w, sink, h),
+                   (f"BattWallN_{body}", body, xa, xb, f"{y1} - {w}", w, sink, h),
+                   (f"BattLipS_{body}", body, xa, xb, y0, f"{w} + {lip}", lip_z, "BATT_LIP_T")]
+    pieces += [("BattWallE", "bottom_r", f"{x1} - {w}", x1, y0, f"{y1} - {y0}", sink, h),
+               ("BattWallW", "bottom_l", x0, f"{x0} + {w}", y0, f"{y1} - {y0}", sink, h),
+               ("BattLipE", "bottom_r", f"{x1} - {w} - {lip}", x1, y0, f"{y1} - {y0}", lip_z, "BATT_LIP_T")]
+    pack_y1 = f"({L.BATTERY[1]} + BATT_W/2 + 0.5)"
+    for i, x in enumerate(L.BATT_STOP_X):         # fin behind the pack, hooked over its top
+        body = half_of(x)
+        fin = (str(x - 1), str(x + 1))
+        pieces += [(f"BattStop{i}", body, *fin, pack_y1, f"{y1} - {w} + 0.5 - {pack_y1}", "BOTTOM_T + 0.5", f"({top}) - BOTTOM_T - 0.5"),
+                   (f"BattHook{i}", body, *fin, f"{pack_y1} - {lip}", f"{lip} + 0.5", lip_z, "BATT_LIP_T")]
+    for name, body, xa, xb, ya, d, z0, hh in pieces:
+        join_box(s, name, body, xa, ya, z0, f"({xb}) - ({xa})", d, hh)
 
 
-def battery_plug_hole(s: Script) -> None:
-    hx = "(BATT_L/2 + BATT_BOX_GAP + BATT_BOX_WALL)"
-    hole_y, hole_z = P.BATT_PLUG_HOLE
-    s.cmd("solid.box", length="BATT_BOX_WALL + 2", width=hole_y, height=hole_z,
-          corner=[f"{hx} - BATT_BOX_WALL - 1", f"({L.BATTERY[1]}) - {hole_y / 2}",
-                  f"({L.BATT_BOX_TOP}) - BATT_LIP_T - {hole_z}"],
-          operation="cut", targets=["bottom_r"], name="BattPlugHole")
+def battery_notch(s: Script) -> None:
+    """Slot in the wall toward the main board, open at the top: the board with its connector drops in."""
+    x = L.on_main(17, 0)[0]
+    z0 = "BOARD_Z - 0.5"
+    cut_box(s, "BattNotch", "bottom_l", x, f"{L.BATT_BOX_Y1} - BATT_BOX_WALL/2", "BATT_NOTCH_W", "BATT_BOX_WALL + 0.6",
+            z0, f"({L.BATT_BOX_TOP}) - ({z0}) + 1")
 
 
 def bottom(s: Script) -> None:
-    """Two flat bottom halves in the frame's bottom pocket with the tray bosses, standoffs, seam posts,
-    battery hatch, motor and speaker mounts; USB-C opening and bottom insert pockets in the frame."""
+    """Two flat bottom halves in the frame's bottom pocket with the tray bosses, board supports, seam posts,
+    battery box and hatch; wall openings, board pads and bottom insert pockets in the frame."""
     pw, pd = P.PANEL_W, P.PANEL_D
     rrect(s, "BottomSk", "PANEL_W - 2*PLATE_GAP", "PANEL_D - 2*PLATE_GAP", "CORNER_R - WALL_T - PLATE_GAP", (pw, pd))
     s.cmd("solid.extrude", distance="BOTTOM_T", operation="new", name="Bottom", body_name="Bottoms")
@@ -362,8 +366,9 @@ def bottom(s: Script) -> None:
                 join_box(s, f"SeamPost{sup.ye}_{body}", body, x0, f"({sup.ye}) - {sup.d / 2}", sink,
                          "SEAM_POST_X/2 - PLATE_GAP", sup.d, up(sup.h))
         else:
-            join_cylinder(s, f"Standoff_{sup.name}", half_of(sup.x0 + sup.w / 2), sup.xe, sup.ye, "STANDOFF_D",
-                          sink, up(sup.h))
+            on_ledge = sup.base == "ledge"
+            join_cylinder(s, f"Standoff_{sup.name}", "profile_rear" if on_ledge else half_of(sup.x0 + sup.w / 2),
+                          sup.xe, sup.ye, "STANDOFF_D", f"{sup.ze} - 0.5", up(sup.h))
     inner_x, inner_y = "PANEL_W/2 - LEDGE_W - 0.5", "PANEL_D/2 - LEDGE_W - 0.5"
     for i, (x, y) in enumerate(L.tray_points()):
         body, sx, sy = half_of(x), (1 if x > 0 else -1), (1 if y > 0 else -1)
@@ -376,15 +381,10 @@ def bottom(s: Script) -> None:
         rib_x0 = xe if sx > 0 else f"-({inner_x})"
         join_box(s, f"TrayRibX{i}", body, rib_x0, f"{ye} - 1.5", sink, f"{inner_x} - TRAY_GRID_X/2", "3",
                  up("TRAY_BOSS_H - BOTTOM_T"))
-    bx, by = L.BATTERY
+    bx, by = L.HATCH
     hatch_screw_x = "BATT_HATCH_X/2 - 5"
     for i, sx in enumerate((1, -1)):
-        join_cylinder(s, f"HatchBoss{i}", half_of(sx), f"{sx}*({hatch_screw_x})", by, 8, sink, up(6))
-    motor = next(b for b in L.inner_parts() if b.name == "vib_motor")
-    spk = next(b for b in L.inner_parts() if b.name == "speaker")
-    join_cylinder(s, "MotorClip", half_of(L.ev(motor.xe)), motor.xe, motor.ye, "VIB_MOTOR_D + 4", sink, up("VIB_MOTOR_H"))
-    join_cylinder(s, "SpeakerRing", half_of(L.ev(spk.xe)), spk.xe, spk.ye, "SPK_OD + 4", sink, up(3))
-
+        join_cylinder(s, f"HatchBoss{i}", half_of(sx), f"({bx}) + {sx}*({hatch_screw_x})", by, 8, sink, up(6))
     aw, ad, ah = P.ANCHOR
     for a in L.cable_anchors():
         join_box(s, f"Anchor_{a.name}", half_of(L.ev(a.xe)), f"({a.xe}) - {aw / 2}", f"({a.ye}) - {ad / 2}", sink,
@@ -393,7 +393,7 @@ def bottom(s: Script) -> None:
     battery_box(s, sink)
 
     # --- cuts ---
-    battery_plug_hole(s)
+    battery_notch(s)
     sw, sh = P.ANCHOR_SLOT
     for a in L.cable_anchors():
         # slot for the cable tie, 0.3 into the bottom so its floor is not flush with the bottom's top face
@@ -406,8 +406,9 @@ def bottom(s: Script) -> None:
                              "M3_POCKET_H + 1")
         else:
             top = f"({sup.ze}) + {sup.h}"
-            cut_cylinder(s, f"StandoffInsert_{sup.name}", half_of(sup.x0 + sup.w / 2), sup.xe, sup.ye, "M3_POCKET_D",
-                         f"{top} - M3_POCKET_H", "M3_POCKET_H + 1")
+            body = "profile_rear" if sup.base == "ledge" else half_of(sup.x0 + sup.w / 2)
+            cut_cylinder(s, f"StandoffInsert_{sup.name}", body, sup.xe, sup.ye, "M2_POCKET_D",
+                         f"{top} - M2_POCKET_H", "M2_POCKET_H + 1")
     for i, (x, y) in enumerate(L.tray_points()):
         sx, sy = (1 if x > 0 else -1), (1 if y > 0 else -1)
         cut_cylinder(s, f"TrayInsert{i}", half_of(x), f"{sx}*TRAY_GRID_X/2", f"{sy}*TRAY_GRID_Y/2",
@@ -424,46 +425,42 @@ def bottom(s: Script) -> None:
         cut_box(s, f"BattHole_{body}", body, bx, by, "BATT_HOLE_X", "BATT_HOLE_Y", "-1", "BOTTOM_T + 2")
         cut_box(s, f"BattRebate_{body}", body, bx, by, "BATT_HATCH_X", "BATT_HATCH_Y", "-1", "HATCH_T + 1")
     for i, sx in enumerate((1, -1)):
-        cut_cylinder(s, f"HatchInsert{i}", half_of(sx), f"{sx}*({hatch_screw_x})", by, "M3_POCKET_D", "HATCH_T - 0.01",
+        cut_cylinder(s, f"HatchInsert{i}", half_of(sx), f"({bx}) + {sx}*({hatch_screw_x})", by, "M3_POCKET_D", "HATCH_T - 0.01",
                      "M3_POCKET_H + 1")
-    cut_cylinder(s, "MotorBore", half_of(L.ev(motor.xe)), motor.xe, motor.ye, "VIB_MOTOR_D + 0.3", "BOTTOM_T",
-                 "VIB_MOTOR_H + 1")
-    cut_cylinder(s, "SpeakerBore", half_of(L.ev(spk.xe)), spk.xe, spk.ye, "SPK_OD + 0.4", "BOTTOM_T", "4")
-    for i, (dx, dy) in enumerate([(0, 0)] + [(7 * c, 7 * w) for c, w in
-                                             ((1, 0), (0.5, 0.866), (-0.5, 0.866), (-1, 0), (-0.5, -0.866), (0.5, -0.866))]):
-        cut_cylinder(s, f"Grille{i}", half_of(L.ev(spk.xe)), f"({spk.xe}) + {dx:.3f}", f"({spk.ye}) + {dy:.3f}", 2.5,
-                     "-1", "BOTTOM_T + 2")
-    # USB-C through the left side profile
-    usb = next(b for b in L.inner_parts() if b.name == "usb_c")
-    usb_z = f"({usb.ze}) + {usb.h / 2}"
-    s.cmd("solid.box", length="WALL_T + 4", width="USBC_OPENING_W", height="USBC_OPENING_H",
-          corner=["-PANEL_W/2 - WALL_T - 2", f"({usb.ye}) - USBC_OPENING_W/2", f"{usb_z} - USBC_OPENING_H/2"],
-          operation="cut", targets=["profile_side_l"], name="UsbOpening")
-    for i, sy in enumerate((1, -1)):
-        s.cmd("solid.cylinder", diameter=2.4, height="WALL_T + 4", axis="X",
-              base=["-PANEL_W/2 - WALL_T - 2", f"({usb.ye}) + {sy}*USBC_PITCH/2", usb_z], operation="cut",
-              targets=["profile_side_l"], name=f"UsbScrew{i}")
+    for o in L.wall_openings():
+        if o.axis:
+            axis_cylinder(s, o, o.name, operation="cut", targets=[o.surface])
+        else:
+            cut_box(s, o.name, o.surface, o.xe, o.ye, o.w, o.d, o.ze, str(o.h))
+    sd = next(o for o in L.wall_openings() if o.name == "sd_opening")
+    rw, rh, rd = P.SD_RECESS                      # room for a fingertip on the outside
+    cut_box(s, "SdRecess", "profile_rear", sd.xe, "PANEL_D/2 + WALL_T", rw, 2 * rd, f"{sd.ze} + {sd.h / 2 - rh / 2}", str(rh))
     # the hatch itself
     s.cmd("solid.box", length="BATT_HATCH_X - 0.4", width="BATT_HATCH_Y - 0.4", height="HATCH_T",
           corner=[f"({bx}) - (BATT_HATCH_X - 0.4)/2", f"({by}) - (BATT_HATCH_Y - 0.4)/2", "0"], operation="new",
           name="Hatch", body_name="battery_hatch")
     for i, sx in enumerate((1, -1)):   # socket heads sunk from below: the bottom stays flat
-        cut_cylinder(s, f"HatchScrew{i}", "battery_hatch", f"{sx}*({hatch_screw_x})", by, "M3_CLEAR_D", "-1",
+        cut_cylinder(s, f"HatchScrew{i}", "battery_hatch", f"({bx}) + {sx}*({hatch_screw_x})", by, "M3_CLEAR_D", "-1",
                      "HATCH_T + 2")
-        cut_cylinder(s, f"HatchCbore{i}", "battery_hatch", f"{sx}*({hatch_screw_x})", by, "CBORE_D", "-1",
+        cut_cylinder(s, f"HatchCbore{i}", "battery_hatch", f"({bx}) + {sx}*({hatch_screw_x})", by, "CBORE_D", "-1",
                      "CBORE_DEPTH + 1")
 
 
+def draw_fastener(s: Script, f) -> list[str]:
+    """Screw (shank, head), insert or panel nut as keep-out bodies named F_*; returns their names."""
+    s.cmd("solid.cylinder", diameter=f.d, height=f.length, base=[f.xe, f.ye, f.z0], operation="new",
+          name=f.name, body_name=f.name)
+    if f.kind != "screw" or not f.head:
+        return [f.name]
+    hd, hh = F.HEAD[f.size]
+    s.cmd("solid.cylinder", diameter=hd, height=hh, base=[f.xe, f.ye, f.head_z0], operation="new",
+          name=f"{f.name}h", body_name=f"{f.name}h")
+    return [f.name, f"{f.name}h"]
+
+
 def fastener_bodies(s: Script) -> None:
-    """Screws (shank + head), inserts and panel nuts as keep-out bodies named F_*."""
-    from fasteners import HEAD
     for f in F.fasteners():
-        s.cmd("solid.cylinder", diameter=f.d, height=f.length, base=[f.xe, f.ye, f.z0], operation="new",
-              name=f.name, body_name=f.name)
-        if f.kind == "screw" and f.head:
-            hd, hh = HEAD[f.size]
-            s.cmd("solid.cylinder", diameter=hd, height=hh, base=[f.xe, f.ye, f.head_z0], operation="new",
-                  name=f"{f.name}h", body_name=f"{f.name}h")
+        draw_fastener(s, f)
 
 
 def main() -> None:

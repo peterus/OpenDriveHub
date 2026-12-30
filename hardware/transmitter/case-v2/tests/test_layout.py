@@ -97,14 +97,6 @@ def test_toggles_clear_joystick_sweep():
             assert dist_to_rect(j.x, j.y, rect(t)) >= P.JS_SWEEP_R, (j.name, t.name)
 
 
-@pytest.mark.parametrize("disp_w", [P.DISP_PCB_W, 112])
-def test_joystick_sweep_clears_housing(disp_w):
-    hx0, hy0, hx1, hy1 = (L.ev(e, DISP_PCB_W=disp_w) for e in
-                          (f"-({L.HOUSING_HALF_W})", L.HOUSING_Y0, L.HOUSING_HALF_W, L.HOUSING_Y1))
-    for j in joysticks():
-        assert dist_to_rect(j.x, j.y, (hx0, hy0, hx1, hy1)) >= P.JS_SWEEP_R + P.MIN_GAP, j.name
-
-
 def test_joystick_uses_datasheet_size():
     for j in joysticks():
         assert (j.w, j.keepout_w) == (41, 53.5)
@@ -146,49 +138,14 @@ def test_housing_footprint_follows_tilt():
     assert flat[3] == steep[3] == P.PANEL_D / 2 + P.HOUSING_OVERHANG
 
 
-def test_housing_screws_inside_footprint_at_tilt_ends():
-    for tilt in (10, 25):
-        hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=tilt)
-        for s in L.housing_screws():
-            x, y = L.ev(s.xe, TILT_DEG=tilt), L.ev(s.ye, TILT_DEG=tilt)
-            assert hx0 + 5 <= x <= hx1 - 5 and hy0 + 20 <= y <= hy1 - 6, (tilt, s)
-
-
 def test_cable_opening_under_housing():
     hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=25)
     x0, y0, x1, y1 = L.cable_opening()
     assert hx0 < x0 and x1 < hx1 and hy0 < y0 and y1 < P.PANEL_D / 2 - P.LEDGE_W
 
 
-def test_inner_parts_clear_ledges():
-    """Inside parts stay within the ledges, except the USB-C socket, which sits in a side profile."""
-    ix, iy = P.PANEL_W / 2 - P.LEDGE_W, P.PANEL_D / 2 - P.LEDGE_W
-    for b in L.inner_parts():
-        if b.name == "usb_c":
-            side = P.PANEL_D / 2 + P.WALL_T - P.CAP_LEN       # side profile spans |y| < side
-            assert -side < b.y0 and b.y1 < side, b.name
-        else:
-            assert -ix < b.x0 and b.x1 < ix and -iy < b.y0 and b.y1 < iy, b.name
-
-
 def boxes_overlap(a, b, gap=0.0):
     return a.x0 < b.x1 + gap and b.x0 < a.x1 + gap and a.y0 < b.y1 + gap and b.y0 < a.y1 + gap
-
-
-def test_tray_grid_clears_hatch():
-    hx, hy = P.BATT_HATCH
-    bx, by = L.ev(L.BATTERY[0]), L.ev(L.BATTERY[1])
-    for x, y in L.tray_points():
-        assert abs(x - bx) > hx / 2 + 5 or abs(y - by) > hy / 2 + 5, (x, y)
-
-
-def test_supports_clear_board_zones():
-    """Standoffs and seam posts never stand inside another board's zone in plan view."""
-    zones = {b.name: b for b in L.inner_parts()}
-    for sup in L.supports():
-        for name in ("io_pcb", "main_pcb", "battery"):
-            if sup.carries != name:
-                assert not boxes_overlap(sup, zones[name]), (sup.name, name)
 
 
 def test_seam_posts_under_seam_screws():
@@ -196,12 +153,6 @@ def test_seam_posts_under_seam_screws():
     posts = [p for p in L.supports() if p.carries == "plates"]
     for s in seam:
         assert any(p.x0 + 2 < s.x < p.x1 - 2 and p.y0 + 2 < s.y < p.y1 - 2 for p in posts), s
-
-
-def test_supports_clear_ledges():
-    ix, iy = P.PANEL_W / 2 - P.LEDGE_W, P.PANEL_D / 2 - P.LEDGE_W
-    for b in L.supports():
-        assert -ix < b.x0 and b.x1 < ix and -iy < b.y0 and b.y1 < iy, b.name
 
 
 def test_sticks_centred_on_their_plates():
@@ -261,19 +212,157 @@ def test_front_rear_profiles_fit_the_bed_in_one_piece():
     assert L.fits_bed(o["profile_front"].w, o["profile_front"].d, o["profile_front"].h)
 
 
-def test_battery_box_holds_the_pack():
+def test_joystick_sweep_clears_housing():
+    for j in joysticks():
+        assert dist_to_rect(j.x, j.y, L.housing_footprint()) >= P.JS_SWEEP_R + P.MIN_GAP, j.name
+
+
+def test_housing_screws_inside_footprint_at_tilt_ends():
+    for tilt in (12, 25):
+        hx0, hy0, hx1, hy1 = L.housing_footprint(tilt_deg=tilt)
+        for s in L.housing_screws():
+            x, y = L.ev(s.xe, TILT_DEG=tilt), L.ev(s.ye, TILT_DEG=tilt)
+            assert hx0 + 5 <= x <= hx1 - 5 and hy0 + 6 <= y <= hy1 - 6, (tilt, s)
+
+
+# --- inside: main board of pcb/main, battery box, IO board ---------------------------------------
+
+def part(name):
+    return next(b for b in L.inner_parts() if b.name == name)
+
+
+def z_range(b):
+    return L.ev(b.ze), L.ev(b.ze) + b.h
+
+
+def overlap_3d(a, b, gap=0.0):
+    (a0, a1), (b0, b1) = z_range(a), z_range(b)
+    return boxes_overlap(a, b, gap) and a0 < b1 + gap and b0 < a1 + gap
+
+
+THROUGH_WALL = {"usb_plug", "sd_card", "power_button"}
+
+
+def test_no_speaker_and_no_vibration_motor_in_v1():
+    # owner: both dropped for the first version
+    assert not {"speaker", "vib_motor"} & {b.name for b in L.inner_parts()}
+
+
+def test_main_board_matches_the_routed_pcb():
+    b = part("main_pcb")
+    assert (b.w, b.d) == (78, 64)
+    # USB-C and microSD face the rear wall, the battery connector faces the user
+    assert abs(b.y1 - P.PANEL_D / 2) <= 0.5
+    assert L.ev(L.on_main(34, 63.4)[1]) > L.ev(L.on_main(17, 0)[1])
+
+
+def test_inner_parts_clear_ledges():
+    """Parts stay inside the ledges in plan view, or stand between bottom and top ledge and inside the wall."""
+    ix, iy = P.PANEL_W / 2, P.PANEL_D / 2
+    for b in (b for b in L.inner_parts() if b.name not in THROUGH_WALL):
+        z0, z1 = z_range(b)
+        w = 0 if z0 >= P.BOTTOM_T + P.LEDGE_T and z1 <= P.CASE_H - P.PLATE_T - P.LEDGE_T else P.LEDGE_W
+        assert -ix + w <= b.x0 and b.x1 <= ix - w and -iy + w <= b.y0 and b.y1 <= iy - w, b.name
+
+
+def test_main_board_corners_clear_the_rounded_wall():
+    b, r = part("main_pcb"), P.CORNER_R - P.WALL_T
+    assert b.x0 >= -P.PANEL_W / 2 + r and b.x1 <= P.PANEL_W / 2 - r
+
+
+def test_inside_parts_do_not_overlap():
+    parts = L.inner_parts() + [b for b in L.control_bodies()]
+    for a, b in combinations(parts, 2):
+        if {a.name, b.name} == {"power_button", "power_nut"}:
+            continue
+        assert not overlap_3d(a, b), (a.name, b.name)
+
+
+def test_battery_box_clears_everything_but_its_plug():
     box = L.battery_box()
-    batt = next(b for b in L.inner_parts() if b.name == "battery")
-    gap = P.BATT_BOX_GAP
-    assert abs((box.x1 - box.x0) - (P.BATT[0] + 2 * (gap + P.BATT_BOX_WALL))) < 1e-6
-    assert box.x0 + P.BATT_BOX_WALL + gap <= batt.x0 + 1e-6 and batt.x1 <= box.x1 - P.BATT_BOX_WALL - gap + 1e-6
-    assert box.y0 + P.BATT_BOX_WALL + gap <= batt.y0 + 1e-6 and batt.y1 <= box.y1 - P.BATT_BOX_WALL - gap + 1e-6
-    # inside the ledges, the hatch opening lets the pack through
-    assert box.y1 <= P.PANEL_D / 2 - P.LEDGE_W - 0.5
-    assert P.BATT_HOLE_X >= P.BATT[0] + 2 and P.BATT_HOLE_Y >= P.BATT[1] + 2 * gap
+    for b in L.inner_parts() + L.control_bodies() + L.supports():
+        if b.name not in ("battery", "battery_plug"):
+            assert not overlap_3d(box, b, 0.2), b.name
 
 
-def test_battery_box_clears_main_board():
-    main = next(b for b in L.inner_parts() if b.name == "main_pcb")
-    assert L.ev(main.ze) >= L.battery_box_top() + 1
-    assert L.ev(main.ze) + main.h <= P.CASE_H - P.PLATE_T - 0.5
+def test_battery_box_clears_the_sticks_over_the_width_range():
+    box = L.battery_box()
+    for w in (248, 280):
+        edge = L.ev("PANEL_W/4", PANEL_W=w) - P.JS_BOX / 2
+        assert max(abs(box.x0), abs(box.x1)) + 0.5 <= edge, w
+
+
+def test_battery_box_holds_pack_and_plug():
+    box, batt, plug = L.battery_box(), part("battery"), part("battery_plug")
+    w, g = P.BATT_BOX_WALL, P.BATT_BOX_GAP
+    assert box.x0 + w + g <= batt.x0 + 1e-6 and batt.x1 <= box.x1 - w - g + 1e-6
+    assert box.y0 + w + g <= batt.y0 + 1e-6
+    # the board connector reaches through the wall, the plug has its own space beside the pack
+    main = part("main_pcb")
+    nose = main.y0 - 3.5
+    assert box.y1 <= main.y0 and box.y1 - w - 2 <= nose <= box.y1 - w, (nose, box.y1)
+    assert plug.y0 >= batt.y1 + 1 and box.x0 + w < plug.x0 and plug.x1 < box.x1 - w
+    # hatch opening: the pack passes, and it reaches under the plug
+    assert P.BATT_HOLE_X >= P.BATT[0] + 2 and P.BATT_HOLE_Y >= P.BATT[1] + 12
+
+
+def test_tray_grid_clears_hatch_and_boards():
+    hx, hy = P.BATT_HATCH
+    bx, by = L.ev(L.HATCH[0]), L.ev(L.HATCH[1])
+    for x, y in L.tray_points():
+        assert abs(x - bx) > hx / 2 + 5 or abs(y - by) > hy / 2 + 5, (x, y)
+    for n in ("main_pcb", "io_pcb"):                   # 3 mm for the solder pins under a board
+        assert z_range(part(n))[0] >= P.TRAY_BOSS_H + 3, n
+
+
+def test_board_supports_under_the_mounting_holes():
+    want = {(round(L.ev(x), 3), round(L.ev(y), 3)) for x, y in
+            (L.on_main(a, b) for a in (3.5, 74.5) for b in (3.5, 60.5))}
+    main = [s for s in L.supports() if s.carries == "main_pcb"]
+    assert {(round(L.ev(s.xe), 3), round(L.ev(s.ye), 3)) for s in main} == want
+    # the two at the wall stand on the frame ledge, the others on the bottom
+    assert sorted(s.base for s in main) == ["bottom", "bottom", "ledge", "ledge"]
+
+
+def test_supports_clear_ledges():
+    ix, iy = P.PANEL_W / 2 - P.LEDGE_W, P.PANEL_D / 2 - P.LEDGE_W
+    for b in (b for b in L.supports() if b.base == "bottom"):
+        assert -ix < b.x0 and b.x1 < ix and -iy < b.y0 and b.y1 < iy, b.name
+
+
+def test_wall_openings_hit_one_profile_between_the_ledges():
+    for o in L.wall_openings():
+        z0, z1 = z_range(o)
+        assert z0 >= P.BOTTOM_T + P.LEDGE_T and z1 <= P.CASE_H - P.PLATE_T - P.LEDGE_T, o.name
+        if o.surface == "profile_rear":
+            assert max(abs(o.x0), abs(o.x1)) < P.PROFILE_FR_LEN / 2 - 2, o.name
+        else:
+            assert max(abs(o.y0), abs(o.y1)) < P.PANEL_D / 2 + P.WALL_T - P.CAP_LEN - 2, o.name
+
+
+def test_power_button_and_antenna_have_a_place():
+    b, a = part("power_button"), part("antenna")
+    assert b.x0 < -P.PANEL_W / 2 and a.x0 <= -P.PANEL_W / 2 + 0.1       # left wall
+    assert a.y0 > b.y1 and part("main_pcb").x0 - a.x1 >= 10              # antenna 10 mm clear of the board
+
+
+def test_display_cable_path_is_short():
+    # straight line between the two connectors; the cable itself needs some slack on top
+    assert L.display_cable_straight() <= 50
+
+
+def test_display_module_matches_the_waveshare_drawing():
+    v = {b.name: b for b in L.housing_vitamins()}
+    assert (v["display_glass"].w, v["display_glass"].d) == (92.44, 61)
+    assert (v["display_pcb"].w, v["display_pcb"].d) == (83.44, 55.16)
+    us = sorted({round(L.ev(b.ue), 2) for n, b in v.items() if n.startswith("display_nut")})
+    assert abs((us[1] - us[0]) - (83.44 - 9.6)) < 0.01
+
+
+def test_display_bars_clear_the_plates_at_flat_tilt():
+    # lower bar plus screw head behind the tilted face, at the flattest tilt
+    from math import cos, radians, sin
+    t = radians(12)
+    v = L.ev(L.DISP_V) - P.DISP_NUT_PITCH[1] / 2 - 5.5 / 2
+    head = P.HOUSING_WALL + P.DISP_NUT_DEPTH + P.DISP_BAR[2] + 3
+    assert P.HOUSING_FRONT_H + v * sin(t) - head * cos(t) >= 0.3

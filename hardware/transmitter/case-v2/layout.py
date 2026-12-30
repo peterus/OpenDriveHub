@@ -58,6 +58,7 @@ class Box:
     d: float
     h: float
     surface: str = ""
+    axis: str = ""      # X/Y/Z: a cylinder along that axis filling the box
 
     @property
     def x0(self):
@@ -106,10 +107,10 @@ TOGGLE = ("PANEL_W/2 - 32", "PANEL_D/2 - 25")
 ILLUM = ("PANEL_W/4", "-PANEL_D/2 + 87")           # row just above (behind) the stick, centred on it
 ENCODER = ("PANEL_W/2 - 25", "PANEL_D/2 - 60")     # beside the display housing, under the toggles
 
-FACE_LEN = "DISP_PCB_D + DISP_BEZEL + NAV_STRIP"
+FACE_LEN = "DISP_GLASS_D + DISP_BEZEL + NAV_STRIP"
 HOUSING_Y1 = "PANEL_D/2 + HOUSING_OVERHANG"
 HOUSING_Y0 = f"{HOUSING_Y1} - ({FACE_LEN})*cos(TILT_DEG)"
-HOUSING_HALF_W = "DISP_PCB_W/2 + DISP_BEZEL + 3"
+HOUSING_HALF_W = "DISP_GLASS_W/2 + 10"
 NAV = ("0", f"{HOUSING_Y0} + NAV_ROW_FROM_FRONT*cos(TILT_DEG)")
 
 
@@ -178,30 +179,73 @@ def control_bodies():
     return out
 
 
-BATT_BOX_HALF_D = "(BATT_W/2 + BATT_BOX_GAP + BATT_BOX_WALL)"
-BATTERY = ("0", f"PANEL_D/2 - LEDGE_W - 1 - {BATT_BOX_HALF_D}")
+# --- Inside. The main PCB lies rear left with USB-C and microSD at the rear wall and its battery
+# connector toward the user, through the wall of the battery box in front of it; its display connector
+# is then right under the one of the display. The IO PCB has the right half.
+MAIN_Y0 = "(PANEL_D/2 - WALL_GAP - MAIN_PCB_D)"                 # front edge
+
+
+def on_main(xb, yb):
+    """Case position of a point of the main PCB, xb/yb measured from the top left corner of the board
+    file (yb down). The board is turned by 180 degrees: its bottom edge is at the rear wall."""
+    return f"MAIN_X1 - {xb}", f"{MAIN_Y0} + {yb}"
+
+
+BATT_BOX_Y1 = f"({MAIN_Y0} - 0.5)"                              # outer faces of the battery box
+BATT_BOX_Y0 = f"({BATT_BOX_Y1} - 2*BATT_BOX_WALL - BATT_HOLE_Y)"
+BATT_BOX_X0 = "(-39 - BATT_BOX_WALL)"
+BATT_BOX_X1 = f"({BATT_BOX_X0} + 2*BATT_BOX_WALL + BATT_HOLE_X)"
+HATCH = (f"({BATT_BOX_X0} + {BATT_BOX_X1})/2", f"({BATT_BOX_Y0} + {BATT_BOX_Y1})/2")
+BATTERY = (f"{BATT_BOX_X1} - BATT_BOX_WALL - BATT_BOX_GAP - BATT_L/2",
+           f"{BATT_BOX_Y0} + BATT_BOX_WALL + BATT_BOX_GAP + BATT_W/2")
 BATT_BOX_TOP = "HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T"     # the pack rests on the hatch
-MAIN_Z = f"{BATT_BOX_TOP} + 2"
-MAIN_Y = "PANEL_D/2 - LEDGE_W - 2 - MAIN_PCB_D/2"
-IO_X = "0"
-IO_Y = "-PANEL_D/2 + 60 + IO_PCB_D/2"
+BATT_STOP_X = (-12, 20)            # fins that keep the pack off its plug
+IO_X = "PANEL_W/2 - 46"
+IO_Y = "IO_PCB_Y"
+BOARD_TOP = "(BOARD_Z + BOARD_T)"
+WALL_MID_Y = "PANEL_D/2 + WALL_T/2"
+PWR_Z = "(BOTTOM_T + CASE_H - PLATE_T)/2"
 
 
 def inner_parts():
-    """Battery, main and IO PCB zones, speaker, vibration motor, USB-C pigtail."""
+    """Battery with its plug, both boards, what plugs into the main board from the rear, power button, antenna."""
+    e = 0.02
+    plug_x, usb_x, sd_x = (on_main(xb, 0)[0] for xb in (17, 34, 53))
+    plug_d = P.BATT_PLUG_SPACE + P.BATT_BOX_WALL - 1
     return [
         Box("battery", *BATTERY, "HATCH_T", *P.BATT),
-        Box("main_pcb", "0", MAIN_Y, MAIN_Z, P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
-        Box("io_pcb", IO_X, IO_Y, "BOTTOM_T + 3", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
-        Box("speaker", "-75", "PANEL_D/2 - 22", "BOTTOM_T", P.SPK_OD, P.SPK_OD, P.SPK_H),
-        Box("vib_motor", "35", "-PANEL_D/2 + 30", "BOTTOM_T", P.VIB_MOTOR_D, P.VIB_MOTOR_D, P.VIB_MOTOR_H),
-        Box("usb_c", "-PANEL_W/2 + 7.5", "PANEL_D/2 - 40", "BOTTOM_T + 8", 15, 13, 8),
+        Box("main_pcb", f"MAIN_X1 - MAIN_PCB_W/2", f"{MAIN_Y0} + MAIN_PCB_D/2", f"BOARD_Z + {e}",
+            P.MAIN_PCB_W, P.MAIN_PCB_D, P.MAIN_PCB_H),
+        Box("battery_plug", plug_x, f"{MAIN_Y0} - {e} - {plug_d / 2}", BOARD_TOP, 8.4, plug_d, 7),
+        Box("usb_plug", usb_x, f"PANEL_D/2 - WALL_GAP + {e} + 10", f"{BOARD_TOP} + 1.68 - 3.3", 12.4, 20, 6.6),
+        Box("sd_card", sd_x, f"PANEL_D/2 - WALL_GAP + {e} + 2.4", f"{BOARD_TOP} + 0.3", 11, 4.8, 1),
+        Box("io_pcb", IO_X, IO_Y, f"BOARD_Z + {e}", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
+        Box("power_button", f"-PANEL_W/2 + (PWR_DEPTH - WALL_T - 2)/2", "PWR_Y", f"{PWR_Z} - 5.9",
+            P.PWR_DEPTH + P.WALL_T + 2, 11.8, 11.8, axis="X"),
+        Box("power_nut", f"-PANEL_W/2 + {e} + {P.PWR_NUT[1] / 2}", "PWR_Y", f"{PWR_Z} - {P.PWR_NUT[0] / 2}",
+            P.PWR_NUT[1], P.PWR_NUT[0], P.PWR_NUT[0], axis="X"),
+        Box("antenna", f"-PANEL_W/2 + {e} + {P.ANTENNA[0] / 2}", "PANEL_D/2 - 38", "BOTTOM_T + LEDGE_T + 5", *P.ANTENNA),
+    ]
+
+
+def wall_openings():
+    """Openings in the frame wall; `surface` names the profile, z between the ledges."""
+    usb_x, sd_x = on_main(34, 0)[0], on_main(53, 0)[0]
+    through = P.WALL_T + 4
+    return [
+        Box("usb_opening", usb_x, WALL_MID_Y, f"{BOARD_TOP} + 1.68 - 4", P.USBC_OPENING_W, through, P.USBC_OPENING_H,
+            "profile_rear"),
+        Box("sd_opening", sd_x, WALL_MID_Y, "BOTTOM_T + LEDGE_T + 0.2", P.SD_OPENING_W, through, P.SD_OPENING_H,
+            "profile_rear"),
+        Box("power_opening", "-PANEL_W/2 - WALL_T/2", "PWR_Y", f"{PWR_Z} - PWR_CUT_D/2", through, P.PWR_CUT_D,
+            P.PWR_CUT_D, "profile_side_l", "X"),
     ]
 
 
 @dataclass(frozen=True)
 class Support(Box):
     carries: str = ""
+    base: str = "bottom"     # bottom | ledge (pad on the frame ledge of the rear profile)
 
 
 def battery_box_top() -> float:
@@ -210,21 +254,24 @@ def battery_box_top() -> float:
 
 def battery_box():
     """Outer box of the battery compartment walls (from the bottom's top face up to the lip)."""
-    w = P.BATT_L + 2 * (P.BATT_BOX_GAP + P.BATT_BOX_WALL)
-    d = P.BATT_W + 2 * (P.BATT_BOX_GAP + P.BATT_BOX_WALL)
-    return Box("battery_box", *BATTERY, "BOTTOM_T", w, d, battery_box_top() - P.BOTTOM_T)
+    w = P.BATT_HOLE_X + 2 * P.BATT_BOX_WALL
+    d = P.BATT_HOLE_Y + 2 * P.BATT_BOX_WALL
+    return Box("battery_box", *HATCH, "BOTTOM_T", w, d, battery_box_top() - P.BOTTOM_T)
 
 
 def supports():
-    """Standoffs from the bottom (main and IO PCB) and the posts under the plate seam.
-    Each spans ze..ze+h; `carries` names what sits on it."""
+    """Board supports (M2) on the bottom or, at the rear wall, on the frame ledge, and the posts under
+    the plate seam. Each spans ze..ze+h; `carries` names what sits on it."""
     out = []
+    lo, hi_x, hi_y = P.MAIN_HOLE_INSET, P.MAIN_PCB_W - P.MAIN_HOLE_INSET, P.MAIN_PCB_D - P.MAIN_HOLE_INSET
+    for i, (xb, yb) in enumerate(((lo, lo), (hi_x, lo), (lo, hi_y), (hi_x, hi_y))):
+        ledge = yb == hi_y
+        z0 = "BOTTOM_T + LEDGE_T" if ledge else "BOTTOM_T"
+        out.append(Support(f"main_support{i}", *on_main(xb, yb), z0, P.STANDOFF_D, P.STANDOFF_D, P.BOARD_Z - ev(z0),
+                           carries="main_pcb", base="ledge" if ledge else "bottom"))
     for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
-        out.append(Support(f"main_standoff{i}", f"{sx}*(MAIN_PCB_W/2 - 4)", f"({MAIN_Y}) + {sy}*(MAIN_PCB_D/2 - 4)",
-                           "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, ev(MAIN_Z) - P.BOTTOM_T,
-                           carries="main_pcb"))
-        out.append(Support(f"io_standoff{i}", f"({IO_X}) + {sx}*(IO_PCB_W/2 - 4)", f"({IO_Y}) + {sy}*(IO_PCB_D/2 - 4)",
-                           "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, 3, carries="io_pcb"))
+        out.append(Support(f"io_support{i}", f"({IO_X}) + {sx}*(IO_PCB_W/2 - 4)", f"({IO_Y}) + {sy}*(IO_PCB_D/2 - 4)",
+                           "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, P.BOARD_Z - P.BOTTOM_T, carries="io_pcb"))
     for y in ("-PANEL_D/2 + 15", "-PANEL_D/2 + 50"):
         out.append(Support(f"seam_post{y}", "0", y, "BOTTOM_T", *P.SEAM_POST, P.CASE_H - P.PLATE_T - P.BOTTOM_T,
                            carries="plates"))
@@ -260,15 +307,54 @@ class LocalBox:
     h: float
 
 
-DISP_V = "NAV_STRIP + DISP_PCB_D/2"          # display centre, up the face
+DISP_V = "NAV_STRIP + 0.5 + DISP_GLASS_D/2"          # display centre, up the face
+
+
+def display_nuts():
+    """(u, v) of the module's four threaded spacers."""
+    pu, pv = P.DISP_NUT_PITCH
+    return [(f"DISP_PCB_DU + {su * pu / 2}", f"{DISP_V} + {sv * pv / 2}") for sv in (-1, 1) for su in (-1, 1)]
+
+
+def bar_bosses():
+    return [(f"{su}*DISP_BAR_BOSS_U", f"{DISP_V} + {sv * P.DISP_NUT_PITCH[1] / 2}") for sv in (-1, 1) for su in (-1, 1)]
+
+
+BAR_W0 = "-HOUSING_WALL - DISP_NUT_DEPTH - 0.01"      # face of the bars toward the module
+
+
+def display_bars():
+    return [LocalBox(f"display_bar_{n}", "0", f"{DISP_V} + {sv * P.DISP_NUT_PITCH[1] / 2}",
+                     f"{BAR_W0} - {P.DISP_BAR[2]}", *P.DISP_BAR) for n, sv in (("lo", -1), ("hi", 1))]
+
+
+def face_point(v: str, w: float):
+    """(y, z) in the case of a point on the tilted face frame: v up the face, w along its normal."""
+    from math import sin
+    vv, t = ev(v), radians(P.TILT_DEG)
+    return ev(HOUSING_Y0) + vv * _cos(t) - w * sin(t), P.CASE_H + P.HOUSING_FRONT_H + vv * sin(t) + w * _cos(t)
+
+
+def display_cable_straight() -> float:
+    """Straight distance between the display connector and J401 of the main PCB (top of each part)."""
+    y, z = face_point(DISP_V, -P.HOUSING_WALL - 6.3 - 4.25)
+    jx, jy = (ev(e) for e in on_main(4.4, 32.6))
+    return ((P.DISP_CONN_U - jx) ** 2 + (y - jy) ** 2 + (z - (ev(BOARD_TOP) + 4.25)) ** 2) ** 0.5
 
 
 def housing_vitamins():
-    """Display (PCB and glass) and nav parts behind the tilted face."""
-    glass_h = P.DISP_STACK_H - P.DISP_PCB[2]
-    out = [LocalBox("display_glass", "0", DISP_V, f"-HOUSING_WALL - {glass_h}", *P.DISP_AA, glass_h),
-           LocalBox("display_pcb", "0", DISP_V, "-HOUSING_WALL - DISP_STACK_H", P.DISP_PCB_W, P.DISP_PCB_D,
-                    P.DISP_PCB[2])]
+    """Display module and nav parts behind the tilted face."""
+    g, (pw, pd, pt), nut = P.DISP_GLASS_T, P.DISP_PCB, P.DISP_NUT
+    pcb_front = P.DISP_NUT_DEPTH - nut[1] - pt
+    e = 0.01
+    out = [LocalBox("display_glass", "0", DISP_V, f"-HOUSING_WALL - {g}", P.DISP_GLASS_W, P.DISP_GLASS_D, g - e),
+           LocalBox("display_panel", "DISP_PCB_DU", DISP_V, f"-HOUSING_WALL - {pcb_front} + {e}", *P.DISP_PANEL[:2],
+                    pcb_front - g - 2 * e),
+           LocalBox("display_pcb", "DISP_PCB_DU", DISP_V, f"-HOUSING_WALL - {pcb_front + pt}", pw, pd, pt),
+           LocalBox("display_conn", "DISP_CONN_U", DISP_V, f"-HOUSING_WALL - {pcb_front + pt + P.DISP_CONN[2] + e}",
+                    *P.DISP_CONN)]
+    for i, (u, v) in enumerate(display_nuts()):
+        out.append(LocalBox(f"display_nut{i}", u, v, "-HOUSING_WALL - DISP_NUT_DEPTH", nut[0], nut[0], nut[1] - e))
     for i in range(4):
         out.append(LocalBox(f"nav{i + 1}", nav_u(i), "NAV_ROW_FROM_FRONT",
                             f"-HOUSING_WALL - {P.TACT_BODY[2]}", P.TACT_BODY[0], P.TACT_BODY[1], P.TACT_BODY[2]))
@@ -280,18 +366,18 @@ def housing_vitamins():
 def housing_screws():
     """M3 from below through the plates into inserts in the housing."""
     x = f"{HOUSING_HALF_W} - HOUSING_WALL - 3"     # boss (Ø7) merges into the side wall
-    out = [Screw(x, y, P.CBORE_D, "housing") for y in (f"{HOUSING_Y0} + 30", f"{HOUSING_Y1} - 20")]
+    out = [Screw(x, y, P.CBORE_D, "housing") for y in (f"{HOUSING_Y0} + 9", f"{HOUSING_Y1} - 20")]
     return out + [Screw(neg(s.xe), s.ye, s.d, s.support) for s in out]
 
 
 def cable_opening():
     """(x0, y0, x1, y1) of the opening in the plates under the housing for display and nav cables."""
-    return -30, 20, 30, 50
+    return -44, 45, 44, 80
 
 
 def cable_anchors():
     w, d, h = P.ANCHOR
-    pts = [("-50", "-40"), ("50", "-40"), ("-50", "30"), ("50", "30"), ("-100", "20"), ("100", "20")]
+    pts = [("-70", "10"), ("-110", "-10"), ("-20", "-36"), ("20", "-36"), ("110", "-28"), ("60", "75"), ("20", "75")]
     return [Box(f"anchor{i}", x, y, "BOTTOM_T", w, d, h) for i, (x, y) in enumerate(pts)]
 
 
@@ -331,5 +417,6 @@ def printed_outlines():
     o += [Outline(f"plate_{s}", P.PANEL_W / 2, P.PANEL_D, P.PLATE_T) for s in ("l", "r")]
     o.append(Outline("housing", hx1 - hx0, hy1 - hy0, housing_face_len()))
     o += [Outline(f"bottom_{s}", P.PANEL_W / 2, P.PANEL_D, P.TRAY_BOSS_H) for s in ("l", "r")]  # inside the frame
+    o += [Outline(b.name, b.w, b.d, b.h) for b in display_bars()]
     o.append(Outline("battery_hatch", *P.BATT_HATCH, P.BOTTOM_T))
     return o

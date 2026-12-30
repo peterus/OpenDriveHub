@@ -6,8 +6,8 @@ display), Z up, z = 0 the bottom face, origin at the centre of the case footprin
 """
 
 # --- Case (driving parameters carry their allowed range) ---
-PANEL_W = 250          # top-plate area width, 240–280
-PANEL_D = 190          # top-plate area depth, 180–195 (owner: closer to square, not a long box)
+PANEL_W = 250          # top-plate area width, 248–280 (the battery box stands between the sticks)
+PANEL_D = 190          # top-plate area depth, 185–195 (owner: closer to square, not a long box)
 PLATE_T = 6            # top plate thickness (owner: heads sunk flush, stiffer)
 CASE_H = 49            # bottom face to plate top, without the display housing
 WALL_T = 3             # frame wall thickness
@@ -36,21 +36,31 @@ BED_USABLE = 195       # every printed part fits 195 x 195 lying flat ...
 BED_Z = 190            # ... or standing, within this build height
 
 # --- Display housing ---
-TILT_DEG = 15          # display face tilt toward the user, 10–25 (owner: 25 was too steep)
-DISP_PCB_W = 106            # 4.3" capacitive placeholder (real module: verify), walk 100–112
-DISP_PCB_D = 68             # walk 62–74
-DISP_PCB = (DISP_PCB_W, DISP_PCB_D, 1.6)
-DISP_AA_W = 95              # active area
-DISP_AA = (DISP_AA_W, 54)
-DISP_STACK_H = 6            # PCB + glass stack height
-DISP_HOLES = (98, 60)       # M2 hole pattern
-DISP_BEZEL = 7              # housing border above the PCB (and at the sides: +3)
+TILT_DEG = 15          # display face tilt toward the user, 12–25 (owner: 25 was too steep)
+# Waveshare 3.5" capacitive LCD (SKU 29318), maker's drawing and STEP. The 15-pin connector is at the
+# left short edge seen from the front (module turned that way: nearest to J401 of the main board).
+DISP_GLASS_W = 92.44
+DISP_GLASS_D = 61
+DISP_GLASS_T = 2.05
+DISP_PANEL = (83.06, 54.5, 2.65)      # LCD between glass and PCB
+DISP_PCB = (83.44, 55.16, 1.6)
+DISP_PCB_DU = -2.7                    # PCB centre from the glass centre, toward the connector
+DISP_AA_W = 73.44                     # active area, centred on the glass
+DISP_AA = (DISP_AA_W, 48.96)
+DISP_NUT_PITCH = (73.84, 45.56)       # 4 M3 threaded spacers on the PCB back
+DISP_NUT = (5.5, 4)                   # diameter, height
+DISP_NUT_DEPTH = 10.3                 # glass front to spacer end
+DISP_CONN = (6, 22, 8.2)              # GH connector with plug on the PCB back
+DISP_CONN_U = -36.6                   # its centre from the glass centre
+DISP_BAR = (106, 8, 3)                # two printed bars clamp the module: spacers and housing bosses
+DISP_BAR_BOSS_U = 50.4
+DISP_BEZEL = 6              # face length behind the glass (rear wall and the tilted glass edge)
 NAV_STRIP = 20              # face length below the display carrying the nav row
 NAV_ROW_FROM_FRONT = 10     # nav row centre measured along the face from its front edge
 HOUSING_OVERHANG = WALL_T   # housing rear flush with the back of the case (owner)
-HOUSING_FRONT_H = 12        # vertical front wall under the tilted face (room for the nav tacts)
+HOUSING_FRONT_H = 14        # vertical front wall under the tilted face (room for the display bars)
 HOUSING_WALL = 2.5
-DISP_BOSS_D = 5             # M2 bosses holding the display PCB behind the face
+NAV_BOSS_D = 5              # M2 bosses holding the nav carrier behind the face
 NAV_BOARD = (92, 16, 1.6)   # carrier for the 4 nav tacts, M2 holes at +-NAV_BOARD_HOLE
 NAV_BOARD_HOLE = 42
 
@@ -61,14 +71,12 @@ TRAY_BOSS_D = 12
 TRAY_BOSS_H = 9.5           # from the bottom face; stays under the joystick boxes (z 10)
 M4_INSERT_OD = 5.6          # verify with calipers
 M4_INSERT_LEN = 8           # verify with calipers
-BATT_HATCH_X = 106          # rebate the hatch sits in (countersunk screws 5 mm in from both ends)
-BATT_HATCH_Y = 45
+BATT_HATCH_X = 97           # rebate the hatch sits in (screws 5 mm in from both ends)
+BATT_HATCH_Y = 59
 BATT_HATCH = (BATT_HATCH_X, BATT_HATCH_Y)
-BATT_HOLE_X = 84            # opening the battery passes through
-BATT_HOLE_Y = 39
+BATT_HOLE_X = 75            # opening for the battery and its plug: the inside of the battery box
+BATT_HOLE_Y = 53
 HATCH_T = 5                 # sunk socket heads (owner: no countersunk screws)
-VIB_MOTOR_D = 10            # coin motor placeholder
-VIB_MOTOR_H = 3
 ANCHOR = (10, 6, 3)         # cable-tie anchor on the bottom: x, y, height
 ANCHOR_SLOT = (4.5, 1.6)    # tie slot width, height (runs along y)
 
@@ -117,22 +125,35 @@ BATT_BOX_WALL = 2           # box around the pack, printed with the bottom
 BATT_BOX_GAP = 1            # clearance around the pack
 BATT_LIP = 3                # inward lip on top of the box walls (keeps the pack down)
 BATT_LIP_T = 2
-BATT_PLUG_HOLE = (10, 9)    # opening in the +x end wall for the XH plug (y, z)
-# main and IO PCB: not designed yet, zones kept free (board + parts + connectors)
-MAIN_PCB_W = 100
-MAIN_PCB_D = 45
-MAIN_PCB_H = 13
-IO_PCB_W = 76
-IO_PCB_D = 65
-IO_PCB_H = 12
-# speaker.scad
-SPK_OD = 28
-SPK_H = 6.5
-SPK_GRILLE_D = 24
-# usb_c.scad / case/parameters.scad
-USBC_PITCH = 17
+BATT_LEAD_GAP = 5           # extra length beside the pack for its lead
+BATT_PLUG_SPACE = 15        # beside the pack for the XH plug on the main board's connector
+BATT_NOTCH_W = 10           # notch in the box wall the board connector drops into (open at the top)
+# main PCB: hardware/transmitter/pcb/main (board.md): 78 x 64, M2 holes 3.5 mm in, parts on top
+MAIN_PCB_W = 78
+MAIN_PCB_D = 64
+MAIN_PCB_H = 13.4           # board and mated XH plugs
+MAIN_HOLE_INSET = 3.5
+MAIN_X1 = -17               # its right edge (display connector just left of the seam, under the display)
+WALL_GAP = 0.3              # board edge to the rear wall
+BOARD_Z = 13                # underside of both boards: 1 mm above the frame ledge
+BOARD_T = 1.6
+# IO PCB: not designed yet, zone kept free (board + parts + connectors)
+IO_PCB_W = 78
+IO_PCB_D = 80
+IO_PCB_H = 14
+IO_PCB_Y = 22
+# openings in the rear wall for USB-C and microSD of the main PCB
 USBC_OPENING_W = 13
 USBC_OPENING_H = 8
+SD_OPENING_W = 16
+SD_OPENING_H = 9.8
+SD_RECESS = (20, 14, 1.5)   # finger recess on the outside: width, height, depth
+# power button (momentary, soft latch, J202) and stick-on 2.4 GHz antenna: placeholders, verify when bought
+PWR_CUT_D = 12.2
+PWR_NUT = (16, 3)
+PWR_DEPTH = 22              # inside the wall
+PWR_Y = 22
+ANTENNA = (0.6, 45, 15)     # thickness, length, height
 # --- Pitches ---
 TOGGLE_PITCH = 17
 ILLUM_PITCH = 18

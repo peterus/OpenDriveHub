@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -34,7 +35,11 @@ def build_report() -> str:
 
 
 @pytest.fixture(scope="session")
-def design(build_report) -> Path:
+def design(request) -> Path:
+    """The saved design. PREBUILT=1 takes case_v2.json as it is, so several test processes can run side
+    by side after one build (tests/run_all.sh)."""
+    if not os.environ.get("PREBUILT"):
+        request.getfixturevalue("build_report")
     return DESIGN
 
 

@@ -1,7 +1,7 @@
 """Design checks through solidcraft-cli.
 
 Loading the design rebuilds its whole timeline (tens of seconds), so every interference and probe
-check runs in one session (the `checks` fixture); only the tilt walk needs a session of its own.
+check shares a session (fixtures `checks` and `probed`); only the tilt walk needs one of its own.
 """
 
 from math import radians, sin
@@ -17,7 +17,8 @@ FRAME = ["cap_fl", "cap_fr", "cap_rl", "cap_rr", "profile_front", "profile_rear"
          "profile_side_l", "profile_side_r"]
 PLATES = ["plate_l", "plate_r"]
 BOTTOMS = ["bottom_l", "bottom_r", "battery_hatch"]
-PRINTED = FRAME + PLATES + ["housing"] + BOTTOMS
+BARS = ["display_bar_lo", "display_bar_hi"]
+PRINTED = FRAME + PLATES + ["housing"] + BARS + BOTTOMS
 
 
 def vitamin_names():
@@ -101,8 +102,8 @@ def ring_wall_points():
 
 
 def hatch_screws():
-    bx, by = L.ev(L.BATTERY[0]), L.ev(L.BATTERY[1])
-    return [(sx * (P.BATT_HATCH_X / 2 - 5), by) for sx in (1, -1)]
+    bx, by = L.ev(L.HATCH[0]), L.ev(L.HATCH[1])
+    return [(bx + sx * (P.BATT_HATCH_X / 2 - 5), by) for sx in (1, -1)]
 
 
 PROBES.update({
@@ -125,12 +126,14 @@ PROBES.update({
                                   P.CASE_H - P.PLATE_T + 0.5, 1.2, P.PLATE_T - P.THIN_T - 1, "Z")
                                  for c in L.cutouts() if c.kind in ("toggle", "encoder", "joystick")]), PLATES, False),
 })
+def fastener_bodies(f):
+    return [f.name, f"{f.name}h"] if f.kind == "screw" and f.head else [f.name]
+
+
 def fastener_names():
     names = []
-    for f in FA.fasteners():
-        names.append(f.name)
-        if f.kind == "screw" and f.head:
-            names.append(f"{f.name}h")
+    for f in FA.fasteners() + FA.face_fasteners():
+        names += fastener_bodies(f)
     return names
 
 
@@ -142,26 +145,68 @@ def fastener_hit_allowed(a, b):
     for f, other in ((a, b), (b, a)):
         if f.startswith("F_js_") and other.startswith(("V_joystick", "V_jsflange")):
             return True
+        if f.startswith("F_disp") and other.startswith("V_display_nut"):
+            return True
+        if f.startswith("F_nav") and other == "V_nav_board":
+            return True
         if f.startswith("F_board") and other in ("V_main_pcb", "V_io_pcb"):
             return True
     return False
 
 
 def battery_box_probes():
-    box = L.battery_box()
-    bx, by = (box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2
-    top, w = L.battery_box_top(), P.BATT_BOX_WALL
-    walls = [(box.x0 + w / 2, by, P.BOTTOM_T + 3, 1, 6, "Z"), (bx - 15, box.y1 - w / 2, P.BOTTOM_T + 3, 1, 6, "Z"),
-             (bx + 15, box.y0 + w / 2, P.BOTTOM_T + 3, 1, 6, "Z")]
-    lip = [(box.x0 + w + P.BATT_LIP / 2, by, top - P.BATT_LIP_T + 0.5, 1, 1, "Z")]
-    hz, hy = top - P.BATT_LIP_T - P.BATT_PLUG_HOLE[1] / 2, P.BATT_PLUG_HOLE[0]
-    plug = [(box.x1 - w - 1, by, hz, hy - 3, w + 2, "X")]
-    return walls + lip, plug
+    """Cylinders inside walls, lip and pack stops, and one through the notch for the board connector."""
+    box, batt = L.battery_box(), next(b for b in L.inner_parts() if b.name == "battery")
+    plug = next(b for b in L.inner_parts() if b.name == "battery_plug")
+    by, top, w = (box.y0 + box.y1) / 2, L.battery_box_top(), P.BATT_BOX_WALL
+    walls = [(x, y, P.BOTTOM_T + 3, 1, 6, "Z") for x, y in
+             ((box.x0 + w / 2, by), (box.x1 - w / 2, by), (-15, box.y0 + w / 2), (15, box.y1 - w / 2))]
+    lip = [(15, box.y0 + w + P.BATT_LIP / 2, top - P.BATT_LIP_T + 0.5, 1, 1, "Z")]
+    stops = [(x, batt.y1 + 3, P.BOTTOM_T + 3, 1, 6, "Z") for x in L.BATT_STOP_X]
+    notch = [((plug.x0 + plug.x1) / 2, box.y1 - w - 1, L.ev(plug.ze) + 3.5, 6, w + 2, "Y"),
+             ((plug.x0 + plug.x1) / 2, box.y1 - w / 2, top - 3, 1.5, 4, "Z")]     # open at the top
+    return walls + lip + stops, notch
+
+
+def opening_probes():
+    """A cylinder through each opening of the frame wall, as wide as the opening is high (less 1 mm)."""
+    out = []
+    for o in L.wall_openings():
+        x, y, z = (o.x0 + o.x1) / 2, (o.y0 + o.y1) / 2, L.ev(o.ze) + o.h / 2
+        out.append((o.x0, y, z, o.h - 1, o.w, "X") if o.axis == "X" else (x, o.y0, z, o.h - 1, o.d, "Y"))
+    return out
+
+
+def board_support_probes(d):
+    return [(L.ev(s.xe), L.ev(s.ye), P.BOARD_Z - P.M2_POCKET_H + 0.5, d, P.M2_POCKET_H - 1, "Z")
+            for s in L.supports() if s.carries in ("main_pcb", "io_pcb")]
 
 
 PROBES.update({
     "batt_walls": (cyl_probes("batt_walls", battery_box_probes()[0]), BOTTOMS, True),
-    "batt_plug": (cyl_probes("batt_plug", battery_box_probes()[1]), BOTTOMS, False),
+    "batt_notch": (cyl_probes("batt_notch", battery_box_probes()[1]), BOTTOMS, False),
+    "wall_open": (cyl_probes("wall_open", opening_probes()), FRAME, False),
+    "board_n": (cyl_probes("board_n", board_support_probes(P.M2_POCKET_D - 0.8)), BOTTOMS + FRAME, False),
+    "board_w": (cyl_probes("board_w", board_support_probes(P.M2_POCKET_D + 1.5)), BOTTOMS + FRAME, True),
+})
+
+
+def face_probes(key, d_extra):
+    """Probes in the insert pockets behind the tilted face, built in its frame and moved there."""
+    items = []
+    for f in (f for f in FA.face_fasteners() if f.kind == "insert"):
+        d = {"M3": P.M3_POCKET_D, "M2": P.M2_POCKET_D}[f.size] + d_extra
+        items.append((L.ev(f.xe), L.ev(f.ye), f.z0 + 0.5, d, f.length - 1, "Z"))
+    cmds, names = cyl_probes(key, items)
+    cmds.append({"command": "solid.move", "params": {"bodies": names, "axis": [1, 0, 0], "angle": "TILT_DEG"}})
+    cmds.append({"command": "solid.move", "params": {"bodies": names, "translate": [
+        0, L.ev(L.HOUSING_Y0), P.CASE_H + P.HOUSING_FRONT_H + 0.01]}})
+    return cmds, names
+
+
+PROBES.update({
+    "face_n": (face_probes("face_n", -0.8), ["housing"], False),
+    "face_w": (face_probes("face_w", 1.5), ["housing"], True),
 })
 GROUPS = {   # key: bodies checked against each other
     "frame": FRAME,
@@ -172,29 +217,39 @@ GROUPS = {   # key: bodies checked against each other
 }
 
 
+# The housing stands on the plates; SolidCraft 0.30.1 reports that face contact as a large bogus
+# overlap (its intersect returns a body spanning both parts). Lifted by 0.01 mm it reports none, and a
+# real overlap is far deeper than that.
+LIFT = {"command": "solid.move", "params": {
+    "bodies": ["housing", *BARS, *housing_vitamin_names(),
+               *(n for f in FA.face_fasteners() for n in fastener_bodies(f))], "translate": [0, 0, 0.01]}}
+
+
+def interferences(cmds: list, keys: list) -> tuple[list, dict]:
+    res = run_script(cmds)
+    found = [r for c, r in zip(cmds, res) if c["command"] == "inspect.interference"]
+    for r in found:
+        assert not r.get("unchecked"), r.get("unchecked")
+    return res, {k: r["interferences"] for k, r in zip(keys, found)}
+
+
 @pytest.fixture(scope="module")
 def checks(design) -> dict:
-    """One session: measure, then (housing lifted 0.01 mm) every probe set and group interference.
-
-    The housing stands on the plates; SolidCraft 0.30.1 reports that face contact as a large bogus
-    overlap (its intersect returns a body spanning both parts). Lifted by 0.01 mm it reports none,
-    and a real overlap is far deeper than that."""
-    cmds = [{"command": "document.inspect", "params": {"measure": True}},
-            {"command": "solid.move", "params": {"bodies": ["housing"], "translate": [0, 0, 0.01]}}]
-    keys = []
-    for key, ((make, names), against, _) in PROBES.items():
-        cmds += make + [{"command": "inspect.interference", "params": {"bodies": names + against}}]
-        keys.append(key)
-    for key, names in GROUPS.items():
-        cmds.append({"command": "inspect.interference", "params": {"bodies": names}})
-        keys.append(key)
-    res = run_script(cmds)
-    interferences = [r for c, r in zip(cmds, res) if c["command"] == "inspect.interference"]
-    for r in interferences:
-        assert not r.get("unchecked"), r.get("unchecked")
-    out = {k: r["interferences"] for k, r in zip(keys, interferences)}
+    """One session: measure, then the interference of every group."""
+    cmds = [{"command": "document.inspect", "params": {"measure": True}}, LIFT]
+    cmds += [{"command": "inspect.interference", "params": {"bodies": names}} for names in GROUPS.values()]
+    res, out = interferences(cmds, list(GROUPS))
     out["bodies"] = {b["name"]: b for b in res[0]["bodies"]}
     return out
+
+
+@pytest.fixture(scope="module")
+def probed(design) -> dict:
+    """One session: every probe set against its bodies."""
+    cmds = [LIFT]
+    for (make, names), against, _ in PROBES.values():
+        cmds += make + [{"command": "inspect.interference", "params": {"bodies": names + against}}]
+    return interferences(cmds, list(PROBES))[1]
 
 
 @pytest.fixture(scope="module")
@@ -206,9 +261,9 @@ def pairs(hits):
     return [(h["a"], h["b"]) for h in hits]
 
 
-def probe_hits(checks, key):
+def probe_hits(probed, key):
     (_, names), _, _ = PROBES[key]
-    return {n for h in checks[key] for n in (h["a"], h["b"]) if n in names}
+    return {n for h in probed[key] for n in (h["a"], h["b"]) if n in names}
 
 
 # --- build and bought parts ----------------------------------------------------------------------
@@ -233,11 +288,13 @@ def test_vitamins_follow_layout(bodies):
 
 
 def test_no_vitamin_collides(checks):
-    assert pairs(checks["vitamins"]) == []
+    hits = [p for p in pairs(checks["vitamins"]) if set(p) != {"V_power_button", "V_power_nut"}]
+    assert hits == []
 
 
 def test_all_printed_parts_clear_vitamins(checks):
-    assert pairs(checks["all"]) == []
+    hits = [p for p in pairs(checks["all"]) if set(p) != {"V_power_button", "V_power_nut"}]
+    assert hits == []
 
 
 # --- frame ---------------------------------------------------------------------------------------
@@ -287,10 +344,10 @@ def test_every_frame_piece_holds_a_plate_screw(bodies):
 
 
 @pytest.mark.parametrize("key", ["plateins_n", "plateins_w", "botins_n", "botins_w"])
-def test_frame_insert_pockets(checks, key):
+def test_frame_insert_pockets(probed, key):
     """A narrow probe stands free in every pocket; a wide one hits the material around it."""
     (_, names), _, should_hit = PROBES[key]
-    assert probe_hits(checks, key) == (set(names) if should_hit else set())
+    assert probe_hits(probed, key) == (set(names) if should_hit else set())
 
 
 # --- plates --------------------------------------------------------------------------------------
@@ -316,9 +373,9 @@ def test_plates_inside_frame(checks):
     assert pairs(checks["plates_frame"]) == []
 
 
-def test_plate_holes_open(checks):
+def test_plate_holes_open(probed):
     """A probe standing in every cut-out and screw hole of the plates touches no plate."""
-    assert probe_hits(checks, "holes") == set()
+    assert probe_hits(probed, "holes") == set()
 
 
 # --- display housing -----------------------------------------------------------------------------
@@ -338,12 +395,12 @@ def test_housing_vitamins_present(bodies):
 
 def test_housing_tilt_follows_parameter(design):
     cmds = []
-    for tilt in (10, 25, 15):
+    for tilt in (12, 25, 15):
         cmds += [{"command": "parameters.change", "params": {"name": "TILT_DEG", "expression": f"{tilt} deg"}},
                  {"command": "document.inspect", "params": {"measure": True}}]
     res = run_script(cmds)
     face = L.housing_face_len()
-    for k, tilt in enumerate((10, 25, 15)):
+    for k, tilt in enumerate((12, 25, 15)):
         h = {b["name"]: b for b in res[2 * k + 1]["bodies"]}["housing"]
         top = P.CASE_H + P.HOUSING_FRONT_H + face * sin(radians(tilt))
         assert abs(h["bbox"]["max"][2] - top) < 0.1, (tilt, h["bbox"])
@@ -363,23 +420,19 @@ def test_bottom_outside_flat(bodies):
 
 
 @pytest.mark.parametrize("key", ["tray_n", "tray_w", "seam_n", "seam_w"])
-def test_bottom_insert_pockets(checks, key):
+def test_bottom_insert_pockets(probed, key):
     """Tray inserts on the grid, plate inserts in the seam posts."""
     (_, names), _, should_hit = PROBES[key]
-    assert probe_hits(checks, key) == (set(names) if should_hit else set())
-
-
-def test_vib_motor_sits_on_bottom(bodies):
-    assert abs(bodies["V_vib_motor"]["bbox"]["min"][2] - P.BOTTOM_T) < 0.01
+    assert probe_hits(probed, key) == (set(names) if should_hit else set())
 
 
 @pytest.mark.parametrize("key", ["ring", "anchor_slot", "anchor_roof", "hatch_csk", "cbore_plate", "cbore_bottom",
-                                 "thin", "batt_walls", "batt_plug"])
-def test_improvements_present(checks, key):
+                                 "thin", "batt_walls", "batt_notch", "wall_open", "board_n", "board_w", "face_n", "face_w"])
+def test_improvements_present(probed, key):
     """Stiffening ring under the plate, tie slots open under a roof,
     countersinks open in the battery hatch."""
     (_, names), _, should_hit = PROBES[key]
-    assert probe_hits(checks, key) == (set(names) if should_hit else set())
+    assert probe_hits(probed, key) == (set(names) if should_hit else set())
 
 
 def test_battery_hatch_flush_and_thick(bodies):

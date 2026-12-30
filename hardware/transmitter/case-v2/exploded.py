@@ -6,6 +6,7 @@
 import json
 import subprocess
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import fasteners as F
 import layout as L
@@ -27,7 +28,8 @@ COLOURS = {"cap": "#1c1c1e", "profile": "#8e9196", "plate": "#a9acb0", "housing"
 def moves():
     """(bodies, [dx, dy, dz]) per group."""
     out = [(["bottom_l", "bottom_r"], [0, 0, BOTTOM]), (["battery_hatch"], [0, 0, HATCH]),
-           (["plate_l", "plate_r"], [0, 0, PLATES]), (["housing"], [0, 0, HOUSING])]
+           (["plate_l", "plate_r"], [0, 0, PLATES]), (["housing"], [0, 0, HOUSING]),
+           (["display_bar_lo", "display_bar_hi"], [0, 0, HOUSING - 25])]
     out += [([n], [sx * SPREAD, sy * SPREAD, 0]) for n, (sx, sy) in {**CAPS, **PROFILES}.items()]
     screws = L.plate_screws()
     groups = {}
@@ -80,7 +82,7 @@ def script():
         cmds.append({"command": "solid.move", "params": {"bodies": bodies, "translate": d, "name": f"Explode{i}"}})
     shown = {n for bodies, _ in group_moves for n in bodies}
     hidden = [f"V_{b.name}" for b in L.control_bodies() + L.inner_parts() + L.housing_vitamins()]
-    for f in F.fasteners():
+    for f in F.fasteners() + F.face_fasteners():
         for n in [f.name] + ([f"{f.name}h"] if f.kind == "screw" and f.head else []):
             if n not in shown:
                 hidden.append(n)
@@ -92,7 +94,7 @@ def script():
         paint.setdefault(COLOURS["cap"], []).append(n)
     for n in PROFILES:
         paint.setdefault(COLOURS["profile"], []).append(n)
-    paint.setdefault(COLOURS["plate"], []).extend(["plate_l", "plate_r", "housing"])
+    paint.setdefault(COLOURS["plate"], []).extend(["plate_l", "plate_r", "housing", "display_bar_lo", "display_bar_hi"])
     paint.setdefault(COLOURS["bottom"], []).extend(["bottom_l", "bottom_r", "battery_hatch"])
     for f in F.fasteners():
         names = [f.name] + ([f"{f.name}h"] if f.kind == "screw" and f.head else [])
@@ -107,12 +109,13 @@ def script():
 
 
 def main():
-    out = Path("/tmp/exploded.json")
-    out.write_text(json.dumps(script()))
     (HERE / "renders").mkdir(exist_ok=True)
-    subprocess.run(["solidcraft-cli", "render", out, "--out", HERE / "renders/exploded.png", "--setup", "exploded",
-                    "--width", "1600", "--height", "1300", "--progressive", "--samples", "96", "--overwrite"],
-                   check=True, capture_output=True)
+    with TemporaryDirectory() as tmp:
+        out = Path(tmp) / "exploded.json"
+        out.write_text(json.dumps(script()))
+        subprocess.run(["solidcraft-cli", "render", out, "--out", HERE / "renders/exploded.png", "--setup", "exploded",
+                        "--width", "1600", "--height", "1300", "--progressive", "--samples", "96", "--overwrite"],
+                       check=True, capture_output=True)
 
 
 if __name__ == "__main__":

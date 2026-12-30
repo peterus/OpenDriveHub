@@ -2,6 +2,40 @@
 
 Date: 2026-11-09
 Status: approved by owner 2026-11-09; amended 2026-11-09 (electronics change, joystick datasheet)
+and 2026-12-30 (state as built; the section below wins over the rest)
+
+## State as built (2026-12-30)
+
+Where this section and the rest differ, this section is right. All numbers
+live in `hardware/transmitter/case-v2/case_params.py`.
+
+- **Size:** plates 250 × 190, outside 256 × 196, height 49 without the
+  display housing. Plates and bottom 6 mm; socket head cap screws (ISO 4762)
+  sunk flush everywhere, no countersunk screws, nothing stands proud.
+- **Frame:** four corner caps, one-piece front and rear profiles across the
+  seam (no alignment pins), two side profiles.
+- **Controls:** a stick in the middle of each plate, three illuminated
+  buttons in a row above it, encoders beside and toggles at the rear, four
+  nav keys under the screen.
+- **Display:** Waveshare 3.5" capacitive LCD (SKU 29318), not 4.3". It is
+  clamped behind the face by two printed bars that screw into the module's
+  own M3 spacers and into the housing. Face tilt 15° (range 12–25°), housing
+  rear flush with the case.
+- **Main PCB:** `hardware/transmitter/pcb/main`, 78 × 64 mm, M2 screws. It
+  lies rear left with USB-C and microSD at the rear wall (openings there, no
+  separate USB-C socket). Its display connector is right under the one of
+  the display: 47 mm in a straight line. A cable that also lets the
+  display and plates be lifted off during assembly has to be longer.
+- **Battery:** 1S2P 18650 pack (68 × 37 × 19 mm, JST-XH) in a printed box
+  in front of the main PCB. The board's battery connector reaches through a
+  slot in the box wall that is open at the top, so the board drops in from
+  above; the plug has its own space beside the pack. Pack and plug are
+  reached through the bottom hatch.
+- **IO PCB:** not designed yet; 78 × 80 × 14 mm (with connectors) are kept
+  free for it in the right half.
+- **Power button** (momentary, Ø12 panel mount, placeholder) and a stick-on
+  **2.4 GHz antenna** (placeholder) on the left side wall.
+- **Dropped for version 1:** speaker and vibration motor (owner).
 
 ## Intent
 

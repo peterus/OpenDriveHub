@@ -14,12 +14,9 @@ from conftest import run_script
 from test_design import PRINTED, fits_bed
 
 STATES = {
-    "low": {"PANEL_W": "240 mm", "PANEL_D": "180 mm", "TILT_DEG": "10 deg", "DISP_PCB_W": "100 mm",
-            "DISP_PCB_D": "62 mm"},
-    "high": {"PANEL_W": "280 mm", "PANEL_D": "195 mm", "TILT_DEG": "25 deg", "DISP_PCB_W": "112 mm",
-             "DISP_PCB_D": "74 mm"},
-    "default": {"PANEL_W": f"{P.PANEL_W} mm", "PANEL_D": f"{P.PANEL_D} mm", "TILT_DEG": f"{P.TILT_DEG} deg",
-                "DISP_PCB_W": f"{P.DISP_PCB_W} mm", "DISP_PCB_D": f"{P.DISP_PCB_D} mm"},
+    "low": {"PANEL_W": "248 mm", "PANEL_D": "185 mm", "TILT_DEG": "12 deg"},
+    "high": {"PANEL_W": "280 mm", "PANEL_D": "195 mm", "TILT_DEG": "25 deg"},
+    "default": {"PANEL_W": f"{P.PANEL_W} mm", "PANEL_D": f"{P.PANEL_D} mm", "TILT_DEG": f"{P.TILT_DEG} deg"},
 }
 
 
