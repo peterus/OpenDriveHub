@@ -459,7 +459,8 @@ Entscheidungen (Nutzer) nach dem Fertigungs-Review (.backplane/review.md):
 - U302: USBLC6-2SC6Y (ST, Mouser 511-USBLC6-2SC6Y) statt USBLC6-2SC6; die Standardvariante ist bei Mouser nicht auf Lager (175 Tage). Gleiches SOT-23-6, gleiche Pinbelegung.
 - R211: RC0805FR-10100RL (Yageo, Mouser 603-RC0805FR-10100RL) statt RC0805FR-07100RL (bei Mouser 0, 112 Tage). Gleicher Wert, 1 %, 0805; nur andere Verpackung.
 - Silk: alle 316 Footprint-Silk-Linien von 0,12 mm auf 0,15 mm (Mindestbreite des Fertigers).
-- J302: Abstand der GND-Pads zu den NPTH-Stiften 0,194 mm (Fertiger 0,2 mm) wird akzeptiert; es ist das Land Pattern des Herstellers, Regel J302_vendor_pattern bleibt.
+- J302: Abstand der GND-Pads zu den NPTH-Stiften 0,194 mm (Fertiger 0,2 mm) wird akzeptiert; es ist das Land Pattern des Herstellers, Regel J302_vendor_pattern bleibt. (Überholt am selben Tag, siehe nächster Punkt.)
+- Vor der Bestellung korrigiert (Nutzer: "Fix them first"): GND-Pads von J302 auf der Lochseite um 0,02 mm gekürzt (Abstand 0,21 mm, nur auf der Platine; Regel bleibt), offene Via-Löcher aus den SMD-Pads gerückt (Lot zieht auf der Heizplatte sonst ins Loch).
 - Schablone wird mit den Platinen bestellt.
 - Oberfläche ENIG (flach für Pastendruck mit 0,5-mm-QFN und ESP32-Modul), in main.fab.json.
 - CI auf KiCad 10.99.0-bp.17.4 (Dateien sind jetzt mit dieser Version gespeichert).
