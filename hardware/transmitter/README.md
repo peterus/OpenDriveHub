@@ -1,5 +1,7 @@
 # Transmitter Hardware
 
+The new case is in [case-v2](case-v2/README.md).
+
 The OpenDriveHub transmitter is a hand-held controller built around an
 **ESP32** development board.
 
