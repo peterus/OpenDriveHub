@@ -1,6 +1,7 @@
 """Small helpers around solidcraft-cli: write a command script, run one, build the design.
 
     python3 build.py && python3 sc.py        # build.json -> case_v2.json, prints what is wrong
+    python3 sc.py --compare committed.json   # does case_v2.json match another build of it?
 """
 
 import json
@@ -80,7 +81,24 @@ def build(save: Path = DESIGN) -> list[str]:
     return problems(run([*commands, INSPECT], save=save)[-1])
 
 
+def differences(a, b, path: str = "") -> list[str]:
+    """Where two saved designs differ. Numbers may be off by rounding: another CPU solves a sketch to
+    slightly different last digits."""
+    if isinstance(a, dict) and isinstance(b, dict) and a.keys() == b.keys():
+        return [d for k in a for d in differences(a[k], b[k], f"{path}/{k}")]
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return [d for i, (x, y) in enumerate(zip(a, b)) for d in differences(x, y, f"{path}/{i}")]
+    numbers = all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (a, b))
+    if a == b or (numbers and abs(a - b) <= 1e-6):
+        return []
+    return [f"{path}: {str(a)[:80]} != {str(b)[:80]}"]
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--compare"]:
+        found = differences(json.loads(Path(sys.argv[2]).read_text()), json.loads(DESIGN.read_text()))
+        print("\n".join(found[:40]) or "same design")
+        sys.exit(bool(found))
     bad = build()
     print("\n".join(bad) or "design is clean")
     sys.exit(bool(bad))

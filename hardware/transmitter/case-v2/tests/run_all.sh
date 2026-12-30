@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/.." || exit 1
 run() { uv run --no-project --with pytest pytest -q -p no:cacheprovider "$@"; }
 log=$(mktemp -d) || exit 1
-run tests/test_layout.py tests/test_fasteners.py || exit 1
+run tests/test_sc.py tests/test_layout.py tests/test_fasteners.py || exit 1
 run tests/test_design.py -k builds_clean || exit 1
 export PREBUILT=1
 run tests/test_design.py -k "not builds_clean and not tilt_follows" >"$log/design" 2>&1 & pids=$!
