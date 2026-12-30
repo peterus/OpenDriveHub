@@ -18,6 +18,9 @@ drc:
     - type: lib_footprint_mismatch
       ref: J402
       reason: microSD footprint changed locally on the board (docs/design/board.md); the library copy stays stock
+    - type: lib_footprint_mismatch
+      ref: J302
+      reason: four GND pads shortened by 0.02 mm on the board to keep 0.2 mm to the locating holes (docs/design/board.md); the KiCad library copy stays stock
 
 bom:
   required_fields: [MPN, Manufacturer, Mouser]
