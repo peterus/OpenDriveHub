@@ -8,8 +8,8 @@ user_edited: false
 The simulations run on the real schematic (single source of truth), with
 KiCad's simulator (ngspice). Simulation-only sources sit on the Power sheet
 in the box "Simulation sources (not on PCB)" (V201 to V208, I201); they are off the board and out
-of the BOM. Parts without a model (ICs, connectors, crystal, coin cell) are
-excluded from simulation. The saved analysis opens in KiCad's Simulator
+of the BOM. Parts without a model (ICs, connectors, crystal, coin cell) and
+R304 and R305, which have nothing simulated around them, are excluded from simulation. The saved analysis opens in KiCad's Simulator
 (`main.wbk`).
 
 CI re-runs these cases on every hardware change with limits from the
@@ -134,6 +134,36 @@ Conclusions:
   The threshold is unchanged (134.5 µA at VBUS 5.0 V). Whether the BQ24074
   draws input current that early (its input deglitch) is not checked.
 - Delay from a CC change to ILIM_HI: a few µs; irrelevant.
+
+## USB plug-in peak (D203, U203, U204)
+
+A cable plugged into a live 5 V port rings with C202. This is a separate hand-written model,
+`sim/usb_hot_plug.cir`, not part of the schematic and not run by CI. Assumed: cable 1 µH
+and 0.15 Ω, C202 with 1 µF or 0.5 µF (loss under voltage), D203 with its breakdown of
+6.4 to 7.0 V at 10 mA.
+
+| Case, port 5.0 V | Peak at VBUS | Peak at U203 and U204 |
+|---|---|---|
+| As designed | 6.7 to 7.3 V | the same |
+| 10 Ω between VBUS and their supply (with C212, C213) | 6.6 to 7.2 V | 5.1 to 5.6 V |
+| 100 Ω at the same place | 6.7 to 7.3 V | 5.0 V |
+
+With 0.3 µH or with 5.5 V at the port the peak as designed stays between 6.7 and 7.3 V.
+
+Conclusions:
+- U203 and U204 tolerate at most 6.5 V. D203 alone does not keep the peak below that,
+  because it starts to conduct at 6.4 to 7.0 V. The charger U201 tolerates 28 V.
+- A series resistor in the supply of U203 and U204 solves it. Not decided yet, see
+  [board.md](board.md#open-points).
+- The model is rough (cable and contact are assumed). The oscilloscope decides.
+
+## Not simulated
+
+| Circuit | Why |
+|---|---|
+| Charger U201, 3.3 V supply U202 | no model that ngspice can read is in the project; measured on the first board |
+| SPI with R304, R305 and the display cable | cable and driver are not known well enough; the test with the display decides |
+| RC filters of the joysticks, LED resistors, I²C pull-ups | a hand calculation is enough |
 
 ## Open
 

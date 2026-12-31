@@ -1,0 +1,39 @@
+* USB cable plugged into a live 5 V port: peak at VBUS and at U203/U204
+* SPDX-License-Identifier: CERN-OHL-S-2.0
+* Hand-written model, not made from the schematic. Results and assumptions:
+* docs/design/simulation.md. Run: ngspice -b usb_hot_plug.cir
+.param vport=5 lcable=1u rcable=0.15 cin=1u bv=6.7 rsup=1m
+V1 port 0 {vport}
+L1 port a {lcable}
+R1 a plug {rcable}
+S1 plug vbus ctl 0 contact
+Vctl ctl 0 PULSE(0 1 1u 10n 10n 1 2)
+.model contact SW(Ron=0.02 Roff=10Meg Vt=0.5 Vh=0.1)
+* C202, D203 (SMF5.0A: breakdown 6.4 V to 7.0 V at 10 mA)
+C202 vbus c1 {cin}
+Resr c1 0 5m
+D203 0 vbus tvs
+.model tvs D(IS=1e-12 RS=0.045 BV={bv} IBV=10m)
+* C212 + C213 at U203/U204; rsup is a possible series resistor (today: none)
+Rsup vbus vic {rsup}
+Cic vic 0 200n
+Rload vic 0 20k
+.control
+echo "case vbus_peak ic_peak"
+foreach bv 6.4 6.7 7.0
+  foreach cin 0.5u 1u
+    foreach rsup 1m 10 100
+      alterparam bv=$bv
+      alterparam cin=$cin
+      alterparam rsup=$rsup
+      reset
+      tran 5n 200u uic
+      meas tran pk max v(vbus)
+      meas tran pkic max v(vic)
+      echo "RESULT bv=$bv cin=$cin rsup=$rsup vbus=$&pk ic=$&pkic"
+    end
+  end
+end
+quit
+.endc
+.end

@@ -15,7 +15,6 @@ The same documentation as a website, with search:
 |---|---|
 | Firmware | Runs on ESP32 development boards. It is **not ported to the new transmitter main PCB yet**, see [Architecture](docs/architecture.md#supported-hardware). |
 | Transmitter main PCB (ESP32-S3) | Designed and routed, not ordered yet |
-| Transmitter IO PCB (connects the controls) | Not designed yet |
 | Transmitter case | Designed in SolidCraft, not printed yet |
 | Receiver | ESP32 board with a PCA9685 breakout; no PCB of its own |
 | Simulation | Transmitter and receiver run on Linux without hardware |

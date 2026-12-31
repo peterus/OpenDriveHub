@@ -55,6 +55,7 @@ nav:
           - Parts: hardware/transmitter/pcb/main/docs/design/parts.md
           - Decisions: hardware/transmitter/pcb/main/docs/design/decisions.md
           - Simulation: hardware/transmitter/pcb/main/docs/design/simulation.md
+          - Testing: hardware/transmitter/pcb/main/docs/design/testing.md
       - Part notes:
           - 74LVC1G32GW: hardware/transmitter/pcb/main/docs/parts/74LVC1G32GW/notes.md
           - ADS1115: hardware/transmitter/pcb/main/docs/parts/ADS1115/notes.md
