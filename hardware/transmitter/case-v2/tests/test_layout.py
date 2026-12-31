@@ -346,9 +346,9 @@ def test_power_button_and_antenna_have_a_place():
     assert a.y0 > b.y1 and part("main_pcb").x0 - a.x1 >= 10              # antenna 10 mm clear of the board
 
 
-def test_display_cable_path_is_short():
-    # straight line between the two connectors; the cable itself needs some slack on top
-    assert L.display_cable_straight() <= 50
+def test_display_cable_has_slack():
+    # half of the cable stays as slack, so that the top can be lifted off with the cable plugged in
+    assert L.display_cable_straight() <= L.DISPLAY_CABLE_L / 2
 
 
 def test_display_module_matches_the_waveshare_drawing():

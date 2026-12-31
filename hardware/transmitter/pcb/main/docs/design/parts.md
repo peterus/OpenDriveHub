@@ -78,7 +78,7 @@ The effective output capacitance of U202 (C208, C209, C302) is estimated at 22 t
 | Display | Waveshare 3.5inch Capacitive Touch LCD, SKU 29318 |
 | Battery | 18650 pack 1S2P, 3.7 V, 5200 mAh, XH2.54-2P, 68 x 37 x 19 mm |
 
-Display cable, GH to GH, 15 wires, pin 1 to pin 1. The cable that comes with the
+Display cable, 100 mm long, GH to GH, 15 wires, pin 1 to pin 1. The cable that comes with the
 display ends in Dupont sockets and does not fit.
 
 | Part | MPN | Mouser | Per cable |
@@ -87,8 +87,8 @@ display ends in Dupont sockets and does not fit.
 | Crimp contact | MINI-SSHL-002T-P0.2 (JST) | 306-MINISSHL002TP0.2 | 30 |
 | Wire | AWG 30 to 26, insulation 0.76 to 1.0 mm | - | 15 |
 
-JST also sells crimped wires (AGHGH28K51), but at 51 mm they are too short for
-the case, see the open points in [board.md](board.md#open-points).
+JST also sells crimped wires (AGHGH28K51), but at 51 mm they are too short:
+the cable is 100 mm long, see [decisions.md](decisions.md).
 
 ## IO PCB, planned
 

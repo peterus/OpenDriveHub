@@ -21,7 +21,7 @@ In the board file the outline is x 100 to 178, y 100 to 164.
 | Edge | Connectors |
 |---|---|
 | Top | J201 battery only. Its front stands 3.5 mm over the edge and reaches into the battery box. |
-| Bottom | J302 USB-C, J402 microSD |
+| Bottom | J302 USB-C, J402 microSD. The front of J302 stands 0.4 mm over the edge, so that a plug goes fully in. |
 | Left | J401 display |
 | Right | J202 power button, J501 IO PCB, antenna end of U301 |
 
@@ -77,14 +77,8 @@ Update revision and date with every new version.
 
 Before ordering:
 
-- **J302 (USB-C):** by its footprint, the front of the socket sits about 0.6 mm inside
-  the board edge. A plug can hit the board before it is fully in. Moving the
-  socket about 1 mm outward fixes this; the case has room for it.
-- **J302, 3D model:** it sits about 1.04 mm too far inside compared with the
-  footprint. This affects only the STEP export.
-- **Display cable:** the two connectors are 47 mm apart in the case. To lift the top
-  off, the cable has to be longer, about 100 mm. Test the display with that length at
-  the intended SPI clock first.
+- **Display cable:** test the display with the 100 mm cable at the intended SPI clock
+  first.
 
 On the first board:
 
