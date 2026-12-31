@@ -23,7 +23,7 @@ How this is solved: [architecture.md](architecture.md). Why:
 ## Main PCB
 
 - ESP32-S3 module with external 2.4 GHz antenna.
-- Waveshare 3.5inch Capacitive Touch LCD (SKU 29318), by cable.
+- Waveshare 3.5inch Capacitive Touch LCD (SKU 29318), by a 100 mm cable.
 - microSD card, reachable from outside the case.
 - Clock that keeps the time without the battery pack, for time stamps
   (about ±20 ppm).

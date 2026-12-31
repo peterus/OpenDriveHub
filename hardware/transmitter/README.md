@@ -27,7 +27,7 @@ USB-C ---------   |
 | Qty | Component | Connected to |
 |---|---|---|
 | 1 | Main PCB: ESP32-S3-WROOM-1U-N16R8, charger, 3.3 V supply, microSD, clock | - |
-| 1 | Waveshare 3.5inch Capacitive Touch LCD (SKU 29318), 480 x 320 | main PCB |
+| 1 | Waveshare 3.5inch Capacitive Touch LCD (SKU 29318), 480 x 320 | main PCB, by a 100 mm cable |
 | 1 | 18650 pack 1S2P, 3.7 V, 5200 mAh, JST-XH, 68 x 37 x 19 mm | main PCB |
 | 1 | Momentary power button, 12 mm panel mount (type not chosen) | main PCB |
 | 1 | 2.4 GHz antenna with U.FL lead (type not chosen) | ESP32 module |
@@ -42,8 +42,8 @@ Version 1 has no speaker and no vibration motor.
 ## Before ordering the main PCB
 
 The open points are in
-[board.md](pcb/main/docs/design/board.md#open-points): the position of the
-USB-C socket and the length of the display cable come first.
+[board.md](pcb/main/docs/design/board.md#open-points): testing the display with
+the 100 mm cable comes first.
 
 ## Files shared by PCB and case
 

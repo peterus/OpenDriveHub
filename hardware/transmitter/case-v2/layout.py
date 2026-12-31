@@ -335,6 +335,9 @@ def face_point(v: str, w: float):
     return ev(HOUSING_Y0) + vv * _cos(t) - w * sin(t), P.CASE_H + P.HOUSING_FRONT_H + vv * sin(t) + w * _cos(t)
 
 
+DISPLAY_CABLE_L = 100      # length of the display cable; not a case dimension, so not in case_params
+
+
 def display_cable_straight() -> float:
     """Straight distance between the display connector and J401 of the main PCB (top of each part)."""
     y, z = face_point(DISP_V, -P.HOUSING_WALL - 6.3 - 4.25)

@@ -15,6 +15,9 @@ drc:
     - type: silk_edge_clearance
       ref: J201
       reason: J201 sticks 3.5 mm out over the board edge on purpose (through the case wall); its silk outline is cut there
+    - type: silk_edge_clearance
+      ref: J302
+      reason: J302 sticks 0.4 mm out over the board edge on purpose, so that a plug goes fully in; its silk outline is cut there
     - type: lib_footprint_mismatch
       ref: J402
       reason: microSD footprint changed locally on the board (docs/design/board.md); the library copy stays stock

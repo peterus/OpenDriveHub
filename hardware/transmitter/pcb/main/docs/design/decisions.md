@@ -149,3 +149,13 @@ exist almost only as TN. It is readable in the shade, not in direct sun.
 ## 2026-12-30 — Four nav keys
 
 Four keys under the display instead of three.
+
+## 2026-12-30 — USB-C socket over the edge
+
+The front of J302 stands 0.4 mm over the board edge. Further in, a plug can hit the
+board before it is fully in.
+
+## 2026-12-30 — Display cable 100 mm
+
+The two connectors are 47 mm apart in the case. The rest is slack, so that the top can
+be lifted off with the cable plugged in.

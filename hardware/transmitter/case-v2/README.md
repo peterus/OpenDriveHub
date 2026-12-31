@@ -68,9 +68,6 @@ every change to the case, see `.github/workflows/case.yml`.
 - Not printed yet.
 - Placeholders until the part is bought: power button (12 mm panel mount),
   antenna, illuminated buttons, M4 insert size.
-- The display cable has to be longer than the 47 mm between the two
-  connectors, so that the top can be lifted off. The main PCB docs ask for
-  50 mm at most.
 
 ## Design rules
 
@@ -100,6 +97,7 @@ the bottom plate, not separate pieces.
 | Battery box | in front of the main PCB; the battery connector reaches through a slot in its wall |
 | Space for the IO PCB, 78 x 80 x 14 mm with connectors | right half |
 | Power button and antenna | left side wall |
+| Display cable, 100 mm | 47 mm straight between the two connectors; the rest is slack to lift the top off |
 
 `case_params.py` gives the allowed range next to each driving parameter:
 panel width 248 to 280 mm, panel depth 185 to 195 mm, display tilt 12 to 25°.
