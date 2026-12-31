@@ -1,4 +1,4 @@
-# Transmitter case v2
+# Transmitter case
 
 Flat, printable console box for the transmitter, modelled in SolidCraft. Later
 it will bolt onto a strap-carried tray (four M4 inserts in the bottom).
@@ -46,12 +46,14 @@ prints it.
 
 | File | Content |
 |---|---|
-| `case_params.py` | every number |
-| `layout.py` | where everything sits |
+| `case_params.py` | sizes of the case and of the bought parts |
+| `layout.py` | where everything sits, screws and cable opening included |
 | `fasteners.py` | screws, inserts, nuts |
 | `build.py` | writes the SolidCraft command script `build.json` |
 | `sc.py` | runs `solidcraft-cli`, builds the design |
-| `case_v2.json` | the design; opens in SolidCraft |
+| `case.json` | the design; opens in SolidCraft |
+| `export.py` | writes the print files |
+| `main_pcb.py` | exports the main PCB as STEP for the fit test |
 | `exploded.py` | renders the exploded view |
 | `tests/` | layout rules, collisions, holes, parameter ranges, the real PCB in the case |
 
@@ -60,8 +62,24 @@ Rebuild (needs [`solidcraft-cli`](https://github.com/tangency-labs/solidcraft)
 
     python3 build.py && python3 sc.py
 
-Run all tests (about 10 minutes): `tests/run_all.sh`. CI runs them for
+Run all tests (about 15 minutes, needs `kicad-cli` too): `tests/run_all.sh`. CI runs them for
 every change to the case, see `.github/workflows/case.yml`.
+
+## Print files
+
+    python3 export.py
+
+writes one STL per printed part and `case.step` (the whole case, for other CAD
+programs) to `export/`. Each STL already lies the way it is printed: plates and
+display housing face down, profiles on their outer face, bottom halves and
+hatch on their outside, caps standing. Print `display_bar_print_2x.stl` twice,
+everything else once.
+
+The files are not in Git. CI makes them for every change to the case (artifact
+`case-print-files` of the workflow run). Pushing a tag `case-v*`, for example
+`case-v0.1`, publishes them as a GitHub release once all checks have passed.
+
+Material and slicer settings are open until the first print.
 
 ## Open
 
@@ -101,4 +119,7 @@ the bottom plate, not separate pieces.
 
 `case_params.py` gives the allowed range next to each driving parameter:
 panel width 248 to 280 mm, panel depth 185 to 195 mm, display tilt 12 to 25°.
+Case height 44 to 51 mm.
 The tests check both ends.
+Change the height in `case_params.py` and rebuild; changing it in the finished
+design keeps SolidCraft 0.30.1 busy for many minutes.

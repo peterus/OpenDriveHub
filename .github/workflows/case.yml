@@ -1,15 +1,18 @@
 name: Case
 
-# Transmitter case v2: rebuilds the SolidCraft design and checks layout,
+# Transmitter case: rebuilds the SolidCraft design and checks layout,
 # collisions, holes, parameter ranges and the fit of the real main PCB.
-# See hardware/transmitter/case-v2/README.md.
+# Also makes the print files; a tag case-v* publishes them as a release.
+# See hardware/transmitter/case/README.md.
 
 on:
   push:
     branches: [main, master]
+    tags: ["case-v*"]
     paths: &paths
-      - "hardware/transmitter/case-v2/**"
-      - "hardware/transmitter/parts/pcb_main_actual.step"
+      - "hardware/transmitter/case/**"
+      - "hardware/transmitter/pcb/main/main.kicad_pcb"
+      - "footprints/OpenDriveHub.3dshapes/**"
       - ".github/workflows/case.yml"
   pull_request:
     branches: [main, master]
@@ -22,6 +25,8 @@ permissions:
 env:
   # Raise both together; the digest is on the release page of
   # https://github.com/tangency-labs/solidcraft
+  # Same as in hardware.yml
+  KICAD_VERSION: 10.99.0-bp.17.4
   SOLIDCRAFT_VERSION: 0.30.1
   SOLIDCRAFT_SHA256: 2be163c618e7ccd9523d997ebd9f5094c310e968a80560b2840db1e1a8c0d482
 
@@ -43,6 +48,12 @@ jobs:
             tests: tests/test_design.py -k tilt_follows
           - name: main PCB fit
             tests: tests/test_pcb_fit.py
+            kicad: true
+          - name: height range
+            tests: tests/test_height.py
+          - name: print files
+            tests: tests/test_export.py
+            export: true
           - name: smallest size
             tests: tests/test_walk.py
             walk: low
@@ -51,7 +62,7 @@ jobs:
             walk: high
     defaults:
       run:
-        working-directory: hardware/transmitter/case-v2
+        working-directory: hardware/transmitter/case
 
     steps:
       - uses: actions/checkout@v4
@@ -87,15 +98,85 @@ jobs:
           echo "$HOME/solidcraft" >> "$GITHUB_PATH"
           "$HOME/solidcraft/solidcraft-cli" --version
 
+      # The board's STEP export needs the 3D models of its parts. All of KiCad's take 3 GB, so only
+      # the model folders the board names are unpacked; the cache follows that list.
+      - name: List the board's 3D model folders
+        id: models
+        if: matrix.kicad
+        run: |
+          grep -oE '3DMODEL_DIR\}/[^/"]+' ../pcb/main/main.kicad_pcb | cut -d/ -f2 | sort -u > "$RUNNER_TEMP/models.txt"
+          cat "$RUNNER_TEMP/models.txt"
+          echo "hash=$(sha256sum "$RUNNER_TEMP/models.txt" | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache KiCad
+        id: kicad
+        if: matrix.kicad
+        uses: actions/cache@v4
+        with:
+          path: ~/kicad
+          key: case-kicad-${{ env.KICAD_VERSION }}-${{ steps.models.outputs.hash }}
+
+      - name: Download KiCad
+        if: matrix.kicad && steps.kicad.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/BackplaneWorks/Backplane_KiCad/releases/download/backplane-kicad-v${KICAD_VERSION}"
+          file="backplane-kicad-linux-x86_64-${KICAD_VERSION}.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o "$file" "$base/$file"
+          curl -fsSL --retry 3 -o SHA256SUMS "$base/SHA256SUMS"
+          grep " ${file}\$" SHA256SUMS | sha256sum -c -
+          mkdir -p ~/kicad
+          tar xzf "$file" -C ~/kicad --strip-components=1 \
+            --exclude='*/share/kicad/3dmodels/*' --exclude='*/share/kicad/demos/*'
+          sed 's#.*#*/share/kicad/3dmodels/&/*#' models.txt > patterns.txt
+          tar xzf "$file" -C ~/kicad --strip-components=1 --wildcards -T patterns.txt
+          rm "$file"
+
       - name: Run tests
         env:
           # only the build job rebuilds; the others read the committed design
           PREBUILT: ${{ !matrix.build && '1' || '' }}
           WALK: ${{ matrix.walk }}
+          KICAD_CLI: ${{ matrix.kicad && '/home/runner/kicad/bin/kicad-cli' || '' }}
         run: python -m pytest -v -p no:cacheprovider --durations=5 ${{ matrix.tests }}
 
       - name: Committed design is up to date
         if: matrix.build
         run: |
-          git show HEAD:./case_v2.json > "$RUNNER_TEMP/committed.json"
+          git show HEAD:./case.json > "$RUNNER_TEMP/committed.json"
           python sc.py --compare "$RUNNER_TEMP/committed.json"
+
+      - name: Export print files
+        if: matrix.export
+        run: python export.py
+
+      - name: Upload print files
+        if: matrix.export
+        uses: actions/upload-artifact@v4
+        with:
+          name: case-print-files
+          path: hardware/transmitter/case/export/
+          if-no-files-found: error
+
+  release:
+    name: Publish print files
+    if: startsWith(github.ref, 'refs/tags/case-v')
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: case-print-files
+          path: export
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          (cd export && zip -r "../transmitter-${TAG}.zip" .)
+          gh release create "$TAG" "transmitter-${TAG}.zip" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Transmitter ${TAG}" \
+            --notes "Print files (STL) and STEP of the transmitter case. See hardware/transmitter/case/README.md."

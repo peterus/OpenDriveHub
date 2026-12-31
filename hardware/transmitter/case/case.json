@@ -1,6 +1,6 @@
 {
   "format": "solidcraft/48",
-  "name": "case_v2",
+  "name": "case",
   "units": "mm",
   "params": [
     {
@@ -27,7 +27,7 @@
       "name": "CASE_H",
       "expr": "49 mm",
       "unit": "mm",
-      "comment": "bottom face to plate top, 40–55 mm",
+      "comment": "bottom face to plate top, 44–51 mm",
       "model": false
     },
     {

@@ -27,7 +27,7 @@ def build_problems() -> list[str]:
 
 @pytest.fixture(scope="session")
 def design(request) -> Path:
-    """The saved design. PREBUILT=1 takes case_v2.json as it is, so several test processes can run side
+    """The saved design. PREBUILT=1 takes case.json as it is, so several test processes can run side
     by side after one build (tests/run_all.sh)."""
     if not os.environ.get("PREBUILT"):
         request.getfixturevalue("build_problems")

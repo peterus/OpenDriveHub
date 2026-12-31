@@ -73,7 +73,7 @@ No battery life is required. Calculated: about 15 to 19 h.
   sits on that edge.
 - USB-C and microSD sit at the opposite edge, at the rear wall of the case.
 - IO PCB: 78 x 80 mm, 14 mm high with connectors, is kept free in the case.
-- Positions in the case: [case README](../../../../case-v2/README.md).
+- Positions in the case: [case README](../../../../case/README.md).
 
 ## Making
 

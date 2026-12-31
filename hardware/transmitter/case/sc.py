@@ -1,7 +1,7 @@
 """Small helpers around solidcraft-cli: write a command script, run one, build the design.
 
-    python3 build.py && python3 sc.py        # build.json -> case_v2.json, prints what is wrong
-    python3 sc.py --compare committed.json   # does case_v2.json match another build of it?
+    python3 build.py && python3 sc.py        # build.json -> case.json, prints what is wrong
+    python3 sc.py --compare committed.json   # does case.json match another build of it?
 """
 
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-DESIGN = HERE / "case_v2.json"
+DESIGN = HERE / "case.json"
 INSPECT = {"command": "document.inspect", "params": {"measure": True}}
 
 

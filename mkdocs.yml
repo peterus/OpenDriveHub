@@ -46,7 +46,7 @@ nav:
       - Console tests: firmware/test/test_console/README.md
   - Hardware:
       - Transmitter: hardware/transmitter/README.md
-      - Transmitter case: hardware/transmitter/case-v2/README.md
+      - Transmitter case: hardware/transmitter/case/README.md
       - Receiver: hardware/receiver/README.md
       - Main PCB:
           - Requirements: hardware/transmitter/pcb/main/docs/design/requirements.md

@@ -366,3 +366,16 @@ def test_display_bars_clear_the_plates_at_flat_tilt():
     v = L.ev(L.DISP_V) - P.DISP_NUT_PITCH[1] / 2 - 5.5 / 2
     head = P.HOUSING_WALL + P.DISP_NUT_DEPTH + P.DISP_BAR[2] + 3
     assert P.HOUSING_FRONT_H + v * sin(t) - head * cos(t) >= 0.3
+
+
+@pytest.mark.parametrize("height", (44, 51))
+def test_inside_fits_over_the_height_range(monkeypatch, height):
+    # the walk (test_walk.py) only checks that the design builds, not what touches what
+    monkeypatch.setattr(P, "CASE_H", height)
+    test_inner_parts_clear_ledges()
+    test_inside_parts_do_not_overlap()
+    test_battery_box_clears_everything_but_its_plug()
+    test_wall_openings_hit_one_profile_between_the_ledges()
+    test_display_cable_has_slack()
+    joystick_bottom = min(L.ev(b.ze) for b in L.control_bodies() if b.name.startswith("joystick"))
+    assert joystick_bottom >= P.TRAY_BOSS_H + 0.5

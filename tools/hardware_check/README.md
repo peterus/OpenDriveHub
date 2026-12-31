@@ -52,5 +52,6 @@ The boards are saved by Backplane's build of KiCad master, whose file formats
 are newer than any KiCad release. CI downloads the same build from
 [Backplane_KiCad releases](https://github.com/BackplaneWorks/Backplane_KiCad/releases)
 (GPL-3.0, SHA-256 checked) and caches it. When the boards are saved with a
-newer version, raise `KICAD_VERSION` in `.github/workflows/hardware.yml`;
+newer version, raise `KICAD_VERSION` in `.github/workflows/hardware.yml` and
+`.github/workflows/case.yml`;
 otherwise the check fails with "created with a more recent version".

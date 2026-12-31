@@ -15,12 +15,12 @@ USB-C ---------   |
 |---|---|---|
 | Main PCB | routed, checks clean, not ordered | [pcb/main](pcb/main/), [design documents](pcb/main/docs/design/requirements.md) |
 | IO PCB | not designed; its requirements are part of the main PCB's | - |
-| Case | designed, not printed | [case-v2](case-v2/README.md) |
+| Case | designed, not printed | [case](case/README.md) |
 | Firmware | not ported to this hardware | [Architecture](../../docs/architecture.md#supported-hardware) |
 
 | Case | Main PCB |
 |---|---|
-| ![Case](case-v2/images/hero.png) | ![Main PCB, top](images/pcb_main_top.png) |
+| ![Case](case/images/hero.png) | ![Main PCB, top](images/pcb_main_top.png) |
 
 ## Main components
 
@@ -47,13 +47,15 @@ the 100 mm cable comes first.
 
 ## Files shared by PCB and case
 
-`parts/pcb_main_actual.step` is the STEP export of the main PCB. The case
-tests place it in the case and check that it touches nothing. Export it again
-when the outline, a connector or a tall part changes:
+`parts/main_pcb.step` is the 3D model of the main PCB. It is generated from
+`pcb/main/main.kicad_pcb` and not in Git. The test `case/tests/test_pcb_fit.py`
+exports it anew on every run, places it in the case and checks that it touches
+nothing. CI runs this test when the board or the case changes, so nobody has to
+export by hand. To get the file for your own use:
 
 ```bash
-kicad-cli pcb export step -o ../../parts/pcb_main_actual.step main.kicad_pcb
+python3 case/main_pcb.py
 ```
 
-Run this in `pcb/main/` with the KiCad version named in
+This needs the KiCad version named in
 [the hardware check](../../tools/hardware_check/README.md#kicad-version).
