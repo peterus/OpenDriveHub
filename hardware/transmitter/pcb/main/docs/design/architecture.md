@@ -58,7 +58,7 @@ on.
 | Standard USB | about 0.41 V | 3.36 kΩ | about 0.45 A |
 | 1.5 A or 3 A | about 0.92 V or 1.68 V | 1.15 kΩ | about 1.40 A (1.30 to 1.50 A) |
 
-- U203 (MCP6562, supplied from VBUS) compares CC1 and CC2 with 0.68 V, U204
+- U203 (MCP6562, supplied like U204 from VBUS through R225) compares CC1 and CC2 with 0.68 V, U204
   (OR gate) drives Q205. This works with the transmitter switched off and
   without a battery.
 - The reference comes from VBUS (R217, R218, C211 10 nF). The limits of the USB

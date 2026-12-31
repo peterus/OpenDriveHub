@@ -49,6 +49,13 @@ because a logic analyser stays plugged in; it goes to no other plug.
 One plug type, one plug per control, with 2 to 5 pins. Easy to buy and crimp, cannot be
 plugged in the wrong way round. JST-PH is smaller but harder to crimp.
 
+## 2026-12-31 — R225 protects U203 and U204
+
+Plugging in a USB cable can lift VBUS to about 7 V for a moment; U203 and U204 tolerate
+6.5 V. 100 Ω in their supply, with C212 and C213 behind it, keeps the peak away from them.
+The charging current no longer runs over their pads. Calculation:
+[simulation.md](simulation.md#usb-plug-in-peak-d203-r225-u203-u204).
+
 ## 2026-12-31 — Three MCP23017 and two ADS1115
 
 One MCP23017 and one ADS1115 per side: 13 inputs and 3 LEDs fill one expander exactly.

@@ -7984,6 +7984,18 @@
 		(uuid "efa4ace5-6df4-48f3-999c-12ae09e8cbde")
 	)
 	(junction
+		(at 109.22 151.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1918d8ed-bc2e-4161-89f1-7616605d01ca")
+	)
+	(junction
+		(at 96.52 182.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d0c45146-c70e-4ef5-aaad-beb5b741afa6")
+	)
+	(junction
 		(at 307.34 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8072,12 +8084,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7e52bce3-6a68-4723-8fd1-fac19d6bd417")
-	)
-	(junction
-		(at 109.22 151.13)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "80e8e834-a2d4-49d9-8465-519a1fe16801")
 	)
 	(junction
 		(at 205.74 55.88)
@@ -8174,12 +8180,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ceadf55b-9e07-4420-9dda-7707f72626e7")
-	)
-	(junction
-		(at 96.52 182.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d3830f36-4610-53ca-8b72-e18dbafc592c")
 	)
 	(junction
 		(at 144.78 78.74)
@@ -8581,6 +8581,17 @@
 	)
 	(wire
 		(pts
+			(xy 109.22 151.13) (xy 106.68 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 217 102 0 1)
+		)
+		(uuid "521445d1-1b1c-4a73-b0c7-4315859afefe")
+	)
+	(wire
+		(pts
 			(xy 83.82 152.4) (xy 88.9 152.4)
 		)
 		(stroke
@@ -8664,17 +8675,6 @@
 			(color 179 26 115 1)
 		)
 		(uuid "5df184d9-4dc7-4465-88f5-a03759a974e0")
-	)
-	(wire
-		(pts
-			(xy 109.22 151.13) (xy 109.22 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 217 102 0 1)
-		)
-		(uuid "678be5c7-f569-4a18-a5cd-98e6bd914dcd")
 	)
 	(wire
 		(pts
@@ -9124,6 +9124,17 @@
 			(color 217 102 0 1)
 		)
 		(uuid "9f613d99-f158-4e5a-a97a-8414de513d5d")
+	)
+	(wire
+		(pts
+			(xy 96.52 182.88) (xy 93.98 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 217 102 0 1)
+		)
+		(uuid "a42c04e6-d763-465f-85c1-014b68c77e5f")
 	)
 	(wire
 		(pts
@@ -9845,6 +9856,17 @@
 		)
 		(uuid "4eba55f9-a4b1-4b5b-b69f-7c480dd70a16")
 	)
+	(label "VBUS_DET"
+		(at 106.68 151.13 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 217 102 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "866763ff-b42c-4d52-bd4f-26e14102c5ca")
+	)
 	(label "VREF_CC"
 		(at 66.04 177.8 180)
 		(effects
@@ -9855,6 +9877,17 @@
 			(justify right bottom)
 		)
 		(uuid "8b0bdfe3-039a-49af-91bd-c666d4dff634")
+	)
+	(label "VBUS_DET"
+		(at 93.98 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 217 102 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8fcaafbe-b954-4734-9467-fadc026c1590")
 	)
 	(label "VREF_CC"
 		(at 45.72 193.04 0)
@@ -13622,83 +13655,6 @@
 			(project "main"
 				(path "/96451635-9025-4257-b58e-c68f0fc02308/9ff3261a-5644-4209-a754-208b240380ba"
 					(reference "R215")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VDD")
-		(at 109.22 148.59 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2ee1bfe6-92cc-41c6-8dd9-822dbc84bf8f")
-		(property "Reference" "#PWR258"
-			(at 109.22 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBUS"
-			(at 109.22 145.034 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 109.22 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 109.22 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VDD\""
-			(at 109.22 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a68fe333-0fcb-4ef1-861c-67c84eb38e25")
-		)
-		(instances
-			(project "main"
-				(path "/96451635-9025-4257-b58e-c68f0fc02308/9ff3261a-5644-4209-a754-208b240380ba"
-					(reference "#PWR258")
 					(unit 1)
 				)
 			)
@@ -17993,7 +17949,7 @@
 	)
 	(symbol
 		(lib_id "power:VDD")
-		(at 96.52 182.88 0)
+		(at 96.52 177.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18003,7 +17959,7 @@
 		(dnp no)
 		(uuid "8ee4cf41-9974-4899-8152-093a43278c20")
 		(property "Reference" "#PWR261"
-			(at 96.52 186.69 0)
+			(at 96.52 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18014,7 +17970,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 96.52 179.324 0)
+			(at 96.52 174.244 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18024,7 +17980,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 96.52 182.88 0)
+			(at 96.52 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18035,7 +17991,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 182.88 0)
+			(at 96.52 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18046,7 +18002,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VDD\""
-			(at 96.52 182.88 0)
+			(at 96.52 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21097,6 +21053,106 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Small")
+		(at 96.52 180.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c6d8b17d-d51d-449f-bfa3-5b781d034ed8")
+		(property "Reference" "R225"
+			(at 98.044 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100R"
+			(at 98.044 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 96.52 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Datasheet" ""
+			(at 96.52 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 96.52 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-10100RL"
+			(at 96.52 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 96.52 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Mouser" "603-RC0805FR-10100RL"
+			(at 96.52 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Tolerance" "1%"
+			(at 96.52 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(pin "1"
+			(uuid "07e052ab-4a2f-4214-b6d7-62a814a51abe")
+		)
+		(pin "2"
+			(uuid "2bc9c72d-0673-418f-8395-f5c74ae0bf16")
+		)
+		(instances
+			(project "main"
+				(path "/96451635-9025-4257-b58e-c68f0fc02308/9ff3261a-5644-4209-a754-208b240380ba"
+					(reference "R225")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Comparator:MCP6562")
 		(at 99.06 193.04 0)
 		(unit 3)
@@ -23111,6 +23167,83 @@
 				(path "/96451635-9025-4257-b58e-c68f0fc02308/9ff3261a-5644-4209-a754-208b240380ba"
 					(reference "U203")
 					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 116.84 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e307e7a7-1ce3-4bf0-a558-07fb5687a841")
+		(property "Reference" "#FLG525"
+			(at 116.84 149.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 116.84 147.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 116.84 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "90c69dec-ef5b-488d-89cd-db11209c58ed")
+		)
+		(instances
+			(project "main"
+				(path "/96451635-9025-4257-b58e-c68f0fc02308/9ff3261a-5644-4209-a754-208b240380ba"
+					(reference "#FLG525")
+					(unit 1)
 				)
 			)
 		)

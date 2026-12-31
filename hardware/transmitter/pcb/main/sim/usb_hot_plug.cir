@@ -2,7 +2,7 @@
 * SPDX-License-Identifier: CERN-OHL-S-2.0
 * Hand-written model, not made from the schematic. Results and assumptions:
 * docs/design/simulation.md. Run: ngspice -b usb_hot_plug.cir
-.param vport=5 lcable=1u rcable=0.15 cin=1u bv=6.7 rsup=1m
+.param vport=5 lcable=1u rcable=0.15 cin=1u bv=6.7 rsup=100
 V1 port 0 {vport}
 L1 port a {lcable}
 R1 a plug {rcable}
@@ -14,7 +14,7 @@ C202 vbus c1 {cin}
 Resr c1 0 5m
 D203 0 vbus tvs
 .model tvs D(IS=1e-12 RS=0.045 BV={bv} IBV=10m)
-* C212 + C213 at U203/U204; rsup is a possible series resistor (today: none)
+* C212 + C213 at U203/U204; rsup is R225 (100 ohm)
 Rsup vbus vic {rsup}
 Cic vic 0 200n
 Rload vic 0 20k

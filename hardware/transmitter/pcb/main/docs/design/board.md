@@ -129,15 +129,13 @@ Before ordering:
 
 - **Display cable:** test the display with the 100 mm cable at the intended SPI clock
   first.
-- **VBUS peak while plugging in:** about 7 V are expected at U203 and U204, which tolerate
-  6.5 V, see [simulation.md](simulation.md#usb-plug-in-peak-d203-u203-u204). Decide
-  whether a series resistor in their supply is added.
 
 On the first board (equipment: [testing.md](testing.md)):
 
 - Measure boot time until PWR_HOLD, battery current with radio, display and card
   active, and the input current with both kinds of USB source.
-- Measure VBUS with an oscilloscope while plugging in.
+- Measure VBUS and the supply of U203 with an oscilloscope while plugging in, see
+  [simulation.md](simulation.md#usb-plug-in-peak-d203-r225-u203-u204).
 - Check that a CR1220 fits the holder BT401 and where its plus pole is.
 - Check the temperature inside the closed case in the sun: the ESP32 module is
   rated for 65 °C ambient, 85 °C with PSRAM ECC.
