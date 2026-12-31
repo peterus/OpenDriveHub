@@ -32,6 +32,7 @@ PARTS = {
     "housing": ("housing", ("X", 180 - P.TILT_DEG)),                             # screen face down
     "display_bar_lo": ("display_bar_print_2x", ("X", -P.TILT_DEG)),              # both bars are the same
 }
+TEST_PIECE = "cable_channel_test"         # not a part of the case, see channel_test_piece()
 AXES = {"X": [1, 0, 0], "Y": [0, 1, 0]}
 
 
@@ -63,20 +64,36 @@ def place_on_bed(path: Path) -> tuple:
     return tuple(h - l for l, h in zip(lo, hi))
 
 
-def export(out: Path = OUT) -> dict[str, tuple]:
+def channel_test_piece() -> list:
+    """Commands that cut a small piece out of plate_r, 2 mm thick, to try the cable channel before a whole
+    plate is printed: the channel over the plugs and the start of the one from the side."""
+    c = next(c for c in L.cable_channels() if c.name == "channel_main_r")
+    x0, x1, y0, y1 = c.x0 - 3, c.x1 + 23, c.y0 - 1.5, c.y1 + 0.5
+    z0, z1 = L.ev(c.ze) - 1, L.ev(c.ze) + P.GUIDE_H + 2
+    axis, angle = FACE_DOWN
+    return [{"command": "solid.box", "params": {"length": x1 - x0, "width": y1 - y0, "height": z1 - z0, "corner": [x0, y0, z0],
+                                                "operation": "new", "name": TEST_PIECE, "body_name": TEST_PIECE}},
+            {"command": "solid.combine", "params": {"target": TEST_PIECE, "tools": ["plate_r"], "operation": "intersect",
+                                                    "keep_tools": True}},
+            {"command": "solid.move", "params": {"bodies": [TEST_PIECE], "axis": AXES[axis], "angle": f"{angle} deg"}}]
+
+
+def export(out: Path = OUT, design: Path = sc.DESIGN) -> dict[str, tuple]:
     """Write every file; the size of each printed part."""
     out.mkdir(exist_ok=True)
     for old in [*out.glob("*.stl"), *out.glob("*.step")]:
         old.unlink()
+    names = {body: name for body, (name, _) in PARTS.items()} | {TEST_PIECE: TEST_PIECE}
     printed = [o.name for o in L.printed_outlines()]
     cmds = [{"command": "file.export", "params": {"path": str(out / "case.step"), "bodies": printed}}]
+    cmds += channel_test_piece()
     for body, (_, (axis, angle)) in PARTS.items():
         if angle:
             cmds.append({"command": "solid.move", "params": {"bodies": [body], "axis": AXES[axis], "angle": f"{angle} deg"}})
     cmds += [{"command": "file.export", "params": {"path": str(out / f"{name}.stl"), "bodies": [body], "quality": "fine"}}
-             for body, (name, _) in PARTS.items()]
-    sc.run(cmds, design=sc.DESIGN)
-    return {name: place_on_bed(out / f"{name}.stl") for name, _ in PARTS.values()}
+             for body, name in names.items()]
+    sc.run(cmds, design=design)
+    return {name: place_on_bed(out / f"{name}.stl") for name in names.values()}
 
 
 if __name__ == "__main__":

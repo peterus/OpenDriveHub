@@ -192,12 +192,50 @@ def test_housing_rear_not_too_tall():
     assert P.TILT_DEG <= 15 and rear <= 40, rear
 
 
-def test_cable_anchors_flat_and_clear_of_board_zones():
-    zones = [b for b in L.inner_parts() if b.name in ("io_pcb", "main_pcb", "battery")]
-    for a in L.cable_anchors():
-        assert a.h <= 3
-        for z in zones:
-            assert not (a.x0 < z.x1 and z.x0 < a.x1 and a.y0 < z.y1 and z.y0 < a.y1), (a.name, z.name)
+def test_every_control_on_the_top_has_a_cable_channel():
+    # owner: guides that lead the cables to the main PCB, no strain relief.
+    # test_pcb_fit.py checks the other end
+    channels = {b.name[8:]: b for b in L.cable_channels()}
+    rect = lambda b: (b.x0, b.y0, b.x1, b.y1)  # noqa: E731
+    point = lambda x, y: (x, y, x, y)  # noqa: E731
+    for c in on_plates():
+        tag = c.surface[-1]
+        start = "side" if c.kind in ("toggle", "encoder") else "front"
+        # the stick is 50 mm deep in plan view and has the buttons between it and the channel
+        assert gap(point(c.x, c.y), rect(channels[f"{start}_{tag}"])) <= (50 if c.kind == "joystick" else 15), c.name
+    for tag in "rl":
+        for start in ("front", "side"):
+            assert gap(rect(channels[f"{start}_{tag}"]), rect(channels[f"main_{tag}"])) <= 11, (start, tag)
+
+
+@pytest.mark.parametrize("size", ((248, 185), (250, 190), (280, 195)))
+def test_cable_channels_fit_under_the_plates(monkeypatch, size):
+    monkeypatch.setattr(P, "PANEL_W", size[0])
+    monkeypatch.setattr(P, "PANEL_D", size[1])
+    grow = lambda x, y, w, d: (x - w / 2, y - d / 2, x + w / 2, y + d / 2)  # noqa: E731
+    box = lambda b: (b.x0, b.y0, b.x1, b.y1)  # noqa: E731
+    sleeve = 2 * (P.SLEEVE_FIT + P.SLEEVE_WALL)
+    pocket = {"toggle": (P.SW_BODY[0] + 2, P.SW_BODY[1] + 2), "encoder": (15, 15),
+              "illum": (P.BTN_IL_BODY[0] + sleeve, P.BTN_IL_BODY[1] + sleeve)}
+    others = [grow(c.x, c.y, *pocket[c.kind]) for c in on_plates() if c.kind in pocket]
+    others += [box(b) for b in L.joystick_stiffeners() + [s for s in L.supports() if s.carries == "plates"]]
+    others += [grow(s.x, s.y, 7, 7) for s in L.housing_screws() + L.plate_screws()] + [L.cable_opening()]
+    walls, channels = L.cable_guides(), L.cable_channels()
+    for i, a in enumerate(walls + channels):
+        assert P.PANEL_W / 2 - P.LEDGE_W - 1 >= max(abs(a.x0), abs(a.x1)) and min(abs(a.x0), abs(a.x1)) >= 1, a.name
+        assert P.PANEL_D / 2 - P.LEDGE_W - 1 >= max(abs(a.y0), abs(a.y1)), a.name
+        for o in others:
+            assert gap(box(a), o) >= 1, (a.name, o)
+        for height in (44, 51):
+            top = L.ev(a.ze, CASE_H=height)
+            for b in L.inner_parts() + [L.battery_box()]:
+                if gap(box(a), box(b)) < 0:
+                    assert L.ev(b.ze, CASE_H=height) + b.h + 1.5 <= top, (a.name, b.name)
+    for i, a in enumerate(walls):
+        for b in channels:                                  # no wall stands in a channel
+            assert gap(box(a), box(b)) >= 0 or abs(gap(box(a), box(b))) < 1e-6, (a.name, b.name)
+        for b in walls[:i]:                                 # room for a cable between two walls
+            assert gap(box(a), box(b)) >= 2.5, (a.name, b.name)
 
 
 def test_joystick_stiffener_inside_plate():
@@ -225,7 +263,7 @@ def test_housing_screws_inside_footprint_at_tilt_ends():
             assert hx0 + 5 <= x <= hx1 - 5 and hy0 + 6 <= y <= hy1 - 6, (tilt, s)
 
 
-# --- inside: main board of pcb/main, battery box, IO board ---------------------------------------
+# --- inside: main board of pcb/main, battery box -----------------------------------------------
 
 def part(name):
     return next(b for b in L.inner_parts() if b.name == name)
@@ -250,10 +288,10 @@ def test_no_speaker_and_no_vibration_motor_in_v1():
 
 def test_main_board_matches_the_routed_pcb():
     b = part("main_pcb")
-    assert (b.w, b.d) == (78, 64)
+    assert (b.w, b.d) == (150, 64) and b.x0 == -b.x1
     # USB-C and microSD face the rear wall, the battery connector faces the user
     assert abs(b.y1 - P.PANEL_D / 2) <= 0.5
-    assert L.ev(L.on_main(34, 63.4)[1]) > L.ev(L.on_main(17, 0)[1])
+    assert L.ev(L.on_main(L.USB_XB, 63.4)[1]) > L.ev(L.on_main(L.BATT_CONN_XB, 0)[1])
 
 
 def test_inner_parts_clear_ledges():
@@ -306,22 +344,20 @@ def test_battery_box_holds_pack_and_plug():
     assert P.BATT_HOLE_X >= P.BATT[0] + 2 and P.BATT_HOLE_Y >= P.BATT[1] + 12
 
 
-def test_tray_grid_clears_hatch_and_boards():
+def test_tray_grid_clears_hatch_and_board():
     hx, hy = P.BATT_HATCH
     bx, by = L.ev(L.HATCH[0]), L.ev(L.HATCH[1])
     for x, y in L.tray_points():
         assert abs(x - bx) > hx / 2 + 5 or abs(y - by) > hy / 2 + 5, (x, y)
-    for n in ("main_pcb", "io_pcb"):                   # 3 mm for the solder pins under a board
-        assert z_range(part(n))[0] >= P.TRAY_BOSS_H + 3, n
+    assert z_range(part("main_pcb"))[0] >= P.TRAY_BOSS_H + 3        # 3 mm for the solder pins under the board
 
 
-def test_board_supports_under_the_mounting_holes():
-    want = {(round(L.ev(x), 3), round(L.ev(y), 3)) for x, y in
-            (L.on_main(a, b) for a in (3.5, 74.5) for b in (3.5, 60.5))}
+def test_board_supports():
     main = [s for s in L.supports() if s.carries == "main_pcb"]
-    assert {(round(L.ev(s.xe), 3), round(L.ev(s.ye), 3)) for s in main} == want
-    # the two at the wall stand on the frame ledge, the others on the bottom
-    assert sorted(s.base for s in main) == ["bottom", "bottom", "ledge", "ledge"]
+    assert len(main) == 11
+    # the four at the wall stand on the frame ledge, the others on the bottom, none across its seam
+    assert sorted(s.base for s in main) == ["bottom"] * 7 + ["ledge"] * 4
+    assert all(min(abs(s.x0), abs(s.x1)) >= 1 and s.x0 * s.x1 > 0 for s in main)
 
 
 def test_supports_clear_ledges():

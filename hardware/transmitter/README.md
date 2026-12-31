@@ -12,7 +12,7 @@ USB-C ---------   |
 | Part | State | Where |
 |---|---|---|
 | Main PCB | routed, checks clean, not ordered | [pcb/main](pcb/main/), [design documents](pcb/main/docs/design/requirements.md) |
-| Case | designed for the former two boards, not printed | [case](case/README.md) |
+| Case | fits the main PCB, not printed | [case](case/README.md) |
 | Firmware | not ported to this hardware | [Architecture](../../docs/architecture.md#supported-hardware) |
 
 | Case | Main PCB |

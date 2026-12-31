@@ -9,10 +9,13 @@ it will bolt onto a strap-carried tray (four M4 inserts in the bottom).
 |---|---|
 | ![Inside](images/inside.png) | ![Rear](images/rear.png) |
 
+Top plates from below. The cable channels are shown in orange:
+
+![Top plates from below](images/lid.png)
+
 ![Exploded view](images/exploded.png)
 
-The sticks, levers and knobs in the pictures are simple stand-ins. The blue box
-is the space kept free for the IO PCB, which is not designed yet.
+The sticks, levers and knobs in the pictures are simple stand-ins.
 
 ## Size and parts
 
@@ -34,9 +37,9 @@ printed part fits a 200 x 200 mm bed.
 | Socket head cap screw M3 x 6 (ISO 4762) | 50 | plates, bottom, battery hatch, display bars |
 | Socket head cap screw M3 x 10 | 4 | display housing, from below |
 | Socket head cap screw M2.5 x 14 | 8 | joysticks |
-| Socket head cap screw M2 x 6 | 10 | main and IO PCB, nav key carrier |
+| Socket head cap screw M2 x 6 | 13 | main PCB (11), nav key carrier (2) |
 | Heat-set insert M3 x 4 | 50 | |
-| Heat-set insert M2 x 4 | 10 | |
+| Heat-set insert M2 x 4 | 13 | |
 | Heat-set insert M4 x 8 | 4 | tray interface |
 
 `fasteners.py` has the list; `python3 -c "import fasteners; print(fasteners.bom())"`
@@ -62,7 +65,7 @@ Rebuild (needs [`solidcraft-cli`](https://github.com/tangency-labs/solidcraft)
 
     python3 build.py && python3 sc.py
 
-Run all tests (about 15 minutes, needs `kicad-cli` too): `tests/run_all.sh`. CI runs them for
+Run all tests (about 11 minutes on six cores, needs `kicad-cli` too): `tests/run_all.sh`. CI runs them for
 every change to the case, see `.github/workflows/case.yml`.
 
 ## Print files
@@ -74,6 +77,9 @@ programs) to `export/`. Each STL already lies the way it is printed: plates and
 display housing face down, profiles on their outer face, bottom halves and
 hatch on their outside, caps standing. Print `display_bar_print_2x.stl` twice,
 everything else once.
+
+`cable_channel_test.stl` is not a part of the case: a small piece of the right
+top plate, 2 mm thick, to try the cable channel before a whole plate is printed.
 
 The files are not in Git. CI makes them for every change to the case (artifact
 `case-print-files` of the workflow run). Pushing a tag `case-v*`, for example
@@ -100,6 +106,10 @@ Decided by the owner; keep them when you change the case.
 - Socket head cap screws, sunk flush. No countersunk screws, no alignment pins.
 - Every part fits a 200 x 200 mm bed.
 - The bottom stays flat. The tray must fit later without changes to the case.
+- Channels under the top plates lead the cables of the controls to the main PCB,
+  where each one hangs down to its plug. They guide the cables, they are no
+  strain relief: noses keep the cables in, there are no ties. To take a plate
+  off, only the plugs are pulled.
 - The battery pack stays as bought. Its plug goes straight into the main PCB.
 - Not wanted: emergency stop, sun visor, external SMA antenna, swappable
   control panels. A transport lid may follow later.
@@ -111,11 +121,11 @@ the bottom plate, not separate pieces.
 
 | Part | Position |
 |---|---|
-| Main PCB, 78 x 64 mm | rear left; USB-C and microSD go through the rear wall |
+| Main PCB, 150 x 64 mm | rear middle, on 11 supports: 7 on the bottom, 4 on the ledge of the rear profile; USB-C and microSD go through the rear wall |
 | Battery box | in front of the main PCB; the battery connector reaches through a slot in its wall |
-| Space for the IO PCB, 78 x 80 x 14 mm with connectors | right half |
 | Power button and antenna | left side wall |
-| Display cable, 100 mm | 47 mm straight between the two connectors; the rest is slack to lift the top off |
+| Cable channels, 9 mm deep | under each top plate: one behind the buttons, one between encoder and toggle switches; both lead to the channel over the plugs of the main PCB |
+| Display cable, 100 mm | 46 mm straight between the two connectors; the rest is slack to lift the top off |
 
 `case_params.py` gives the allowed range next to each driving parameter:
 panel width 248 to 280 mm, panel depth 185 to 195 mm, display tilt 12 to 25°.

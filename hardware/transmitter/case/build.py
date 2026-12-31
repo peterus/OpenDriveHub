@@ -167,6 +167,30 @@ def stiffeners(s: Script) -> None:
             join_box(s, f"Stiff{name}_{b.name}", body, x0, y0, z0, w, d, h)
 
 
+def cable_guides(s: Script) -> None:
+    """Walls and noses of the cable channels, printed with the plates (sunk 0.5 into them)."""
+    for body in ("plate_r", "plate_l"):
+        s.cmd("sketch.create", plane="XY", offset=f"{PLATE_BOTTOM} - GUIDE_H", name=f"GuideSk_{body}")
+        for g in (g for g in L.cable_guides() if g.surface == body):
+            s.cmd("sketch.line", closed=True, points=[[f"({g.xe}) + {sx * g.w / 2}", f"({g.ye}) + {sy * g.d / 2}"]
+                                                      for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        s.cmd("sketch.finish")
+        s.cmd("solid.extrude", distance="GUIDE_H + 0.5", operation="join", targets=[body], name=f"Guides_{body}")
+    for g in (g for g in L.cable_guides() if g.nose):
+        sign, across_x = (1 if g.nose[0] == "+" else -1), g.nose[1] == "X"
+        c, z0 = (g.xe if across_x else g.ye), f"({g.ze}) + 0.2"      # 0.2 back from the edge of the wall
+        root, tip = 0, P.GUIDE_WALL / 2 + g.nose_l                   # from the middle of the wall
+        profile = [(root, "0"), (tip, "0"), (tip, "GUIDE_NOSE_T"), (root, f"GUIDE_NOSE_T + {tip}")]
+        # sketch y is -Z on the XZ plane and +Z on the YZ plane
+        points = [[f"({c}) + {sign * u}", f"-({z0} + {v})"] if across_x else [f"({c}) + {sign * u}", f"{z0} + {v}"]
+                  for u, v in profile]
+        s.cmd("sketch.create", plane="XZ" if across_x else "YZ", offset=f"({g.ye if across_x else g.xe}) - 2",
+              name=f"NoseSk_{g.name}")
+        s.cmd("sketch.line", closed=True, points=points)
+        s.cmd("sketch.finish")
+        s.cmd("solid.extrude", distance="4", operation="join", targets=[g.surface], name=f"Nose_{g.name}")
+
+
 def plates(s: Script) -> None:
     """Two flat plates in the frame pocket, seam on x = 0, button sleeves printed on the underside."""
     pw, pd = P.PANEL_W, P.PANEL_D
@@ -186,6 +210,7 @@ def plates(s: Script) -> None:
                       f"{PLATE_BOTTOM} - SLEEVE_H"],
               operation="join", targets=[c.surface], name=f"Sleeve_{c.name}")
     stiffeners(s)
+    cable_guides(s)
     for c in L.cutouts():
         if c.surface == "housing":
             continue
@@ -325,7 +350,7 @@ def battery_box(s: Script, sink: str) -> None:
                    (f"BattLipS_{body}", body, xa, xb, y0, f"{w} + {lip}", lip_z, "BATT_LIP_T")]
     pieces += [("BattWallE", "bottom_r", f"{x1} - {w}", x1, y0, f"{y1} - {y0}", sink, h),
                ("BattWallW", "bottom_l", x0, f"{x0} + {w}", y0, f"{y1} - {y0}", sink, h),
-               ("BattLipE", "bottom_r", f"{x1} - {w} - {lip}", x1, y0, f"{y1} - {y0}", lip_z, "BATT_LIP_T")]
+               ("BattLipW", "bottom_l", x0, f"{x0} + {w} + {lip}", y0, f"{y1} - {y0}", lip_z, "BATT_LIP_T")]
     pack_y1 = f"({L.BATTERY[1]} + BATT_W/2 + 0.5)"
     for i, x in enumerate(L.BATT_STOP_X):         # fin behind the pack, hooked over its top
         body = half_of(x)
@@ -338,9 +363,9 @@ def battery_box(s: Script, sink: str) -> None:
 
 def battery_notch(s: Script) -> None:
     """Slot in the wall toward the main board, open at the top: the board with its connector drops in."""
-    x = L.on_main(17, 0)[0]
+    x = L.on_main(L.BATT_CONN_XB, 0)[0]
     z0 = "BOARD_Z - 0.5"
-    cut_box(s, "BattNotch", "bottom_l", x, f"{L.BATT_BOX_Y1} - BATT_BOX_WALL/2", "BATT_NOTCH_W", "BATT_BOX_WALL + 0.6",
+    cut_box(s, "BattNotch", half_of(L.ev(x)), x, f"{L.BATT_BOX_Y1} - BATT_BOX_WALL/2", "BATT_NOTCH_W", "BATT_BOX_WALL + 0.6",
             z0, f"({L.BATT_BOX_TOP}) - ({z0}) + 1")
 
 
@@ -382,19 +407,11 @@ def bottom(s: Script) -> None:
     hatch_screw_x = "BATT_HATCH_X/2 - 5"
     for i, sx in enumerate((1, -1)):
         join_cylinder(s, f"HatchBoss{i}", half_of(sx), f"({bx}) + {sx}*({hatch_screw_x})", by, 8, sink, up(6))
-    aw, ad, ah = P.ANCHOR
-    for a in L.cable_anchors():
-        join_box(s, f"Anchor_{a.name}", half_of(L.ev(a.xe)), f"({a.xe}) - {aw / 2}", f"({a.ye}) - {ad / 2}", sink,
-                 str(aw), str(ad), str(ah + 0.5))
 
     battery_box(s, sink)
 
     # --- cuts ---
     battery_notch(s)
-    sw, sh = P.ANCHOR_SLOT
-    for a in L.cable_anchors():
-        # slot for the cable tie, 0.3 into the bottom so its floor is not flush with the bottom's top face
-        cut_box(s, f"AnchorSlot_{a.name}", half_of(L.ev(a.xe)), a.xe, a.ye, sw, ad + 2, "BOTTOM_T - 0.3", str(sh + 0.3))
     pocket_top = f"CASE_H - PLATE_T - M3_POCKET_H"
     for sup in L.supports():
         if sup.carries == "plates":
@@ -406,6 +423,11 @@ def bottom(s: Script) -> None:
             body = "profile_rear" if sup.base == "ledge" else half_of(sup.x0 + sup.w / 2)
             cut_cylinder(s, f"StandoffInsert_{sup.name}", body, sup.xe, sup.ye, "M2_POCKET_D",
                          f"{top} - M2_POCKET_H", "M2_POCKET_H + 1")
+    rw, rd, rh = P.PIN_RELIEF                     # room for solder pins of the board over the frame ledge
+    for i, (xb, yb) in enumerate(P.MAIN_LEDGE_PINS):
+        cut_box(s, f"PinRelief{i}", "profile_rear", *L.on_main(xb, yb), rw, rd, f"BOTTOM_T + LEDGE_T - {rh}", f"{rh} + 0.5")
+    for n in L.ledge_notches():
+        cut_box(s, n.name, n.surface, n.xe, n.ye, n.w, n.d, n.ze, str(n.h))
     for i, (x, y) in enumerate(L.tray_points()):
         sx, sy = (1 if x > 0 else -1), (1 if y > 0 else -1)
         cut_cylinder(s, f"TrayInsert{i}", half_of(x), f"{sx}*TRAY_GRID_X/2", f"{sy}*TRAY_GRID_Y/2",

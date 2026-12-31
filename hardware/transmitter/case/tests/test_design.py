@@ -1,10 +1,10 @@
 """Design checks through solidcraft-cli.
 
-Loading the design rebuilds its whole timeline (tens of seconds), so every interference and probe
-check shares a session (fixtures `checks` and `probed`); only the tilt walk needs one of its own.
+They run on the finished bodies (conftest.geometry). Every interference and probe check shares a session
+(fixtures `checks` and `probed`).
 """
 
-from math import radians, sin
+from itertools import combinations
 
 import pytest
 
@@ -68,16 +68,26 @@ def plate_holes():
 
 
 TOP = P.CASE_H - P.PLATE_T
-NARROW, WIDE = P.M3_POCKET_D - 0.8, P.M3_POCKET_D + 2
+NARROW = P.M3_POCKET_D - 0.8
+
+
+def around(points, d):
+    """Four points in the material around a pocket of diameter d at each (x, y, ...) point. Thin probes there
+    find missing material on any side, and SolidCraft intersects them 40 times faster than wide ones."""
+    e = d / 2 + 0.5
+    return [(x + dx * e, y + dy * e, *rest) for x, y, *rest in points for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+
+
+THIN = 0.5
 PROBES = {   # key: (probe set, bodies it is checked against, every probe should hit)
     "plateins_n": (probes("plateins_n", NARROW, TOP, P.M3_POCKET_H - 1, frame_screws()), FRAME, False),
-    "plateins_w": (probes("plateins_w", WIDE, TOP, P.M3_POCKET_H - 1, frame_screws()), FRAME, True),
+    "plateins_w": (probes("plateins_w", THIN, TOP, P.M3_POCKET_H - 1, around(frame_screws(), P.M3_POCKET_D)), FRAME, True),
     "botins_n": (probes("botins_n", NARROW, P.BOTTOM_T, -(P.M3_POCKET_H - 1), frame_screws()), FRAME, False),
-    "botins_w": (probes("botins_w", WIDE, P.BOTTOM_T, -(P.M3_POCKET_H - 1), frame_screws()), FRAME, True),
+    "botins_w": (probes("botins_w", THIN, P.BOTTOM_T, -(P.M3_POCKET_H - 1), around(frame_screws(), P.M3_POCKET_D)), FRAME, True),
     "seam_n": (probes("seam_n", NARROW, TOP, P.M3_POCKET_H - 1, seam_screws()), BOTTOMS, False),
-    "seam_w": (probes("seam_w", WIDE, TOP, P.M3_POCKET_H - 1, seam_screws()), BOTTOMS, True),
+    "seam_w": (probes("seam_w", THIN, TOP, P.M3_POCKET_H - 1, around(seam_screws(), P.M3_POCKET_D)), BOTTOMS, True),
     "tray_n": (probes("tray_n", P.M4_INSERT_OD - 1.2, 0, -(P.M4_INSERT_LEN - 1), L.tray_points()), BOTTOMS, False),
-    "tray_w": (probes("tray_w", P.M4_INSERT_OD + 3, 0, -(P.M4_INSERT_LEN - 1), L.tray_points()), BOTTOMS, True),
+    "tray_w": (probes("tray_w", THIN, 0, -(P.M4_INSERT_LEN - 1), around(L.tray_points(), P.M4_INSERT_OD)), BOTTOMS, True),
     "holes": (probes("holes", 0, P.CASE_H + 1, P.PLATE_T + 2, plate_holes()), PLATES, False),
 }
 def cyl_probes(key, items):
@@ -101,6 +111,20 @@ def ring_wall_points():
     return [(x, y, TOP - P.STIFF_DEPTH + 1, 1.2, P.STIFF_DEPTH - 2, "Z") for x, y in pts]
 
 
+def nose_point(g):
+    """A thin probe through the tip of a nose."""
+    sign = 1 if g.nose[0] == "+" else -1
+    along = sign * (P.GUIDE_WALL / 2 + g.nose_l - 0.5)
+    dx, dy = (along, 0) if g.nose[1] == "X" else (0, along)
+    return L.ev(g.xe) + dx, L.ev(g.ye) + dy, L.ev(g.ze) + 0.4, 0.5, 0.5, "Z"
+
+
+def channel_axis(c, up, d):
+    """A probe along the middle of a cable channel, `up` above its open side."""
+    z = L.ev(c.ze) + up
+    return (c.x0, L.ev(c.ye), z, d, c.w, "X") if c.w > c.d else (L.ev(c.xe), c.y0, z, d, c.d, "Y")
+
+
 def hatch_screws():
     bx, by = L.ev(L.HATCH[0]), L.ev(L.HATCH[1])
     return [(bx + sx * (P.BATT_HATCH_X / 2 - 5), by) for sx in (1, -1)]
@@ -108,10 +132,12 @@ def hatch_screws():
 
 PROBES.update({
     "ring": (cyl_probes("ring", ring_wall_points()), PLATES, True),
-    "anchor_slot": (cyl_probes("anchor_slot", [(L.ev(a.xe), L.ev(a.ye) - 2, P.BOTTOM_T + 0.4, 0.8, 4, "Y")
-                                              for a in L.cable_anchors()]), BOTTOMS, False),
-    "anchor_roof": (cyl_probes("anchor_roof", [(L.ev(a.xe), L.ev(a.ye), P.BOTTOM_T + P.ANCHOR_SLOT[1] + 0.3, 1,
-                                                0.8, "Z") for a in L.cable_anchors()]), BOTTOMS, True),
+    # cable channels: every wall and every nose is there, and the middle of each channel is free all along
+    "guide_wall": (cyl_probes("guide_wall", [(L.ev(g.xe), L.ev(g.ye), L.ev(g.ze) + 0.5, 0.8, P.GUIDE_H - 1, "Z")
+                                             for g in L.cable_guides()]), PLATES, True),
+    "guide_nose": (cyl_probes("guide_nose", [nose_point(g) for g in L.cable_guides() if g.nose]), PLATES, True),
+    "guide_free": (cyl_probes("guide_free", [channel_axis(c, 0.5, 0.6) for c in L.cable_channels()]), PLATES, False),
+    "guide_deep": (cyl_probes("guide_deep", [channel_axis(c, P.GUIDE_H - 1.5, 2.6) for c in L.cable_channels()]), PLATES, False),
     # counterbores: a probe narrower than the bore but wider than the screw hole stands free in each
     "cbore_plate": (cyl_probes("cbore_plate", [(s.x, s.y, P.CASE_H - P.CBORE_DEPTH + 0.3, P.CBORE_D - 1, 2.5, "Z")
                                                for s in L.plate_screws()]), PLATES, False),
@@ -149,7 +175,7 @@ def fastener_hit_allowed(a, b):
             return True
         if f.startswith("F_nav") and other == "V_nav_board":
             return True
-        if f.startswith("F_board") and other in ("V_main_pcb", "V_io_pcb"):
+        if f.startswith("F_board") and other == "V_main_pcb":
             return True
     return False
 
@@ -179,7 +205,7 @@ def opening_probes():
 
 def board_support_probes(d):
     return [(L.ev(s.xe), L.ev(s.ye), P.BOARD_Z - P.M2_POCKET_H + 0.5, d, P.M2_POCKET_H - 1, "Z")
-            for s in L.supports() if s.carries in ("main_pcb", "io_pcb")]
+            for s in L.supports() if s.carries == "main_pcb"]
 
 
 PROBES.update({
@@ -187,26 +213,30 @@ PROBES.update({
     "batt_notch": (cyl_probes("batt_notch", battery_box_probes()[1]), BOTTOMS, False),
     "wall_open": (cyl_probes("wall_open", opening_probes()), FRAME, False),
     "board_n": (cyl_probes("board_n", board_support_probes(P.M2_POCKET_D - 0.8)), BOTTOMS + FRAME, False),
-    "board_w": (cyl_probes("board_w", board_support_probes(P.M2_POCKET_D + 1.5)), BOTTOMS + FRAME, True),
+    "board_w": (cyl_probes("board_w", around(board_support_probes(THIN), P.M2_POCKET_D)), BOTTOMS + FRAME, True),
+    # a screwdriver (and the 3.8 mm screw head) comes straight down to every screw of the board
+    "driver": (cyl_probes("driver", [(L.ev(b.xe), L.ev(b.ye), P.BOARD_Z + P.BOARD_T + 0.2, 4.2, P.CASE_H - P.BOARD_Z, "Z")
+                                     for b in L.supports() if b.carries == "main_pcb"]), BOTTOMS + FRAME, False),
 })
 
 
-def face_probes(key, d_extra):
+def face_probes(key, beside):
     """Probes in the insert pockets behind the tilted face, built in its frame and moved there."""
     items = []
     for f in (f for f in FA.face_fasteners() if f.kind == "insert"):
-        d = {"M3": P.M3_POCKET_D, "M2": P.M2_POCKET_D}[f.size] + d_extra
-        items.append((L.ev(f.xe), L.ev(f.ye), f.z0 + 0.5, d, f.length - 1, "Z"))
+        d = {"M3": P.M3_POCKET_D, "M2": P.M2_POCKET_D}[f.size]
+        item = (L.ev(f.xe), L.ev(f.ye), f.z0 + 0.5, THIN if beside else d - 0.8, f.length - 1, "Z")
+        items += around([item], d) if beside else [item]
     cmds, names = cyl_probes(key, items)
-    cmds.append({"command": "solid.move", "params": {"bodies": names, "axis": [1, 0, 0], "angle": "TILT_DEG"}})
+    cmds.append({"command": "solid.move", "params": {"bodies": names, "axis": [1, 0, 0], "angle": f"{P.TILT_DEG} deg"}})
     cmds.append({"command": "solid.move", "params": {"bodies": names, "translate": [
         0, L.ev(L.HOUSING_Y0), P.CASE_H + P.HOUSING_FRONT_H + 0.01]}})
     return cmds, names
 
 
 PROBES.update({
-    "face_n": (face_probes("face_n", -0.8), ["housing"], False),
-    "face_w": (face_probes("face_w", 1.5), ["housing"], True),
+    "face_n": (face_probes("face_n", False), ["housing"], False),
+    "face_w": (face_probes("face_w", True), ["housing"], True),
 })
 GROUPS = {   # key: bodies checked against each other
     "frame": FRAME,
@@ -235,10 +265,21 @@ def interferences(cmds: list, keys: list) -> tuple[list, dict]:
 
 @pytest.fixture(scope="module")
 def checks(design) -> dict:
-    """One session: measure, then the interference of every group."""
+    """One session: measure, then intersect everything once. Slow pairs (top plates against bottom, each
+    screw against its insert) are in one query only. Each group picks its pairs from the result."""
+    every = GROUPS["fasteners"]
+    assert all(set(names) <= set(every) for names in GROUPS.values())
+    screws = [n for n in fastener_names() if n.endswith("_s")]
+    inserts = [n for n in every if n.startswith("F_") and n not in screws]
+    others = [n for n in every if n not in {*PLATES, *BOTTOMS, *screws, *inserts}]
+    queries = [PLATES + BOTTOMS, [n for n in every if n not in PLATES], PLATES + screws + others, PLATES + inserts]
+    covered = {pair for names in queries for pair in combinations(sorted(names), 2)}
+    assert covered == set(combinations(sorted(every), 2))
     cmds = [{"command": "document.inspect", "params": {"measure": True}}, LIFT]
-    cmds += [{"command": "inspect.interference", "params": {"bodies": names}} for names in GROUPS.values()]
-    res, out = interferences(cmds, list(GROUPS))
+    cmds += [{"command": "inspect.interference", "params": {"bodies": names}} for names in queries]
+    res, found = interferences(cmds, range(len(queries)))
+    hits = {frozenset((h["a"], h["b"])): h for k in found for h in found[k]}
+    out = {key: [h for pair, h in hits.items() if pair <= set(names)] for key, names in GROUPS.items()}
     out["bodies"] = {b["name"]: b for b in res[0]["bodies"]}
     return out
 
@@ -344,7 +385,7 @@ def test_every_frame_piece_holds_a_plate_screw(bodies):
 
 @pytest.mark.parametrize("key", ["plateins_n", "plateins_w", "botins_n", "botins_w"])
 def test_frame_insert_pockets(probed, key):
-    """A narrow probe stands free in every pocket; a wide one hits the material around it."""
+    """A narrow probe stands free in every pocket; thin ones hit the material on its four sides."""
     (_, names), _, should_hit = PROBES[key]
     assert probe_hits(probed, key) == (set(names) if should_hit else set())
 
@@ -355,8 +396,8 @@ def test_plates_present_and_flat(bodies):
     for n in PLATES:
         lo, hi = bodies[n]["bbox"]["min"], bodies[n]["bbox"]["max"]
         assert abs(hi[2] - P.CASE_H) < 0.05, n
-        # flat top; only the button sleeves reach below the plate
-        assert hi[2] - lo[2] <= P.PLATE_T + P.SLEEVE_H + 0.05, n
+        # flat top; the cable channels reach furthest below the plate
+        assert hi[2] - lo[2] <= P.PLATE_T + max(P.SLEEVE_H, P.GUIDE_H) + 0.05, n
 
 
 def test_plates_split_at_seam(bodies):
@@ -392,22 +433,6 @@ def test_housing_vitamins_present(bodies):
     assert [n for n in housing_vitamin_names() if n not in bodies] == []
 
 
-def test_housing_tilt_follows_parameter(design):
-    cmds = []
-    for tilt in (12, 25, 15):
-        cmds += [{"command": "parameters.change", "params": {"name": "TILT_DEG", "expression": f"{tilt} deg"}},
-                 {"command": "document.inspect", "params": {"measure": True}}]
-    res = run_script(cmds)
-    face = L.housing_face_len()
-    for k, tilt in enumerate((12, 25, 15)):
-        h = {b["name"]: b for b in res[2 * k + 1]["bodies"]}["housing"]
-        top = P.CASE_H + P.HOUSING_FRONT_H + face * sin(radians(tilt))
-        assert abs(h["bbox"]["max"][2] - top) < 0.1, (tilt, h["bbox"])
-        assert abs(h["bbox"]["min"][1] - L.housing_footprint(tilt_deg=tilt)[1]) < 0.1, tilt
-
-
-# --- bottom --------------------------------------------------------------------------------------
-
 def test_bottom_bodies_present_and_fit_bed(bodies):
     assert [n for n in BOTTOMS if n not in bodies or not fits_bed(bodies[n])] == []
 
@@ -425,10 +450,10 @@ def test_bottom_insert_pockets(probed, key):
     assert probe_hits(probed, key) == (set(names) if should_hit else set())
 
 
-@pytest.mark.parametrize("key", ["ring", "anchor_slot", "anchor_roof", "hatch_csk", "cbore_plate", "cbore_bottom",
-                                 "thin", "batt_walls", "batt_notch", "wall_open", "board_n", "board_w", "face_n", "face_w"])
+@pytest.mark.parametrize("key", ["ring", "guide_wall", "guide_nose", "guide_free", "guide_deep", "hatch_csk", "cbore_plate", "cbore_bottom",
+                                 "thin", "batt_walls", "batt_notch", "wall_open", "board_n", "board_w", "driver", "face_n", "face_w"])
 def test_improvements_present(probed, key):
-    """Stiffening ring under the plate, tie slots open under a roof,
+    """Stiffening ring under the plate, cable channels complete and free,
     countersinks open in the battery hatch."""
     (_, names), _, should_hit = PROBES[key]
     assert probe_hits(probed, key) == (set(names) if should_hit else set())

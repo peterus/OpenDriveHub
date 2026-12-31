@@ -121,8 +121,6 @@ On the first board (equipment: [testing.md](testing.md)):
 
 ## Open points
 
-- Case: it still has the old positions of two boards. Supports, rear wall openings, the
-  notch for the battery plug and cable anchors have to follow the new board.
 - Joystick leads: the datasheet names 100 mm and 200 mm. Measure whether they reach the
   plugs.
 - Joystick: wire colours and pin assignment are not in the datasheet; measure

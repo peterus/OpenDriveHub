@@ -78,8 +78,12 @@ BATT_HATCH = (BATT_HATCH_X, BATT_HATCH_Y)
 BATT_HOLE_X = 75            # opening for the battery and its plug: the inside of the battery box
 BATT_HOLE_Y = 53
 HATCH_T = 5                 # sunk socket heads (owner: no countersunk screws)
-ANCHOR = (10, 6, 3)         # cable-tie anchor on the bottom: x, y, height
-ANCHOR_SLOT = (4.5, 1.6)    # tie slot width, height (runs along y)
+GUIDE_H = 9                 # cable guides under the top plates: depth of the channel
+GUIDE_WALL = 1.6
+GUIDE_LONG = 8              # length of one piece of wall; the cables leave through the gaps between them
+GUIDE_NOSE_T = 1            # tip of the noses that keep the cables in; 45 deg below, prints without support
+GUIDE_MAIN_W = 12           # clear width of the channel over the plugs of the main PCB
+GUIDE_SIDE_W = 10           # and of the two that lead to it
 
 STANDOFF_D = 7
 SEAM_POST = (20, 10)        # x, y of the posts under the plate seam
@@ -129,20 +133,21 @@ BATT_LIP_T = 2
 BATT_LEAD_GAP = 5           # extra length beside the pack for its lead
 BATT_PLUG_SPACE = 15        # beside the pack for the XH plug on the main board's connector
 BATT_NOTCH_W = 10           # notch in the box wall the board connector drops into (open at the top)
-# main PCB: hardware/transmitter/pcb/main (board.md): 78 x 64, M2 holes 3.5 mm in, parts on top
-MAIN_PCB_W = 78
+# main PCB: hardware/transmitter/pcb/main (board.md): 150 x 64, parts on top, centred in the case
+MAIN_PCB_W = 150
 MAIN_PCB_D = 64
 MAIN_PCB_H = 13.4           # board and mated XH plugs
-MAIN_HOLE_INSET = 3.5
-MAIN_X1 = -17               # its right edge (display connector just left of the seam, under the display)
+MAIN_X1 = 75                # its right edge
+MAIN_HOLES = ((3.5, 3.5), (39.5, 3.5), (110.5, 3.5), (146.5, 3.5),       # M2, from the top left corner of the
+              (13.475, 26.4), (136.525, 26.4), (82, 22),                 # board file (y down); the last four
+              (3.5, 60.5), (39.5, 60.5), (110.5, 60.5), (146.5, 60.5))   # are at the rear wall
+MAIN_LEDGE_PINS = ((22.25, 59.05), (128.8, 59.05), (99, 57.62))  # pins over the frame ledge: J710, J610, J301
+DRIVER_NOTCH_W = 5          # notch in the upper ledge over each board screw at the wall, for the screwdriver
+PLUG_NOTCH_W = 10           # and over the plugs J710 and J610, so that they can be pulled
+PIN_RELIEF = (7, 5, 3)      # pocket in the ledge under each: x, y, depth
 WALL_GAP = 0.3              # board edge to the rear wall
-BOARD_Z = 13                # underside of both boards: 1 mm above the frame ledge
+BOARD_Z = 13                # underside of the board: 1 mm above the frame ledge
 BOARD_T = 1.6
-# IO PCB: not designed yet, zone kept free (board + parts + connectors)
-IO_PCB_W = 78
-IO_PCB_D = 80
-IO_PCB_H = 14
-IO_PCB_Y = 22
 # openings in the rear wall for USB-C and microSD of the main PCB
 USBC_OPENING_W = 13
 USBC_OPENING_H = 8

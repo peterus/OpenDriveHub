@@ -179,9 +179,9 @@ def control_bodies():
     return out
 
 
-# --- Inside. The main PCB lies rear left with USB-C and microSD at the rear wall and its battery
-# connector toward the user, through the wall of the battery box in front of it; its display connector
-# is then right under the one of the display. The IO PCB has the right half.
+# --- Inside. The main PCB lies at the rear, centred, with USB-C and microSD at the rear wall and its
+# battery connector toward the user, through the wall of the battery box in front of it. Its display
+# connector is right under the one of the display.
 MAIN_Y0 = "(PANEL_D/2 - WALL_GAP - MAIN_PCB_D)"                 # front edge
 
 
@@ -193,24 +193,24 @@ def on_main(xb, yb):
 
 BATT_BOX_Y1 = f"({MAIN_Y0} - 0.5)"                              # outer faces of the battery box
 BATT_BOX_Y0 = f"({BATT_BOX_Y1} - 2*BATT_BOX_WALL - BATT_HOLE_Y)"
-BATT_BOX_X0 = "(-39 - BATT_BOX_WALL)"
+BATT_BOX_X0 = "(-36 - BATT_BOX_WALL)"
 BATT_BOX_X1 = f"({BATT_BOX_X0} + 2*BATT_BOX_WALL + BATT_HOLE_X)"
 HATCH = (f"({BATT_BOX_X0} + {BATT_BOX_X1})/2", f"({BATT_BOX_Y0} + {BATT_BOX_Y1})/2")
-BATTERY = (f"{BATT_BOX_X1} - BATT_BOX_WALL - BATT_BOX_GAP - BATT_L/2",
+BATTERY = (f"{BATT_BOX_X0} + BATT_BOX_WALL + BATT_BOX_GAP + BATT_L/2",      # its lead comes out on the right
            f"{BATT_BOX_Y0} + BATT_BOX_WALL + BATT_BOX_GAP + BATT_W/2")
 BATT_BOX_TOP = "HATCH_T + BATT_H + BATT_BOX_GAP + BATT_LIP_T"     # the pack rests on the hatch
-BATT_STOP_X = (-12, 20)            # fins that keep the pack off its plug
-IO_X = "PANEL_W/2 - 46"
-IO_Y = "IO_PCB_Y"
+BATT_STOP_X = (12, -20)            # fins that keep the pack off its plug
+BATT_CONN_XB, USB_XB, SD_XB = 53, 70, 89                         # J201, J302, J402 on the board
+DISP_CONN_ON_MAIN = (107, 46.2)                                 # J401
 BOARD_TOP = "(BOARD_Z + BOARD_T)"
 WALL_MID_Y = "PANEL_D/2 + WALL_T/2"
 PWR_Z = "(BOTTOM_T + CASE_H - PLATE_T)/2"
 
 
 def inner_parts():
-    """Battery with its plug, both boards, what plugs into the main board from the rear, power button, antenna."""
+    """Battery with its plug, the board, what plugs into it from the rear, power button, antenna."""
     e = 0.02
-    plug_x, usb_x, sd_x = (on_main(xb, 0)[0] for xb in (17, 34, 53))
+    plug_x, usb_x, sd_x = (on_main(xb, 0)[0] for xb in (BATT_CONN_XB, USB_XB, SD_XB))
     plug_d = P.BATT_PLUG_SPACE + P.BATT_BOX_WALL - 1
     return [
         Box("battery", *BATTERY, "HATCH_T", *P.BATT),
@@ -219,7 +219,6 @@ def inner_parts():
         Box("battery_plug", plug_x, f"{MAIN_Y0} - {e} - {plug_d / 2}", BOARD_TOP, 8.4, plug_d, 7),
         Box("usb_plug", usb_x, f"PANEL_D/2 - WALL_GAP + {e} + 10", f"{BOARD_TOP} + 1.68 - 3.3", 12.4, 20, 6.6),
         Box("sd_card", sd_x, f"PANEL_D/2 - WALL_GAP + {e} + 2.4", f"{BOARD_TOP} + 0.3", 11, 4.8, 1),
-        Box("io_pcb", IO_X, IO_Y, f"BOARD_Z + {e}", P.IO_PCB_W, P.IO_PCB_D, P.IO_PCB_H),
         Box("power_button", f"-PANEL_W/2 + (PWR_DEPTH - WALL_T - 2)/2", "PWR_Y", f"{PWR_Z} - 5.9",
             P.PWR_DEPTH + P.WALL_T + 2, 11.8, 11.8, axis="X"),
         Box("power_nut", f"-PANEL_W/2 + {e} + {P.PWR_NUT[1] / 2}", "PWR_Y", f"{PWR_Z} - {P.PWR_NUT[0] / 2}",
@@ -230,7 +229,7 @@ def inner_parts():
 
 def wall_openings():
     """Openings in the frame wall; `surface` names the profile, z between the ledges."""
-    usb_x, sd_x = on_main(34, 0)[0], on_main(53, 0)[0]
+    usb_x, sd_x = on_main(USB_XB, 0)[0], on_main(SD_XB, 0)[0]
     through = P.WALL_T + 4
     return [
         Box("usb_opening", usb_x, WALL_MID_Y, f"{BOARD_TOP} + 1.68 - 4", P.USBC_OPENING_W, through, P.USBC_OPENING_H,
@@ -248,6 +247,16 @@ class Support(Box):
     base: str = "bottom"     # bottom | ledge (pad on the frame ledge of the rear profile)
 
 
+def ledge_notches():
+    """Notches in the upper ledge of the rear profile, which covers the rear edge of the board."""
+    z, h = "CASE_H - PLATE_T - LEDGE_T - 1", P.LEDGE_T + 2
+    y0, y1 = P.PANEL_D / 2 - P.LEDGE_W - 1, P.PANEL_D / 2 - 1.5
+    at = [(xb, P.DRIVER_NOTCH_W) for xb, yb in P.MAIN_HOLES if yb > P.MAIN_PCB_D - P.LEDGE_W]
+    at += [(xb, P.PLUG_NOTCH_W) for xb, _ in P.MAIN_LEDGE_PINS[:2]]
+    return [Box(f"ledge_notch{i}", on_main(xb, 0)[0], f"PANEL_D/2 - {P.PANEL_D / 2 - (y0 + y1) / 2}", z, w, y1 - y0, h,
+                "profile_rear") for i, (xb, w) in enumerate(at)]
+
+
 def battery_box_top() -> float:
     return ev(BATT_BOX_TOP)
 
@@ -263,15 +272,11 @@ def supports():
     """Board supports (M2) on the bottom or, at the rear wall, on the frame ledge, and the posts under
     the plate seam. Each spans ze..ze+h; `carries` names what sits on it."""
     out = []
-    lo, hi_x, hi_y = P.MAIN_HOLE_INSET, P.MAIN_PCB_W - P.MAIN_HOLE_INSET, P.MAIN_PCB_D - P.MAIN_HOLE_INSET
-    for i, (xb, yb) in enumerate(((lo, lo), (hi_x, lo), (lo, hi_y), (hi_x, hi_y))):
-        ledge = yb == hi_y
+    for i, (xb, yb) in enumerate(P.MAIN_HOLES):
+        ledge = yb > P.MAIN_PCB_D - P.LEDGE_W
         z0 = "BOTTOM_T + LEDGE_T" if ledge else "BOTTOM_T"
         out.append(Support(f"main_support{i}", *on_main(xb, yb), z0, P.STANDOFF_D, P.STANDOFF_D, P.BOARD_Z - ev(z0),
                            carries="main_pcb", base="ledge" if ledge else "bottom"))
-    for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
-        out.append(Support(f"io_support{i}", f"({IO_X}) + {sx}*(IO_PCB_W/2 - 4)", f"({IO_Y}) + {sy}*(IO_PCB_D/2 - 4)",
-                           "BOTTOM_T", P.STANDOFF_D, P.STANDOFF_D, P.BOARD_Z - P.BOTTOM_T, carries="io_pcb"))
     for y in ("-PANEL_D/2 + 15", "-PANEL_D/2 + 50"):
         out.append(Support(f"seam_post{y}", "0", y, "BOTTOM_T", *P.SEAM_POST, P.CASE_H - P.PLATE_T - P.BOTTOM_T,
                            carries="plates"))
@@ -341,7 +346,7 @@ DISPLAY_CABLE_L = 100      # length of the display cable; not a case dimension, 
 def display_cable_straight() -> float:
     """Straight distance between the display connector and J401 of the main PCB (top of each part)."""
     y, z = face_point(DISP_V, -P.HOUSING_WALL - 6.3 - 4.25)
-    jx, jy = (ev(e) for e in on_main(4.4, 32.6))
+    jx, jy = (ev(e) for e in on_main(*DISP_CONN_ON_MAIN))
     return ((P.DISP_CONN_U - jx) ** 2 + (y - jy) ** 2 + (z - (ev(BOARD_TOP) + 4.25)) ** 2) ** 0.5
 
 
@@ -378,10 +383,55 @@ def cable_opening():
     return -44, 45, 44, 80
 
 
-def cable_anchors():
-    w, d, h = P.ANCHOR
-    pts = [("-70", "10"), ("-110", "-10"), ("-20", "-36"), ("20", "-36"), ("110", "-28"), ("60", "75"), ("20", "75")]
-    return [Box(f"anchor{i}", x, y, "BOTTOM_T", w, d, h) for i, (x, y) in enumerate(pts)]
+@dataclass(frozen=True)
+class GuideWall(Box):
+    """One piece of the wall of a cable channel under a top plate; `nose`: the direction (+X, -Y ...) of the
+    nose at its free end that keeps the cables in the channel, or empty."""
+    nose: str = ""
+    nose_l: float = 0
+
+
+GUIDE_X = "63"                                                        # over the plugs of the controls
+GUIDE_FRONT_Y = f"({ILLUM[1]} + 14.4)"                                # behind the illuminated buttons
+GUIDE_SIDE_Y = "(PANEL_D/2 - 41.25)"                                  # between encoder and toggle switches
+
+
+def cable_channels():
+    """The clear space of the channels that lead the cables from the controls to their plugs on the main
+    PCB. Per plate: `front` collects the buttons and the stick, `side` the toggle switches and the encoder;
+    both open into `main`, which runs over the plugs. There each cable hangs down through the next gap."""
+    z, h = "CASE_H - PLATE_T - GUIDE_H", P.GUIDE_H
+    out = []
+    for tag, sx in (("r", str), ("l", neg)):
+        for name, x, y, w, d in (("front", "65", GUIDE_FRONT_Y, 58, P.GUIDE_SIDE_W),
+                                 ("side", "87", GUIDE_SIDE_Y, 34, P.GUIDE_SIDE_W),
+                                 ("main", GUIDE_X, "PANEL_D/2 - 53", P.GUIDE_MAIN_W, 44)):
+            out.append(Box(f"channel_{name}_{tag}", sx(x), y, z, w, d, h, f"plate_{tag}"))
+    return out
+
+
+def cable_guides():
+    """The walls of cable_channels(), in pieces. The noses stand on alternate sides and leave 0.5 mm to the
+    middle: a cable is pressed in past them one after the other and lifted out the same way, no ties."""
+    z, t = "CASE_H - PLATE_T - GUIDE_H", P.GUIDE_WALL
+    side, main = (P.GUIDE_SIDE_W + t) / 2, (P.GUIDE_MAIN_W + t) / 2
+    walls = []                                             # right plate: (x, y, along, nose direction)
+    walls += [(str(x), f"{GUIDE_FRONT_Y} - {side}", "X", n) for x, n in ((42, "+Y"), (54, ""), (66, "+Y"), (78, ""), (90, "+Y"))]
+    walls += [(str(x), f"{GUIDE_FRONT_Y} + {side}", "X", n) for x, n in ((38.5, ""), (49.5, "-Y"), (76.5, "-Y"), (88, ""))]
+    walls += [(str(x), f"{GUIDE_SIDE_Y} - {side}", "X", n) for x, n in ((76, ""), (88, "+Y"), (100, ""))]
+    walls += [(str(x), f"{GUIDE_SIDE_Y} + {side}", "X", n) for x, n in ((76, "-Y"), (88, ""), (100, "-Y"))]
+    walls += [(f"{GUIDE_X} - {main}", f"PANEL_D/2 - {y}", "Y", n) for y, n in ((35, "+X"), (47, "+X"), (59, ""), (71, "+X"))]
+    walls += [(f"{GUIDE_X} + {main}", f"PANEL_D/2 - {y}", "Y", n) for y, n in ((59, "-X"), (71, ""))]
+    out = []
+    for tag in "rl":
+        for i, (x, y, along, nose) in enumerate(walls):
+            w, d = (P.GUIDE_LONG, t) if along == "X" else (t, P.GUIDE_LONG)
+            if tag == "l" and nose.endswith("X"):
+                nose = {"+X": "-X", "-X": "+X"}[nose]
+            clear = P.GUIDE_SIDE_W if along == "X" else P.GUIDE_MAIN_W
+            out.append(GuideWall(f"guide_{tag}{i}", x if tag == "r" else neg(x), y, z, w, d, P.GUIDE_H, f"plate_{tag}",
+                                 nose=nose, nose_l=clear / 2 - 0.5 if nose else 0))
+    return out
 
 
 def joystick_stiffeners():

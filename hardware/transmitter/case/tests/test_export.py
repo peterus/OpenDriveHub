@@ -7,6 +7,7 @@ import pytest
 import case_params as P
 import export as E
 import layout as L
+from conftest import geometry
 
 STANDING = {"cap_fl", "cap_fr", "cap_rl", "cap_rr"}
 
@@ -19,7 +20,7 @@ def test_every_printed_part_is_exported():
 @pytest.fixture(scope="module")
 def exported(design, tmp_path_factory):
     out = tmp_path_factory.mktemp("export")
-    return out, E.export(out)
+    return out, E.export(out, geometry())
 
 
 def test_parts_lie_on_the_bed(exported):
@@ -27,7 +28,7 @@ def test_parts_lie_on_the_bed(exported):
     assert [n for n, (x, y, z) in sizes.items() if max(x, y) > P.BED_USABLE or z > P.BED_Z] == []
 
 
-@pytest.mark.parametrize("name", [name for name, _ in E.PARTS.values()])
+@pytest.mark.parametrize("name", [name for name, _ in E.PARTS.values()] + [E.TEST_PIECE])
 def test_mesh(exported, name):
     out, _ = exported
     tris = [[tuple(round(c, 3) for c in p) for p in t] for t in E.triangles(out / f"{name}.stl")]
