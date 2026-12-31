@@ -1,4 +1,4 @@
-"""Generate build.json, the SolidCraft command script of transmitter case v2.
+"""Generate build.json, the SolidCraft command script of transmitter case.
 
     python3 build.py && python3 sc.py
 """
@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 DRIVING = {
     "PANEL_W": "top-plate area width, 248–280 mm",
     "PANEL_D": "top-plate area depth, 185–195 mm",
-    "CASE_H": "bottom face to plate top, 40–55 mm",
+    "CASE_H": "bottom face to plate top, 44–51 mm",
     "TILT_DEG": "display tilt toward the user, 12–25 deg",
 }
 
@@ -460,7 +460,7 @@ def fastener_bodies(s: Script) -> None:
         draw_fastener(s, f)
 
 
-def main() -> None:
+def main(path: Path = HERE / "build.json") -> None:
     s = Script()
     parameters(s)
     vitamins(s)
@@ -469,7 +469,7 @@ def main() -> None:
     housing(s)
     bottom(s)
     fastener_bodies(s)
-    s.save(HERE / "build.json")
+    s.save(path)
 
 
 if __name__ == "__main__":

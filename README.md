@@ -4,7 +4,7 @@ Open-source radio control for functional model vehicles: excavators, dump
 trucks, tractors, cranes. A hand-held transmitter, a receiver in the vehicle,
 ESP-NOW between them, telemetry back to the operator.
 
-![Transmitter case](hardware/transmitter/case-v2/images/hero.png)
+![Transmitter case](hardware/transmitter/case/images/hero.png)
 
 The same documentation as a website, with search:
 <https://peterus.github.io/OpenDriveHub/>

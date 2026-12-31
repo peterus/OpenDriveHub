@@ -74,7 +74,6 @@ pads and pin numbers with the datasheet before use.
 
 ## Fit in the case
 
-The case tests use the STEP export `hardware/transmitter/parts/<board>_actual.step`,
-see `hardware/transmitter/README.md`. Export it again after a change of
-the outline, a connector or a tall part, then run
-`hardware/transmitter/case-v2/tests/test_pcb_fit.py`.
+After a change of the outline, a connector or a tall part, run
+`hardware/transmitter/case/tests/test_pcb_fit.py`. It exports the saved board
+to STEP and checks it in the case, see `hardware/transmitter/README.md`.

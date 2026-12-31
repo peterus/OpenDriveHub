@@ -15,7 +15,7 @@ vehicles (dump trucks, excavators, tractors, cranes):
 Where things are documented: [`README.md`](README.md) (overview), [`docs/architecture.md`](docs/architecture.md)
 (firmware), [`docs/protocol.md`](docs/protocol.md) (radio), [`hardware/transmitter/README.md`](hardware/transmitter/README.md)
 (hardware), [`hardware/transmitter/pcb/main/docs/design/`](hardware/transmitter/pcb/main/docs/design/requirements.md) (main PCB),
-[`hardware/transmitter/case-v2/README.md`](hardware/transmitter/case-v2/README.md) (case). Keep each fact in one place
+[`hardware/transmitter/case/README.md`](hardware/transmitter/case/README.md) (case). Keep each fact in one place
 and link to it. Change the document together with the code. Delete what is no
 longer used; Git keeps the history.
 

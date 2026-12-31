@@ -1,13 +1,13 @@
-"""The real main PCB (parts/pcb_main_actual.step, KiCad export) in the case, instead of its keep-out box."""
+"""The real main PCB in the case, instead of its keep-out box. Exported from the KiCad board on every run."""
 
 import pytest
 
 import case_params as P
 import layout as L
+import main_pcb
 from conftest import run_script
 from test_design import PRINTED, vitamin_names, housing_vitamin_names
 
-STEP = L.__file__.replace("case-v2/layout.py", "parts/pcb_main_actual.step")
 BOARD = ["main_PCB", "JST_S2B_XH_A", "JST_B2B_XH_A", "JST_B5B_XH_A", "JST_GH_BM15B-GHS-TBT", "Keystone_500",
          "microSD_HC_Hirose_DM3AT-SF-PEJM5", "PinHeader_1x04_P254mm_Vertical",
          "USB-C-SMD_G-SWITCH_GT-USB-7010ASV (15)"]
@@ -20,7 +20,7 @@ MATRIX = [-1, 0, 0, P.MAIN_X1 + 100, 0, -1, 0, L.ev(L.MAIN_Y0) - 100, 0, 0, 1, P
 def fit(design):
     others = PRINTED + [n for n in vitamin_names() + housing_vitamin_names() if n not in REPLACED]
     res = run_script([
-        {"command": "file.insert_step", "params": {"path": STEP, "name": "mainpcb", "matrix": MATRIX}},
+        {"command": "file.insert_step", "params": {"path": str(main_pcb.export()), "name": "mainpcb", "matrix": MATRIX}},
         {"command": "inspect.interference", "params": {"bodies": ["V_main_pcb", *BOARD[1:]]}},
         {"command": "inspect.interference", "params": {"bodies": [*BOARD, *others]}}])
     return res[1], res[2]

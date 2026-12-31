@@ -31,8 +31,6 @@ fp-info-cache
 # KiCad — regeneratable outputs inside PCB project directories.
 # Source of truth lives in the .kicad_sch / .kicad_pcb; everything below can
 # be regenerated via `kicad-cli sch erc/export ...` or `kicad-cli pcb drc/render/export ...`.
-# (The canonical STEP for case-fit verification lives in
-#  hardware/transmitter/parts/<board>_actual.step and is intentionally NOT under pcb/.)
 hardware/**/pcb/**/output/
 hardware/**/pcb/**/fab/
 hardware/**/pcb/**/drc.json
@@ -60,8 +58,10 @@ renders/
 
 # SolidCraft
 *.bak
-hardware/transmitter/case-v2/build.json
-hardware/transmitter/case-v2/export/
+hardware/transmitter/case/build.json
+hardware/transmitter/case/export/
+# STEP of the main PCB, exported by hardware/transmitter/case/main_pcb.py
+hardware/transmitter/parts/
 __pycache__/
 
 # Hardware check outputs (tools/hardware_check)

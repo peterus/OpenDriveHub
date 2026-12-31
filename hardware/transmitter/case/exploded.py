@@ -1,4 +1,4 @@
-"""Exploded view of transmitter case v2 (render only; the design is not changed).
+"""Exploded view of transmitter case (render only; the design is not changed).
 
     python3 exploded.py  ->  renders/exploded.png
 """

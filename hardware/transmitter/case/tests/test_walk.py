@@ -3,7 +3,10 @@ in the app's parameter table.
 
 Not `parameters.change {changes: {...}}`: in SolidCraft 0.30.1 setting PANEL_W 280 and PANEL_D 120
 together breaks the frame's BottomPocket cut ("lumps: shell boundaries intersect or touch"), while
-the same values set one after the other, or a fresh build with them, are clean."""
+the same values set one after the other, or a fresh build with them, are clean.
+
+CASE_H is not walked: lowering it to 47 or less in the finished design keeps SolidCraft 0.30.1 busy for
+more than 9 minutes, while a fresh build is clean in one. test_height.py builds both ends."""
 
 import os
 

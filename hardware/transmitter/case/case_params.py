@@ -1,4 +1,4 @@
-"""Every number of transmitter case v2, in mm and degrees.
+"""The sizes of the transmitter case, in mm and degrees. Where things sit is in layout.py.
 
 This file is the source of truth for the sizes of the bought parts. Coordinates: X right, Y away
 from the user (toward the display), Z up, z = 0 the bottom face, origin at the centre of the case
@@ -9,7 +9,8 @@ footprint.
 PANEL_W = 250          # top-plate area width, 248–280 (the battery box stands between the sticks)
 PANEL_D = 190          # top-plate area depth, 185–195 (owner: closer to square, not a long box)
 PLATE_T = 6            # top plate thickness (owner: heads sunk flush, stiffer)
-CASE_H = 49            # bottom face to plate top, without the display housing
+CASE_H = 49            # bottom face to plate top, without the display housing, 44–51 (lower: the joystick boxes
+                       # come down to the tray bosses; higher: the display cable has too little slack)
 WALL_T = 3             # frame wall thickness
 BOTTOM_T = 6           # bottom plate thickness (heads sunk flush)
 CORNER_R = 18          # corner cap radius in plan view (outer)
