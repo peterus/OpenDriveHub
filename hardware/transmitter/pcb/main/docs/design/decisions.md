@@ -9,11 +9,15 @@ approved_at:
 The decisions that apply to the current design, with their reasons. When a decision
 is replaced, replace its entry; Git keeps the history.
 
-## 2026-10-20 — Two boards, controls by cable
+## 2026-12-31 — One board, controls by cable
 
-A main PCB and an IO PCB, joined by I²C. No plug-in modules and no small board per
-control. Fewer kinds of boards to order, simpler system. About 40 signals are too
-many for the free pins of the ESP32.
+Replaces the split into main and IO PCB (2026-10-20). The digital part is in the middle,
+the plugs of the controls are left and right, mirrored. One board to order and assemble,
+no cable and no plugs between two boards, short wires to the controls. Neither
+board was ordered, so the change costs little now.
+
+Price: the board is about 150 mm wide instead of 78 mm, and a fault in one part affects
+the whole board. No plug-in modules and no small board per control, as before.
 
 ## 2026-10-20 — Three-position switches, all joystick functions
 
@@ -21,24 +25,68 @@ All six toggles are read as three-position switches. A two-position switch fits
 there too, but not the other way round. The third axis and the button of the
 joysticks are used.
 
+## 2026-12-31 — MCP23017 in SOIC-28
+
+Easiest package to solder by hand. SSOP-28 needs about 350 mm² less for the three, but the
+SMD parts stay within 97 mm with SOIC-28 as well, so they fit on the hot plate.
+
+## 2026-12-31 — Plugs mirrored, a hole in each plug field
+
+A control has its plug at the same place on both sides. The plugs of the
+nav keys are together in the middle, below the cable opening of the display housing, because
+the keys sit in the middle too. A screw in the middle of each field takes the force when a
+plug is pushed in.
+
+## 2026-12-31 — Series resistors and test points
+
+33 Ω in SCK and MOSI damp reflections on the 100 mm display cable. They cost almost nothing,
+and a missing resistor cannot be added later. If the signal is too slow, 0 Ω fits instead.
+The supply has bare pads, enough for a probe. The control I²C has the pin header J303,
+because a logic analyser stays plugged in; it goes to no other plug.
+
 ## 2026-10-22 — JST-XH for all controls
 
 One plug type, one plug per control, with 2 to 5 pins. Easy to buy and crimp, cannot be
 plugged in the wrong way round. JST-PH is smaller but harder to crimp.
 
-## 2026-10-22 — Three MCP23017 and two ADS1115 on the IO PCB
+## 2026-12-31 — R225 protects U203 and U204
 
-30 inputs and 6 LED outputs need more than 32 pins. Both chips run on one bus at
-400 kHz without a multiplexer.
+Plugging in a USB cable can lift VBUS to about 7 V for a moment; U203 and U204 tolerate
+6.5 V. 100 Ω in their supply, with C212 and C213 behind it, keeps the peak away from them.
+The charging current no longer runs over their pads. Calculation:
+[simulation.md](simulation.md#usb-plug-in-peak-d203-r225-u203-u204).
+
+## 2026-12-31 — Three MCP23017 and two ADS1115
+
+One MCP23017 and one ADS1115 per side: 13 inputs and 3 LEDs fill one expander exactly.
+The third MCP23017 sits in the middle and reads the four nav keys. They would fit on free
+ESP32 pins, but those are scarce and stay in reserve. About 40 signals are too many for the ESP32 alone. All five chips run on one
+bus at 400 kHz without a multiplexer.
+
+## 2026-12-31 — No plug for free pins
+
+Only what the controls need is led out. A pin header for the free pins of the ESP32, the
+middle expander and the ADCs was too large for something nobody uses yet.
+
+## 2026-12-31 — Display connector turned
+
+J401 has the direction of the connector on the display. Across it, the cable would need a
+quarter turn, which costs length and pulls at the contacts.
+
+## 2026-12-31 — SMD parts within 100 mm
+
+The hot plate is 100 x 100 mm. With only plugs outside, the board is soldered in one pass.
 
 ## 2026-10-22 — Joystick JH-D400X-R4
 
 Potentiometer joystick with three axes and a button. Hall gimbals cost more and
 have neither a third axis nor a button; thumb sticks have too little travel.
 
-## 2026-10-22 — Two I²C buses
+## 2026-12-31 — Two I²C buses stay
 
-A fault in the cable to the IO PCB must not block touch and clock.
+The expanders and ADCs have their own bus. A fault in the display cable, which carries the
+touch bus, must not block the controls, and reading the controls does not have to wait for
+touch and clock.
 
 ## 2026-10-22 — No audio, no balancer in version 1
 
@@ -157,5 +205,5 @@ board before it is fully in.
 
 ## 2026-12-30 — Display cable 100 mm
 
-The two connectors are 47 mm apart in the case. The rest is slack, so that the top can
-be lifted off with the cable plugged in.
+The two connectors are at most 50 mm apart in the case. The rest is slack, so that the
+top can be lifted off with the cable plugged in.

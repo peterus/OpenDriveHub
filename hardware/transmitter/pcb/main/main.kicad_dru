@@ -4,3 +4,17 @@
 	(condition "A.Parent.Reference == 'J302' && B.Parent.Reference == 'J302'")
 	(constraint hole_clearance (min 0.15mm))
 )
+
+# Around these GND pads the outer pour leaves only a small island. They connect
+# to the solid GND plane on In1.Cu instead.
+(rule "gnd_pads_without_pour_top"
+	(layer "F.Cu")
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && ((A.Parent.Reference == 'J707' && A.Pad_Number == '5') || (A.Parent.Reference == 'J607' && (A.Pad_Number == '4' || A.Pad_Number == '5')))")
+	(constraint zone_connection none)
+)
+
+(rule "gnd_pads_without_pour_bottom"
+	(layer "B.Cu")
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.Parent.Reference == 'J607' && A.Pad_Number == '4')")
+	(constraint zone_connection none)
+)

@@ -68,7 +68,7 @@ def fasteners():
         out += _pair(f"F_bottom{i}", s.xe, s.ye, P.CBORE_DEPTH, P.BOTTOM_T - P.CBORE_DEPTH, P.BOTTOM_T, "up")
     for i, s in enumerate(L.housing_screws()):             # from below through the plate into the housing
         out += _pair(f"F_housing{i}", s.xe, s.ye, plate_bottom, P.PLATE_T + 0.2, P.CASE_H + 0.2, "up")
-    for i, s in enumerate(x for x in L.supports() if x.carries in ("main_pcb", "io_pcb")):
+    for i, s in enumerate(x for x in L.supports() if x.carries == "main_pcb"):
         top = L.ev(s.ze) + s.h                             # through the board (1.6) into the standoff
         out += _pair(f"F_board{i}", s.xe, s.ye, top + P.BOARD_T, P.BOARD_T, top - INSERT_LEN["M2"], "down", "M2")
     hx, by = L.HATCH

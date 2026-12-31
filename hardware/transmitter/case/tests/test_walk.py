@@ -9,10 +9,12 @@ CASE_H is not walked: lowering it to 47 or less in the finished design keeps Sol
 more than 9 minutes, while a fresh build is clean in one. test_height.py builds both ends."""
 
 import os
+from math import radians, sin
 
 import pytest
 
 import case_params as P
+import layout as L
 from conftest import run_script
 from test_design import PRINTED, fits_bed
 
@@ -34,7 +36,7 @@ def walk(design) -> dict:
     for changes in (STATES[k] for k in RUN):
         cmds += [{"command": "parameters.change", "params": {"name": n, "expression": e}} for n, e in changes.items()]
         cmds.append({"command": "document.inspect", "params": {"measure": True, "sketches": False}})
-    res = run_script(cmds)
+    res = run_script(cmds, history=True)
     inspections = [r for c, r in zip(cmds, res) if c["command"] == "document.inspect"]
     return dict(zip(RUN, inspections))
 
@@ -61,3 +63,12 @@ def test_parameter_walk(walk, state):
 def test_bed_fit_at_range_ends(walk):
     bodies = {b["name"]: b for b in walk["high"]["bodies"]}
     assert [n for n in PRINTED if not fits_bed(bodies[n])] == []
+
+
+@pytest.mark.parametrize("state", RUN)
+def test_housing_follows_the_tilt(walk, state):
+    size = {n: float(e.split()[0]) for n, e in STATES[state].items()}
+    body = next(b for b in walk[state]["bodies"] if b["name"] == "housing")
+    top = P.CASE_H + P.HOUSING_FRONT_H + L.housing_face_len() * sin(radians(size["TILT_DEG"]))
+    assert abs(body["bbox"]["max"][2] - top) < 0.1
+    assert abs(body["bbox"]["min"][1] - L.ev(L.HOUSING_Y0, **size)) < 0.1

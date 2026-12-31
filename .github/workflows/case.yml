@@ -43,9 +43,7 @@ jobs:
             tests: tests/test_sc.py tests/test_layout.py tests/test_fasteners.py tests/test_design.py -k "not test_design or builds_clean"
             build: true
           - name: geometry
-            tests: tests/test_design.py -k "not builds_clean and not tilt_follows"
-          - name: display tilt
-            tests: tests/test_design.py -k tilt_follows
+            tests: tests/test_design.py -k "not builds_clean"
           - name: main PCB fit
             tests: tests/test_pcb_fit.py
             kicad: true

@@ -14,7 +14,7 @@ with the source URL, licence line, download date and SHA-256.
 
 | File | Models | Publisher | Source | Terms | Changes |
 |---|---|---|---|---|---|
-| `2N7002.spice.txt.lib` | `N7002` (Q202, Q204, Q205) | Diodes Incorporated | [diodes.com SPICE models](https://www.diodes.com/design/tools/spice-models) | as is, see header | none |
+| `2N7002.spice.txt.lib` | `N7002` (Q202, Q204, Q205, Q206) | Diodes Incorporated | [diodes.com SPICE models](https://www.diodes.com/design/tools/spice-models) | as is, see header | none |
 | `DMP2045U.spice.txt.lib` | `DMP2045U` (Q201, Q203) | Diodes Incorporated | [diodes.com SPICE models](https://www.diodes.com/design/tools/spice-models) | as is, see header | none |
 | `1N4148WS.spice.txt.lib` | `1N4148WS` (D201, D202) | Diodes Incorporated | [diodes.com SPICE models](https://www.diodes.com/design/tools/spice-models) | as is, see header | one stray text line ("Switching Diode") commented out so ngspice reads it |
 | `MCP6561.lib` | `MCP6561` (in U203) | Microchip Technology | [MCP6561 product page](https://www.microchip.com/en-us/product/mcp6561), `MCP6561_MM_B.zip` (Rev B) | Microchip software licence in the header: for use on Microchip products only, all rights reserved | none |

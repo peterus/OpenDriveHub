@@ -31,6 +31,7 @@ Read the design documents of the board, in `pcb/<board>/docs/design/`:
 | `board.md` | outline, rules, placement, routing, open points |
 | `decisions.md` | what was decided and why |
 | `simulation.md` | circuit simulations and their limits |
+| `testing.md` | equipment and first steps for testing the first board |
 
 `docs/parts/<MPN>/notes.md` has the datasheet facts of the main parts. Datasheet
 values in the documents carry their source; keep it that way.

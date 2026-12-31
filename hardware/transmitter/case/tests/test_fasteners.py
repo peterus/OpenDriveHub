@@ -47,8 +47,8 @@ def test_bom_counts():
     plate = len(L.plate_screws())                       # frame + seam posts, from above
     frame = len([s for s in L.plate_screws() if s.support == "frame"])
     assert bom[("screw", "M3", 6, "shcs")] == plate + frame + 2 + 8      # + hatch + display bars
-    assert bom[("screw", "M2", 6, "shcs")] == 8 + 2                      # both boards, nav carrier
-    assert bom[("insert", "M2", 4, "")] == 8 + 2
+    assert bom[("screw", "M2", 6, "shcs")] == len(P.MAIN_HOLES) + 2      # main PCB, nav carrier
+    assert bom[("insert", "M2", 4, "")] == len(P.MAIN_HOLES) + 2
     assert bom[("screw", "M3", 10, "shcs")] == len(L.housing_screws())
     assert bom[("screw", "M2.5", 14, "shcs")] == 8
     assert bom[("insert", "M4", 8, "")] == 4

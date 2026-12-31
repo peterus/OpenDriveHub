@@ -8,7 +8,7 @@ OpenDriveHub is an open-source RC control platform for functional model
 vehicles (dump trucks, excavators, tractors, cranes):
 
 - **Transmitter** – hand-held controller with touch display. New hardware
-  (ESP32-S3 main PCB, IO PCB, case) is in `hardware/transmitter/`; the
+  (ESP32-S3 main PCB, case) is in `hardware/transmitter/`; the
   firmware still targets ESP32 development boards with plug-in input modules.
 - **Receiver** – in the vehicle, drives servos/ESCs via PCA9685.
 

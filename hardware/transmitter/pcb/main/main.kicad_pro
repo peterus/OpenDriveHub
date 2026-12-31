@@ -371,7 +371,7 @@
       "mpn": "",
       "net_names": "",
       "ref_des": "",
-      "sch_revision": "0.3",
+      "sch_revision": "0.4",
       "sections": ""
     },
     "layer_pairs": [],
@@ -589,6 +589,7 @@
       "isolated_pin_label": "warning",
       "label_dangling": "error",
       "label_multiple_wires": "warning",
+      "lib_part_not_released": "warning",
       "lib_symbol_issues": "warning",
       "lib_symbol_mismatch": "warning",
       "missing_bidi_pin": "warning",
@@ -871,6 +872,7 @@
         "version": 0
       },
       "model_mode": 4,
+      "options": {},
       "workbook_filename": "main.wbk"
     },
     "page_layout_descr_file": "",
@@ -885,7 +887,7 @@
         "uuid": "96451635-9025-4257-b58e-c68f0fc02308"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR1",
     "variants": []
   },
   "sheets": [
@@ -906,8 +908,16 @@
       "Display_SD_RTC"
     ],
     [
-      "b6fd5811-2488-4a7a-8b65-510d611b2655",
-      "Link"
+      "07b2085e-8884-4ef9-9094-480b759ae71b",
+      "IO_Middle"
+    ],
+    [
+      "f943f472-a8d6-40b3-9941-f81e5f5557f1",
+      "IO_Left"
+    ],
+    [
+      "87a6b92b-5ae4-4cab-82d0-13ea65f326fe",
+      "IO_Right"
     ]
   ],
   "text_variables": {},
@@ -916,5 +926,11 @@
       "version": 2
     },
     "tuning_profiles_impedance_geometric": []
+  },
+  "workspace": {
+    "backend": "",
+    "binding": "",
+    "library_sources": [],
+    "workspace_id": ""
   }
 }

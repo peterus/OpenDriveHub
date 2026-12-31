@@ -1,18 +1,19 @@
 ---
 doc: requirements
-status: approved
+status: draft
 user_edited: false
-approved_at: 2026-12-30
+approved_at:
 ---
 # Requirements
 
-The transmitter has two boards:
+The transmitter has one board, the **main PCB**: ESP32-S3, display with touch,
+microSD, clock, USB-C, battery charger, 3.3 V supply, power button, and the
+expanders, ADCs and plugs for all controls. The digital part is in the middle,
+the plugs of the controls are on the left and right, each side for the controls
+of its side.
 
-- **Main PCB:** ESP32-S3, display with touch, microSD, clock, USB-C, battery
-  charger, 3.3 V supply, power button. This project.
-- **IO PCB:** connects all controls by cable, has the I²C expanders and ADCs, and
-  hangs on the main PCB by one cable. Not designed yet; it will get its own
-  KiCad project next to this one.
+Left and right are seen by the person holding the transmitter. In the case the
+board is turned by 180°, so left is the right half of the board file.
 
 The controls sit in the case, not on a board. Version 1 has only what is
 necessary: no audio, no vibration motor, no balancer connector.
@@ -20,7 +21,7 @@ necessary: no audio, no vibration motor, no balancer connector.
 How this is solved: [architecture.md](architecture.md). Why:
 [decisions.md](decisions.md).
 
-## Main PCB
+## Digital part
 
 - ESP32-S3 module with external 2.4 GHz antenna.
 - Waveshare 3.5inch Capacitive Touch LCD (SKU 29318), by a 100 mm cable.
@@ -28,10 +29,10 @@ How this is solved: [architecture.md](architecture.md). Why:
 - Clock that keeps the time without the battery pack, for time stamps
   (about ±20 ppm).
 - USB-C for programming, debugging and charging, reachable from outside.
-- UART header, BOOT and RESET button.
-- Connector for the IO PCB: 3V3, GND, SDA, SCL, /INT.
+- BOOT and RESET button. For tests: UART and I²C headers (not fitted) and test pads for the
+  supply.
 
-## IO PCB
+## Controls
 
 Every control has its own JST-XH plug (2.5 mm).
 
@@ -45,6 +46,14 @@ Every control has its own JST-XH plug (2.5 mm).
 
 Together **30 digital inputs, 6 LED outputs, 6 analog inputs and 26 plugs**.
 Analog inputs at about 100 Hz.
+
+| Place | Controls | Digital inputs | LED outputs | Analog inputs | Plugs |
+|---|---|---|---|---|---|
+| Left, right (each) | 3 toggle switches, 3 illuminated buttons, 1 encoder, 1 joystick | 13 | 3 | 3 | 11 |
+| Middle | 4 nav keys | 4 | - | - | 4 |
+
+Both sides have the same circuit and the same pin assignment. Their placement is
+mirrored.
 
 ## Power
 
@@ -68,27 +77,37 @@ No battery life is required. Calculated: about 15 to 19 h.
 
 ## Mechanical
 
-- Main PCB 78 x 64 mm, M2 holes in the corners, all parts on top.
+- Main PCB about 150 x 64 mm, centred in the case, all parts on top. The case has room for
+  about 230 x 64 mm.
+- M2 holes in the corners, between the middle and the two sides, in the middle of each plug
+  field and near the plugs of the nav keys, so that the board does not bend when a plug is pushed in.
+- The plugs of the controls sit at the same places on both sides, mirrored.
 - The battery connector J201 points into the battery box. No other connector
   sits on that edge.
 - USB-C and microSD sit at the opposite edge, at the rear wall of the case.
-- IO PCB: 78 x 80 mm, 14 mm high with connectors, is kept free in the case.
+- J401 lies under the connector of the display, in the same direction, so that the cable is
+  not twisted.
+- At most 50 mm straight between J401 and the connector of the display, so that half of
+  the 100 mm cable stays as slack.
 - Positions in the case: [case README](../../../../case/README.md).
 
 ## Making
 
 - Boards from JLCPCB, parts from Mouser. The USB-C socket is the exception
   (LCSC/JLCPCB C2988369).
-- Assembled by hand with stencil and hot plate, therefore 0805 passives.
+- Assembled by hand with stencil and hot plate: 0805 passives, and packages that are easy to
+  solder where there is a choice.
 - KiCad's own libraries where possible.
-- Only two kinds of boards.
+- Hot plate 100 x 100 mm: all SMD parts lie within less than 100 mm of the board's width,
+  outside are only plugs. One pass is then enough.
+- Only one kind of board.
 
 ## Acceptance
 
 Before ordering: ERC and DRC clean, simulations inside their limits
 (`ci.yaml`), the STEP export touches nothing in the case.
 
-On the first board:
+On the first board (equipment: [testing.md](testing.md)):
 
 - All inputs and outputs work in a firmware test.
 - The pack charges over USB-C while the transmitter runs; charging state and USB
@@ -102,8 +121,8 @@ On the first board:
 
 ## Open points
 
-- IO PCB: design, size, cable length to the main PCB, ESD protection and series
-  resistors on the link, debouncing.
+- Joystick leads: the datasheet names 100 mm and 200 mm. Measure whether they reach the
+  plugs.
 - Joystick: wire colours and pin assignment are not in the datasheet; measure
   before wiring.
 - Illuminated buttons: type and LED colour not chosen. 270 Ω and about 5 mA are

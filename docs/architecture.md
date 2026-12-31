@@ -19,7 +19,7 @@ input modules --> TransmitterApp                 ReceiverRadioLink --> OutputMan
 | Controller | ESP32 development board (`esp32dev`) | ESP32-S3-WROOM-1U-N16R8 |
 | Display | ILI9341, 320 x 240, SPI | ST7796S, 480 x 320, SPI |
 | Touch | XPT2046, resistive | FT6336U, capacitive, I²C |
-| Inputs | up to 6 I²C modules behind a TCA9548A multiplexer | IO PCB with 3 x MCP23017 and 2 x ADS1115 |
+| Inputs | up to 6 I²C modules behind a TCA9548A multiplexer | 3 x MCP23017 and 2 x ADS1115 on the main PCB |
 | Power | battery measurement only | charger, soft power button, switched battery measurement |
 
 The new hardware is described in

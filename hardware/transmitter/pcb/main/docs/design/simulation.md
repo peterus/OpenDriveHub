@@ -8,8 +8,8 @@ user_edited: false
 The simulations run on the real schematic (single source of truth), with
 KiCad's simulator (ngspice). Simulation-only sources sit on the Power sheet
 in the box "Simulation sources (not on PCB)" (V201 to V208, I201); they are off the board and out
-of the BOM. Parts without a model (ICs, connectors, crystal, coin cell) are
-excluded from simulation. The saved analysis opens in KiCad's Simulator
+of the BOM. Parts without a model (ICs, connectors, crystal, coin cell) and
+R304 and R305, which have nothing simulated around them, are excluded from simulation. The saved analysis opens in KiCad's Simulator
 (`main.wbk`).
 
 CI re-runs these cases on every hardware change with limits from the
@@ -108,7 +108,7 @@ ILIM_HI (Q205 gate) is the result. `.dc I201 0 400u`.
 
 | Case | Result |
 |---|---|
-| Threshold, VBUS 5.0 V | VREF_CC 0.682 V; ILIM_HI switches at 134.5 µA (CC 0.686 V) |
+| Threshold, VBUS 5.0 V | VREF_CC 0.682 V; ILIM_HI switches at 134.2 µA (CC 0.686 V) |
 | Threshold, VBUS 4.75 / 5.25 / 5.5 V | VREF_CC 0.648 / 0.716 / 0.750 V; switches at 127.6 / 140.8 / 147.5 µA |
 | Default source (80 µA, CC 0.41 V) | ILIM_HI 0 V: 3.36 kΩ on ILIM (about 0.5 A) |
 | 1.5 A and 3.0 A source (CC 0.92 / 1.68 V) | ILIM_HI = VBUS: Q205 shorts R222, 1.15 kΩ on ILIM (about 1.4 A) |
@@ -131,9 +131,38 @@ Conclusions:
   VREF_CC lags VBUS through C211. With the original 100 nF (τ = 13.6 kΩ ·
   100 nF = 1.4 ms) U203 selected 1.4 A for about 1 ms, also at a 500 mA port.
   C211 is now 10 nF (τ 0.14 ms, user decision 2026-12-06): at most 0.16 ms.
-  The threshold is unchanged (134.5 µA at VBUS 5.0 V). Whether the BQ24074
+  The threshold is unchanged (134.2 µA at VBUS 5.0 V). Whether the BQ24074
   draws input current that early (its input deglitch) is not checked.
 - Delay from a CC change to ILIM_HI: a few µs; irrelevant.
+
+## USB plug-in peak (D203, R225, U203, U204)
+
+A cable plugged into a live 5 V port rings with C202. This is a separate hand-written model,
+`sim/usb_hot_plug.cir`, not part of the schematic and not run by CI. Assumed: cable 1 µH
+and 0.15 Ω, C202 with 1 µF or 0.5 µF (loss under voltage), D203 with its breakdown of
+6.4 to 7.0 V at 10 mA.
+
+| Case, port 5.0 V | Peak at VBUS | Peak at U203 and U204 |
+|---|---|---|
+| Without R225 | 6.7 to 7.3 V | the same |
+| R225 10 Ω | 6.6 to 7.2 V | 5.1 to 5.6 V |
+| **R225 100 Ω (as designed)** | 6.7 to 7.3 V | 5.0 V |
+
+With 0.3 µH the result is the same; with 5.5 V at the port U203 and U204 see 5.5 V.
+
+Conclusions:
+- U203 and U204 tolerate at most 6.5 V. D203 alone does not keep the peak below that,
+  because it starts to conduct at 6.4 to 7.0 V. The charger U201 tolerates 28 V.
+- R225 with C212 and C213 keeps the peak away from U203 and U204.
+- The model is rough (cable and contact are assumed). The oscilloscope decides.
+
+## Not simulated
+
+| Circuit | Why |
+|---|---|
+| Charger U201, 3.3 V supply U202 | no model that ngspice can read is in the project; measured on the first board |
+| SPI with R304, R305 and the display cable | cable and driver are not known well enough; the test with the display decides |
+| RC filters of the joysticks, LED resistors, I²C pull-ups | a hand calculation is enough |
 
 ## Open
 
